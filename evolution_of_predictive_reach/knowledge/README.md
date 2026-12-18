@@ -51,14 +51,14 @@ every leaf file has been reviewed.
 
 | Leaf | Question | File | Status |
 | --- | --- | --- | --- |
-| 0.1 | What is specified and what is measured? | `Q0.1.md` | Drafted, not yet checked against sources |
-| 0.2 | What standards must a result meet? | `Q0.2.md` | Drafted, not yet checked against sources |
-| 1.1 | How much of the supply is accessible with a given predictive capacity? | `Q1.1.md` | Drafted, not yet checked against sources |
-| 1.2 | When is a forecast physically necessary? | `Q1.2.md` | Drafted, not yet checked against sources |
-| 1.3 | What does predictive capacity cost? | `Q1.3.md` | Drafted, not yet checked against sources |
-| 1.4 | What can the return sustain? | `Q1.4.md` | Drafted, not yet checked against sources |
-| 2.1 | What can exist before a predictor? | `Q2.1.md` | Drafted, not yet checked against sources |
-| 2.2 | How is a first useful dependence established and retained? | `Q2.2.md` | Drafted, not yet checked against sources |
+| 0.1 | What is specified and what is measured? | `Q0.1.md` | Checked against sources (see `CHECK-C1.md`), with L004 and L005 folded in. |
+| 0.2 | What standards must a result meet? | `Q0.2.md` | Checked against sources (see `CHECK-C1.md`), with L004 and L005 folded in. |
+| 1.1 | How much of the supply is accessible with a given predictive capacity? | `Q1.1.md` | Checked against sources (see `CHECK-C1.md`), with L004 and L005 folded in. |
+| 1.2 | When is a forecast physically necessary? | `Q1.2.md` | Checked against sources (see `CHECK-C1.md`), with L004 and L005 folded in. |
+| 1.3 | What does predictive capacity cost? | `Q1.3.md` | Checked against sources (see `CHECK-C1.md`), with L004 and L005 folded in. |
+| 1.4 | What can the return sustain? | `Q1.4.md` | Checked against sources (see `CHECK-C1.md`), with L004 and L005 folded in. |
+| 2.1 | What can exist before a predictor? | `Q2.1.md` | Checked against sources (see `CHECK-C1.md`), with L004 and L005 folded in. |
+| 2.2 | How is a first useful dependence established and retained? | `Q2.2.md` | Checked against sources (see `CHECK-C1.md`), with L004 and L005 folded in. |
 | 3.1 | What could supply a sequence of opportunities? | `Q3.1.md` | Checked against sources (see `CHECK-C2.md`), with L004 and L005 folded in. |
 | 3.2 | Can exploitation make prediction more valuable? | `Q3.2.md` | Checked against sources (see `CHECK-C2.md`), with L004 and L005 folded in. |
 | 3.3 | When do the two effects reinforce each other? | `Q3.3.md` | Checked against sources (see `CHECK-C2.md`), with L004 and L005 folded in. |
