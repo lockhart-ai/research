@@ -1,0 +1,1717 @@
+{
+  "hidden_regime_candidates": [
+    {
+      "name": "hidden_regime",
+      "description": "regime switches with probability 0.02 per epoch; a delivery differs from the regime's usual form with probability 0.3",
+      "information_in_recent_forms_bits": {
+        "0": 0.0,
+        "1": 0.017086283179312878,
+        "2": 0.028683834964357526,
+        "3": 0.03732072974111224,
+        "4": 0.04378897545223367,
+        "5": 0.04872502996892432,
+        "6": 0.052489070746791246,
+        "7": 0.05537868816945871,
+        "8": 0.057592882199610895,
+        "9": 0.059294786969623495,
+        "10": 0.0606008016581501,
+        "11": 0.061604751997296384,
+        "12": 0.062375582644458485,
+        "13": 0.06296806262986965,
+        "14": 0.06342308096273597,
+        "15": 0.06377277667382875,
+        "16": 0.06404137686236386,
+        "17": 0.06424778496735699,
+        "18": 0.06440634024191338
+      },
+      "every_table_with_this_many_states": {
+        "1": {
+          "table_count": 1,
+          "largest_prepared_fraction": 0.5,
+          "predictive_information_of_that_table_bits": 0.0,
+          "that_table": [
+            [
+              0,
+              0
+            ]
+          ],
+          "largest_predictive_information_bits": 0.0,
+          "prepared_fraction_of_that_table": 0.5
+        },
+        "2": {
+          "table_count": 16,
+          "largest_prepared_fraction": 0.5768,
+          "predictive_information_of_that_table_bits": 0.01708628317931271,
+          "that_table": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "largest_predictive_information_bits": 0.01708628317931271,
+          "prepared_fraction_of_that_table": 0.5768
+        },
+        "3": {
+          "table_count": 729,
+          "largest_prepared_fraction": 0.593841642228739,
+          "predictive_information_of_that_table_bits": 0.035239619604036675,
+          "that_table": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "largest_predictive_information_bits": 0.03523961960403668,
+          "prepared_fraction_of_that_table": 0.5938416422287389
+        },
+        "4": {
+          "table_count": 65536,
+          "largest_prepared_fraction": 0.6221818181818183,
+          "predictive_information_of_that_table_bits": 0.04925360729968134,
+          "that_table": [
+            [
+              2,
+              3
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              3
+            ]
+          ],
+          "largest_predictive_information_bits": 0.04925360729968191,
+          "prepared_fraction_of_that_table": 0.6221818181818182
+        }
+      },
+      "saturating_counter": {
+        "1": {
+          "prepared_fraction": 0.5,
+          "predictive_information_bits": 0.0
+        },
+        "2": {
+          "prepared_fraction": 0.5768,
+          "predictive_information_bits": 0.01708628317931271
+        },
+        "3": {
+          "prepared_fraction": 0.593841642228739,
+          "predictive_information_bits": 0.035239619604036675
+        },
+        "4": {
+          "prepared_fraction": 0.6221818181818182,
+          "predictive_information_bits": 0.04925360729968153
+        },
+        "5": {
+          "prepared_fraction": 0.6292434647011536,
+          "predictive_information_bits": 0.05798834994930385
+        },
+        "6": {
+          "prepared_fraction": 0.6379686471408647,
+          "predictive_information_bits": 0.06236629648515463
+        },
+        "7": {
+          "prepared_fraction": 0.6379995728779722,
+          "predictive_information_bits": 0.06379414326117828
+        },
+        "8": {
+          "prepared_fraction": 0.6383787980543403,
+          "predictive_information_bits": 0.0634718538003176
+        }
+      },
+      "tables_drawn_at_random": {
+        "1": {
+          "median_predictive_information_bits": 0.0,
+          "mean_predictive_information_bits": 0.0,
+          "ninety_fifth_percentile_bits": 0.0,
+          "largest_bits": 0.0
+        },
+        "2": {
+          "median_predictive_information_bits": 0.0,
+          "mean_predictive_information_bits": 0.003139161825318088,
+          "ninety_fifth_percentile_bits": 0.01708628317931271,
+          "largest_bits": 0.01708628317931271
+        },
+        "4": {
+          "median_predictive_information_bits": 0.004103639211836419,
+          "mean_predictive_information_bits": 0.00702286634870943,
+          "ninety_fifth_percentile_bits": 0.022246188884277863,
+          "largest_bits": 0.04925360729968131
+        },
+        "8": {
+          "median_predictive_information_bits": 0.009373335537680579,
+          "mean_predictive_information_bits": 0.010974883928539469,
+          "ninety_fifth_percentile_bits": 0.026464766105949455,
+          "largest_bits": 0.05300570471723334
+        },
+        "16": {
+          "median_predictive_information_bits": 0.013724339288328388,
+          "mean_predictive_information_bits": 0.014577883843972192,
+          "ninety_fifth_percentile_bits": 0.02897760152391498,
+          "largest_bits": 0.05236730686536599
+        }
+      },
+      "best_known_prepared_fraction_by_state_count": {
+        "1": 0.5,
+        "2": 0.5768,
+        "3": 0.593841642228739,
+        "4": 0.6221818181818183,
+        "5": 0.6292434647011536,
+        "6": 0.6379686471408647,
+        "7": 0.6379995728779722,
+        "8": 0.6383787980543403
+      },
+      "predicted_state_count": [
+        {
+          "cost_per_state": 0.005,
+          "fastest_copying_state_count": 6,
+          "relative_copy_rate_by_state_count": {
+            "1": 1.0,
+            "2": 1.147889108910891,
+            "3": 1.1759819713101136,
+            "4": 1.2260641711229947,
+            "5": 1.2339310868773838,
+            "6": 1.2449679424787745,
+            "7": 1.2390136632702646,
+            "8": 1.2337897923934844
+          },
+          "margin_over_runner_up": 0.004805660651710619
+        },
+        {
+          "cost_per_state": 0.01,
+          "fastest_copying_state_count": 6,
+          "relative_copy_rate_by_state_count": {
+            "1": 1.0,
+            "2": 1.1422901960784313,
+            "3": 1.1646214731087892,
+            "4": 1.2084685314685315,
+            "5": 1.210544570186981,
+            "6": 1.2157515728533457,
+            "7": 1.2044477917883212,
+            "8": 1.1940047889534884
+          },
+          "margin_over_runner_up": 0.004301372121771951
+        },
+        {
+          "cost_per_state": 0.02,
+          "fastest_copying_state_count": 4,
+          "relative_copy_rate_by_state_count": {
+            "1": 1.0,
+            "2": 1.1314153846153847,
+            "3": 1.1428650473081394,
+            "4": 1.1752323232323234,
+            "5": 1.1669606072639573,
+            "6": 1.1620143215780034,
+            "7": 1.141683446202687,
+            "8": 1.122666162095564
+          },
+          "margin_over_runner_up": 0.007088256378901869
+        },
+        {
+          "cost_per_state": 0.03,
+          "fastest_copying_state_count": 4,
+          "relative_copy_rate_by_state_count": {
+            "1": 1.0,
+            "2": 1.1209509433962264,
+            "3": 1.1223062229277085,
+            "4": 1.1443701298701299,
+            "5": 1.1271665541603275,
+            "6": 1.113741875517103,
+            "7": 1.0861810910153906,
+            "8": 1.0605325193483395
+          },
+          "margin_over_runner_up": 0.015262674044314695
+        },
+        {
+          "cost_per_state": 0.04,
+          "fastest_copying_state_count": 4,
+          "relative_copy_rate_by_state_count": {
+            "1": 1.0,
+            "2": 1.1108740740740741,
+            "3": 1.1028487641390867,
+            "4": 1.115636363636364,
+            "5": 1.0906886721486662,
+            "6": 1.0701409564943538,
+            "7": 1.0367493059267048,
+            "8": 1.0059302272371422
+          },
+          "margin_over_runner_up": 0.00428697516076193
+        },
+        {
+          "cost_per_state": 0.06,
+          "fastest_copying_state_count": 2,
+          "relative_copy_rate_by_state_count": {
+            "1": 1.0,
+            "2": 1.0917999999999999,
+            "3": 1.0669019334957006,
+            "4": 1.0637302052785926,
+            "5": 1.026150880897266,
+            "6": 0.9944805381901716,
+            "7": 0.9525064045783811,
+            "8": 0.9144344945102713
+          },
+          "margin_over_runner_up": 0.023336790123456463
+        },
+        {
+          "cost_per_state": 0.08,
+          "fastest_copying_state_count": 2,
+          "relative_copy_rate_by_state_count": {
+            "1": 1.0,
+            "2": 1.074041379310345,
+            "3": 1.0344338283984489,
+            "4": 1.018115702479339,
+            "5": 0.9708327741103514,
+            "6": 0.9310893769082891,
+            "7": 0.8833840239848847,
+            "8": 0.8407915876813262
+          },
+          "margin_over_runner_up": 0.038289110259684955
+        },
+        {
+          "cost_per_state": 0.12,
+          "fastest_copying_state_count": 2,
+          "relative_copy_rate_by_state_count": {
+            "1": 1.0,
+            "2": 1.0419612903225808,
+            "3": 0.9780921166120409,
+            "4": 0.94168058968059,
+            "5": 0.880940850581615,
+            "6": 0.8308428892997307,
+            "7": 0.7766951321992706,
+            "8": 0.7295757692049604
+          },
+          "margin_over_runner_up": 0.04196129032258078
+        }
+      ]
+    },
+    {
+      "name": "hidden_regime",
+      "description": "regime switches with probability 0.02 per epoch; a delivery differs from the regime's usual form with probability 0.25",
+      "information_in_recent_forms_bits": {
+        "0": 0.0,
+        "1": 0.04195797777370058,
+        "2": 0.06604554530872875,
+        "3": 0.08279488692891865,
+        "4": 0.09404560988314045,
+        "5": 0.1019794087996472,
+        "6": 0.10743005807084847,
+        "7": 0.11126708591044951,
+        "8": 0.11391882845888152,
+        "9": 0.11578057292759555,
+        "10": 0.11707075702942493,
+        "11": 0.11797476394986955,
+        "12": 0.11860232905366466,
+        "13": 0.11904142560383235,
+        "14": 0.11934661686924065,
+        "15": 0.11955993689407035,
+        "16": 0.11970833134426535,
+        "17": 0.11981197929578125,
+        "18": 0.11988412571391227
+      },
+      "every_table_with_this_many_states": {
+        "1": {
+          "table_count": 1,
+          "largest_prepared_fraction": 0.5000000000000001,
+          "predictive_information_of_that_table_bits": 0.0,
+          "that_table": [
+            [
+              0,
+              0
+            ]
+          ],
+          "largest_predictive_information_bits": 0.0,
+          "prepared_fraction_of_that_table": 0.5000000000000001
+        },
+        "2": {
+          "table_count": 16,
+          "largest_prepared_fraction": 0.62,
+          "predictive_information_of_that_table_bits": 0.04195797777370042,
+          "that_table": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "largest_predictive_information_bits": 0.041957977773700514,
+          "prepared_fraction_of_that_table": 0.6199999999999999
+        },
+        "3": {
+          "table_count": 729,
+          "largest_prepared_fraction": 0.642857142857143,
+          "predictive_information_of_that_table_bits": 0.07920896568795605,
+          "that_table": [
+            [
+              2,
+              0
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "largest_predictive_information_bits": 0.07920896568795636,
+          "prepared_fraction_of_that_table": 0.6428571428571428
+        },
+        "4": {
+          "table_count": 65536,
+          "largest_prepared_fraction": 0.6783980582524273,
+          "predictive_information_of_that_table_bits": 0.10290360873857538,
+          "that_table": [
+            [
+              0,
+              2
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "largest_predictive_information_bits": 0.10290360873857549,
+          "prepared_fraction_of_that_table": 0.6783980582524272
+        }
+      },
+      "saturating_counter": {
+        "1": {
+          "prepared_fraction": 0.5000000000000001,
+          "predictive_information_bits": 0.0
+        },
+        "2": {
+          "prepared_fraction": 0.6199999999999999,
+          "predictive_information_bits": 0.041957977773700514
+        },
+        "3": {
+          "prepared_fraction": 0.6428571428571428,
+          "predictive_information_bits": 0.0792089656879563
+        },
+        "4": {
+          "prepared_fraction": 0.6783980582524272,
+          "predictive_information_bits": 0.10290360873857528
+        },
+        "5": {
+          "prepared_fraction": 0.6844734819369718,
+          "predictive_information_bits": 0.11460013862434693
+        },
+        "6": {
+          "prepared_fraction": 0.6917086029235562,
+          "predictive_information_bits": 0.11856444656470372
+        },
+        "7": {
+          "prepared_fraction": 0.6895686294493847,
+          "predictive_information_bits": 0.11834314649337402
+        },
+        "8": {
+          "prepared_fraction": 0.6877167618536345,
+          "predictive_information_bits": 0.1161665826150308
+        }
+      },
+      "tables_drawn_at_random": {
+        "1": {
+          "median_predictive_information_bits": 0.0,
+          "mean_predictive_information_bits": 0.0,
+          "ninety_fifth_percentile_bits": 0.0,
+          "largest_bits": 0.0
+        },
+        "2": {
+          "median_predictive_information_bits": 0.0,
+          "mean_predictive_information_bits": 0.007781930003160138,
+          "ninety_fifth_percentile_bits": 0.041957977773700514,
+          "largest_bits": 0.041957977773700514
+        },
+        "4": {
+          "median_predictive_information_bits": 0.010362088384314148,
+          "mean_predictive_information_bits": 0.01704268449998837,
+          "ninety_fifth_percentile_bits": 0.05282253917106576,
+          "largest_bits": 0.10290360873857528
+        },
+        "8": {
+          "median_predictive_information_bits": 0.02296819737088178,
+          "mean_predictive_information_bits": 0.02618447991608603,
+          "ninety_fifth_percentile_bits": 0.060698962098219685,
+          "largest_bits": 0.10704526208642408
+        },
+        "16": {
+          "median_predictive_information_bits": 0.03292035683200059,
+          "mean_predictive_information_bits": 0.034357334137822076,
+          "ninety_fifth_percentile_bits": 0.0655540460204201,
+          "largest_bits": 0.10491699723877715
+        }
+      },
+      "best_known_prepared_fraction_by_state_count": {
+        "1": 0.5000000000000001,
+        "2": 0.62,
+        "3": 0.642857142857143,
+        "4": 0.6783980582524273,
+        "5": 0.6844734819369718,
+        "6": 0.6917086029235562,
+        "7": 0.6895686294493847,
+        "8": 0.6877167618536345
+      },
+      "predicted_state_count": [
+        {
+          "cost_per_state": 0.005,
+          "fastest_copying_state_count": 6,
+          "relative_copy_rate_by_state_count": {
+            "1": 1.0,
+            "2": 1.2338613861386134,
+            "3": 1.2730471498944405,
+            "4": 1.3368432324386061,
+            "5": 1.342235803603232,
+            "6": 1.3498391183265508,
+            "7": 1.3391622658872104,
+            "8": 1.3291448955055816
+          },
+          "margin_over_runner_up": 0.0056646639159139145
+        },
+        {
+          "cost_per_state": 0.01,
+          "fastest_copying_state_count": 6,
+          "relative_copy_rate_by_state_count": {
+            "1": 1.0,
+            "2": 1.2278431372549017,
+            "3": 1.260748959778086,
+            "4": 1.3176577669902911,
+            "5": 1.316796603345412,
+            "6": 1.318161677269418,
+            "7": 1.301802459334352,
+            "8": 1.2862850545780937
+          },
+          "margin_over_runner_up": 0.0003824288003688725
+        },
+        {
+          "cost_per_state": 0.02,
+          "fastest_copying_state_count": 4,
+          "relative_copy_rate_by_state_count": {
+            "1": 1.0,
+            "2": 1.216153846153846,
+            "3": 1.2371967654986524,
+            "4": 1.2814185544768066,
+            "5": 1.2693871846831108,
+            "6": 1.2598978124679057,
+            "7": 1.2339649158567934,
+            "8": 1.2094329260184604
+          },
+          "margin_over_runner_up": 0.009478093003356891
+        },
+        {
+          "cost_per_state": 0.03,
+          "fastest_copying_state_count": 4,
+          "relative_copy_rate_by_state_count": {
+            "1": 1.0,
+            "2": 1.2049056603773582,
+            "3": 1.2149410222804717,
+            "4": 1.247767857142857,
+            "5": 1.2261003241653579,
+            "6": 1.2075590864597674,
+            "7": 1.173976344351845,
+            "8": 1.142497201143941
+          },
+          "margin_over_runner_up": 0.017671908693319027
+        },
+        {
+          "cost_per_state": 0.04,
+          "fastest_copying_state_count": 4,
+          "relative_copy_rate_by_state_count": {
+            "1": 1.0,
+            "2": 1.1940740740740738,
+            "3": 1.193877551020408,
+            "4": 1.2164378975560766,
+            "5": 1.1864207020240842,
+            "6": 1.1602853984524166,
+            "7": 1.12054902285525,
+            "8": 1.0836748974663328
+          },
+          "margin_over_runner_up": 0.018729008499195787
+        },
+        {
+          "cost_per_state": 0.06,
+          "fastest_copying_state_count": 2,
+          "relative_copy_rate_by_state_count": {
+            "1": 1.0,
+            "2": 1.1735714285714283,
+            "3": 1.1549636803874093,
+            "4": 1.1598418415283434,
+            "5": 1.1162182936202922,
+            "6": 1.0782516457337787,
+            "7": 1.0294968270652785,
+            "8": 0.9851077940065575
+          },
+          "margin_over_runner_up": 0.011837464860720237
+        },
+        {
+          "cost_per_state": 0.08,
+          "fastest_copying_state_count": 2,
+          "relative_copy_rate_by_state_count": {
+            "1": 1.0,
+            "2": 1.1544827586206896,
+            "3": 1.1198156682027651,
+            "4": 1.1101059135039717,
+            "5": 1.0560448007027565,
+            "6": 1.009520663726271,
+            "7": 0.9547873330837633,
+            "8": 0.9057732960999086
+          },
+          "margin_over_runner_up": 0.030957854406130192
+        },
+        {
+          "cost_per_state": 0.12,
+          "fastest_copying_state_count": 2,
+          "relative_copy_rate_by_state_count": {
+            "1": 1.0,
+            "2": 1.1199999999999999,
+            "3": 1.058823529411765,
+            "4": 1.026764628706376,
+            "5": 0.9582628747117603,
+            "6": 0.9008298084585847,
+            "7": 0.8394748532427291,
+            "8": 0.7859620135470107
+          },
+          "margin_over_runner_up": 0.057777777777777484
+        }
+      ]
+    },
+    {
+      "name": "hidden_regime",
+      "description": "regime switches with probability 0.05 per epoch; a delivery differs from the regime's usual form with probability 0.25",
+      "information_in_recent_forms_bits": {
+        "0": 3.2034265038149167e-16,
+        "1": 0.03683275490811701,
+        "2": 0.05519326865668435,
+        "3": 0.06603335144130199,
+        "4": 0.0721824976674626,
+        "5": 0.0757916598957657,
+        "6": 0.07786629100102385,
+        "7": 0.07907670053706134,
+        "8": 0.07977557233532696,
+        "9": 0.08018209147333497,
+        "10": 0.0804173120281469,
+        "11": 0.08055392748309426,
+        "12": 0.08063306144472333,
+        "13": 0.08067898690216957,
+        "14": 0.08070560361533202,
+        "15": 0.08072104461788487,
+        "16": 0.08072999614620824,
+        "17": 0.08073518811656148,
+        "18": 0.08073819845424524
+      },
+      "every_table_with_this_many_states": {
+        "1": {
+          "table_count": 1,
+          "largest_prepared_fraction": 0.5000000000000001,
+          "predictive_information_of_that_table_bits": 0.0,
+          "that_table": [
+            [
+              0,
+              0
+            ]
+          ],
+          "largest_predictive_information_bits": 0.0,
+          "prepared_fraction_of_that_table": 0.5000000000000001
+        },
+        "2": {
+          "table_count": 16,
+          "largest_prepared_fraction": 0.6125,
+          "predictive_information_of_that_table_bits": 0.036832754908116896,
+          "that_table": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "largest_predictive_information_bits": 0.036832754908116896,
+          "prepared_fraction_of_that_table": 0.6125
+        },
+        "3": {
+          "table_count": 729,
+          "largest_prepared_fraction": 0.6276595744680851,
+          "predictive_information_of_that_table_bits": 0.06381122620005054,
+          "that_table": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "largest_predictive_information_bits": 0.06381122620005067,
+          "prepared_fraction_of_that_table": 0.6276595744680851
+        },
+        "4": {
+          "table_count": 65536,
+          "largest_prepared_fraction": 0.6510600706713783,
+          "predictive_information_of_that_table_bits": 0.07613615097903753,
+          "that_table": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "largest_predictive_information_bits": 0.07613615097903782,
+          "prepared_fraction_of_that_table": 0.651060070671378
+        }
+      },
+      "saturating_counter": {
+        "1": {
+          "prepared_fraction": 0.5000000000000001,
+          "predictive_information_bits": 0.0
+        },
+        "2": {
+          "prepared_fraction": 0.6125,
+          "predictive_information_bits": 0.036832754908116896
+        },
+        "3": {
+          "prepared_fraction": 0.6276595744680851,
+          "predictive_information_bits": 0.06381122620005054
+        },
+        "4": {
+          "prepared_fraction": 0.6510600706713782,
+          "predictive_information_bits": 0.07613615097903752
+        },
+        "5": {
+          "prepared_fraction": 0.6491152495195175,
+          "predictive_information_bits": 0.07876371808004798
+        },
+        "6": {
+          "prepared_fraction": 0.6482860505137419,
+          "predictive_information_bits": 0.07677698952786999
+        },
+        "7": {
+          "prepared_fraction": 0.6413217848973479,
+          "predictive_information_bits": 0.07312693465594644
+        },
+        "8": {
+          "prepared_fraction": 0.6352688534808986,
+          "predictive_information_bits": 0.06914662796312593
+        }
+      },
+      "tables_drawn_at_random": {
+        "1": {
+          "median_predictive_information_bits": 0.0,
+          "mean_predictive_information_bits": 0.0,
+          "ninety_fifth_percentile_bits": 0.0,
+          "largest_bits": 0.0
+        },
+        "2": {
+          "median_predictive_information_bits": 0.0,
+          "mean_predictive_information_bits": 0.00692190508674059,
+          "ninety_fifth_percentile_bits": 0.036832754908116896,
+          "largest_bits": 0.036832754908116896
+        },
+        "4": {
+          "median_predictive_information_bits": 0.009448673104865114,
+          "mean_predictive_information_bits": 0.014619160573095152,
+          "ninety_fifth_percentile_bits": 0.0443642264092874,
+          "largest_bits": 0.07613615097903723
+        },
+        "8": {
+          "median_predictive_information_bits": 0.0196793990646244,
+          "mean_predictive_information_bits": 0.021664524052720773,
+          "ninety_fifth_percentile_bits": 0.04829996221565354,
+          "largest_bits": 0.07265736378516557
+        },
+        "16": {
+          "median_predictive_information_bits": 0.027033703391751276,
+          "mean_predictive_information_bits": 0.027606685438253654,
+          "ninety_fifth_percentile_bits": 0.04979493746281625,
+          "largest_bits": 0.0675235601032129
+        }
+      },
+      "best_known_prepared_fraction_by_state_count": {
+        "1": 0.5000000000000001,
+        "2": 0.6125,
+        "3": 0.6276595744680851,
+        "4": 0.6510600706713783,
+        "5": 0.6491152495195175,
+        "6": 0.6482860505137419,
+        "7": 0.6413217848973479,
+        "8": 0.6352688534808986
+      },
+      "predicted_state_count": [
+        {
+          "cost_per_state": 0.005,
+          "fastest_copying_state_count": 4,
+          "relative_copy_rate_by_state_count": {
+            "1": 1.0,
+            "2": 1.218935643564356,
+            "3": 1.242951472591971,
+            "4": 1.2829713157347744,
+            "5": 1.2728991722285168,
+            "6": 1.2651019044006027,
+            "7": 1.2454654953078927,
+            "8": 1.227779226439044
+          },
+          "margin_over_runner_up": 0.007912758312682344
+        },
+        {
+          "cost_per_state": 0.01,
+          "fastest_copying_state_count": 4,
+          "relative_copy_rate_by_state_count": {
+            "1": 1.0,
+            "2": 1.2129901960784313,
+            "3": 1.2309440198306132,
+            "4": 1.2645589834194075,
+            "5": 1.2487740990756429,
+            "6": 1.2354130396582623,
+            "7": 1.210719631301535,
+            "8": 1.1881880407698286
+          },
+          "margin_over_runner_up": 0.012640304083379572
+        },
+        {
+          "cost_per_state": 0.02,
+          "fastest_copying_state_count": 4,
+          "relative_copy_rate_by_state_count": {
+            "1": 1.0,
+            "2": 1.2014423076923075,
+            "3": 1.2079486150140504,
+            "4": 1.2297801334903808,
+            "5": 1.2038137354725595,
+            "6": 1.1808067348643154,
+            "7": 1.1476284571847277,
+            "8": 1.1171969492250282
+          },
+          "margin_over_runner_up": 0.01807321785461613
+        },
+        {
+          "cost_per_state": 0.03,
+          "fastest_copying_state_count": 4,
+          "relative_copy_rate_by_state_count": {
+            "1": 1.0,
+            "2": 1.190330188679245,
+            "3": 1.1862190122974814,
+            "4": 1.1974854871277132,
+            "5": 1.162762968704527,
+            "6": 1.1317536136087356,
+            "7": 1.0918370883376334,
+            "8": 1.0553659985247184
+          },
+          "margin_over_runner_up": 0.006011187917873029
+        },
+        {
+          "cost_per_state": 0.04,
+          "fastest_copying_state_count": 2,
+          "relative_copy_rate_by_state_count": {
+            "1": 1.0,
+            "2": 1.1796296296296296,
+            "3": 1.1656534954407292,
+            "4": 1.1674180577555748,
+            "5": 1.1251330991671635,
+            "6": 1.087447568603696,
+            "7": 1.0421479004581902,
+            "8": 1.0010297085153552
+          },
+          "margin_over_runner_up": 0.010460324639428809
+        },
+        {
+          "cost_per_state": 0.06,
+          "fastest_copying_state_count": 2,
+          "relative_copy_rate_by_state_count": {
+            "1": 1.0,
+            "2": 1.1593749999999998,
+            "3": 1.1276595744680848,
+            "4": 1.113102701470421,
+            "5": 1.0585571761395205,
+            "6": 1.0105635493302447,
+            "7": 0.9574663267481531,
+            "8": 0.909979709040206
+          },
+          "margin_over_runner_up": 0.028124999999999956
+        },
+        {
+          "cost_per_state": 0.08,
+          "fastest_copying_state_count": 2,
+          "relative_copy_rate_by_state_count": {
+            "1": 1.0,
+            "2": 1.1405172413793103,
+            "3": 1.0933424845573094,
+            "4": 1.0653710247349824,
+            "5": 1.001492099258684,
+            "6": 0.9461472088578935,
+            "7": 0.8879840098578663,
+            "8": 0.8366955631211833
+          },
+          "margin_over_runner_up": 0.04314728229105791
+        },
+        {
+          "cost_per_state": 0.12,
+          "fastest_copying_state_count": 2,
+          "relative_copy_rate_by_state_count": {
+            "1": 1.0,
+            "2": 1.1064516129032258,
+            "3": 1.0337922403003754,
+            "4": 0.9853882150701939,
+            "5": 0.9087613493273242,
+            "6": 0.8442795076458033,
+            "7": 0.7807395642228583,
+            "8": 0.7260215468353125
+          },
+          "margin_over_runner_up": 0.07028430836522692
+        }
+      ]
+    },
+    {
+      "name": "hidden_regime",
+      "description": "regime switches with probability 0.05 per epoch; a delivery differs from the regime's usual form with probability 0.2",
+      "information_in_recent_forms_bits": {
+        "0": 0.0,
+        "1": 0.07710802810766926,
+        "2": 0.1078789103261921,
+        "3": 0.12442450093377247,
+        "4": 0.13220967343021925,
+        "5": 0.13623894436559456,
+        "6": 0.13818380704991198,
+        "7": 0.13917270540192184,
+        "8": 0.1396562512803421,
+        "9": 0.13989973735277916,
+        "10": 0.14001966496668214,
+        "11": 0.14007972334937496,
+        "12": 0.14010942669209275,
+        "13": 0.14012425576087328,
+        "14": 0.1401316069271219,
+        "15": 0.1401352704931118,
+        "16": 0.14013708901287994,
+        "17": 0.14013799440286917,
+        "18": 0.14013844415475804
+      },
+      "every_table_with_this_many_states": {
+        "1": {
+          "table_count": 1,
+          "largest_prepared_fraction": 0.5000000000000001,
+          "predictive_information_of_that_table_bits": 0.0,
+          "that_table": [
+            [
+              0,
+              0
+            ]
+          ],
+          "largest_predictive_information_bits": 0.0,
+          "prepared_fraction_of_that_table": 0.5000000000000001
+        },
+        "2": {
+          "table_count": 16,
+          "largest_prepared_fraction": 0.6620000000000001,
+          "predictive_information_of_that_table_bits": 0.07710802810766895,
+          "that_table": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "largest_predictive_information_bits": 0.07710802810766895,
+          "prepared_fraction_of_that_table": 0.6620000000000001
+        },
+        "3": {
+          "table_count": 729,
+          "largest_prepared_fraction": 0.6788079470198678,
+          "predictive_information_of_that_table_bits": 0.12181852269079685,
+          "that_table": [
+            [
+              2,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          "largest_predictive_information_bits": 0.12181852269079743,
+          "prepared_fraction_of_that_table": 0.6788079470198676
+        },
+        "4": {
+          "table_count": 65536,
+          "largest_prepared_fraction": 0.7033025099075298,
+          "predictive_information_of_that_table_bits": 0.13679929510684902,
+          "that_table": [
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "largest_predictive_information_bits": 0.13679929510684927,
+          "prepared_fraction_of_that_table": 0.7033025099075296
+        }
+      },
+      "saturating_counter": {
+        "1": {
+          "prepared_fraction": 0.5000000000000001,
+          "predictive_information_bits": 0.0
+        },
+        "2": {
+          "prepared_fraction": 0.6620000000000001,
+          "predictive_information_bits": 0.07710802810766895
+        },
+        "3": {
+          "prepared_fraction": 0.6788079470198676,
+          "predictive_information_bits": 0.12181852269079735
+        },
+        "4": {
+          "prepared_fraction": 0.7033025099075296,
+          "predictive_information_bits": 0.13679929510684927
+        },
+        "5": {
+          "prepared_fraction": 0.6979455335973174,
+          "predictive_information_bits": 0.13674245250752248
+        },
+        "6": {
+          "prepared_fraction": 0.6937113133365729,
+          "predictive_information_bits": 0.13127951852499975
+        },
+        "7": {
+          "prepared_fraction": 0.6842351226389727,
+          "predictive_information_bits": 0.12456999590005148
+        },
+        "8": {
+          "prepared_fraction": 0.675812693951603,
+          "predictive_information_bits": 0.11801442627497089
+        }
+      },
+      "tables_drawn_at_random": {
+        "1": {
+          "median_predictive_information_bits": 0.0,
+          "mean_predictive_information_bits": 0.0,
+          "ninety_fifth_percentile_bits": 0.0,
+          "largest_bits": 0.0
+        },
+        "2": {
+          "median_predictive_information_bits": 0.0,
+          "mean_predictive_information_bits": 0.01465976978073276,
+          "ninety_fifth_percentile_bits": 0.07710802810766895,
+          "largest_bits": 0.07710802810766895
+        },
+        "4": {
+          "median_predictive_information_bits": 0.020438094753296547,
+          "mean_predictive_information_bits": 0.030293163445996942,
+          "ninety_fifth_percentile_bits": 0.0895488653998584,
+          "largest_bits": 0.1367992951068489
+        },
+        "8": {
+          "median_predictive_information_bits": 0.040685484195242434,
+          "mean_predictive_information_bits": 0.04415900937524573,
+          "ninety_fifth_percentile_bits": 0.09514483310909981,
+          "largest_bits": 0.13197672568699972
+        },
+        "16": {
+          "median_predictive_information_bits": 0.055058762855591345,
+          "mean_predictive_information_bits": 0.055689925837298475,
+          "ninety_fifth_percentile_bits": 0.09712700322601214,
+          "largest_bits": 0.12446609730977803
+        }
+      },
+      "best_known_prepared_fraction_by_state_count": {
+        "1": 0.5000000000000001,
+        "2": 0.6620000000000001,
+        "3": 0.6788079470198678,
+        "4": 0.7033025099075298,
+        "5": 0.6979455335973174,
+        "6": 0.6937113133365729,
+        "7": 0.6842351226389727,
+        "8": 0.675812693951603
+      },
+      "predicted_state_count": [
+        {
+          "cost_per_state": 0.005,
+          "fastest_copying_state_count": 4,
+          "relative_copy_rate_by_state_count": {
+            "1": 1.0,
+            "2": 1.3174455445544553,
+            "3": 1.3442403679900827,
+            "4": 1.3859196518766024,
+            "5": 1.368654168322544,
+            "6": 1.3537473202004962,
+            "7": 1.32880444106699,
+            "8": 1.3061379950410785
+          },
+          "margin_over_runner_up": 0.01261493513384715
+        },
+        {
+          "cost_per_state": 0.01,
+          "fastest_copying_state_count": 4,
+          "relative_copy_rate_by_state_count": {
+            "1": 1.0,
+            "2": 1.3110196078431373,
+            "3": 1.3312544203690608,
+            "4": 1.366029875012702,
+            "5": 1.3427142646348387,
+            "6": 1.3219781631508274,
+            "7": 1.291733596010023,
+            "8": 1.2640200386872573
+          },
+          "margin_over_runner_up": 0.017364536142917997
+        },
+        {
+          "cost_per_state": 0.02,
+          "fastest_copying_state_count": 4,
+          "relative_copy_rate_by_state_count": {
+            "1": 1.0,
+            "2": 1.2985384615384614,
+            "3": 1.3063851055854057,
+            "4": 1.3284602964920005,
+            "5": 1.2943717168532063,
+            "6": 1.2635456064344717,
+            "7": 1.2244207457750034,
+            "8": 1.188498185914888
+          },
+          "margin_over_runner_up": 0.016897919925918492
+        },
+        {
+          "cost_per_state": 0.03,
+          "fastest_copying_state_count": 4,
+          "relative_copy_rate_by_state_count": {
+            "1": 1.0,
+            "2": 1.2865283018867923,
+            "3": 1.2828847439091076,
+            "4": 1.2935742592942063,
+            "5": 1.2502328688786728,
+            "6": 1.2110553436214744,
+            "7": 1.1648961592035398,
+            "8": 1.1227210883389533
+          },
+          "margin_over_runner_up": 0.005476721652435179
+        },
+        {
+          "cost_per_state": 0.04,
+          "fastest_copying_state_count": 2,
+          "relative_copy_rate_by_state_count": {
+            "1": 1.0,
+            "2": 1.2749629629629629,
+            "3": 1.2606433301797542,
+            "4": 1.2610941556962603,
+            "5": 1.20977225823535,
+            "6": 1.1636447836613477,
+            "7": 1.1118820742883304,
+            "8": 1.0649169722873744
+          },
+          "margin_over_runner_up": 0.010997439964381961
+        },
+        {
+          "cost_per_state": 0.06,
+          "fastest_copying_state_count": 2,
+          "relative_copy_rate_by_state_count": {
+            "1": 1.0,
+            "2": 1.2530714285714286,
+            "3": 1.219553260747559,
+            "4": 1.2024204201644864,
+            "5": 1.1381881009433172,
+            "6": 1.0813735178481871,
+            "7": 1.0215341267567761,
+            "8": 0.9680560210658097
+          },
+          "margin_over_runner_up": 0.027483972125435407
+        },
+        {
+          "cost_per_state": 0.08,
+          "fastest_copying_state_count": 2,
+          "relative_copy_rate_by_state_count": {
+            "1": 1.0,
+            "2": 1.232689655172414,
+            "3": 1.1824396496475116,
+            "4": 1.1508586525759577,
+            "5": 1.076830251835861,
+            "6": 1.0124435383831063,
+            "7": 0.947402477500116,
+            "8": 0.8900947676435745
+          },
+          "margin_over_runner_up": 0.042496888141295264
+        },
+        {
+          "cost_per_state": 0.12,
+          "fastest_copying_state_count": 2,
+          "relative_copy_rate_by_state_count": {
+            "1": 1.0,
+            "2": 1.1958709677419357,
+            "3": 1.1180366186209587,
+            "4": 1.064457852833018,
+            "5": 0.9771237470362442,
+            "6": 0.9034379894615832,
+            "7": 0.8329818884300536,
+            "8": 0.7723573645161176
+          },
+          "margin_over_runner_up": 0.06961699449252534
+        }
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "name": "no_structure",
+      "description": "independent fair fuel forms",
+      "information_in_recent_forms_bits": {
+        "0": 0.0,
+        "1": 0.0,
+        "2": 0.0,
+        "3": 0.0,
+        "4": 0.0,
+        "5": 0.0,
+        "6": 0.0,
+        "7": 0.0,
+        "8": 0.0,
+        "9": 0.0,
+        "10": 0.0,
+        "11": 0.0,
+        "12": 0.0,
+        "13": 0.0,
+        "14": 0.0,
+        "15": 0.0,
+        "16": 0.0,
+        "17": 0.0,
+        "18": 0.0
+      },
+      "every_table_with_this_many_states": {
+        "1": {
+          "table_count": 1,
+          "largest_prepared_fraction": 0.5,
+          "predictive_information_of_that_table_bits": 0.0,
+          "that_table": [
+            [
+              0,
+              0
+            ]
+          ],
+          "largest_predictive_information_bits": 0.0,
+          "prepared_fraction_of_that_table": 0.5
+        },
+        "2": {
+          "table_count": 16,
+          "largest_prepared_fraction": 0.5,
+          "predictive_information_of_that_table_bits": 0.0,
+          "that_table": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "largest_predictive_information_bits": 0.0,
+          "prepared_fraction_of_that_table": 0.5
+        },
+        "3": {
+          "table_count": 729,
+          "largest_prepared_fraction": 0.5000000000000001,
+          "predictive_information_of_that_table_bits": -3.203426503814918e-16,
+          "that_table": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "largest_predictive_information_bits": 3.203426503814917e-16,
+          "prepared_fraction_of_that_table": 0.49999999999999994
+        },
+        "4": {
+          "table_count": 65536,
+          "largest_prepared_fraction": 0.5000000000000001,
+          "predictive_information_of_that_table_bits": -1.6017132519074588e-16,
+          "that_table": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "largest_predictive_information_bits": 3.2034265038149176e-16,
+          "prepared_fraction_of_that_table": 0.49999999999999994
+        }
+      },
+      "saturating_counter": {
+        "1": {
+          "prepared_fraction": 0.5,
+          "predictive_information_bits": 0.0
+        },
+        "2": {
+          "prepared_fraction": 0.5,
+          "predictive_information_bits": 0.0
+        },
+        "3": {
+          "prepared_fraction": 0.5,
+          "predictive_information_bits": 0.0
+        },
+        "4": {
+          "prepared_fraction": 0.5,
+          "predictive_information_bits": 0.0
+        },
+        "5": {
+          "prepared_fraction": 0.4999999999999999,
+          "predictive_information_bits": 3.2034265038149176e-16
+        },
+        "6": {
+          "prepared_fraction": 0.5,
+          "predictive_information_bits": 0.0
+        },
+        "7": {
+          "prepared_fraction": 0.5,
+          "predictive_information_bits": 0.0
+        },
+        "8": {
+          "prepared_fraction": 0.5,
+          "predictive_information_bits": 0.0
+        }
+      },
+      "tables_drawn_at_random": {
+        "1": {
+          "median_predictive_information_bits": 0.0,
+          "mean_predictive_information_bits": 0.0,
+          "ninety_fifth_percentile_bits": 0.0,
+          "largest_bits": 0.0
+        },
+        "2": {
+          "median_predictive_information_bits": 0.0,
+          "mean_predictive_information_bits": 0.0,
+          "ninety_fifth_percentile_bits": 0.0,
+          "largest_bits": 0.0
+        },
+        "4": {
+          "median_predictive_information_bits": 0.0,
+          "mean_predictive_information_bits": 5.06065115543142e-18,
+          "ninety_fifth_percentile_bits": 0.0,
+          "largest_bits": 3.2034265038149176e-16
+        },
+        "8": {
+          "median_predictive_information_bits": 0.0,
+          "mean_predictive_information_bits": 8.948443362578312e-18,
+          "ninety_fifth_percentile_bits": 3.203426503814917e-16,
+          "largest_bits": 6.406853007629833e-16
+        },
+        "16": {
+          "median_predictive_information_bits": 0.0,
+          "mean_predictive_information_bits": 1.405550834824409e-17,
+          "ninety_fifth_percentile_bits": 3.203426503814917e-16,
+          "largest_bits": 6.406853007629834e-16
+        }
+      }
+    },
+    {
+      "name": "one_step",
+      "description": "form repeats the previous form with probability 0.6200",
+      "information_in_recent_forms_bits": {
+        "0": 0.0,
+        "1": 0.04195797777370058,
+        "2": 0.04195797777370071,
+        "3": 0.041957977773700625,
+        "4": 0.041957977773700396,
+        "5": 0.04195797777370078,
+        "6": 0.04195797777370054,
+        "7": 0.041957977773701416,
+        "8": 0.04195797777370382,
+        "9": 0.04195797777370373,
+        "10": 0.041957977773691646,
+        "11": 0.04195797777370258,
+        "12": 0.041957977773693325,
+        "13": 0.041957977773733106,
+        "14": 0.04195797777376421,
+        "15": 0.041957977774135166,
+        "16": 0.04195797777417506,
+        "17": 0.04195797777422928,
+        "18": 0.041957977771083614
+      },
+      "every_table_with_this_many_states": {
+        "1": {
+          "table_count": 1,
+          "largest_prepared_fraction": 0.5,
+          "predictive_information_of_that_table_bits": 0.0,
+          "that_table": [
+            [
+              0,
+              0
+            ]
+          ],
+          "largest_predictive_information_bits": 0.0,
+          "prepared_fraction_of_that_table": 0.5
+        },
+        "2": {
+          "table_count": 16,
+          "largest_prepared_fraction": 0.6200000000000001,
+          "predictive_information_of_that_table_bits": 0.0419579777737005,
+          "that_table": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "largest_predictive_information_bits": 0.04195797777370072,
+          "prepared_fraction_of_that_table": 0.6200000000000001
+        },
+        "3": {
+          "table_count": 729,
+          "largest_prepared_fraction": 0.6200000000000001,
+          "predictive_information_of_that_table_bits": 0.0419579777737005,
+          "that_table": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "largest_predictive_information_bits": 0.0419579777737009,
+          "prepared_fraction_of_that_table": 0.6199999999999999
+        },
+        "4": {
+          "table_count": 65536,
+          "largest_prepared_fraction": 0.6200000000000003,
+          "predictive_information_of_that_table_bits": 0.04195797777370068,
+          "that_table": [
+            [
+              0,
+              2
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              3,
+              1
+            ]
+          ],
+          "largest_predictive_information_bits": 0.041957977773700944,
+          "prepared_fraction_of_that_table": 0.6199999999999999
+        }
+      },
+      "saturating_counter": {
+        "1": {
+          "prepared_fraction": 0.5,
+          "predictive_information_bits": 0.0
+        },
+        "2": {
+          "prepared_fraction": 0.6200000000000001,
+          "predictive_information_bits": 0.0419579777737005
+        },
+        "3": {
+          "prepared_fraction": 0.5869565217391304,
+          "predictive_information_bits": 0.03040433172007305
+        },
+        "4": {
+          "prepared_fraction": 0.5681818181818181,
+          "predictive_information_bits": 0.023839760098693527
+        },
+        "5": {
+          "prepared_fraction": 0.5560747663551402,
+          "predictive_information_bits": 0.019606531669953665
+        },
+        "6": {
+          "prepared_fraction": 0.5476190476190476,
+          "predictive_information_bits": 0.016649991180039847
+        },
+        "7": {
+          "prepared_fraction": 0.5413793103448276,
+          "predictive_information_bits": 0.014468268197827865
+        },
+        "8": {
+          "prepared_fraction": 0.5365853658536583,
+          "predictive_information_bits": 0.012792066394421053
+        }
+      },
+      "tables_drawn_at_random": {
+        "1": {
+          "median_predictive_information_bits": 0.0,
+          "mean_predictive_information_bits": 0.0,
+          "ninety_fifth_percentile_bits": 0.0,
+          "largest_bits": 0.0
+        },
+        "2": {
+          "median_predictive_information_bits": 0.0,
+          "mean_predictive_information_bits": 0.009921169499475817,
+          "ninety_fifth_percentile_bits": 0.04195797777370072,
+          "largest_bits": 0.04195797777370072
+        },
+        "4": {
+          "median_predictive_information_bits": 0.01762940242592477,
+          "mean_predictive_information_bits": 0.016022401051340715,
+          "ninety_fifth_percentile_bits": 0.0419579777737005,
+          "largest_bits": 0.0419579777737009
+        },
+        "8": {
+          "median_predictive_information_bits": 0.020768831257620426,
+          "mean_predictive_information_bits": 0.019978709568916224,
+          "ninety_fifth_percentile_bits": 0.0363544149902225,
+          "largest_bits": 0.04195797777370082
+        },
+        "16": {
+          "median_predictive_information_bits": 0.023122840549286962,
+          "mean_predictive_information_bits": 0.022461680130112665,
+          "ninety_fifth_percentile_bits": 0.03337055819851661,
+          "largest_bits": 0.041957977773700736
+        }
+      }
+    },
+    {
+      "name": "two_step_delay",
+      "description": "form repeats the form of two epochs earlier with probability 0.8",
+      "information_in_recent_forms_bits": {
+        "0": 0.0,
+        "1": 8.008566259537294e-17,
+        "2": 0.27807190511263774,
+        "3": 0.2780719051126377,
+        "4": 0.2780719051126377,
+        "5": 0.27807190511263735,
+        "6": 0.27807190511263724,
+        "7": 0.27807190511263713,
+        "8": 0.2780719051126357,
+        "9": 0.2780719051126393,
+        "10": 0.2780719051126304,
+        "11": 0.27807190511263197,
+        "12": 0.2780719051126503,
+        "13": 0.27807190511257646,
+        "14": 0.2780719051126126,
+        "15": 0.27807190511285007,
+        "16": 0.27807190511234553,
+        "17": 0.27807190511231583,
+        "18": 0.27807190511447133
+      },
+      "every_table_with_this_many_states": {
+        "1": {
+          "table_count": 1,
+          "largest_prepared_fraction": 0.5,
+          "predictive_information_of_that_table_bits": 0.0,
+          "that_table": [
+            [
+              0,
+              0
+            ]
+          ],
+          "largest_predictive_information_bits": 0.0,
+          "prepared_fraction_of_that_table": 0.5
+        },
+        "2": {
+          "table_count": 16,
+          "largest_prepared_fraction": 0.5833333333333334,
+          "predictive_information_of_that_table_bits": 0.021861012055531696,
+          "that_table": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "largest_predictive_information_bits": 0.021861012055531703,
+          "prepared_fraction_of_that_table": 0.5833333333333334
+        },
+        "3": {
+          "table_count": 729,
+          "largest_prepared_fraction": 0.7166666666666668,
+          "predictive_information_of_that_table_bits": 0.16253875500390907,
+          "that_table": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "largest_predictive_information_bits": 0.16253875500390924,
+          "prepared_fraction_of_that_table": 0.7166666666666667
+        },
+        "4": {
+          "table_count": 65536,
+          "largest_prepared_fraction": 0.8000000000000002,
+          "predictive_information_of_that_table_bits": 0.27807190511263774,
+          "that_table": [
+            [
+              1,
+              0
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          "largest_predictive_information_bits": 0.27807190511263774,
+          "prepared_fraction_of_that_table": 0.8
+        }
+      },
+      "saturating_counter": {
+        "1": {
+          "prepared_fraction": 0.5,
+          "predictive_information_bits": 0.0
+        },
+        "2": {
+          "prepared_fraction": 0.5,
+          "predictive_information_bits": 0.0
+        },
+        "3": {
+          "prepared_fraction": 0.5833333333333333,
+          "predictive_information_bits": 0.027995785477923182
+        },
+        "4": {
+          "prepared_fraction": 0.6500000000000001,
+          "predictive_information_bits": 0.07310400793180985
+        },
+        "5": {
+          "prepared_fraction": 0.6363636363636365,
+          "predictive_information_bits": 0.06645818902891762
+        },
+        "6": {
+          "prepared_fraction": 0.6250000000000001,
+          "predictive_information_bits": 0.060920006609841856
+        },
+        "7": {
+          "prepared_fraction": 0.6153846153846154,
+          "predictive_information_bits": 0.05623385225523822
+        },
+        "8": {
+          "prepared_fraction": 0.6071428571428571,
+          "predictive_information_bits": 0.052217148522721434
+        }
+      },
+      "tables_drawn_at_random": {
+        "1": {
+          "median_predictive_information_bits": 0.0,
+          "mean_predictive_information_bits": 0.0,
+          "ninety_fifth_percentile_bits": 0.0,
+          "largest_bits": 0.0
+        },
+        "2": {
+          "median_predictive_information_bits": 0.0,
+          "mean_predictive_information_bits": 0.005618280098271629,
+          "ninety_fifth_percentile_bits": 0.021861012055531703,
+          "largest_bits": 0.021861012055531703
+        },
+        "4": {
+          "median_predictive_information_bits": 0.02186101205553164,
+          "mean_predictive_information_bits": 0.034452382646918765,
+          "ninety_fifth_percentile_bits": 0.12543040185475535,
+          "largest_bits": 0.27807190511263774
+        },
+        "8": {
+          "median_predictive_information_bits": 0.05999330438605302,
+          "mean_predictive_information_bits": 0.06288691758252252,
+          "ninety_fifth_percentile_bits": 0.14417361532117534,
+          "largest_bits": 0.2533341867741531
+        },
+        "16": {
+          "median_predictive_information_bits": 0.08812954006826555,
+          "mean_predictive_information_bits": 0.08701025048894863,
+          "ninety_fifth_percentile_bits": 0.15175721605612172,
+          "largest_bits": 0.24405109794428387
+        }
+      }
+    }
+  ]
+}
