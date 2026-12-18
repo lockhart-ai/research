@@ -1,0 +1,48 @@
+== part (c): exploiters with k symbols above a reader whose own position is constant-fraction
+   g k J | shares 1/2/4 (mine) | held  cv2x1e4 | reviewer's s1/s2/s4 held cv2 | max abs diff in shares | stage above: weights, pole modulus, radius of plain adjustment, plain converges, fixed points found
+   1 1 2 | 0.816/0.938/0.995 |  1.51       94.6 | 0.816/0.938/0.995 1.51 94.6 | 0.0004 (cv2 rel diff 0.0000, held diff 0.004) | b=[0.6701], pole 0.650, radius 0.32, plain yes, 1 f.p.
+   1 1 3 | 0.734/0.899/0.985 |  2.31      170.3 | (not typed in) | | b=[0.7006], pole 0.664, radius 0.30, plain yes, 1 f.p.
+   1 1 4 | 0.669/0.884/0.983 |  3.16      320.3 | 0.669/0.884/0.983 3.16 320.3 | 0.0005 (cv2 rel diff 0.0000, held diff 0.003) | b=[0.6816], pole 0.655, radius 0.26, plain yes, 1 f.p.
+   1 1 6 | 0.564/0.886/0.985 |  4.98     1254.9 | 0.564/0.886/0.985 4.96 1254.9 | 0.0005 (cv2 rel diff 0.0000, held diff 0.015) | b=[0.6496], pole 0.640, radius 0.19, plain yes, 1 f.p.
+   1 1 8 | 0.495/0.908/0.989 |  6.63     5435.5 | 0.495/0.908/0.989 6.10 5435.5 | 0.0005 (cv2 rel diff 0.0000, held diff 0.532) | b=[0.6327], pole 0.631, radius 0.13, plain yes, 1 f.p.
+   1 2 2 | 0.814/0.903/0.996 |  0.99       84.9 | 0.814/0.903/0.996 0.99 84.9 | 0.0003 (cv2 rel diff 0.0001, held diff 0.002) | b=[ 0.908  -0.4151], pole 0.715, radius 0.45, plain yes, 1 f.p.
+   1 2 3 | 0.608/0.715/0.953 |  1.25      120.8 | (not typed in) | | b=[ 0.8611 -0.5171], pole 0.729, radius 0.54, plain yes, 1 f.p.
+   1 2 4 | 0.395/0.540/0.906 |  1.56      158.2 | 0.395/0.540/0.906 1.56 158.2 | 0.0003 (cv2 rel diff 0.0001, held diff 0.001) | b=[ 0.7243 -0.5533], pole 0.708, radius 0.71, plain yes, 1 f.p.
+   1 2 6 | 0.077/0.509/0.874 |  2.36      228.1 | 0.077/0.509/0.874 2.36 228.1 | 0.0005 (cv2 rel diff 0.0001, held diff 0.001) | b=[ 0.4925 -0.6208], pole 0.827, radius 1.31, plain NO, 1 f.p.
+   1 2 8 | 0.002/0.888/0.933 |  3.45      338.2 | 0.002/0.888/0.933 3.45 338.2 | 0.0003 (cv2 rel diff 0.0000, held diff 0.001) | b=[ 0.2948 -0.7079], pole 0.938, radius 2.81, plain NO, 1 f.p.
+   1 3 2 | 0.876/0.928/0.992 |  0.86       89.7 | 0.876/0.928/0.992 0.86 89.7 | 0.0004 (cv2 rel diff 0.0005, held diff 0.005) | b=[ 0.9942 -0.6685  0.337 ], pole 0.753, radius 0.53, plain yes, 1 f.p.
+   1 3 3 | 0.760/0.790/0.956 |  1.04      141.7 | (not typed in) | | b=[ 0.9102 -0.6873  0.4532], pole 0.774, radius 0.57, plain yes, 1 f.p.
+   1 3 4 | 0.687/0.705/0.927 |  1.34      229.3 | (not typed in) | | b=[ 0.775  -0.5928  0.4977], pole 0.756, radius 0.49, plain yes, 1 f.p.
+   1 3 6 | 0.666/0.690/0.907 |  2.15      663.6 | 0.666/0.690/0.907 2.15 663.6 | 0.0003 (cv2 rel diff 0.0000, held diff 0.002) | b=[ 0.7031 -0.4869  0.4762], pole 0.755, radius 0.36, plain yes, 1 f.p.
+   1 3 8 | 0.680/0.726/0.909 |  2.96     1988.4 | (not typed in) | | b=[ 0.7661 -0.4731  0.3941], pole 0.713, radius 0.37, plain yes, 1 f.p.
+   2 1 2 | 0.675/0.864/0.997 |  1.23      134.9 | 0.675/0.864/0.997 1.23 134.9 | 0.0002 (cv2 rel diff 0.0002, held diff 0.005) | b=[0.5338], pole 0.820, radius 0.74, plain NO, 1 f.p.
+   2 1 3 | 0.419/0.797/0.974 |  2.00      450.4 | (not typed in) | | b=[0.489], pole 0.785, radius 0.52, plain yes, 1 f.p.
+   2 1 4 | 0.294/0.859/0.975 |  2.96     1982.5 | (not typed in) | | b=[0.4628], pole 0.764, radius 0.30, plain yes, 1 f.p.
+   2 1 6 | 0.225/0.952/0.991 |  5.13    56360.3 | 0.225/0.952/0.991 5.13 56360.3 | 0.0004 (cv2 rel diff 0.0000, held diff 0.002) | b=[0.4505], pole 0.753, radius 0.15, plain yes, 1 f.p.
+   2 1 8 | 0.214/0.975/0.998 |  7.23  1908732.1 | (not typed in) | | b=[0.4495], pole 0.753, radius 0.10, plain yes, 1 f.p.
+   2 2 2 | 0.452/0.565/0.995 |  0.77      110.2 | (not typed in) | | b=[ 0.6378 -0.4358], pole 0.909, radius 1.42, plain NO, 1 f.p.
+   2 2 3 | 0.007/0.673/0.939 |  1.31      326.0 | 0.007/0.673/0.939 1.31 326.0 | 0.0003 (cv2 rel diff 0.0001, held diff 0.004) | b=[ 0.391  -0.5219], pole 0.897, radius 3.77, plain NO, 1 f.p.
+   2 2 4 | 0.002/0.858/0.936 |  2.17     1648.1 | (not typed in) | | b=[ 0.2733 -0.5488], pole 0.989, radius 29.08, plain NO, 1 f.p.
+   2 2 6 | 0.009/0.894/0.952 |  4.03    42234.2 | (not typed in) | | b=[ 0.2405 -0.5063], pole 0.982, radius 33.94, plain NO, 1 f.p.
+   2 2 8 | 0.014/0.896/0.962 |  5.88   876586.8 | (not typed in) | | b=[ 0.2229 -0.4865], pole 0.981, radius 34.39, plain NO, 1 f.p.
+   2 3 2 | 0.548/0.555/0.977 |  0.76      131.3 | (not typed in) | | b=[ 0.6688 -0.5579  0.4405], pole 0.941, radius 1.70, plain NO, 1 f.p.
+   2 3 3 | 0.124/0.138/0.893 |  1.37      495.9 | (not typed in) | | b=[ 0.3936 -0.4256  0.5463], pole 0.914, radius 1.07, plain NO, 1 f.p.
+   2 3 4 | 0.043/0.076/0.890 |  2.31     2791.4 | 0.043/0.076/0.890 2.31 2791.4 | 0.0003 (cv2 rel diff 0.0000, held diff 0.004) | b=[ 0.3044 -0.3552  0.5373], pole 0.924, radius 1.56, plain NO, 1 f.p.
+   2 3 6 | 0.066/0.092/0.951 |  4.34    98960.5 | (not typed in) | | b=[ 0.2966 -0.2984  0.4652], pole 0.903, radius 1.83, plain NO, 1 f.p.
+   2 3 8 | 0.122/0.143/0.972 |  6.10  2440896.5 | (not typed in) | | b=[ 0.3291 -0.2844  0.414 ], pole 0.877, radius 1.56, plain NO, 1 f.p.
+   largest difference in any share against the reviewer's typed-in figures: 0.0005
+
+== part (e): every position occupied by k-symbol exploiters (g=1), conversion noise 2 per cent, sigma 0.03
+   k=1 j=1: 0.728/0.971/1.000 cv2     3.22 | reviewer 0.728/0.971/1.000 3.22 | diff 0.0002 | b=[0.6701] radius 0.32 plain yes
+   k=1 j=2: 0.612/0.957/0.999 cv2     6.88 | reviewer 0.612/0.957/0.999 6.88 | diff 0.0002 | b=[0.6758] radius 0.29 plain yes
+   k=1 j=3: 0.535/0.945/0.998 cv2    15.11 | reviewer 0.535/0.945/0.998 15.11 | diff 0.0004 | b=[0.6695] radius 0.26 plain yes
+   k=1 j=4: 0.483/0.937/0.997 cv2    33.76 | reviewer 0.483/0.937/0.997 33.76 | diff 0.0003 | b=[0.6596] radius 0.23 plain yes
+   k=1 j=5: 0.449/0.935/0.998 cv2    76.04 | reviewer 0.449/0.935/0.998 76.04 | diff 0.0004 | b=[0.6497] radius 0.19 plain yes
+   k=1 j=6: 0.426/0.937/0.998 cv2   171.71 | reviewer 0.426/0.937/0.998 171.71 | diff 0.0002 | b=[0.6414] radius 0.17 plain yes
+   k=2 j=1: 0.685/0.854/1.000 cv2     3.08 | reviewer 0.685/0.854/1.000 3.08 | diff 0.0005 | b=[ 0.908  -0.4151] radius 0.45 plain yes
+   k=2 j=2: 0.463/0.704/0.997 cv2     6.69 | reviewer 0.463/0.704/0.997 6.69 | diff 0.0002 | b=[ 0.8275 -0.4844] radius 0.50 plain yes
+   k=2 j=3: 0.301/0.592/0.985 cv2    12.83 | reviewer 0.301/0.592/0.985 12.83 | diff 0.0005 | b=[ 0.7231 -0.5277] radius 0.51 plain yes
+   k=2 j=4: 0.195/0.526/0.969 cv2    21.65 | reviewer 0.195/0.526/0.969 21.65 | diff 0.0003 | b=[ 0.6185 -0.5615] radius 0.85 plain yes
+   k=2 j=5: 0.126/0.494/0.956 cv2    32.51 | reviewer 0.126/0.494/0.956 32.51 | diff 0.0002 | b=[ 0.5222 -0.5929] radius 1.13 plain NO
+   k=2 j=6: 0.080/0.488/0.947 cv2    44.42 | reviewer 0.080/0.488/0.947 44.42 | diff 0.0004 | b=[ 0.4332 -0.6257] radius 1.49 plain NO
+   largest difference in any share: 0.0005
