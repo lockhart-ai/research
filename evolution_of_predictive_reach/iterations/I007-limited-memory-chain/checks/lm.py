@@ -14,7 +14,8 @@ Window exploiters with k symbols: K = g z B(z), B = sum_i b_i z^(i-1)  (p_t = su
 import numpy as np
 from scipy.linalg import solve_toeplitz
 
-N = 1 << 14
+import os
+N = 1 << int(os.environ.get('I007_LOGN', '14'))
 W = 2 * np.pi * np.arange(N) / N
 Z = np.exp(-1j * W)
 
@@ -42,10 +43,9 @@ def xcov(sa, sb, var, H):
     for s in sa:
         if s in sb:
             C = C + var[s] * sa[s] * np.conj(sb[s])
-    c = np.real(np.fft.ifft(C))            # c[tau] = Cov(a_t, b_{t+tau}) convention check below
-    # with z = exp(-iw) meaning lag, a = z^d eps gives Cov(a_t, eps_{t-d}) = var; ifft(C)[n] = mean C exp(+i w n)
-    # C = z^d -> ifft nonzero at n = -d (mod N).  So Cov(a_t, b_{t-tau}) = ifft(C)[-tau].
-    out = np.array([c[(-tau) % N] for tau in range(-H, H + 1)])
+    c = np.real(np.fft.ifft(C))
+    # a = z^d eps, b = eps gives C = exp(-i w d), ifft(C)[n] = 1 at n = d, and Cov(a_t, b_{t-tau}) = 1 at tau = d.
+    out = np.array([c[tau % N] for tau in range(-H, H + 1)])
     return out
 
 
