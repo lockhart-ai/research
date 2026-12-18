@@ -138,9 +138,13 @@ its internal state says about the next form once the last form is already
 known. Under `one_step` this is exactly zero for every table, because the last
 form is all there is. Under `hidden_regime` a one-form reader also scores
 zero, and anything above zero is a record of history that simple tracking
-does not have. A positive and rising excess in `hidden_regime`, beyond the
-matched neutral comparison, shows accumulation beyond tracking. A rise
-confined to the last form narrows the result to tracking.
+does not have. A real population that holds more than a small tolerance of
+it has gone beyond tracking, and a gain in it over the matched neutral
+population is tested separately. Only a real population that does not
+exceed the tolerance is described as tracking: failing to beat the shadow
+in this quantity is not evidence of tracking, since by the chain rule any
+structure that clears the one-form reader's level already holds something
+beyond the last form (`prereg.md`, Claim 1).
 
 ## What the design calculation already shows
 

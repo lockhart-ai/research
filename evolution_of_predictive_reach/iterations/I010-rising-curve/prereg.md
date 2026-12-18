@@ -6,7 +6,7 @@ scope: possibility of holding a record, copying and variation supplied; selectio
 standard: existence (conditional on a supplied gate), with one registered benchmark towards explanation
 models: [M02-prepared-capture (new)]
 seeds: listed under "Runs"
-status: proposed, revision 2 after independent review (becomes preregistered when the proposal pull request is merged)
+status: proposed, revision 3 after two rounds of independent review (becomes preregistered when the proposal pull request is merged)
 verdict: pending
 ---
 
@@ -17,8 +17,8 @@ quoted from the design calculation are exact properties of the fuel sources
 and of finite tables (`design/fuel_source_tables.md`); no population was run
 to obtain them.
 
-Revision 2 answers the review of 18 December on pull request 2. What changed
-is listed at the end.
+Revisions 2 and 3 answer the two reviews of 18 December on pull request 2.
+What changed is listed at the end.
 
 ## System
 
@@ -141,10 +141,18 @@ inherits its parent's internal state, so a lineage can live in a class that
 internal state 0 never reaches; scoring every table from state 0 would then
 give the wrong value, in either direction. At a census each structure's
 class is the one containing its actual pair. A structure whose pair is not
-yet in any closed class is *unsettled* and is left out of that census's
-statistics; the fraction unsettled is reported. If it exceeds 1% of living
-structures over the final window in any run, the measurement is reviewed
-before any claim is drawn from that run.
+yet in any closed class is *unsettled*: it has no score. Unsettled
+structures stay in the denominator of every statistic and are handled by
+the sensitivity bounds below; no allowance is made for them and no decision
+about excluding them is left until after the runs. Their fraction is
+reported.
+
+**Behaviour.** Many different tables act identically. A structure's
+*behaviour* is its table restricted to the internal states of the closed
+class it occupies, with states that no sequence of fuel forms can tell
+apart merged, in a standard numbering, together with the prepared forms.
+Two structures with the same behaviour are indistinguishable from then on
+and have the same score. Counts are pooled by behaviour.
 
 **Future to be predicted and lead.** The fuel form that arrives in the next
 epoch. Lead: one epoch.
@@ -157,37 +165,81 @@ epoch. Lead: one epoch.
 | Information beyond the last form | The same, conditional on the previous fuel form: what the state says about the next form once the last form is known. Exactly zero for every table under `one_step`. | Primary diagnostic for accumulation beyond tracking. |
 | Table capability | The value for the table started in internal state 0. | Reported. No claim rests on it. |
 
-**Realised frequencies: the check that the exact score describes live
-structures.** Through the final window the run counts, for every living
-structure at every epoch, its (type, class, previous form, internal state
-before arrival, arriving form), in 20 consecutive blocks of 10,000 epochs.
+**Verifying the scores the claims rest on.** An exact score is confirmed
+for a behaviour in one of two ways.
 
-- *Support.* A (type, class) is supported if it has at least 50,000
-  structure-epochs in the final window, present in at least 10 blocks.
-- *Estimate.* For a supported (type, class): mutual information from the
-  pooled counts with `lib/mi.py`, and its standard error from a jackknife
-  over blocks.
-- *Agreement.* The realised estimate must lie within the larger of 0.003
-  bits and three standard errors of the exact class-specific value, for
-  supported pairs carrying at least 95% of supported structure-epochs. The
-  same for information beyond the last form, and for captured fraction
-  against the exact prepared fraction computed with the evolved prepared
-  forms (within the larger of 0.005 and three standard errors).
-- *Coverage.* The fraction of all structure-epochs in the final window that
-  lie in supported pairs is reported per run. Unsupported (rare) types are
-  scored by the exact class-specific value alone and are flagged.
-- If agreement fails, the iteration stops as a measurement failure.
+- *Realised frequencies in the run.* Through the final window the run
+  counts, for every living structure at every epoch, its (behaviour,
+  previous form, internal state before arrival, arriving form), in 20
+  consecutive blocks of 10,000 epochs. A behaviour is *supported* if it has
+  at least 50,000 structure-epochs in the window, present in at least 10
+  blocks. For a supported behaviour the mutual information is estimated
+  from the pooled counts with `lib/mi.py`, with a standard error from a
+  jackknife over blocks. It *agrees* if it lies within the larger of 0.003
+  bits and three standard errors of the exact value. The same is done for
+  information beyond the last form and, in arms with capture by
+  preparation, for captured fraction against the exact prepared fraction
+  with the evolved prepared forms (within the larger of 0.005 and three
+  standard errors).
+- *Held-out replay.* Every behaviour present at a census of the final
+  window that is not supported in the run is replayed: driven from an
+  observed pair by a held-out sequence of 1,000,000 forms (seeds 1019001
+  onwards, used nowhere else; first 1,000 forms discarded), with the same
+  estimator and the same margin, the standard error taken from 20 blocks.
 
-Shadows are counted and checked in the same way, except captured fraction,
-which does not apply to them.
+An observation (one structure, or one shadow, at one census of the final
+window) is **verified** if the structure is settled and its behaviour's
+score agrees by one of the two routes. It is **unverified** if it is
+unsettled, or if its behaviour disagrees or could not be checked.
+
+Any disagreement is also a defect to be found: if supported behaviours
+carrying more than 5% of supported structure-epochs disagree, or any
+replay disagrees, the iteration stops as a measurement failure before
+claims are drawn.
+
+**Sensitivity bounds on every statistic that makes a claim.** Agreement in
+bulk cannot vouch for the top 1%, which is where the frontier lives. So
+each final statistic, for the real population and for the shadows, is
+computed three ways, with every living structure in the denominator:
+
+- *as scored*: verified observations at their exact scores, unverified
+  ones at their exact scores where one exists and at zero where none does;
+- *lower*: every unverified observation set to zero;
+- *upper*: every unverified observation set to the ceiling for that source
+  and quantity.
+
+The bounds are carried through the census percentile, the sustained
+minimum over the window and the paired gain: the least favourable paired
+gain is the real population's lower value minus the shadow's upper value,
+and the most favourable is the reverse. A replicate's outcome on a
+comparison is **validated** if it is the same as scored, at the least
+favourable bound and at the most favourable bound. If 5 or more of 20
+replicates are not validated for a statistic, that statistic is recorded
+as **unresolved for want of validation**, separately for the typical value
+and for the frontier, whatever the other shows.
+
+*Shorter runs.* For F1 to F4 the window is the last 100,000 epochs in 20
+blocks of 5,000. For V1 to V4 it is the last 50,000 epochs in 10 blocks of
+5,000, with support requiring at least 5 blocks. Margins are the same.
+
+*Coverage.* The fractions of structure-epochs verified by each route, and
+unverified, are reported per run for the real population and the shadows.
 
 **Estimator calibration where the answer is known.** Fixed readers (below),
 and under `one_step` every table's information beyond the last form, which
 must be zero to rounding.
 
 **Census.** Every 2,000 epochs: for every living structure and its shadow,
-the type, class, state count, held predictive information and information
-beyond the last form.
+the type, class, behaviour, state count, held predictive information and
+information beyond the last form.
+
+**Appearance and loss.** For each level of the ladder of a source (nine
+tenths of the held predictive information of the best two-, three- and
+four-state tables), each run records: the first epoch at which any
+structure holds at least that level; the first epoch at which 1% of
+structures do; the largest share that ever did; and, if the share fell
+back to zero after reaching 1%, when. Recorded for the whole run, at every
+census.
 
 **Typical unit.** At a census, the median over living structures.
 
@@ -272,9 +324,12 @@ on 3,800 sites and the invader on 200, all in internal state 0.
 | V4 | 0.08 | four-state | two-state | 1.040 | invades |
 
 In a replicate the invader *invades* if it holds at least half the occupied
-sites at the end and is *repelled* if it holds at most 0.5%. An arm agrees
-with the benchmark if the predicted outcome occurs in at least 16 of 20
-replicates.
+sites at the end and is *repelled* if it holds at most 0.5%; anything
+between is *intermediate*. An arm **agrees** with the benchmark if the
+predicted outcome occurs in at least 16 of 20 replicates, **contradicts**
+it if the opposite outcome does, and is otherwise **inconclusive**. Shares
+are taken as scored and at both validation bounds, as for every other
+claim.
 
 **Before the registered runs.** Tests with known answers; the exhaustive
 table extended to five states (six if feasible), committed as an addendum.
@@ -303,45 +358,65 @@ for `two_step_delay`.
 
 Tested for three source-and-quantity combinations: A1 held predictive
 information; A1 information beyond the last form; A2 held predictive
-information. For each, separately for the typical value and the frontier:
+information. For each, separately for the typical value and the frontier,
+there are **two comparisons, classified separately**.
 
-- A replicate *shows a rise* if (a) its paired gain exceeds the tolerance
-  and (b) the real population's final value exceeds the one-form reader's
-  value by more than the tolerance. Condition (b) applies to the typical
-  value and to the frontier alike.
-- A replicate is *unresolvable* if its shadow's final value plus the
-  tolerance exceeds the ceiling, so that no real population could have
-  shown a rise.
-- **Insufficient resolution** for that statistic: 5 or more of the 20
-  replicates are unresolvable. This is a statement about the test and is
-  not evidence against accumulation.
-- Otherwise **supported**: at least 16 of 20 show a rise. **Not
-  supported**: at most 4 do. Otherwise **inconclusive**.
+| Comparison | A replicate passes when |
+| --- | --- |
+| Gain over the shadow | its paired gain exceeds the tolerance |
+| Above the one-form reader | the real population's final value exceeds the one-form reader's value by more than the tolerance (for information beyond the last form the reader's value is zero) |
+
+Each comparison is classified on its own:
+
+- **Supported**: at least 16 of 20 replicates pass. **Not supported**: at
+  most 4 pass. Otherwise **inconclusive**.
+- For the gain over the shadow, a replicate is *unresolvable* if its
+  shadow's final value plus the tolerance exceeds the ceiling, so that no
+  real population could have passed. With 5 or more unresolvable replicates
+  the comparison is recorded as **insufficient resolution**, which is a
+  statement about the test and not evidence against accumulation.
+- Either comparison can instead be **unresolved for want of validation**
+  (Observation, sensitivity bounds).
+
+Accumulation beyond the controls is supported for a combination and
+statistic when both comparisons are supported. When they are not, the
+result names the comparison that failed and claims nothing about the
+other: failing to clear the one-form reader's level says nothing against a
+gain over the shadow, and the reverse.
 
 Reported with each: the median paired gain over the 20 runs with a 95%
-interval from resampling runs, the shadow values themselves, and the
-same statistics against N1 and N2 as a sensitivity check.
+interval from resampling runs, the shadow values themselves, the bounds,
+and the same statistics against N1 and N2 as a sensitivity check.
 
-**The decisive comparison.** A1 and A3 have the same probability, 0.62,
-that a form repeats the last. Information beyond the last form is zero for
-every table in A3 by necessity and is zero for the one-form reader in A1.
-A supported rise of that quantity in A1 means structures came to hold a
-record of history beyond the last form, beyond what a matched neutral
-population holds. If held predictive information rises in A1 and
-information beyond the last form does not, the result is narrowed to
-tracking the last form.
+**The comparison between A1 and A3, and what it can and cannot show.** A1
+and A3 have the same probability, 0.62, that a form repeats the last.
+Information beyond the last form is zero for every table in A3 by
+necessity and zero for the one-form reader in A1. By the chain rule, held
+predictive information is at most what the last form holds plus the
+information beyond the last form. So any population in A1 that clears the
+one-form reader's level by the tolerance of 0.0120 bits already holds at
+least that much beyond the last form, which is more than that quantity's
+own tolerance of 0.0078. The two comparisons on information beyond the
+last form are therefore read as follows, and only as follows.
+
+| Real population's value beyond the last form | Its gain over the shadow | Reading |
+| --- | --- | --- |
+| Above the tolerance: supported | Supported | Structures hold a record of history beyond the last form, in excess of the matched neutral population. |
+| Above the tolerance: supported | Not supported or inconclusive | Structures hold a record beyond the last form. An excess over the shadow in that quantity is not established. If the gain in held predictive information is supported, the result is "total gain supported, excess conditional information over shadow unestablished". It is not evidence of tracking only: a real two-form shift register can hold slightly less beyond the last form than a shadow that holds less in total (the reviewer's example: 0.0660 and 0.0241 bits against 0.0524 and 0.0263). |
+| Not above the tolerance | Any | The real population does not go beyond the last form. Only this outcome is described as tracking. |
 
 A rise in the typical value is accumulation. A rise in the sustained
 frontier beyond the shadow frontier is the stronger claim, directionality
 (leaf 4.1). The two are reported side by side with the median and mean.
 
-Expected: supported for the typical value in all three combinations. For
-the frontier the outcome is open. Among tables drawn at random with eight
-or sixteen states, the 99th percentile holds about 0.082 bits in
-`hidden_regime` (0.045 beyond the last form) against 0.103 to 0.119 (0.064
-to 0.077) for the predicted types, which leaves room; but a shadow
-population is not a set of random tables and its frontier is not known in
-advance.
+Expected: both comparisons supported for the typical value in all three
+combinations. For the frontier the outcome is open. Among tables drawn at
+random with eight or sixteen states, the 99th percentile holds about 0.082
+bits in `hidden_regime` (0.045 beyond the last form) against 0.103 to 0.119
+(0.064 to 0.077) for the benchmark's favoured types, which leaves room; but
+a shadow population is not a set of random tables, its frontier is not
+known in advance, and the frontier is the statistic most exposed to the
+validation bounds.
 
 ### Claim 2: where it stops, against a benchmark
 
@@ -372,21 +447,33 @@ with the level it reached.
 The information values in A3 and A4 cannot exceed their ceilings (K01), so
 nothing is claimed from them; those arms are about state count.
 
-**How the outcomes are read.** The invasion tests and the type-level
-ledger separate two ways the endpoint predictions can fail.
+**What the invasion tests can and cannot say.** V1 to V4 test one pair, the
+one-form reader against the four-state counter, under `hidden_regime`, at
+two costs. Their reading is confined to that.
 
-| Invasion tests V1 to V4 | Endpoints | Reading |
-| --- | --- | --- |
-| Agree with the benchmark | Met | The benchmark describes where accumulation stops in this reactor, for these sources and costs. |
-| Agree | Stalled below | What the benchmark favours was not found by variation in the time available. A statement about what develops, not about what pays (leaf 0.2 keeps these apart). |
-| Agree | Exceeded | Something is retained that the benchmark says does not pay. The type-level ledger (births per occupied epoch, charge destroyed) is examined for what the benchmark omits. |
-| Disagree | Any | The lossless rate approximation fails. The endpoint table is void as a test of the condition, and births per occupied epoch against capture over price, by type, shows where. |
+| V1 to V4 | Reading, for that pair at those costs only |
+| --- | --- |
+| All four agree | The lossless benchmark orders this pair correctly at both costs. |
+| Any arm contradicts | The benchmark orders this pair wrongly at that cost. The type-level ledger (births per occupied epoch, charge destroyed, against capture over price) is examined for what it omits. |
+| Otherwise | Inconclusive for this pair. |
 
-No conclusion about the cause of a rise is drawn from this claim. In
-particular, state counts in A3 and A4 say what is retained when further
-states return nothing; they cannot rule out or establish that returns drive
-the rise in A1. That is the business of the next proposal (step 4 of the
-order of inquiry).
+They do not test any other pair of types, any larger table, or any other
+source. They cannot explain a stall in A2, and they cannot tell a table
+that was never found from one that arose and was lost.
+
+**Endpoints stand by themselves.** Each arm's endpoint is reported as met,
+exceeded or mixed whatever the invasion tests show. Where replicates
+stall, the appearance-and-loss record says which of three things happened
+at the level not reached: no structure ever held it; some did but never 1%
+of the population; or 1% did and it was lost. These are reported as
+counts. No further attribution is registered: in particular a stall is
+not ascribed to discovery unless the level never appeared.
+
+No conclusion about the cause of a rise is drawn from this claim. State
+counts in A3 and A4 say what is retained when further states return
+nothing; they cannot rule out or establish that returns drive the rise in
+A1. That is the business of the next proposal (step 4 of the order of
+inquiry).
 
 The contrast between A1 and A5 remains the sharpest endpoint: the same
 source and variation, predicted to end above 0.0926 bits and at 0.0420.
@@ -397,8 +484,8 @@ exhaustive ones. No other change.
 
 ### Checks that belong with the curve
 
-- **Realised frequencies agree with the exact class-specific score**
-  (Observation). Applies to every arm.
+- **Scores are verified and every claim is carried at its validation
+  bounds** (Observation). Applies to every arm.
 - **Captured fraction agrees with the exact prepared fraction**, with the
   evolved prepared forms. Arms with capture by preparation only.
 - **The charge ledger balances exactly.**
@@ -432,22 +519,25 @@ will be registered as the programme requires (leaves 6.3 and 6.4).
 
 ## What would count against
 
-- Claim 1 not supported for held predictive information in A1 and A2:
-  given the gate, copying with variation does not accumulate predictive
-  information beyond a matched neutral population in this class.
-- Claim 1 supported for held predictive information in A1 and not for
-  information beyond the last form: accumulation that does not go beyond
-  tracking.
-- Claim 1 supported for the typical value and not for the frontier:
-  accumulation without evidence of direction beyond the matched neutral
-  range.
-- Invasion tests disagreeing with the benchmark: the stated condition for
-  where the rise stops is wrong for this reactor.
-- Endpoints exceeded while the invasion tests agree: more is retained than
-  the benchmark accounts for.
+- Gain over the shadow not supported for held predictive information, for
+  the typical value, in A1 and in A2: given the gate, copying with
+  variation does not accumulate predictive information beyond a matched
+  neutral population in this class.
+- Above-the-reader comparison not supported while the gain over the shadow
+  is: accumulation relative to the neutral population that does not exceed
+  what a fixed one-form reader holds. Stated as that and no more.
+- The real population in A1 not above the tolerance in information beyond
+  the last form: tracking only.
+- Gain over the shadow supported for the typical value and not for the
+  frontier: accumulation without evidence of direction beyond the matched
+  neutral range.
+- An invasion arm contradicting the benchmark: the stated condition
+  misorders that pair at that cost in this reactor.
+- An endpoint exceeded: more is retained than the benchmark accounts for.
 
-Insufficient resolution, stalling and measurement failure are reported as
-what they are and count neither for nor against.
+Insufficient resolution, want of validation, inconclusive comparisons,
+stalling and measurement failure are reported as what they are and count
+neither for nor against.
 
 ## Check on built-in answers
 
@@ -482,6 +572,7 @@ Quantities set by hand, and why:
 | `largest_state_count` | 16 | Well above every predicted state count; checked not to bind. |
 | Source parameters | as listed | `hidden_regime` chosen from four candidates in the design calculation for the longest ladder with usable differences; `one_step` matched to it; `two_step_delay` at 0.8 for a ladder with large steps. |
 | Tolerance | one tenth of the ceiling | Set here, before any run. |
+| Held-out replay | 1,000,000 forms per behaviour | Standard error near 0.001 bits for values near 0.1. |
 | Support for a realised estimate | 50,000 structure-epochs in at least 10 of 20 blocks | A floor only. Structures of one type share the fuel, so the uncertainty depends on how many distinct epochs are covered; the jackknife over blocks measures it. |
 | 16 of 20 | | If each replicate showed an outcome with probability one half, 16 or more of 20 would do so with probability 0.006. |
 | Invasion: 200 of 4,000 sites, 100,000 epochs | | About 2,500 turnovers, enough for a 4% difference in copy rate to carry an invader from 5% to a majority many times over. |
@@ -501,3 +592,13 @@ before that is an addendum with its reason.
 | The simplest decisive comparison is A1 against A3 on information beyond the last form | Adopted as a primary diagnostic, with its own ceiling, tolerance and claim. |
 | Marzen and Crutchfield give context, not this reactor's optimum | `brief.md` reworded. |
 | The premise: stands narrowed | `brief.md` and "What is assumed" now say the gate rewards a correct guess in excess of one half and that the test is conditional on it. |
+
+## Changes in revision 3, after the second review
+
+| Review point | Change |
+| --- | --- |
+| Failing to beat the shadow on conditional information cannot establish "tracking only" | Claim 1 now has two comparisons classified separately (gain over the shadow; above the one-form reader). A table fixes the only readings allowed for information beyond the last form, with the chain-rule argument and the reviewer's example. "Tracking" is reserved for a real population that does not itself exceed the tolerance in that quantity. A failure of one comparison claims nothing about the other. |
+| Validate the statistic making the claim; the 1% allowance for unsettled structures is as large as the frontier | The allowance is removed. Observations are verified or unverified; every final statistic is computed as scored and at lower and upper bounds (unverified set to zero, then to the ceiling), with unsettled structures in the denominator, carried through the percentile, the sustained minimum and the paired gain for real and shadow. A statistic whose verdict depends on the bounds is unresolved for want of validation, independently for typical value and frontier. |
+| (Consequence of the above, my addition) | Scores are pooled by *behaviour* (the table restricted to the occupied class with indistinguishable states merged), and every behaviour at a final-window census that lacks support in the run is verified by held-out replay. Without this, shadow populations, which are spread over very many rare tables, would be almost wholly unverified and every bound would be vacuous. |
+| Limit what the reciprocal contests diagnose | Agreement and contradiction are symmetric (16 of 20 either way; otherwise inconclusive). The reading is confined to the tested pair, source and costs. Endpoints stand by themselves. An appearance-and-loss record per level distinguishes never appeared, appeared below 1%, and reached 1% and was lost; a stall is not ascribed to discovery unless the level never appeared. |
+| V1 to V4 cannot supply 20 blocks of 10,000 epochs | Separate validation windows are stated for F1 to F4 and V1 to V4. |
