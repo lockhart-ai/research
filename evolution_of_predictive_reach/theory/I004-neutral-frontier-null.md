@@ -168,11 +168,13 @@ A single run at long times is therefore a weak test: the 95% point is
 about 2.5 times the mean.
 
 Check 3, at N mu = 10 and 100 and t / N from 5 to 100: the population
-mean agrees with the exact E[Y_t] within its standard error in all twelve
+mean agrees with the exact E[Y_t] within 1.2 standard errors in all twelve
 rows; (E[M] - E[Y_t]) / sqrt(N mu) is 1.5 to 2.0; the standard deviation
 of F is within 12% of sd(Y_t) combined with the cloud term; the 95%
-points agree with the formula within 3 steps (for example 104 simulated
-against 87 + 17.5 predicted at N = 1,000, mu = 0.1, t = 20 N). The
+points agree with the formula within 8 steps, which is the sampling error
+of a 95% point from 120 to 300 replicates (for example 104 simulated
+against 87 + 19 predicted at N = 1,000, mu = 0.1, t = 20 N; 72 against
+61 + 19 at t = 10 N). The
 coefficient of variation rises from 0.41 at t = 5 N to 0.75 at t = 100 N.
 Mean with the window term, same case, k = 1, w = 100: predicted 51.7,
 simulated 49.5 +- 2.4.
@@ -188,7 +190,7 @@ by short-lived variants; a window longer than their lifetime (a few
 generations, at most of order N) removes them, and F follows the fixed
 type. Check 3 at N = 30, mu = 0.003: E[F(w = 10, k = 1)] = 4.43 and 6.46
 against exact E[Y_t] = 4.40 and 6.42 (standard error 0.2 to 0.3); M is
-higher by 0.13 to 0.15. This is the one place where the persistence
+higher by 0.11 to 0.13. This is the one place where the persistence
 criterion changes the answer in kind and not only by an offset.
 
 ### 4.3 Short times, t much less than N
@@ -201,11 +203,12 @@ below the first-moment level
 
 which is about sqrt(2 mu t ln N) where steps are frequent (within 15% in
 the cases run; use the exact walk). Check 4: M is within one step of x1
-for t up to about N / 100 and 5 to 15% below it by t = N / 3; its
-standard deviation is 0.5 to 3.5 steps (coefficient of variation 5 to
-15%). So at short times the null is narrow and grows as sqrt(t ln N); it
+in the earliest rows, up to 15% below it for t up to N / 10 and 22% below
+at t = N / 3; its standard deviation is 0.5 to 3.5 steps (coefficient of
+variation 5 to 15%). So at short times the null is narrow and grows as sqrt(t ln N); it
 depends on N only logarithmically. The same recipe with N / k and t - w
-places F(t; w, k) within about two steps. The crossover to 4.1 is near
+places F(t; w, k) within about two steps in the rows run (t up to
+N / 30). The crossover to 4.1 is near
 t = N: at N = 1,000, mu = 0.1 the mean of M is 21 at t = N (x1 = 33;
 long-time formula 26) and 37 at t = 5 N (long-time formula 36).
 
@@ -216,9 +219,9 @@ w, k) is the drop of the running minimum. When the window is long and the
 cloud narrow, the frontier is a Brownian path with variance mu per
 generation and E[B_w] = sqrt(2 mu w / pi) = 0.80 sqrt(mu w) (Lévy's
 identity, published, from memory). Check 3: for N mu >= 10, E[B_w] is
-0.81 to 1.06 times sqrt(mu w) for w from 10 to 3,000 generations,
-including windows shorter and longer than N; for N mu = 0.09 it is 0.64
-to 0.78. So b is about 0.9 with a spread of 0.15, and the deficit scales
+0.80 to 1.06 times sqrt(mu w) for w from 10 to 3,000 generations,
+including windows shorter and longer than N; for N mu = 0.09 and k = 1 it
+is 0.64 to 0.78. So b is about 0.9 with a spread of 0.15, and the deficit scales
 as sqrt(mu w) and does not depend on N. This holds while the frontier is
 further than B_w above the bound.
 
@@ -227,7 +230,7 @@ further than B_w above the bound.
 (Derived and simulated, check 3.) The record high exceeds the current
 frontier by a factor 1.45 to 1.62 on average (pi / 2 for a reflected
 Brownian path), and never falls, so it overstates the frontier under the
-null. The minimum leaves the bound: at t = 50 N to 1,600 N it is above 0
+null. The minimum leaves the bound: at t = 20 N to 1,700 N it is above 0
 in 62 to 92% of runs. The range M - min is stationary, 3.2 to 3.6 times
 sqrt(N mu) on average for N mu >= 10.
 
@@ -263,14 +266,14 @@ Check 5: the Airy profile reproduces the exact deterministic balance
 seven (mu, c) pairs and N up to 10^7 (means within 0.05; levels equal).
 Simulated means of M are within 1.5 steps of the level (7.1 against 8;
 4.4 against 4; 9.3 against 9; 14.5 against 16; 10.8 against 11; 7.8
-against 8), with standard deviation 0.7 to 1.8 steps. The leading-order
+against 8), with standard deviation 0.6 to 1.8 steps. The leading-order
 formula is 10 to 25% too high; use the profile. F(w = 100, k = 1) is 1.4
-to 2 steps below M, and F(w = 100, k = 5) is 1 to 2.2 steps below the
+to 2 steps below M, and F(w = 100, k = 5) is 0.1 to 2.2 steps below the
 level with N P(>= x) >= 5 (simulated only). Relaxation took 74
 generations where 1 / c = 100.
 
 My pre-registered guess here (a Poisson-like law with mean (mu/2)/c) was
-wrong: it ignores steps down. Its frontier level is too high by 5 to 30
+wrong: it ignores steps down. Its frontier level is too high by 1 to 30
 steps (check 5, last column).
 
 ### 5.2 Drift-dominated, G much less than 1
@@ -286,7 +289,7 @@ the fixed type is geometric with that ratio. The frontier is that plus
 the cloud half-width of section 3. Scalings: 1 / (N c), no dependence on
 mu in the mean, none on t once t exceeds about (1 / (2 N c))^2 / mu.
 Checks 5 and 5b: geometric law confirmed at N c = 0.1 and 0.5 (class
-probabilities within 0.012); population mean 24.2 +- 1.9 against 25 and
+probabilities within 0.014); population mean 24.2 +- 1.9 against 25 and
 16.7 +- 1.0 against 16.67 at N mu = 100 and 30.
 
 ### 5.3 Between
@@ -366,15 +369,20 @@ also draws on Gregory 2008, through a tool's account.)
 
 - **Minimum test.** As stated it is a test for a population that
   diversifies without replacement (case c). In a population of limited
-  size the cloud is coherent, and the sustained minimum is above 0 in 60
+  size the cloud is coherent, and the sustained minimum is above 0 in 58
   to 89% of null runs at t = 50 N (check 7). It would call the null
   "driven". What replaces it: compare the frontier with a shadow that has
   the same lines of descent (7.3).
 - **Ancestor and descendant test.** Becomes: on a line of descent chosen
   without regard to capacity, count the steps up and down taken from
-  capacity 1 or more. Under null (a) the number of ups is exactly
-  Binomial(n, 1/2) (proved: the direction of a step is independent of the
-  genealogy and of which line was drawn). Under null (b) the up-fraction
+  capacity 1 or more. Under null (a) each counted step is a fair coin
+  (proved: the direction of a step is independent of the genealogy and of
+  which line was drawn). The number of ups is then exactly
+  Binomial(n, 1/2) if the line never returns to 0; if it does, the number
+  of counted steps n depends on earlier outcomes and the binomial
+  reference is an approximation. Its observed size was 0.03 to 0.05 at
+  N mu = 10 and 0.00 at N mu = 0.1 (check 7, 300 runs each). McShea's
+  "far from the boundary" serves the same purpose. Under null (b) the up-fraction
   is below 1/2 (0.05 to 0.32 in check 7), so the test against 1/2 stays
   valid. The line must not be chosen by its capacity: on the line of a
   holder of the greatest capacity the up-fraction under null (a) is 0.51
@@ -401,7 +409,7 @@ death events is Bedau, Snyder and Packard 1998 (the "neutral shadow"); a
 shadow trait on the realised genealogy with a rank test on the sustained
 maximum is the form proposed here. Check 8 with S = 19: rejection 0.040,
 0.045, 0.055 under null (a) at N mu = 10 (nominal 0.05, standard error
-0.015), 0.000 to 0.015 at N mu = 0.1 (ties), 0.000 under null (b).
+0.015), 0.000 to 0.015 at N mu = 0.1 (ties), 0.000 to 0.005 under null (b).
 
 ### 7.4 Power (simulated, checks 7 and 8; N = 100, one run, 5% one-sided)
 
@@ -478,7 +486,7 @@ Kingman 1976 at Scilit (both returned an automated-access challenge).
 Cited from memory and not opened in this iteration, so each needs
 checking before it is relied on: Ohta and Kimura 1973; Moran 1975;
 Kingman 1976; Lynch and Hill 1986; Kimura 1962 and 1968; Sella and Hirsh
-2005; Haigh 1978; Hammersley 1974; Kingman 1975; Biggins 1976; Bramson
+2005; Haigh 1978 (the source of the wrong guess in 5.1); Hammersley 1974; Kingman 1975; Biggins 1976; Bramson
 1978; Hu and Shi 2009; Addario-Berry and Reed 2009; Aïdékon 2013; Brunet
 and Derrida 1997; Tsimring, Levine and Kessler 1996; Desai and Fisher
 2007; Lévy's identity for the running maximum of Brownian motion.

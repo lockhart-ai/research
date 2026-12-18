@@ -35,10 +35,10 @@ Against the ten predictions of `prereg.md`.
 | --- | --- | --- | --- | --- |
 | 1 | Expected number at or above x equals population size times P(Y_t >= x); hence P(F >= x) <= (N / k) P(Y_{t-w} >= x) | Held. Largest deviation 2.3 standard errors over 88 levels; bound not exceeded in 1,805 cells | Proved | 1, 6 |
 | 2 | Without the bound: a cloud of variance mu (N - 1), centre diffusing at mu per generation, half-width of order sqrt(N mu) with no growing factor | Held. Mean half-width 1.76, 1.95, 1.97 times sqrt(N mu) at N = 100, 1,000, 10,000; s.d. 0.7 | Variance and centre proved; half-width simulated; picture published | 2, 2b |
-| 3 | Fixed size, t much greater than N: F is about \|Normal(0, mu t)\| plus a cloud term; leading term independent of N; coefficient of variation near 0.76 | Held, with two refinements: the exact mean of the walk is 1/2 below sqrt(2 mu t / pi), and the coefficient of variation is only 0.41 to 0.55 for t of 5 to 30 N, reaching 0.75 at 100 N | Derived; constants simulated | 3 |
-| 4 | t much less than N: maximum near the level where the bound equals one | Held within one step up to t of N / 100, 5 to 15% below by N / 3. The Gaussian shortcut sqrt(2 mu t ln N) is off by up to 15% | Bound proved; location simulated | 4 |
+| 3 | Fixed size, t much greater than N: F is about \|Normal(0, mu t)\| plus a cloud term; leading term independent of N; coefficient of variation near 0.76 | Held, with two refinements: the exact mean of the walk is 1/2 below sqrt(2 mu t / pi), and the coefficient of variation is only 0.41 to 0.65 for t of 5 to 30 N, and 0.69 to 0.78 at 100 N | Derived; constants simulated | 3 |
+| 4 | t much less than N: maximum near the level where the bound equals one | Held: the maximum is within one step of that level in the earliest rows, up to 15% below it for t up to N / 10, 22% below at N / 3. The Gaussian shortcut sqrt(2 mu t ln N) is off by up to 15% | Bound proved; location simulated | 4 |
 | 5 | Rare variation (N mu much less than 1): F follows the single fixed type, independent of N | Held: 4.43 and 6.46 against exact 4.40 and 6.42 | Derived | 3 |
-| 6 | The window lowers F by about sqrt(mu w) | Held: 0.81 to 1.06 times sqrt(mu w) for w from 10 to 3,000 when N mu >= 10; 0.64 to 0.78 when N mu = 0.09 | Derived in the Brownian limit (0.80); otherwise simulated | 3 |
+| 6 | The window lowers F by about sqrt(mu w) | Held: 0.80 to 1.06 times sqrt(mu w) for w from 10 to 3,000 when N mu >= 10; 0.64 to 0.78 when N mu = 0.09 (k = 1) | Derived in the Brownian limit (0.80); otherwise simulated | 3 |
 | 7 | Cost and no return: frontier stationary; geometric law when variation is rare; Poisson-like tail with mean (mu/2)/c when frequent | Stationarity and the geometric law held. **The Poisson form was wrong.** The law is an Airy profile of width (mu / (2c))^(1/3); the frontier grows as (ln N)^(2/3), not ln N / ln ln N | Derived; checked against an exact eigenvector and simulation | 5, 5b |
 | 8 | Growing numbers: linear advance with a logarithmic correction; small head start | Held to 0.1 step with no fitted constant. The head start is not small but absent | Published; checked | 6 |
 | 9 | Growth law, mean and single-run position separate poorly; up-fraction, range and replicated position separate well; the minimum test fails | Held except for range, which has **no** power (0.00 to 0.06) and shrinks under a driven frontier | Simulated | 7 |
@@ -50,7 +50,7 @@ Against the ten predictions of `prereg.md`.
 
 | Regime | Mean of F(t; w, k) | Spread | Tail | Scaling |
 | --- | --- | --- | --- | --- |
-| t < N / 3 | level x with (N / k) P(Y_{t-w} >= x) = 1, to within about two steps | 0.5 to 3.5 steps | bounded by (N / k) P(Y_{t-w} >= x) (proved) | sqrt(mu t ln N) |
+| t < N / 10 | the level x with (N / k) P(Y_{t-w} >= x) = 1, or up to 15% below it | 0.5 to 3.5 steps | bounded by (N / k) P(Y_{t-w} >= x) (proved) | sqrt(mu t ln N) |
 | t > 5 N, N mu >= 10 | E[Y_t] + h sqrt(N mu) - 0.9 sqrt(mu w); E[Y_t] = sqrt(2 mu t / pi) - 1/2; h about 1.9 (k = 1) or 1.4 to 1.9 (k = 5) | sqrt(0.36 mu t + 0.5 N mu) | 95% point 1.96 sqrt(mu t) + h sqrt(N mu) - 0.9 sqrt(mu w) | sqrt(mu t); N enters only through the additive sqrt(N mu) |
 | N mu much less than 1, w >= 10 | E[Y_t] | 0.60 sqrt(mu t) | that of Y_t, exactly computable | sqrt(mu t); no dependence on N |
 
@@ -63,7 +63,7 @@ G = N^3 mu c^2:
 - G much greater than 1: class frequencies follow Ai((x + 1/2) / l -
   1.0188), l = (mu / (2c))^(1/3); mean capacity 1.019 l - 1/2; the
   instantaneous maximum is within 1.5 steps of the largest x with
-  N P(>= x) >= 1 (s.d. 0.7 to 1.8 steps). Scaling (mu / c)^(1/3) and
+  N P(>= x) >= 1 (s.d. 0.6 to 1.8 steps). Scaling (mu / c)^(1/3) and
   (ln N)^(2/3).
 - G much less than 1: the mean capacity is exponential (geometric when
   N mu is small, ratio exp(-2 (N - 1) c)) with mean 1 / (2 N c); the
@@ -82,14 +82,14 @@ One run, N = 100, 5% one-sided, return s per unit of capacity
 
 | Statistic | Under the null | Power at N s = 1 | Power at N s = 5 | Verdict |
 | --- | --- | --- | --- | --- |
-| F against shadows on the same lines of descent (rank, 19 shadows) | exact size <= 0.05; observed 0.00 to 0.055 | 0.16, 0.21 at 10 N, 20 N (N mu = 0.1); 0.95 at 5 N (N mu = 10) | 0.81, 0.95 at 10 N, 20 N (N mu = 0.1); 1.00 (N mu = 10) | separates |
+| F against shadows on the same lines of descent (rank, 19 shadows) | size at most 0.05 (proved); observed 0.00 to 0.055 | 0.16, 0.21 at 10 N, 20 N (N mu = 0.1); 0.95 at 5 N (N mu = 10) | 0.81, 0.95 at 10 N, 20 N (N mu = 0.1); 1.00 (N mu = 10) | separates |
 | F against the simulated null (a) | by construction 0.05 | 0.11, 0.36, 0.41 at 10, 20, 50 N (N mu = 0.1); 1.00 (N mu = 10) | 0.81 at 10 N, 1.00 from 20 N | separates |
 | F against the cost-matched null (b), N c = 1, net advantage 1 / N | 0.05 | 0.33, 0.68, 0.95 at 10, 20, 50 N (N mu = 0.1) | not run | separates, and better than (a) when there is a cost |
-| Fraction of upward steps on a line of descent drawn at random | exactly Binomial(n, 1/2) under (a); 0.05 to 0.32 under (b) | 0.31 at 50 N (N mu = 0.1); 1.00 (N mu = 10) | 0.84 at 20 N (N mu = 0.1) | separates once the line has about six or more steps |
+| Fraction of upward steps on a line of descent drawn at random | each step a fair coin under (a) (proved); binomial test size 0.00 to 0.05 observed; up-fraction 0.05 to 0.32 under (b) | 0.31 at 50 N (N mu = 0.1); 1.00 (N mu = 10) | 0.84 at 20 N (N mu = 0.1) | separates once the line has enough steps (five at the least) |
 | The same on the line of the frontier holder | up-fraction 0.51 to 0.75; rejects in 8 to 11% of null runs at N mu = 10 | | | biased, do not use |
 | Growth exponent of F | median 0.4, 95% point 1.1 to 1.25 | 0.01 to 0.30 | 0.00 to 0.32 | does not separate |
 | Mean capacity | rises as E[Y_t] exactly | | | does not separate |
-| Sustained minimum above 0 (McShea's minimum test) | true in 60 to 89% of null runs at 50 N | | | false positives |
+| Sustained minimum above 0 (McShea's minimum test) | true in 58 to 89% of null runs at 50 N | | | false positives |
 | Range, skewness of one population | range 3.2 to 3.6 sqrt(N mu); skewness s.d. 0.69 | 0.00 to 0.05 | 0.00 to 0.05 | does not separate |
 | Record high | exceeds F by a factor near pi / 2 | | | overstates |
 
@@ -115,7 +115,7 @@ competing pool; the shadow comparison below distinguishes the two.
 The nulls are the ablations. Null (a) removes the return and the cost;
 null (b) removes only the return, which is leaf 6.4's comparison. They
 differ greatly: at N = 1,000, mu = 0.1, c = 0.01 the frontier under (b)
-stays near 7 while under (a) it passes 37 by t = 5 N and keeps rising.
+stays near 7 while under (a) it reaches 37 by t = 5 N and keeps rising.
 
 ## Deviations
 
@@ -192,7 +192,7 @@ its wandering centre; the neutral rate of substitution and the ratio of
 fixation probabilities; the speed and logarithmic correction of a
 branching random walk; shorter lines of descent under selection; the
 passive trend against a boundary and McShea's tests; the neutral shadow.
-Eighteen of these citations are from memory and were not opened; they
+Nineteen of these citations are from memory and were not opened; they
 are listed there and need checking.
 
 ## Novelty
@@ -267,7 +267,9 @@ that, or the population is structured, prefer A or B.
 **Supplement.** On the line of descent of one individual drawn at random
 at time t, count upward and downward steps taken from capacity 1 or
 more. Reject if the upward count is in the top 5% of Binomial(n, 1/2).
-Never draw the line from the frontier.
+The binomial reference is exact only if the line never returns to 0;
+otherwise it is an approximation whose size was 0.00 to 0.05 here. Never
+draw the line from the frontier.
 
 **What the test cannot detect, and what a rejection does not show.**
 - A frontier whose speed v satisfies v sqrt(t / mu) below about 2 in one
@@ -298,7 +300,7 @@ Never draw the line from the frontier.
 - Power figures are for N = 100, one driven alternative (weight
   exp(s x)), one choice of w and k.
 - Values set by hand: listed in the pre-registration.
-- The literature search was short; eighteen citations are from memory.
+- The literature search was short; nineteen citations are from memory.
 
 ## Suggested next question
 
