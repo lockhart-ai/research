@@ -42,7 +42,8 @@ L += ["## T1. Relationship to the drive: independent minus twin", "",
 for n in names:
     for ph, D in R[n]["drive"].items():
         E = D["drive_indep-drive_twin"]; w = W(n)[0]
-        L.append(f"| {n}, {'switch instant' if ph == 'switch' else 'inside interval'} | {R[n]['n_hist']} x {len(D['forks'])} | {E['n']['windows'][w]['y_mean']:.1f} | "
+        lab = "fork at a multiple of 100" if n.startswith(("D0", "D2")) else ("switch instant" if ph == "switch" else "inside interval")
+        L.append(f"| {n}, {lab} | {R[n]['n_hist']} x {len(D['forks'])} | {E['n']['windows'][w]['y_mean']:.1f} | "
                  f"{pct(E['n']['windows'][w], True)} | {pct(E['V']['windows'][w])} | {pct(E['cons']['windows'][w])} | {sv(E['surv'][str(sorted(int(k) for k in E['surv'])[1])])} |")
 L += ["", "### T1b. Time course of independent minus twin, pulse count (percent of twin)", ""]
 for n in names:
