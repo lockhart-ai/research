@@ -24,6 +24,25 @@
  * Time stepping: reaction, feed, noise and V diffusion explicit Euler
  * (Euler-Maruyama); U diffusion backward Euler (periodic tridiagonal solve).
  *
+ * Restart facility (added in I002; see SPEC.md). The full state (both
+ * fields, the drive's state, both random streams, the step counter) can be
+ * written at chosen times and a run can be restarted from such a file. A
+ * restart with no further option continues the uninterrupted run bit for
+ * bit. Options on restart change the initial condition of the continuation
+ * or the drive's future realisation; none of them changes the equations
+ * above:
+ *   reseed_noise=1   fresh noise stream (from seed) from that moment
+ *   reseed_drive=1   fresh drive stream (from seed_drive) from that moment;
+ *                    the levels in force (drive 1) or already inside the
+ *                    domain (drive 2) are kept
+ *   sub_u=, sub_v=   replace u and/or v by the field of another state file,
+ *                    on the cells where sub_mask (N bytes) is non-zero, or
+ *                    everywhere if no mask is given
+ *   alt_seed, alt_W, alt_class, alt_nclass (drive 2 only): on the cells i
+ *                    with (i / alt_W) % alt_nclass == alt_class the feed
+ *                    follows an independent travelling sequence of the same
+ *                    law and speed; elsewhere it is unchanged
+ *
  * Build:  gcc -O3 -march=native -o rd1d rd1d.c -lm
  * Run:    ./rd1d key=value ...   (see usage() and SPEC.md)
  */
@@ -69,13 +88,52 @@ static double sigma_u = 0.0, sigma_v = 0.0, T = 1000.0, t_burn = 0.0, t_out = 5.
 static double u0 = 1.0, v_amp = 0.5, u_dip = 0.5; /* initial condition; defaults used in all science runs */
 static uint64_t seed = 1, seed_drive = 1;
 static char out[1024] = "run";
+/* restart facility (I002) */
+static char restart[1024] = "", sub_u[1024] = "", sub_v[1024] = "", sub_mask[1024] = "", save_times[4096] = "";
+static int reseed_noise = 0, reseed_drive = 0, init_frame = 0;
+static int alt_W = 0, alt_class = 0, alt_nclass = 4;
+static uint64_t alt_seed = 0;
+static double T_drive = 0.0; /* drive 2: draw the sequence for times up to max(T, T_drive) */
+
+#define STATE_VERSION 1
+typedef struct {
+    char magic[8];
+    int32_t version, N, drive, nreg, Lr, pad0;
+    int64_t step, interval, g_min, g_len;
+    double dx, dt, Du, Dv, kappa, F_lo, F_hi, t_switch, p_stay, sigma_u, sigma_v;
+    uint64_t rn_s[4]; int32_t rn_have, pad1; double rn_spare;
+    uint64_t rd_s[4]; int32_t rd_have, pad2; double rd_spare;
+    double acc_cons, acc_feed; int64_t acc_n;
+} state_hdr_t;   /* followed by u[N], v[N] (double), then the drive's state:
+                    drive 1: level[nreg] (int8); drive 2: g[g_len] (int8) */
+
+static int read_hdr(FILE *f, const char *name, state_hdr_t *h) {
+    if (fread(h, sizeof *h, 1, f) != 1 || memcmp(h->magic, "M01STATE", 8) || h->version != STATE_VERSION) {
+        fprintf(stderr, "%s: not an M01 state file of version %d\n", name, STATE_VERSION); return 1;
+    }
+    return 0;
+}
+/* read one field (0: u, 1: v) of a state file with n cells into dst */
+static int read_field(const char *name, int which, int n, double *dst) {
+    FILE *f = fopen(name, "rb"); state_hdr_t h;
+    if (!f) { perror(name); return 1; }
+    if (read_hdr(f, name, &h)) { fclose(f); return 1; }
+    if (h.N != n) { fprintf(stderr, "%s: N = %d, expected %d\n", name, h.N, n); fclose(f); return 1; }
+    if (fseek(f, (long)(sizeof h + (which ? sizeof(double) * n : 0)), SEEK_SET) || fread(dst, sizeof(double), n, f) != (size_t)n) {
+        fprintf(stderr, "%s: short read\n", name); fclose(f); return 1;
+    }
+    fclose(f); return 0;
+}
 
 static void usage(void) {
     fprintf(stderr,
       "rd1d key=value ...\n"
       " N dx dt Du Dv kappa F_lo F_hi drive(0|1|2) Lr(cells) t_switch p_stay\n"
       " sigma_u sigma_v T t_burn t_out seed seed_drive n_init noV(0|1) dump(0|1) out\n"
-      " u0 v_amp u_dip (initial condition, for tests)\n");
+      " u0 v_amp u_dip (initial condition, for tests)\n"
+      " save_times=t1,t2,... (write <out>.s<step>.state after the step ending at each time)\n"
+      " restart=<state file> [reseed_noise=1] [reseed_drive=1] [sub_u=<state>] [sub_v=<state>] [sub_mask=<N bytes>]\n"
+      " init_frame(0|1) T_drive; drive 2 only: alt_seed alt_W(cells) alt_class alt_nclass\n");
 }
 static int parse(int argc, char **argv) {
     for (int i = 1; i < argc; i++) {
@@ -85,6 +143,13 @@ static int parse(int argc, char **argv) {
 #define D(name) else if (!strcmp(k, #name)) name = atof(v)
 #define I(name) else if (!strcmp(k, #name)) name = atoi(v)
         if (!strcmp(k, "out")) { strncpy(out, v, sizeof(out) - 1); }
+        else if (!strcmp(k, "restart")) { strncpy(restart, v, sizeof(restart) - 1); }
+        else if (!strcmp(k, "sub_u")) { strncpy(sub_u, v, sizeof(sub_u) - 1); }
+        else if (!strcmp(k, "sub_v")) { strncpy(sub_v, v, sizeof(sub_v) - 1); }
+        else if (!strcmp(k, "sub_mask")) { strncpy(sub_mask, v, sizeof(sub_mask) - 1); }
+        else if (!strcmp(k, "save_times")) { strncpy(save_times, v, sizeof(save_times) - 1); }
+        else if (!strcmp(k, "alt_seed")) alt_seed = strtoull(v, 0, 10);
+        I(reseed_noise); I(reseed_drive); I(init_frame); I(alt_W); I(alt_class); I(alt_nclass); D(T_drive);
         else if (!strcmp(k, "seed")) seed = strtoull(v, 0, 10);
         else if (!strcmp(k, "seed_drive")) seed_drive = strtoull(v, 0, 10);
         I(N); I(drive); I(Lr); I(n_init); I(noV); I(dump);
@@ -126,8 +191,46 @@ int main(int argc, char **argv) {
     snprintf(fn, sizeof fn, "%s.drive", out);
     fdrv = fopen(fn, "wb");
     if (!fdrv) { perror(fn); return 1; }
-    if (drive == 2) {
-        g_min = (long)floor((0.0 - c * (T + dt)) / Lr_len) - 2;
+    const double Tg = T_drive > T ? T_drive : T;
+    long step0 = 0, interval = -1;
+    double acc_cons = 0.0, acc_feed = 0.0; long acc_n = 0;
+    const int restarted = restart[0] != 0;
+    if (restarted) {
+        /* load the full state; every physical parameter must match */
+        FILE *fs = fopen(restart, "rb"); state_hdr_t h;
+        if (!fs) { perror(restart); return 1; }
+        if (read_hdr(fs, restart, &h)) return 1;
+        if (h.N != N || h.drive != drive || h.nreg != nreg || h.Lr != Lr || h.dx != dx || h.dt != dt || h.Du != Du ||
+            h.Dv != Dv || h.kappa != kappa || h.F_lo != F_lo || h.F_hi != F_hi || h.t_switch != t_switch ||
+            h.p_stay != p_stay || h.sigma_u != sigma_u || h.sigma_v != sigma_v) {
+            fprintf(stderr, "%s: parameters differ from those of the run that wrote the state\n", restart); return 1;
+        }
+        step0 = h.step; interval = h.interval; acc_cons = h.acc_cons; acc_feed = h.acc_feed; acc_n = h.acc_n;
+        memcpy(rn.s, h.rn_s, sizeof rn.s); rn.have = h.rn_have; rn.spare = h.rn_spare;
+        memcpy(rd.s, h.rd_s, sizeof rd.s); rd.have = h.rd_have; rd.spare = h.rd_spare;
+        if (fread(u, sizeof(double), N, fs) != (size_t)N || fread(v, sizeof(double), N, fs) != (size_t)N) { fprintf(stderr, "%s: short read\n", restart); return 1; }
+        if (drive == 1) {
+            if (fread(state, 1, nreg, fs) != (size_t)nreg) { fprintf(stderr, "%s: short read\n", restart); return 1; }
+        } else if (drive == 2) {
+            g_min = h.g_min; g_len = h.g_len;
+            if ((long)floor((0.0 - c * (T + dt)) / Lr_len) - 2 < g_min) { fprintf(stderr, "T is beyond the range for which the travelling sequence was drawn (use T_drive in the first run)\n"); return 1; }
+            g = malloc(g_len);
+            if (fread(g, 1, g_len, fs) != (size_t)g_len) { fprintf(stderr, "%s: short read\n", restart); return 1; }
+        }
+        fclose(fs);
+        if (step0 > nsteps) { fprintf(stderr, "state is later than T\n"); return 1; }
+        if (reseed_noise) rng_seed(&rn, seed * 2654435761ULL + 12345ULL);
+        if (reseed_drive) {
+            rng_seed(&rd, seed_drive * 40503ULL + 999ULL);
+            if (drive == 2) {
+                /* keep what is inside the domain now; redraw everything that has not entered yet */
+                const long n_edge = (long)floor((0.5 * dx - c * (step0 * dt)) / Lr_len);
+                for (long n = n_edge - 1; n >= g_min; n--) g[n - g_min] = rng_unif(&rd) < 0.5 ? 0 : 1;
+            }
+        }
+        if (drive == 2) fwrite(g, 1, g_len, fdrv);
+    } else if (drive == 2) {
+        g_min = (long)floor((0.0 - c * (Tg + dt)) / Lr_len) - 2;
         g_len = nreg - g_min + 2;
         g = malloc(g_len);
         for (long i = 0; i < g_len; i++) g[i] = rng_unif(&rd) < 0.5 ? 0 : 1;
@@ -135,11 +238,21 @@ int main(int argc, char **argv) {
     } else {
         for (int r = 0; r < nreg; r++) state[r] = rng_unif(&rd) < 0.5 ? 0 : 1;
     }
+    /* drive 2: an independent sequence of the same law on a comb of cells (see header) */
+    signed char *g_alt = NULL; unsigned char *alt_cell = NULL;
+    const int alt_on = drive == 2 && alt_W > 0;
+    if (alt_on) {
+        rng_t ra; rng_seed(&ra, alt_seed * 69069ULL + 4242ULL);
+        g_alt = malloc(g_len); alt_cell = malloc(N);
+        for (long i = 0; i < g_len; i++) g_alt[i] = rng_unif(&ra) < 0.5 ? 0 : 1;
+        for (int i = 0; i < N; i++) alt_cell[i] = (i / alt_W) % alt_nclass == alt_class;
+        fwrite(g_alt, 1, g_len, fdrv);
+    }
 
     /* initial condition: u = u0, v = 0, plus n_init localised perturbations
        (a dip in u and, unless noV, a bump in v). Passive runs use n_init=0. */
-    for (int i = 0; i < N; i++) { u[i] = u0; v[i] = 0.0; }
-    for (int j = 0; j < n_init; j++) {
+    if (!restarted) for (int i = 0; i < N; i++) { u[i] = u0; v[i] = 0.0; }
+    for (int j = 0; j < n_init && !restarted; j++) {
         double x0 = (j + 0.5) * N * dx / n_init;
         for (int i = 0; i < N; i++) {
             double d = fabs((i + 0.5) * dx - x0); if (d > 0.5 * N * dx) d = N * dx - d;
@@ -147,6 +260,31 @@ int main(int argc, char **argv) {
             if (!noV) v[i] += v_amp * b;
             u[i] -= u_dip * b;
         }
+    }
+
+    /* field substitution from another state file (restart only) */
+    long n_sub = 0;
+    if (sub_u[0] || sub_v[0]) {
+        if (!restarted) { fprintf(stderr, "sub_u and sub_v need restart\n"); return 1; }
+        unsigned char *mask = malloc(N); double *tmp = malloc(sizeof(double) * N);
+        memset(mask, 1, N);
+        if (sub_mask[0]) {
+            FILE *fk = fopen(sub_mask, "rb");
+            if (!fk || fread(mask, 1, N, fk) != (size_t)N) { fprintf(stderr, "%s: cannot read %d mask bytes\n", sub_mask, N); return 1; }
+            fclose(fk);
+        }
+        for (int i = 0; i < N; i++) n_sub += mask[i] != 0;
+        if (sub_u[0]) { if (read_field(sub_u, 0, N, tmp)) return 1; for (int i = 0; i < N; i++) if (mask[i]) u[i] = tmp[i]; }
+        if (sub_v[0]) { if (read_field(sub_v, 1, N, tmp)) return 1; for (int i = 0; i < N; i++) if (mask[i]) v[i] = tmp[i]; }
+        free(mask); free(tmp);
+    }
+    /* times at which the state is written */
+    long save_step[256]; int n_save = 0;
+    for (char *p = save_times; *p && n_save < 256; ) {
+        char *e; double ts = strtod(p, &e);
+        if (e == p) break;
+        save_step[n_save++] = (long)floor(ts / dt + 0.5);
+        p = *e == ',' ? e + 1 : e;
     }
 
     /* periodic tridiagonal for (1+2a) x_i - a x_{i-1} - a x_{i+1} = b_i, Sherman-Morrison */
@@ -174,25 +312,32 @@ int main(int argc, char **argv) {
     fprintf(fts, "# t mean_u mean_v consumption_rate feed_rate (rates are integrals over x, averaged since last line)\n");
 
     const double sdt = sqrt(dt);
-    double acc_cons = 0.0, acc_feed = 0.0; long acc_n = 0, nframes = 0;
-    long interval = -1;
+    long nframes = 0, n_log = 0;
+    const long eff_burn = restarted && step0 > burn_steps ? step0 : burn_steps;
+    if (dump && init_frame) { /* the fields as they stand before the first step (after any substitution) */
+        for (int i = 0; i < N; i++) { buf[i] = (float)u[i]; buf[N + i] = (float)v[i]; }
+        fwrite(buf, sizeof(float), 2 * N, ff); nframes++;
+    }
 
-    for (long step = 0; step < nsteps; step++) {
+    for (long step = step0; step < nsteps; step++) {
         const double t = step * dt;
         /* feed field */
         if (drive == 0) {
-            if (step == 0) for (int i = 0; i < N; i++) F[i] = F_mid;
+            if (step == step0) for (int i = 0; i < N; i++) F[i] = F_mid;
         } else if (drive == 1) {
             if (step % sw_steps == 0) {
                 interval++;
                 if (interval > 0) for (int r = 0; r < nreg; r++) if (rng_unif(&rd) >= p_stay) state[r] = 1 - state[r];
-                fwrite(state, 1, nreg, fdrv);
+                fwrite(state, 1, nreg, fdrv); n_log++;
+                for (int i = 0; i < N; i++) F[i] = state[i / Lr] ? F_hi : F_lo;
+            } else if (step == step0) { /* restart inside an interval: the stored levels are in force */
+                fwrite(state, 1, nreg, fdrv); n_log++;
                 for (int i = 0; i < N; i++) F[i] = state[i / Lr] ? F_hi : F_lo;
             }
         } else {
             for (int i = 0; i < N; i++) {
                 long n = (long)floor(((i + 0.5) * dx - c * t) / Lr_len);
-                F[i] = g[n - g_min] ? F_hi : F_lo;
+                F[i] = ((alt_on && alt_cell[i]) ? g_alt[n - g_min] : g[n - g_min]) ? F_hi : F_lo;
             }
         }
         /* reaction, feed, noise; explicit V diffusion */
@@ -221,10 +366,29 @@ int main(int argc, char **argv) {
             for (int i = 0; i < N; i++) { mu += u[i]; mv += v[i]; }
             fprintf(fts, "%.6f %.8g %.8g %.8g %.8g\n", (step + 1) * dt, mu / N, mv / N, acc_cons / acc_n, acc_feed / acc_n);
             acc_cons = acc_feed = 0.0; acc_n = 0;
-            if (dump && step + 1 > burn_steps) {
+            if (dump && step + 1 > eff_burn) {
                 for (int i = 0; i < N; i++) { buf[i] = (float)u[i]; buf[N + i] = (float)v[i]; }
                 fwrite(buf, sizeof(float), 2 * N, ff); nframes++;
             }
+        }
+        /* write the full state */
+        for (int k = 0; k < n_save; k++) if (save_step[k] == step + 1) {
+            state_hdr_t h; memset(&h, 0, sizeof h);
+            memcpy(h.magic, "M01STATE", 8); h.version = STATE_VERSION; h.N = N; h.drive = drive; h.nreg = nreg; h.Lr = Lr;
+            h.step = step + 1; h.interval = interval; h.g_min = g_min; h.g_len = g_len;
+            h.dx = dx; h.dt = dt; h.Du = Du; h.Dv = Dv; h.kappa = kappa; h.F_lo = F_lo; h.F_hi = F_hi; h.t_switch = t_switch;
+            h.p_stay = p_stay; h.sigma_u = sigma_u; h.sigma_v = sigma_v;
+            memcpy(h.rn_s, rn.s, sizeof rn.s); h.rn_have = rn.have; h.rn_spare = rn.spare;
+            memcpy(h.rd_s, rd.s, sizeof rd.s); h.rd_have = rd.have; h.rd_spare = rd.spare;
+            h.acc_cons = acc_cons; h.acc_feed = acc_feed; h.acc_n = acc_n;
+            snprintf(fn, sizeof fn, "%s.s%ld.state", out, step + 1);
+            FILE *fs = fopen(fn, "wb");
+            if (!fs) { perror(fn); return 1; }
+            fwrite(&h, sizeof h, 1, fs); fwrite(u, sizeof(double), N, fs); fwrite(v, sizeof(double), N, fs);
+            if (drive == 1) fwrite(state, 1, nreg, fs);
+            if (drive == 2) fwrite(g, 1, g_len, fs);
+            fclose(fs);
+            break;
         }
     }
     /* checksum of the final state: lets a test confirm that writing frames changes nothing */
@@ -242,8 +406,11 @@ int main(int argc, char **argv) {
     fprintf(fm, " \"F_lo\": %.17g, \"F_hi\": %.17g, \"drive\": %d, \"Lr\": %d, \"t_switch\": %.17g, \"p_stay\": %.17g,\n", F_lo, F_hi, drive, Lr, t_switch, p_stay);
     fprintf(fm, " \"sigma_u\": %.17g, \"sigma_v\": %.17g, \"T\": %.17g, \"t_burn\": %.17g, \"t_out\": %.17g,\n", sigma_u, sigma_v, T, t_burn, t_out);
     fprintf(fm, " \"seed\": %llu, \"seed_drive\": %llu, \"n_init\": %d, \"noV\": %d, \"dump\": %d, \"u0\": %.17g, \"v_amp\": %.17g, \"u_dip\": %.17g,\n", (unsigned long long)seed, (unsigned long long)seed_drive, n_init, noV, dump, u0, v_amp, u_dip);
-    fprintf(fm, " \"nreg\": %d, \"nsteps\": %ld, \"sw_steps\": %ld, \"out_steps\": %ld, \"burn_steps\": %ld, \"nframes\": %ld,\n", nreg, nsteps, sw_steps, out_steps, burn_steps, nframes);
-    fprintf(fm, " \"n_intervals_written\": %ld, \"g_min\": %ld, \"g_len\": %ld, \"c\": %.17g,\n", drive == 1 ? interval + 1 : 0, g_min, g_len, drive == 2 ? c : 0.0);
+    fprintf(fm, " \"nreg\": %d, \"nsteps\": %ld, \"sw_steps\": %ld, \"out_steps\": %ld, \"burn_steps\": %ld, \"nframes\": %ld,\n", nreg, nsteps, sw_steps, out_steps, eff_burn, nframes);
+    fprintf(fm, " \"n_intervals_written\": %ld, \"g_min\": %ld, \"g_len\": %ld, \"c\": %.17g,\n", drive == 1 ? n_log : 0, g_min, g_len, drive == 2 ? c : 0.0);
+    fprintf(fm, " \"restart\": \"%s\", \"restart_step\": %ld, \"first_interval\": %ld, \"reseed_noise\": %d, \"reseed_drive\": %d, \"init_frame\": %d,\n", restart, step0, drive == 1 ? interval + 1 - n_log : 0, reseed_noise, reseed_drive, dump ? init_frame : 0);
+    fprintf(fm, " \"sub_u\": \"%s\", \"sub_v\": \"%s\", \"sub_mask\": \"%s\", \"n_sub\": %ld, \"save_times\": \"%s\", \"T_drive\": %.17g,\n", sub_u, sub_v, sub_mask, n_sub, save_times, T_drive);
+    fprintf(fm, " \"alt_seed\": %llu, \"alt_W\": %d, \"alt_class\": %d, \"alt_nclass\": %d,\n", (unsigned long long)alt_seed, alt_on ? alt_W : 0, alt_class, alt_nclass);
     fprintf(fm, " \"final_checksum\": \"%016llx\"\n}\n", (unsigned long long)h);
     fclose(fm);
     (void)n_int;
