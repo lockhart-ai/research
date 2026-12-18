@@ -37,7 +37,10 @@ copies of a run.
    about four fifths of the effect is accounted for by matching each
    region's present feed level. Its value exists only because the level
    persists: at a switch instant the value is zero under the unstructured
-   feed and −13 per cent under the persistent one. By the programme's own
+   feed and about −20 per cent under the persistent one (the reviewer's
+   eight histories gave −13; the builder's twelve fresh ones, under a rule
+   committed first, gave −21.8 [−27.9, −15.8]; pooled and adjusted for donor
+   pulse numbers, −19.2 [−20.8, −17.7]). By the programme's own
    definitions that is predictive information with a value. It is a forecast
    by persistence, which is the same thing as reaction to the present, and
    for a feed that is a Markov chain it is all there can be (K01, K02).
@@ -61,6 +64,10 @@ copies of a run.
    speed); and a cue that is not itself the supply (the only carrier of a
    precursor is substrate diffusing in, so every announcement is also a
    delivery).
+
+After the review the builder applied all seven required changes (commit
+05ff45c) and disputed one size, not a verdict: the switch-instant figure
+above.
 
 ## What was wrong with the process
 
