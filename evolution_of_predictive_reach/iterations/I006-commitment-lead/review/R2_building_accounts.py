@@ -124,67 +124,75 @@ print("   theorist's sign: response time falls toward 1/lam as more is secured. 
 print("   whether uptake saturates (B), not on a threshold of function.")
 
 print("\n== C. mass-conserving nonlinear version of A on a depleted stock; fluctuating feed; exact information ==")
+# Integrator: over a step h with K held, the stock relaxes exactly, U -> Ueq + (U - Ueq) exp(-r h), r = mu + phi K,
+# Ueq = F / r; uptake over the step is phi K x (integral of U), so that  F h = (change of U) + mu int U + phi K int U
+# holds to rounding at every step whatever the size of K (the stock is very fast when capacity is large).
 mu, phi, eta = 1.0, 1.0, 1.0
 tau_c, cv = 100.0, 0.20
-h = 0.02
-n = 1_500_000                         # 30,000 time units, 300 correlation times of the feed
+h = 0.05
+n = 600_000                           # 30,000 time units, 300 correlation times of the feed
 a = np.exp(-h / tau_c)
 z = np.empty(n); z[0] = rng.standard_normal(); ee = rng.standard_normal(n) * np.sqrt(1 - a * a)
 for t in range(1, n):
     z[t] = a * z[t - 1] + ee[t]
-print("   Fbar     K* (scale)  share of feed secured   turnover T   slow relaxation time (late decay, step +0.01 pc)   under the fluctuating feed: mean K,"
-      "  lag of peak corr(K, F),  peak corr^2,  corr^2 at zero lag,  mass-budget residual / feed   exact information at lead T (nats)")
-prevT = 0
-for Fbar in (0.25, 0.5, 2.0, 8.0, 32.0):
-    # steady state: U* = lam0 K^(c-1) / (eta phi);  F = mu U* + phi K U*
+
+
+def step(U, K, F, hh):
+    r = mu + phi * K
+    Ueq = F / r
+    ex = np.exp(-r * hh)
+    intU = Ueq * hh + (U - Ueq) * (1 - ex) / r
+    Un = Ueq + (U - Ueq) * ex
+    up = phi * K * intU
+    Kn = K + eta * up - lam0 * K ** c * hh
+    return Un, (Kn if Kn > 1e-9 else 0.0), up, mu * intU
+
+
+Ffold = lam0 * (mu * 0.5 ** (c - 1) + phi * 0.5 ** c)
+print(f"   fold: the smallest constant feed that supports a builder is {Ffold:.4f} (at K = 0.5); feed fluctuation {cv:.0%}, tau_c = {tau_c:.0f}")
+print("   Fbar    K* (scale)  share of feed   turnover   slow relaxation time   | fluctuating feed: mean K   share of feed   lag of peak     peak      corr^2 at   mass-budget      | exact information about the feed")
+print("                       secured         T = K/ell  (late decay, +0.01 pc) |                            secured         corr(K, F)      corr^2    zero lag    residual / feed  | one turnover time ahead (nats)")
+for Fbar in (0.4, 1.0, 4.0, 16.0, 64.0):
     ss = lambda K: mu * lam0 * K ** (c - 1) + phi * K * lam0 * K ** (c - 1) - Fbar
-    grid = np.logspace(-3, 6, 4001)
-    v = ss(grid)
-    idx = np.where((v[:-1] < 0) & (v[1:] >= 0))[0]
-    if len(idx) == 0:
-        print(f"   {Fbar:5.2f}   no steady state with a builder"); continue
-    Ks = brentq(ss, grid[idx[-1]], grid[idx[-1] + 1])
+    Ks = brentq(ss, 0.5, 1e8)
     Us = lam0 * Ks ** (c - 1)
     T = Ks ** (1 - c) / lam0
-    # late-decay relaxation after a small step in F
     F1 = Fbar * 1.0001
     K1 = brentq(lambda K: mu * lam0 * K ** (c - 1) + phi * K * lam0 * K ** (c - 1) - F1, Ks * 0.9, Ks * 1.2)
-    U, K, t, hh_, marks = Us, Ks, 0.0, 0.01, {}
+    U, K, t, marks = Us, Ks, 0.0, {}
     while len(marks) < 2 and t < 5e4:
-        U, K = U + hh_ * (F1 - mu * U - phi * K * U), K + hh_ * (eta * phi * K * U - lam0 * K ** c)
-        t += hh_
+        U, K, _, _ = step(U, K, F1, 0.02)
+        t += 0.02
         fr = (K - Ks) / (K1 - Ks)
         for lev in (0.70, 0.95):
             if lev not in marks and fr >= lev:
                 marks[lev] = t
     slow = (marks[0.95] - marks[0.70]) / np.log(0.30 / 0.05) if len(marks) == 2 else np.nan
-    # fluctuating feed, mass budget
     F = np.clip(Fbar * (1 + cv * z), 0.0, None)
     U, K = Us, Ks
-    Ktr = np.empty(n // 50)
-    sF = sdecay = sup = sloss = 0.0
-    hfluc = h if Fbar < 20 else h / 4          # the stock is fast when capacity is large
-    sub = int(round(h / hfluc))
+    Ktr = np.empty(n // 20)
+    sF = sdecay = sup = 0.0
+    dead = None
     for t in range(n):
-        for _ in range(sub):
-            up = phi * K * U
-            dU = F[t] - mu * U - up
-            dK = eta * up - lam0 * K ** c
-            sF += F[t] * hfluc; sdecay += mu * U * hfluc; sup += up * hfluc; sloss += lam0 * K ** c * hfluc
-            U += hfluc * dU; K += hfluc * dK
-        if t % 50 == 0:
-            Ktr[t // 50] = K
+        U, K, up, dec = step(U, K, F[t], h)
+        sF += F[t] * h; sdecay += dec; sup += up
+        if K == 0.0 and dead is None:
+            dead = t * h
+        if t % 20 == 0:
+            Ktr[t // 20] = K
     resid = (sF - sdecay - sup - (U - Us)) / sF
-    Fs = F[::50]
+    info = -0.5 * np.log(1 - np.exp(-2 * T / tau_c))
+    if dead is not None:
+        print(f"   {Fbar:5.1f}  {Ks:9.3f}     {phi * Ks * Us / Fbar:.3f}         {T:7.1f}       {slow:8.1f}            |   the builder collapsed at t = {dead:.0f} (capacity fell below the unstable state; zero is absorbing)"
+              f"   {resid:+.1e}   | {info:.4f}")
+        continue
+    Fs = F[::20]
     k0 = len(Fs) // 10
     kk, ff = Ktr[k0:] - Ktr[k0:].mean(), Fs[k0:] - Fs[k0:].mean()
-    lags = np.arange(0, 600)                    # in units of 50 h = 1 time unit
+    lags = np.arange(0, 800)                    # in units of 20 h = 1 time unit
     cc = np.array([np.mean(kk[l:] * ff[:len(ff) - l]) for l in lags]) / (kk.std() * ff.std())
     lpk = int(np.argmax(cc))
-    info = -0.5 * np.log(1 - np.exp(-2 * T / tau_c))
-    print(f"   {Fbar:5.2f}   {Ks:9.3f}      {phi * Ks * Us / Fbar:.3f}               {T:7.1f}          {slow:8.1f}"
-          f"                                    {Ktr[k0:].mean():9.3f}     {lpk * 50 * h:6.1f}        {cc[lpk] ** 2:.3f}       {cc[0] ** 2:.3f}"
-          f"            {resid:+.1e}                  {info:.4f}")
+    print(f"   {Fbar:5.1f}  {Ks:9.3f}     {phi * Ks * Us / Fbar:.3f}         {T:7.1f}       {slow:8.1f}            |   {Ktr[k0:].mean():10.3f}          {sup / sF:.3f}          {lpk * 20 * h:6.1f}         {cc[lpk] ** 2:.3f}     {cc[0] ** 2:.3f}       {resid:+.1e}        | {info:.4f}")
 print("   Reading: in a mass-conserving nonlinear model with loss through the surface, a builder on a richer feed is")
 print("   larger, secures a larger share, turns over more slowly, relaxes more slowly, lags the feed by more and tracks")
 print("   less of it; the exact information available about the feed one turnover time ahead falls. This is the brief's")
