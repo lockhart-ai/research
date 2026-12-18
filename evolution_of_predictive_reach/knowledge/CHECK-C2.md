@@ -27,10 +27,10 @@ drafted page that carry an ID or a citation.
 
 | Page | Checked (about) | Corrected | Removed |
 | --- | ---: | ---: | ---: |
-| Q3.1 | 48 | 14 | 1 |
+| Q3.1 | 48 | 14 | 0 |
 | Q3.2 | 40 | 14 | 0 |
 | Q3.3 | 53 | 13 | 0 |
-| Q4.1 | 41 | 15 | 1 |
+| Q4.1 | 41 | 15 | 0 |
 | Q4.2 | 28 | 10 | 1 |
 | Q5 | 40 | 12 | 1 |
 | Q6.2 | 36 | 7 | 1 |
@@ -102,10 +102,10 @@ Corrections (the page said; the source says):
     "independently checked; not reviewed" became the ledger's "independently
     audited; no review verdict".
 
-Removed: the suggestion to read Goldford et al. 2018 and Marsland et al.
-2019, which the page itself marked "from the writer's memory; details
-unverified". Neither is in any source here. If wanted, it belongs in a
-literature request.
+Removed, then restored: the suggestion to read Goldford et al. 2018 and
+Marsland et al. 2019, which the page itself marked "from the writer's
+memory; details unverified". Neither was in any source on this branch. L004
+has since confirmed both (alert C17), and they are cited as KL08.
 
 Disagreements the page now carries: next-symbol against past–future
 predictability in the relay; the relay audit's own headline against its
@@ -284,7 +284,8 @@ Corrections:
 15. "Counting capacity as predictive information failed in three models
     (AX8)." X17: three cases, the third from an unreviewed model (P12).
 
-Removed: the suggestion to read McShea (1994). It is in no source here.
+Removed, then restored at the level of its abstract after L005: the
+suggestion to read McShea (1994). It was in no source on this branch.
 
 **P03.** The page reported that P03 fails in the partner model. Confirmed
 with a narrower wording. Inventory M5.12 and the archive writeup
@@ -435,16 +436,89 @@ selection. K10 assumes heredity; K09 does not.
 - July-manuscript entries other than K09 and K10 were checked against
   `known-results.md` only.
 
+## After the check: literature request L004 folded in
+
+L004 finished while this check was running. Its files are on `main` (commit
+2713aa8) and not on this branch. They were read there, read-only: alerts A8
+to A10 and C15 to C19, the L004 report, the note on Cremer et al., known
+results KL01 (reworded) and KL07 to KL11, and decision D015. The pages cite
+them by ID; nothing was copied. Until this branch is merged with `main`,
+those IDs do not resolve in this branch's own ledgers.
+
+| Page | What changed |
+| --- | --- |
+| Q3.1 | Added KL08 (by-products open niches with no information; resource list, by-product matrix and species pool prescribed) as a baseline, and KL10. The open item now says that a sequence of opportunities without forecasts is known, and that one demanding ever more prediction is known only where the target is another predictor. KL11 added as the reconciliation of linear, concave and threshold shapes; the unconfirmed non-convex frontier (C18) carried as unresolved. C18 added to the open item on routes between optima. Two rows added to the model table: cross-feeding models, and bit-guessers and parasites. |
+| Q3.2 | Added KL09 as a measured result. The paragraph on Cremer et al. now carries the unresolved disagreement between X15 (no zero-information baseline; the mutant keeps other sensors) and L004 (the receptor mutant is a baseline for expansion and population size, not in bits, not at matched cost, not for work). L004's reading that the record is used at once, at the moving edge only, set against D004 and N001. KL08 added to open item 1; KL10 to the table of three changes. Open item 2 restated under D015 and KL07. New open item 5 on a second regularity, with L005 pending. |
+| Q3.3 | Added KL10. The saturation paragraph no longer says that no model rises without bound: that holds for physics-alone models (C7); under heredity and a prescribed game memory size escalates to the model's limit, as loss avoidance with unlimited supply, and predictive information is not reported. KL01 row reworded with KL07 (no net gain at one temperature; a fuel and a load). KL03's condition narrowed to "no cost that rises with memory duration" (C19). KL09 noted under private against shared returns. Section 6 constrained by KL07, D015 and KL10. |
+| Q4.1 | KL10 added as a row and to the first open item. |
+| Q4.2 | One clause: no net gain at one temperature under chemical driving (KL07, D015). |
+| Q5 | KL07 added as a power ceiling, with what it does not cover. D015 and C18 added to section 3. KL10 noted beside P04. KL07 added to the constraints of section 6. Ehrich and Sivak 2023 is no longer "read in part". |
+| Q6.2 | Cremer et al. and Tweedy et al. rows now rest on L004's main-text reads; the two readings of the mutant control are carried as unresolved. Mitchell et al. 2009 is "abstract only, through a tool's account"; Tagkopoulos et al. 2008 added as a row on the same basis. The open item on a second regularity restated. A note that L005 is checking this leaf's citations and that the page needs another pass when it reports. |
+
+Effects on the earlier log:
+
+- **Q3.1, the removal of Goldford et al. and Marsland et al. is reversed.**
+  L004 confirmed both citations (alert C17) and they now enter as KL08. The
+  page's count is 14 corrected, none removed.
+- **Q6.2, Tagkopoulos et al.** The description removed as coming from
+  memory is replaced by what L004's tool account reports.
+- **Decision D015 applied.** The seven pages were searched for statements
+  that a subsystem gains by predicting. Three were reworded or qualified:
+  the KL01 row of Q3.3, open item 2 of Q3.2, and the power rows and section
+  3 of Q5. Elsewhere "gain" refers to a designed two-temperature engine, a
+  designed device's surplus, or a catch probability, and was left.
+
+Two small disagreements now on the pages and not resolved by any source:
+
+- Cremer et al., unguided speed: L004 reads 0.62 mm per hour without the
+  attractant (0.59 predicted); the archive memo gave about 0.9 for unguided
+  fronts and 0.62 for a separate baseline (inventory A01.7, unverified).
+- KL10 against K20 and P09: all three are loss avoidance, but KL10 has
+  unlimited supply and K20 and P09 a fixed one, so "capture falls as
+  capacity rises" is not shown for KL10.
+
+Not checked for this addition: L004's notes other than the one on Cremer et
+al.; the papers themselves.
+
+## After the check: literature request L005 folded in
+
+L005 finished after L004 and is on `main` (commit 069cf56). Read there,
+read-only: alerts C20 to C26, the L005 report, and its notes on the leaf 4.1,
+4.2 and 6.2 works. The report calls the alerts C15 to C21; the pages use the
+numbers in `alerts.md`. Reading levels without an alert are cited as "L005
+report, statement N". Nothing was copied.
+
+| Page | What changed |
+| --- | --- |
+| Q6.2 | The sentence that none of the seven citations had been read in full is replaced: five have full main-text reads (Mattingly et al. 2021 and 2026, Ni et al. 2020, López García de Lomana et al. 2017, Mahilkar et al. 2022); Woelfle et al. 2004 and Mitchell et al. 2009 are abstract only and marked provisional. Each row now carries L005's statement and reading level. The square root moved from "unverified" to "right in form" with C23's conditions: a derived bound; speed measured linear in steepness over 0.1 to 0.4 per mm; information rate computed, not measured per gradient; cells at 65 ± 5% of the bound; not a measured shape for an access curve; speed, not power. C26 added: laboratory-evolved anticipation was often transient. The guide's "check" lines are replaced by L005's stated limits. |
+| Q6.2, section 6 | The drafted question (is the Mattingly relation a square root, at a fixed environment?) is answered by L005 and was no longer open. Replaced by the reading question that remains: whether Mitchell et al. 2009 or Tagkopoulos et al. 2008, in full text, test the effect of one learned regularity on a second. Neither text was reached by L004 or L005. |
+| Q4.1 | Roberts 2013 is no longer "indexed, not read": introduction and theorems through a tool's account, with the condition that its model has unlimited growth and no cost of position, so it is a warning and not the matched null. Knoll and Bambach 2000: abstract only, stated as such. C26 added to the open item on reversal. Section 6 no longer proposes reading Roberts first. |
+| Q4.1, McShea 1994 | The removal recorded above is reversed. L005 read the abstract: three tests separating driven from passive trends, none of them on a maximum. Cited at that level in section 6. The page's count is now 15 corrected, none removed. |
+| Q4.2 | Shalizi and Crutchfield 2001 (main text through a tool's account), Still, Crutchfield and Ellison 2010 (first part through a tool's account) and Bialek et al. 2001 (about one third through a tool's account) are now rows with what each supports. None supports reach: L005's reading is that none of the papers sharing the bottleneck objective says how many futures one record serves. Creutzig et al. 2009 was sought and not reached; the earlier removal stands, with that noted. Tishby et al. 1999 and Kawan 2018 were not opened. |
+| Q5 | C24 added beside X06 (holding costs exist for stated implementations; none universal). Tzelios and Bishop 2021 changed from "abstract only ... bounded by" to L005's partial read: a numerical trend, not a proved bound. |
+
+Reading levels through "a tool's account" mean a fetch tool's answer about
+the page, not the page: L005 says equations and numbers from those reads
+should be checked before reuse. The pages carry that label on each row.
+
+Not checked for this addition: the papers themselves; L005's notes on works
+outside leaves 4.1, 4.2 and 6.2.
+
 ## Length
 
-All seven pages are over the 1,000-word aim: about 1,100 to 1,320 words of
-text, against 1,030 to 1,130 as drafted. The corrections added conditions,
-strengths and a second measure where one stood before, and sourced content
-was not dropped. Q3.3 and Q4.1 are the longest.
+All seven pages are over the 1,000-word aim: about 1,400 to 1,600 words of
+text after L004 and L005, against 1,030 to 1,130 as drafted. The corrections added
+conditions, strengths and a second measure where one stood before, L004
+added five known results, and sourced content was not dropped. The three
+section 3 pages are the longest. They could be shortened by moving the model
+tables to one shared page.
 
 ## Not changed, for the next assessment
 
 - `knowledge/README.md` still lists these seven leaves as "not yet checked".
+- Alert IDs A8 to A10 and C15 to C26, and KL07 to KL11, resolve only on
+  `main`. This branch should be merged with `main` before the pages are
+  read against the ledgers.
 - P02 and X04 carry the two verification findings above only on the pages;
   the ledgers are unchanged.
 - K01's ledger conditions name shared noise; the pages that quote K01 as
