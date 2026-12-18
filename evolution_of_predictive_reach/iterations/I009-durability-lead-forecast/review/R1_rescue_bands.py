@@ -22,7 +22,11 @@ Rules for the rare design (m = build decision, z = standardised signal):
 
 RESCUED BY A RULE (reviewer's criterion, the decision-theoretic value of information):
 the rule invades (growth rate > 3 standard errors and > 1e-5) and NO information-free
-rule invades. This is stricter on the information-free side than the theorist's
+rule invades. Standard errors are taken after removing, as a control variate, the
+block-to-block growth of a rare copy of the resident (rlib.rare_growth, ref): with raw
+block standard errors the same criterion is several times harder to meet for a slow
+design than for a fast one, which biases exactly the comparison at issue; both counts
+are printed. This is stricter on the information-free side than the theorist's
 three-part test (which compares with m = 1 and with the same rule's matched removal).
 
 WHAT WOULD CONTRADICT THE REPORT:
@@ -71,7 +75,7 @@ def config(label, law, lam_h, betas, res, rho, sigma, leak, seed):
     R, idx = make_rules()
     groups = [("theorist: present stock", idx["U_lin"]), ("theorist: oracle", idx["J_lin"]), ("threshold, present stock", idx["U_thr"]),
               ("threshold, oracle", idx["J_thr"]), ("perfect foresight, withhold only (m<=1)", [idx["opt1"]]), ("perfect foresight (m<=4)", [idx["opt4"]])]
-    tally = {}; worst = {}; nviol = 0; ntot = 0; frac = []; n_free_inv = 0
+    tally = {}; worst = {}; nviol = 0; ntot = 0; frac = []; n_free_inv = 0; sepl = []; sepl_raw = []; raw_tally = {}
     for p, (sname, sup) in enumerate(SUPS):
         lam = np.array([[lam_s[j]] for _, j in cells]); phi = np.array([[PHI0 * S3[j] ** (-3 * betas[ib])] for ib, j in cells])
         dl = np.array([[dl_s[j]] for _, j in cells])
@@ -82,13 +86,20 @@ def config(label, law, lam_h, betas, res, rho, sigma, leak, seed):
         zJ = std_(kernel_average(Uavg, lam_s, H_))
         lamr = np.tile(lam_s, (C, 1)); dlr = np.tile(dl_s, (C, 1))
         phir = np.array([PHI0 * S3 ** (-3 * betas[ib]) for ib, _ in cells])
-        r, se, ceil = rare_growth(w["IU"], w["U0"], lamr, phir, dlr, rho, H_, R, zU=zU, zJ=zJ, burn=2000.0, tail=4 * T.max(), opt_caps=(4.0, 1.0))
+        r, se, ceil = rare_growth(w, lamr, phir, dlr, rho, H_, R, zU=zU, zJ=zJ, burn=2000.0, tail=4 * T.max(), opt_caps=(4.0, 1.0),
+                                  ref=dict(lam=lam[:, 0], phi=phi[:, 0], delta=dl[:, 0]))
+        r_raw, se_raw = rare_growth.raw
         inv = (r > 3 * se) & (r > 1e-5)
+        inv_raw = (r_raw > 3 * se_raw) & (r_raw > 1e-5)
+        sepl.append(np.median(se / lamr[..., None], axis=(0, 2))); sepl_raw.append(np.median(se_raw / lamr[..., None], axis=(0, 2)))
         us = breakeven_linear(lamr, phir, dlr, rho)
         # the perfect-foresight optimum must not be below any other rule at the same cap, nor above the ceiling
         cap4 = [idx["N"]] + idx["const"] + idx["U_thr"] + idx["J_thr"]
-        nviol += int(((r[..., cap4].max(-1) - r[..., idx["opt4"]]) > 3 * np.sqrt(se[..., cap4].max(-1) ** 2 + se[..., idx["opt4"]] ** 2) + 1e-6).sum())
-        nviol += int((r[..., idx["opt4"]] - ceil > 3 * se[..., idx["opt4"]] + 1e-6).sum()); ntot += 2 * r[..., 0].size
+        # (raw block means here: the control variate shifts each rule by its own slope times the resident copy's net drift, which is not a paired comparison)
+        bl_raw = rare_growth.blocks_raw
+        dmax = (bl_raw[..., cap4] - bl_raw[..., [idx["opt4"]]]).mean(0); dse = (bl_raw[..., cap4] - bl_raw[..., [idx["opt4"]]]).std(0, ddof=1) / np.sqrt(bl_raw.shape[0])
+        nviol += int(((dmax > 3 * dse + 2e-5 * 0 + 0.002 * lamr[..., None])).any(-1).sum())
+        nviol += int((r_raw[..., idx["opt4"]] - ceil > 1e-9).sum()); ntot += 2 * r[..., 0].size
         for c, (ib, j) in enumerate(cells):
             for i in range(ns):
                 gap = us[c, i] / us[c, j] - 1
@@ -97,6 +108,9 @@ def config(label, law, lam_h, betas, res, rho, sigma, leak, seed):
                 side = "shorter" if T[i] < T[j] else "longer"
                 bn = next(k for k, (lo, hi) in enumerate(BINS) if lo < gap <= hi)
                 t_ = tally.setdefault((bn, side), np.zeros(2 + len(groups), int)); t_[0] += 1
+                rt = raw_tally.setdefault(side, [0, 0, 0])              # cases, rescued by the optimum with raw standard errors, with the control variate
+                rt[0] += 1; rt[1] += int(inv_raw[c, i, idx["opt4"]] and not inv_raw[c, i, idx["free"]].any())
+                rt[2] += int(inv[c, i, idx["opt4"]] and not inv[c, i, idx["free"]].any())
                 if inv[c, i, idx["free"]].any():
                     t_[1] += 1; n_free_inv += 1; continue
                 for q, (gname, ks) in enumerate(groups):
@@ -111,8 +125,12 @@ def config(label, law, lam_h, betas, res, rho, sigma, leak, seed):
     print(f"\n=== {label}: law {law}{' hazard %.2f' % lam_h if law == 'L3' else ''}, rho = {rho:g}, sigma {sigma}, leak {leak}; turnover times "
           + ", ".join(f"{x:.0f}" for x in T) + f"; residents T = " + ", ".join(f"{T[j]:.0f}" for j in res)
           + f"; {len(betas)} costs of durability {betas[0]:.3f} to {betas[-1]:.3f}; 3 supplies; {TOTAL:.0f} time units; seed {seed}; {time.time() - t0:.0f} s")
-    print(f"    consistency (could fail): optimum below another rule of the same cap, or above the ceiling of Result 2a: {nviol} of {ntot} comparisons")
+    print(f"    consistency (could fail): optimum below another rule of the same cap by more than 3 paired standard errors and 0.2 per cent of the loss rate (finite run), or above the ceiling of Result 2a at all: {nviol} of {ntot} comparisons")
     print(f"    inferior rare designs that invade with an INFORMATION-FREE rule (not counted as rescued): {n_free_inv}")
+    print("    median standard error of a growth rate per turnover, by rare size (T as above): raw blocks " + ", ".join(f"{x:.4f}" for x in np.mean(sepl_raw, 0))
+          + ";  with the resident's own wobble removed " + ", ".join(f"{x:.4f}" for x in np.mean(sepl, 0)))
+    print("    rescued by the perfect-foresight optimum, criterion on raw standard errors against the control-variate ones: "
+          + "; ".join(f"{sd} lead {raw_tally[sd][1]} against {raw_tally[sd][2]} of {raw_tally[sd][0]}" for sd in ("shorter", "longer") if sd in raw_tally))
     frac = np.array(frac)
     print(f"    share of the room under the ceiling (ceiling minus no-forecast growth, where that exceeds 2 per cent of the loss rate) that the perfect-foresight optimum takes: median {np.median(frac):.2f}, "
           f"range {frac.min():.2f} to {frac.max():.2f} ({len(frac)} cases)")

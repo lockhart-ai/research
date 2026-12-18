@@ -58,9 +58,10 @@ CS = [-0.5, 0.0, 0.5]; QS = [0.25, 0.5, 0.75]
 bN = 1 - np.exp(-RHO * H_ * 1.0); b4 = 1 - np.exp(-RHO * H_ * 4.0)
 
 
-def run_cell(IU, zU, zJ, la, pa, lb, pb, dl):
+def run_cell(w, zU, zJ, la, pa, lb, pb, dl):
     """All rules for one (fast kind, durable kind) on the stocks IU (nst, C). Returns names, r, se (R, C)."""
-    nst, C = IU.shape; half = nst // 2
+    IUa, IUb = w["IUa"], w["IUb"]
+    nst, C = IUa.shape; half = nst // 2
     ea, eb, ed = np.exp(-la * H_ / 2), np.exp(-lb * H_ / 2), np.exp(-dl * H_ / 2)
     nb0 = int(2000 / H_); nbl = 20; per = (nst - nb0 - int(4 / lb / H_)) // nbl // 20 * 20; nend = nb0 + per * nbl
     # backward passes: (i) pure a timing, (ii) pure b timing, (iii) plastic
@@ -69,9 +70,8 @@ def run_cell(IU, zU, zJ, la, pa, lb, pb, dl):
         vS = np.ones(C); vA = np.ones(C) / ETA; vB = np.ones(C) / ETA
         ca = np.zeros((nend, C), bool); cb = np.zeros((nend, C), bool)
         for t in range(nend - 1, -1, -1):
-            u = 0.5 * IU[t]
             vA = vA * ea; vB = vB * eb; vS = vS * ed
-            vA = vA + vS * pa * u; vB = vB + vS * pb * u
+            vA = vA + vS * pa * IUb[t]; vB = vB + vS * pb * IUb[t]
             ta = ETA * vA; tb = ETA * vB
             if key == "a":
                 tb = np.zeros(C)
@@ -80,7 +80,7 @@ def run_cell(IU, zU, zJ, la, pa, lb, pb, dl):
             best = np.maximum(ta, tb); on = best > vS
             ca[t] = on & (ta >= tb); cb[t] = on & (tb > ta)
             vS = np.where(on, vS * (1 - b4) + best * b4, vS)
-            vA = vA + vS * pa * u; vB = vB + vS * pb * u
+            vA = vA + vS * pa * IUa[t]; vB = vB + vS * pb * IUa[t]
             vA = vA * ea; vB = vB * eb; vS = vS * ed
             if t % 50 == 0:
                 s_ = vS + vA + vB; vS, vA, vB = vS / s_, vA / s_, vB / s_
@@ -119,14 +119,13 @@ def run_cell(IU, zU, zJ, la, pa, lb, pb, dl):
                 fa[k] = b4 * ~hi; fb[k] = b4 * hi
             k += 1
         fa[k] = b4 * ctl["ab"][0][t]; fb[k] = b4 * ctl["ab"][1][t]
-        u = 0.5 * IU[t]
         KA *= ea; KB *= eb; S *= ed
-        S += (pa * KA + pb * KB) * u
+        S += (pa * KA + pb * KB) * IUa[t]
         ba = S * fa; bb = S * fb
         if t >= nb0:
             durable_share += bb[-1] / np.maximum(S[-1], 1e-300) > 0; built += (ba[-1] + bb[-1]) / np.maximum(S[-1], 1e-300) > 0
         S -= ba + bb; KA += ETA * ba; KB += ETA * bb
-        S += (pa * KA + pb * KB) * u
+        S += (pa * KA + pb * KB) * IUb[t]
         KA *= ea; KB *= eb; S *= ed
         if (t + 1) % 20 == 0:
             tot = S + (KA + KB) / ETA; logw += np.log(tot); S /= tot; KA /= tot; KB /= tot
@@ -149,7 +148,7 @@ for (ia, ib) in PAIRS:
         Uavg = w["IU"] / H_
         zU = std_(Uavg); zU = np.concatenate([zU[:1], zU[:-1]])
         zJ = std_(kernel_average(Uavg, [lam_s[ib]], H_)[:, :, 0])
-        names, r, se, bl = run_cell(w["IU"], zU, zJ, lam_s[ia], phi_s[ia], lam_s[ib], phi_s[ib], EPS * lam_s[ia])
+        names, r, se, bl = run_cell(w, zU, zJ, lam_s[ia], phi_s[ia], lam_s[ib], phi_s[ib], EPS * lam_s[ia])
         nm = {n: k for k, n in enumerate(names)}
         free = [k for k, n in enumerate(names) if n.startswith("mix") or n.endswith("no forecast") or n.endswith("m=4") or "lagged" in n]
         sel = lambda cond: [k for k, n in enumerate(names) if "lagged" not in n and cond(n)]

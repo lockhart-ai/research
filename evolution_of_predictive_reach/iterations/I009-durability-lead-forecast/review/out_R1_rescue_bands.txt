@@ -1,241 +1,257 @@
 R1: rescue bands with optimised rules, over build rates, amplitudes, leaks and loss laws (reviewer's code)
 
-=== A  the theorist's C7 setting: law L2, rho = 5, sigma 0.6, leak ('eps', 0.1); turnover times 5, 10, 20, 40, 80, 160, 320; residents T = 10, 40, 160; 11 costs of durability 0.300 to 0.400; 3 supplies; 40000 time units; seed 7101; 50 s
-    consistency (could fail): optimum below another rule of the same cap, or above the ceiling of Result 2a: 0 of 1386 comparisons
-    inferior rare designs that invade with an INFORMATION-FREE rule (not counted as rescued): 2
-    share of the room under the ceiling (ceiling minus no-forecast growth, where that exceeds 2 per cent of the loss rate) that the perfect-foresight optimum takes: median 0.72, range 0.11 to 0.99 (295 cases)
+=== A  the theorist's C7 setting: law L2, rho = 5, sigma 0.6, leak ('eps', 0.1); turnover times 5, 10, 20, 40, 80, 160, 320; residents T = 10, 40, 160; 11 costs of durability 0.300 to 0.400; 3 supplies; 40000 time units; seed 7101; 35 s
+    consistency (could fail): optimum below another rule of the same cap by more than 3 paired standard errors and 0.2 per cent of the loss rate (finite run), or above the ceiling of Result 2a at all: 0 of 1386 comparisons
+    inferior rare designs that invade with an INFORMATION-FREE rule (not counted as rescued): 0
+    median standard error of a growth rate per turnover, by rare size (T as above): raw blocks 0.0050, 0.0052, 0.0054, 0.0055, 0.0055, 0.0056, 0.0057;  with the resident's own wobble removed 0.0028, 0.0029, 0.0029, 0.0027, 0.0024, 0.0018, 0.0013
+    rescued by the perfect-foresight optimum, criterion on raw standard errors against the control-variate ones: shorter lead 102 against 108 of 135; longer lead 28 against 39 of 162
+    share of the room under the ceiling (ceiling minus no-forecast growth, where that exceeds 2 per cent of the loss rate) that the perfect-foresight optimum takes: median 0.73, range 0.12 to 0.99 (297 cases)
     share of inferior rare designs RESCUED, by gap in break-even stock; columns: theorist: present stock | theorist: oracle | threshold, present stock | threshold, oracle | perfect foresight, withhold only (m<=1) | perfect foresight (m<=4)
     rare design has the SHORTER lead than the resident
-      gap 0.00 to 0.02:  36 cases [ 2 free]   30 (0.83)   34 (0.94)   34 (0.94)   34 (0.94)   34 (0.94)   34 (0.94)
-      gap 0.02 to 0.04:  15 cases [ 0 free]   10 (0.67)   15 (1.00)   13 (0.87)   15 (1.00)   15 (1.00)   15 (1.00)
-      gap 0.04 to 0.06:  21 cases [ 0 free]   12 (0.57)   18 (0.86)   17 (0.81)   19 (0.90)   21 (1.00)   21 (1.00)
-      gap 0.06 to 0.10:  21 cases [ 0 free]   12 (0.57)   14 (0.67)   13 (0.62)   18 (0.86)   18 (0.86)   19 (0.90)
-      gap 0.10 to 0.20:  24 cases [ 0 free]    2 (0.08)    4 (0.17)    6 (0.25)    9 (0.38)   13 (0.54)   13 (0.54)
-      gap 0.20 to 0.40:  15 cases [ 0 free]    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)
+      gap 0.00 to 0.02:  36 cases [ 0 free]   35 (0.97)   36 (1.00)   36 (1.00)   36 (1.00)   36 (1.00)   36 (1.00)
+      gap 0.02 to 0.04:  15 cases [ 0 free]   12 (0.80)   15 (1.00)   15 (1.00)   15 (1.00)   15 (1.00)   15 (1.00)
+      gap 0.04 to 0.06:  21 cases [ 0 free]   15 (0.71)   20 (0.95)   19 (0.90)   21 (1.00)   21 (1.00)   21 (1.00)
+      gap 0.06 to 0.10:  21 cases [ 0 free]   11 (0.52)   16 (0.76)   15 (0.71)   18 (0.86)   20 (0.95)   20 (0.95)
+      gap 0.10 to 0.20:  24 cases [ 0 free]    2 (0.08)    6 (0.25)    9 (0.38)   12 (0.50)   14 (0.58)   15 (0.62)
+      gap 0.20 to 0.40:  15 cases [ 0 free]    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    1 (0.07)    1 (0.07)
       gap 0.40 to 1.00:   3 cases [ 0 free]    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)
     rare design has the LONGER lead than the resident
-      gap 0.00 to 0.02:   9 cases [ 0 free]    4 (0.44)    6 (0.67)    6 (0.67)    6 (0.67)    7 (0.78)    7 (0.78)
-      gap 0.02 to 0.04:  24 cases [ 0 free]    8 (0.33)   10 (0.42)    9 (0.38)   13 (0.54)   20 (0.83)   20 (0.83)
+      gap 0.00 to 0.02:   9 cases [ 0 free]    7 (0.78)    8 (0.89)    8 (0.89)    8 (0.89)    9 (1.00)    9 (1.00)
+      gap 0.02 to 0.04:  24 cases [ 0 free]    5 (0.21)   12 (0.50)    8 (0.33)   12 (0.50)   23 (0.96)   23 (0.96)
       gap 0.04 to 0.06:  24 cases [ 0 free]    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    6 (0.25)    6 (0.25)
       gap 0.06 to 0.10:  18 cases [ 0 free]    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)
-      gap 0.10 to 0.20:  45 cases [ 0 free]    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)
+      gap 0.10 to 0.20:  45 cases [ 0 free]    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    1 (0.02)    1 (0.02)
       gap 0.20 to 0.40:  24 cases [ 0 free]    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)
       gap 0.40 to 1.00:  18 cases [ 0 free]    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)
     largest gap rescued, theorist: present stock                 : shorter lead 0.153   longer lead 0.034   ratio 4.5   [longer: S1 tau=100, beta 0.350, resident T 10, rare T 20]
-    largest gap rescued, theorist: oracle                        : shorter lead 0.153   longer lead 0.034   ratio 4.5   [longer: S1 tau=100, beta 0.350, resident T 10, rare T 20]
-    largest gap rescued, threshold, present stock                : shorter lead 0.158   longer lead 0.034   ratio 4.6   [longer: S1 tau=100, beta 0.350, resident T 10, rare T 20]
-    largest gap rescued, threshold, oracle                       : shorter lead 0.158   longer lead 0.035   ratio 4.5   [longer: S1 tau=100, beta 0.350, resident T 40, rare T 80]
-    largest gap rescued, perfect foresight, withhold only (m<=1) : shorter lead 0.158   longer lead 0.057   ratio 2.8   [longer: S1 tau=100, beta 0.360, resident T 40, rare T 80]
-    largest gap rescued, perfect foresight (m<=4)                : shorter lead 0.158   longer lead 0.057   ratio 2.8   [longer: S1 tau=100, beta 0.360, resident T 40, rare T 80]
+    largest gap rescued, theorist: oracle                        : shorter lead 0.153   longer lead 0.035   ratio 4.4   [longer: S1 tau=100, beta 0.350, resident T 160, rare T 320]
+    largest gap rescued, threshold, present stock                : shorter lead 0.158   longer lead 0.035   ratio 4.5   [longer: S1 tau=100, beta 0.350, resident T 40, rare T 80]
+    largest gap rescued, threshold, oracle                       : shorter lead 0.158   longer lead 0.035   ratio 4.5   [longer: S1 tau=100, beta 0.350, resident T 160, rare T 320]
+    largest gap rescued, perfect foresight, withhold only (m<=1) : shorter lead 0.216   longer lead 0.102   ratio 2.1   [longer: S1 tau=100, beta 0.380, resident T 160, rare T 320]
+    largest gap rescued, perfect foresight (m<=4)                : shorter lead 0.216   longer lead 0.102   ratio 2.1   [longer: S1 tau=100, beta 0.380, resident T 160, rare T 320]
 
-=== B  as A at the PRE-REGISTERED build rate: law L2, rho = 1, sigma 0.6, leak ('eps', 0.1); turnover times 5, 10, 20, 40, 80, 160, 320; residents T = 10, 40, 160; 11 costs of durability 0.300 to 0.400; 3 supplies; 40000 time units; seed 7101; 49 s
-    consistency (could fail): optimum below another rule of the same cap, or above the ceiling of Result 2a: 0 of 1386 comparisons
-    inferior rare designs that invade with an INFORMATION-FREE rule (not counted as rescued): 1
-    share of the room under the ceiling (ceiling minus no-forecast growth, where that exceeds 2 per cent of the loss rate) that the perfect-foresight optimum takes: median 0.72, range 0.12 to 0.99 (296 cases)
+=== B  as A at the PRE-REGISTERED build rate: law L2, rho = 1, sigma 0.6, leak ('eps', 0.1); turnover times 5, 10, 20, 40, 80, 160, 320; residents T = 10, 40, 160; 11 costs of durability 0.300 to 0.400; 3 supplies; 40000 time units; seed 7101; 35 s
+    consistency (could fail): optimum below another rule of the same cap by more than 3 paired standard errors and 0.2 per cent of the loss rate (finite run), or above the ceiling of Result 2a at all: 0 of 1386 comparisons
+    inferior rare designs that invade with an INFORMATION-FREE rule (not counted as rescued): 8
+    median standard error of a growth rate per turnover, by rare size (T as above): raw blocks 0.0049, 0.0052, 0.0054, 0.0055, 0.0056, 0.0057, 0.0059;  with the resident's own wobble removed 0.0029, 0.0030, 0.0030, 0.0029, 0.0026, 0.0020, 0.0014
+    rescued by the perfect-foresight optimum, criterion on raw standard errors against the control-variate ones: shorter lead 103 against 103 of 135; longer lead 36 against 44 of 162
+    share of the room under the ceiling (ceiling minus no-forecast growth, where that exceeds 2 per cent of the loss rate) that the perfect-foresight optimum takes: median 0.73, range 0.12 to 0.99 (289 cases)
     share of inferior rare designs RESCUED, by gap in break-even stock; columns: theorist: present stock | theorist: oracle | threshold, present stock | threshold, oracle | perfect foresight, withhold only (m<=1) | perfect foresight (m<=4)
     rare design has the SHORTER lead than the resident
-      gap 0.00 to 0.02:  30 cases [ 1 free]   25 (0.83)   29 (0.97)   29 (0.97)   29 (0.97)   29 (0.97)   29 (0.97)
-      gap 0.02 to 0.04:  18 cases [ 0 free]   14 (0.78)   18 (1.00)   16 (0.89)   18 (1.00)   18 (1.00)   18 (1.00)
-      gap 0.04 to 0.06:  15 cases [ 0 free]    6 (0.40)   13 (0.87)   11 (0.73)   13 (0.87)   15 (1.00)   15 (1.00)
-      gap 0.06 to 0.10:  24 cases [ 0 free]   16 (0.67)   21 (0.88)   17 (0.71)   22 (0.92)   20 (0.83)   22 (0.92)
-      gap 0.10 to 0.20:  30 cases [ 0 free]    9 (0.30)   10 (0.33)   12 (0.40)   15 (0.50)   15 (0.50)   19 (0.63)
-      gap 0.20 to 0.40:  15 cases [ 0 free]    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)
+      gap 0.00 to 0.02:  30 cases [ 6 free]   24 (0.80)   24 (0.80)   24 (0.80)   24 (0.80)   24 (0.80)   24 (0.80)
+      gap 0.02 to 0.04:  18 cases [ 0 free]   16 (0.89)   18 (1.00)   18 (1.00)   18 (1.00)   18 (1.00)   18 (1.00)
+      gap 0.04 to 0.06:  15 cases [ 0 free]   11 (0.73)   14 (0.93)   13 (0.87)   15 (1.00)   15 (1.00)   15 (1.00)
+      gap 0.06 to 0.10:  24 cases [ 0 free]   16 (0.67)   22 (0.92)   19 (0.79)   22 (0.92)   23 (0.96)   24 (1.00)
+      gap 0.10 to 0.20:  30 cases [ 0 free]    9 (0.30)   15 (0.50)   15 (0.50)   18 (0.60)   18 (0.60)   21 (0.70)
+      gap 0.20 to 0.40:  15 cases [ 0 free]    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    1 (0.07)
       gap 0.40 to 1.00:   3 cases [ 0 free]    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)
     rare design has the LONGER lead than the resident
-      gap 0.00 to 0.02:  12 cases [ 0 free]    7 (0.58)    9 (0.75)    9 (0.75)    9 (0.75)   10 (0.83)   10 (0.83)
-      gap 0.02 to 0.04:  24 cases [ 0 free]    6 (0.25)   10 (0.42)    8 (0.33)   10 (0.42)   17 (0.71)   18 (0.75)
-      gap 0.04 to 0.06:  21 cases [ 0 free]    0 (0.00)    1 (0.05)    0 (0.00)    1 (0.05)    6 (0.29)    9 (0.43)
+      gap 0.00 to 0.02:  12 cases [ 2 free]    8 (0.67)    9 (0.75)    9 (0.75)    9 (0.75)   10 (0.83)   10 (0.83)
+      gap 0.02 to 0.04:  24 cases [ 0 free]    8 (0.33)   14 (0.58)   13 (0.54)   14 (0.58)   20 (0.83)   22 (0.92)
+      gap 0.04 to 0.06:  21 cases [ 0 free]    0 (0.00)    3 (0.14)    0 (0.00)    4 (0.19)   11 (0.52)   11 (0.52)
       gap 0.06 to 0.10:  24 cases [ 0 free]    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)
-      gap 0.10 to 0.20:  39 cases [ 0 free]    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)
+      gap 0.10 to 0.20:  39 cases [ 0 free]    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    1 (0.03)    1 (0.03)
       gap 0.20 to 0.40:  24 cases [ 0 free]    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)
       gap 0.40 to 1.00:  18 cases [ 0 free]    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)
-    largest gap rescued, theorist: present stock                 : shorter lead 0.171   longer lead 0.030   ratio 5.7   [longer: S1 tau=100, beta 0.350, resident T 10, rare T 20]
-    largest gap rescued, theorist: oracle                        : shorter lead 0.171   longer lead 0.052   ratio 3.3   [longer: S3 d=0.4, beta 0.360, resident T 10, rare T 20]
-    largest gap rescued, threshold, present stock                : shorter lead 0.171   longer lead 0.034   ratio 5.0   [longer: S1 tau=100, beta 0.350, resident T 40, rare T 80]
-    largest gap rescued, threshold, oracle                       : shorter lead 0.171   longer lead 0.052   ratio 3.3   [longer: S3 d=0.4, beta 0.360, resident T 10, rare T 20]
-    largest gap rescued, perfect foresight, withhold only (m<=1) : shorter lead 0.162   longer lead 0.056   ratio 2.9   [longer: S1 tau=100, beta 0.360, resident T 40, rare T 80]
-    largest gap rescued, perfect foresight (m<=4)                : shorter lead 0.171   longer lead 0.056   ratio 3.1   [longer: S1 tau=100, beta 0.360, resident T 40, rare T 80]
+    largest gap rescued, theorist: present stock                 : shorter lead 0.171   longer lead 0.034   ratio 5.0   [longer: S1 tau=100, beta 0.350, resident T 40, rare T 80]
+    largest gap rescued, theorist: oracle                        : shorter lead 0.171   longer lead 0.052   ratio 3.3   [longer: S1 tau=100, beta 0.360, resident T 10, rare T 20]
+    largest gap rescued, threshold, present stock                : shorter lead 0.171   longer lead 0.035   ratio 4.9   [longer: S1 tau=100, beta 0.350, resident T 160, rare T 320]
+    largest gap rescued, threshold, oracle                       : shorter lead 0.171   longer lead 0.056   ratio 3.1   [longer: S1 tau=100, beta 0.360, resident T 40, rare T 80]
+    largest gap rescued, perfect foresight, withhold only (m<=1) : shorter lead 0.171   longer lead 0.102   ratio 1.7   [longer: S1 tau=100, beta 0.380, resident T 160, rare T 320]
+    largest gap rescued, perfect foresight (m<=4)                : shorter lead 0.226   longer lead 0.102   ratio 2.2   [longer: S1 tau=100, beta 0.380, resident T 160, rare T 320]
 
-=== C  as A at amplitude 0.3: law L2, rho = 5, sigma 0.3, leak ('eps', 0.1); turnover times 5, 10, 20, 40, 80, 160, 320; residents T = 10, 40, 160; 11 costs of durability 0.300 to 0.400; 3 supplies; 40000 time units; seed 7101; 45 s
-    consistency (could fail): optimum below another rule of the same cap, or above the ceiling of Result 2a: 0 of 1386 comparisons
-    inferior rare designs that invade with an INFORMATION-FREE rule (not counted as rescued): 3
-    share of the room under the ceiling (ceiling minus no-forecast growth, where that exceeds 2 per cent of the loss rate) that the perfect-foresight optimum takes: median 0.69, range 0.08 to 1.00 (286 cases)
+=== C  as A at amplitude 0.3: law L2, rho = 5, sigma 0.3, leak ('eps', 0.1); turnover times 5, 10, 20, 40, 80, 160, 320; residents T = 10, 40, 160; 11 costs of durability 0.300 to 0.400; 3 supplies; 40000 time units; seed 7101; 35 s
+    consistency (could fail): optimum below another rule of the same cap by more than 3 paired standard errors and 0.2 per cent of the loss rate (finite run), or above the ceiling of Result 2a at all: 0 of 1386 comparisons
+    inferior rare designs that invade with an INFORMATION-FREE rule (not counted as rescued): 0
+    median standard error of a growth rate per turnover, by rare size (T as above): raw blocks 0.0023, 0.0024, 0.0024, 0.0025, 0.0025, 0.0025, 0.0025;  with the resident's own wobble removed 0.0013, 0.0013, 0.0011, 0.0011, 0.0010, 0.0008, 0.0006
+    rescued by the perfect-foresight optimum, criterion on raw standard errors against the control-variate ones: shorter lead 33 against 37 of 135; longer lead 0 against 3 of 162
+    share of the room under the ceiling (ceiling minus no-forecast growth, where that exceeds 2 per cent of the loss rate) that the perfect-foresight optimum takes: median 0.70, range 0.09 to 1.00 (291 cases)
     share of inferior rare designs RESCUED, by gap in break-even stock; columns: theorist: present stock | theorist: oracle | threshold, present stock | threshold, oracle | perfect foresight, withhold only (m<=1) | perfect foresight (m<=4)
     rare design has the SHORTER lead than the resident
-      gap 0.00 to 0.02:  36 cases [ 3 free]   25 (0.69)   25 (0.69)   25 (0.69)   25 (0.69)   31 (0.86)   31 (0.86)
-      gap 0.02 to 0.04:  15 cases [ 0 free]    0 (0.00)    0 (0.00)    0 (0.00)    1 (0.07)    2 (0.13)    3 (0.20)
-      gap 0.04 to 0.06:  21 cases [ 0 free]    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)
+      gap 0.00 to 0.02:  36 cases [ 0 free]   29 (0.81)   29 (0.81)   29 (0.81)   29 (0.81)   33 (0.92)   34 (0.94)
+      gap 0.02 to 0.04:  15 cases [ 0 free]    0 (0.00)    2 (0.13)    1 (0.07)    2 (0.13)    2 (0.13)    2 (0.13)
+      gap 0.04 to 0.06:  21 cases [ 0 free]    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    1 (0.05)    1 (0.05)
       gap 0.06 to 0.10:  21 cases [ 0 free]    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)
       gap 0.10 to 0.20:  24 cases [ 0 free]    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)
       gap 0.20 to 0.40:  15 cases [ 0 free]    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)
       gap 0.40 to 1.00:   3 cases [ 0 free]    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)
     rare design has the LONGER lead than the resident
-      gap 0.00 to 0.02:   9 cases [ 0 free]    3 (0.33)    3 (0.33)    3 (0.33)    3 (0.33)    3 (0.33)    3 (0.33)
-      gap 0.02 to 0.04:  24 cases [ 0 free]    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    1 (0.04)    1 (0.04)
+      gap 0.00 to 0.02:   9 cases [ 0 free]    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    3 (0.33)    3 (0.33)
+      gap 0.02 to 0.04:  24 cases [ 0 free]    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)
       gap 0.04 to 0.06:  24 cases [ 0 free]    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)
       gap 0.06 to 0.10:  18 cases [ 0 free]    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)
       gap 0.10 to 0.20:  45 cases [ 0 free]    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)
       gap 0.20 to 0.40:  24 cases [ 0 free]    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)
       gap 0.40 to 1.00:  18 cases [ 0 free]    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)
-    largest gap rescued, theorist: present stock                 : shorter lead 0.020   longer lead 0.013   ratio 1.5   [longer: S1 tau=100, beta 0.340, resident T 10, rare T 20]
-    largest gap rescued, theorist: oracle                        : shorter lead 0.020   longer lead 0.013   ratio 1.5   [longer: S1 tau=100, beta 0.340, resident T 10, rare T 20]
-    largest gap rescued, threshold, present stock                : shorter lead 0.020   longer lead 0.013   ratio 1.5   [longer: S1 tau=100, beta 0.340, resident T 10, rare T 20]
-    largest gap rescued, threshold, oracle                       : shorter lead 0.030   longer lead 0.013   ratio 2.3   [longer: S1 tau=100, beta 0.340, resident T 10, rare T 20]
-    largest gap rescued, perfect foresight, withhold only (m<=1) : shorter lead 0.036   longer lead 0.024   ratio 1.5   [longer: S3 d=0.4, beta 0.345, resident T 10, rare T 20]
-    largest gap rescued, perfect foresight (m<=4)                : shorter lead 0.036   longer lead 0.024   ratio 1.5   [longer: S3 d=0.4, beta 0.345, resident T 10, rare T 20]
+    largest gap rescued, theorist: present stock                 : shorter lead 0.018   longer lead 0.000   ratio nan
+    largest gap rescued, theorist: oracle                        : shorter lead 0.036   longer lead 0.000   ratio nan
+    largest gap rescued, threshold, present stock                : shorter lead 0.036   longer lead 0.000   ratio nan
+    largest gap rescued, threshold, oracle                       : shorter lead 0.036   longer lead 0.000   ratio nan
+    largest gap rescued, perfect foresight, withhold only (m<=1) : shorter lead 0.054   longer lead 0.014   ratio 3.9   [longer: S1 tau=100, beta 0.340, resident T 160, rare T 320]
+    largest gap rescued, perfect foresight (m<=4)                : shorter lead 0.054   longer lead 0.014   ratio 3.9   [longer: S1 tau=100, beta 0.340, resident T 160, rare T 320]
 
-=== D  as A with a leakier reserve: law L2, rho = 5, sigma 0.6, leak ('eps', 0.3); turnover times 5, 10, 20, 40, 80, 160, 320; residents T = 10, 40, 160; 11 costs of durability 0.300 to 0.400; 3 supplies; 40000 time units; seed 7101; 46 s
-    consistency (could fail): optimum below another rule of the same cap, or above the ceiling of Result 2a: 0 of 1386 comparisons
+=== D  as A with a leakier reserve: law L2, rho = 5, sigma 0.6, leak ('eps', 0.3); turnover times 5, 10, 20, 40, 80, 160, 320; residents T = 10, 40, 160; 11 costs of durability 0.300 to 0.400; 3 supplies; 40000 time units; seed 7101; 34 s
+    consistency (could fail): optimum below another rule of the same cap by more than 3 paired standard errors and 0.2 per cent of the loss rate (finite run), or above the ceiling of Result 2a at all: 0 of 1386 comparisons
     inferior rare designs that invade with an INFORMATION-FREE rule (not counted as rescued): 0
-    share of the room under the ceiling (ceiling minus no-forecast growth, where that exceeds 2 per cent of the loss rate) that the perfect-foresight optimum takes: median 0.43, range 0.04 to 0.93 (285 cases)
+    median standard error of a growth rate per turnover, by rare size (T as above): raw blocks 0.0055, 0.0058, 0.0061, 0.0062, 0.0063, 0.0061, 0.0061;  with the resident's own wobble removed 0.0027, 0.0027, 0.0025, 0.0022, 0.0019, 0.0015, 0.0012
+    rescued by the perfect-foresight optimum, criterion on raw standard errors against the control-variate ones: shorter lead 3 against 28 of 135; longer lead 0 against 0 of 162
+    share of the room under the ceiling (ceiling minus no-forecast growth, where that exceeds 2 per cent of the loss rate) that the perfect-foresight optimum takes: median 0.44, range 0.04 to 0.93 (285 cases)
     share of inferior rare designs RESCUED, by gap in break-even stock; columns: theorist: present stock | theorist: oracle | threshold, present stock | threshold, oracle | perfect foresight, withhold only (m<=1) | perfect foresight (m<=4)
     rare design has the SHORTER lead than the resident
-      gap 0.00 to 0.02:  33 cases [ 0 free]    1 (0.03)    1 (0.03)    2 (0.06)    2 (0.06)    5 (0.15)    6 (0.18)
-      gap 0.02 to 0.04:  18 cases [ 0 free]    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)
+      gap 0.00 to 0.02:  33 cases [ 0 free]   18 (0.55)   19 (0.58)   21 (0.64)   22 (0.67)   24 (0.73)   27 (0.82)
+      gap 0.02 to 0.04:  18 cases [ 0 free]    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    1 (0.06)    1 (0.06)
       gap 0.04 to 0.06:  15 cases [ 0 free]    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)
       gap 0.06 to 0.10:  24 cases [ 0 free]    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)
       gap 0.10 to 0.20:  27 cases [ 0 free]    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)
       gap 0.20 to 0.40:  15 cases [ 0 free]    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)
       gap 0.40 to 1.00:   3 cases [ 0 free]    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)
     rare design has the LONGER lead than the resident
-      gap 0.00 to 0.02:   9 cases [ 0 free]    1 (0.11)    0 (0.00)    1 (0.11)    0 (0.00)    1 (0.11)    1 (0.11)
+      gap 0.00 to 0.02:   9 cases [ 0 free]    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)
       gap 0.02 to 0.04:  27 cases [ 0 free]    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)
       gap 0.04 to 0.06:  21 cases [ 0 free]    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)
       gap 0.06 to 0.10:  21 cases [ 0 free]    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)
       gap 0.10 to 0.20:  42 cases [ 0 free]    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)
       gap 0.20 to 0.40:  24 cases [ 0 free]    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)
       gap 0.40 to 1.00:  18 cases [ 0 free]    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)
-    largest gap rescued, theorist: present stock                 : shorter lead 0.006   longer lead 0.011   ratio 0.5   [longer: S3 d=0.4, beta 0.340, resident T 10, rare T 20]
-    largest gap rescued, theorist: oracle                        : shorter lead 0.006   longer lead 0.000   ratio nan
-    largest gap rescued, threshold, present stock                : shorter lead 0.006   longer lead 0.011   ratio 0.5   [longer: S3 d=0.4, beta 0.340, resident T 10, rare T 20]
-    largest gap rescued, threshold, oracle                       : shorter lead 0.006   longer lead 0.000   ratio nan
-    largest gap rescued, perfect foresight, withhold only (m<=1) : shorter lead 0.006   longer lead 0.011   ratio 0.5   [longer: S3 d=0.4, beta 0.340, resident T 10, rare T 20]
-    largest gap rescued, perfect foresight (m<=4)                : shorter lead 0.006   longer lead 0.011   ratio 0.5   [longer: S3 d=0.4, beta 0.340, resident T 10, rare T 20]
+    largest gap rescued, theorist: present stock                 : shorter lead 0.012   longer lead 0.000   ratio nan
+    largest gap rescued, theorist: oracle                        : shorter lead 0.012   longer lead 0.000   ratio nan
+    largest gap rescued, threshold, present stock                : shorter lead 0.012   longer lead 0.000   ratio nan
+    largest gap rescued, threshold, oracle                       : shorter lead 0.012   longer lead 0.000   ratio nan
+    largest gap rescued, perfect foresight, withhold only (m<=1) : shorter lead 0.036   longer lead 0.000   ratio nan
+    largest gap rescued, perfect foresight (m<=4)                : shorter lead 0.036   longer lead 0.000   ratio nan
 
-=== E  as A with one leak rate for all sizes (0.01): law L2, rho = 5, sigma 0.6, leak ('fixed', 0.01); turnover times 5, 10, 20, 40, 80, 160, 320; residents T = 10, 40, 160; 11 costs of durability 0.300 to 0.400; 3 supplies; 40000 time units; seed 7101; 48 s
-    consistency (could fail): optimum below another rule of the same cap, or above the ceiling of Result 2a: 0 of 1386 comparisons
+=== E  as A with one leak rate for all sizes (0.01): law L2, rho = 5, sigma 0.6, leak ('fixed', 0.01); turnover times 5, 10, 20, 40, 80, 160, 320; residents T = 10, 40, 160; 11 costs of durability 0.300 to 0.400; 3 supplies; 40000 time units; seed 7101; 35 s
+    consistency (could fail): optimum below another rule of the same cap by more than 3 paired standard errors and 0.2 per cent of the loss rate (finite run), or above the ceiling of Result 2a at all: 0 of 1386 comparisons
     inferior rare designs that invade with an INFORMATION-FREE rule (not counted as rescued): 0
-    share of the room under the ceiling (ceiling minus no-forecast growth, where that exceeds 2 per cent of the loss rate) that the perfect-foresight optimum takes: median 0.80, range 0.20 to 0.98 (118 cases)
+    median standard error of a growth rate per turnover, by rare size (T as above): raw blocks 0.0050, 0.0052, 0.0057, 0.0067, 0.0097, 0.0119, 0.0131;  with the resident's own wobble removed 0.0029, 0.0029, 0.0027, 0.0024, 0.0043, 0.0061, 0.0072
+    rescued by the perfect-foresight optimum, criterion on raw standard errors against the control-variate ones: shorter lead 55 against 59 of 108; longer lead 1 against 3 of 162
+    share of the room under the ceiling (ceiling minus no-forecast growth, where that exceeds 2 per cent of the loss rate) that the perfect-foresight optimum takes: median 0.81, range 0.21 to 0.98 (118 cases)
     share of inferior rare designs RESCUED, by gap in break-even stock; columns: theorist: present stock | theorist: oracle | threshold, present stock | threshold, oracle | perfect foresight, withhold only (m<=1) | perfect foresight (m<=4)
     rare design has the SHORTER lead than the resident
-      gap 0.00 to 0.02:   9 cases [ 0 free]    5 (0.56)    5 (0.56)    5 (0.56)    6 (0.67)    6 (0.67)    6 (0.67)
-      gap 0.02 to 0.04:  15 cases [ 0 free]    6 (0.40)    6 (0.40)    6 (0.40)    6 (0.40)    9 (0.60)    9 (0.60)
-      gap 0.04 to 0.06:  21 cases [ 0 free]    9 (0.43)   10 (0.48)    9 (0.43)    9 (0.43)   10 (0.48)   10 (0.48)
-      gap 0.06 to 0.10:  21 cases [ 0 free]   12 (0.57)   12 (0.57)   12 (0.57)   12 (0.57)   12 (0.57)   12 (0.57)
-      gap 0.10 to 0.20:  24 cases [ 0 free]    2 (0.08)    6 (0.25)    9 (0.38)   12 (0.50)   12 (0.50)   12 (0.50)
-      gap 0.20 to 0.40:  15 cases [ 0 free]    0 (0.00)    0 (0.00)    3 (0.20)    6 (0.40)    6 (0.40)    6 (0.40)
+      gap 0.00 to 0.02:   9 cases [ 0 free]    6 (0.67)    6 (0.67)    6 (0.67)    6 (0.67)    6 (0.67)    6 (0.67)
+      gap 0.02 to 0.04:  15 cases [ 0 free]    7 (0.47)    7 (0.47)    7 (0.47)    7 (0.47)    9 (0.60)    9 (0.60)
+      gap 0.04 to 0.06:  21 cases [ 0 free]   10 (0.48)   10 (0.48)   10 (0.48)   10 (0.48)   12 (0.57)   12 (0.57)
+      gap 0.06 to 0.10:  21 cases [ 0 free]   12 (0.57)   13 (0.62)   12 (0.57)   13 (0.62)   13 (0.62)   13 (0.62)
+      gap 0.10 to 0.20:  24 cases [ 0 free]    6 (0.25)    9 (0.38)   10 (0.42)   12 (0.50)   12 (0.50)   12 (0.50)
+      gap 0.20 to 0.40:  15 cases [ 0 free]    0 (0.00)    0 (0.00)    5 (0.33)    7 (0.47)    7 (0.47)    7 (0.47)
       gap 0.40 to 1.00:   3 cases [ 0 free]    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)
     rare design has the LONGER lead than the resident
-      gap 0.00 to 0.02:   9 cases [ 0 free]    2 (0.22)    2 (0.22)    2 (0.22)    2 (0.22)    3 (0.33)    3 (0.33)
-      gap 0.02 to 0.04:  24 cases [ 0 free]    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    2 (0.08)    2 (0.08)
+      gap 0.00 to 0.02:   9 cases [ 0 free]    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    2 (0.22)    3 (0.33)
+      gap 0.02 to 0.04:  24 cases [ 0 free]    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)
       gap 0.04 to 0.06:  24 cases [ 0 free]    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)
       gap 0.06 to 0.10:  15 cases [ 0 free]    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)
       gap 0.10 to 0.20:  48 cases [ 0 free]    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)
       gap 0.20 to 0.40:  24 cases [ 0 free]    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)
       gap 0.40 to 1.00:  18 cases [ 0 free]    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)
-    largest gap rescued, theorist: present stock                 : shorter lead 0.149   longer lead 0.014   ratio 10.7   [longer: S2 (3,100), beta 0.340, resident T 10, rare T 20]
-    largest gap rescued, theorist: oracle                        : shorter lead 0.157   longer lead 0.014   ratio 11.2   [longer: S2 (3,100), beta 0.340, resident T 10, rare T 20]
-    largest gap rescued, threshold, present stock                : shorter lead 0.275   longer lead 0.014   ratio 19.7   [longer: S2 (3,100), beta 0.340, resident T 10, rare T 20]
-    largest gap rescued, threshold, oracle                       : shorter lead 0.275   longer lead 0.014   ratio 19.7   [longer: S2 (3,100), beta 0.340, resident T 10, rare T 20]
-    largest gap rescued, perfect foresight, withhold only (m<=1) : shorter lead 0.275   longer lead 0.025   ratio 11.2   [longer: S2 (3,100), beta 0.345, resident T 10, rare T 20]
-    largest gap rescued, perfect foresight (m<=4)                : shorter lead 0.275   longer lead 0.025   ratio 11.2   [longer: S2 (3,100), beta 0.345, resident T 10, rare T 20]
+    largest gap rescued, theorist: present stock                 : shorter lead 0.157   longer lead 0.000   ratio nan
+    largest gap rescued, theorist: oracle                        : shorter lead 0.157   longer lead 0.000   ratio nan
+    largest gap rescued, threshold, present stock                : shorter lead 0.275   longer lead 0.000   ratio nan
+    largest gap rescued, threshold, oracle                       : shorter lead 0.275   longer lead 0.000   ratio nan
+    largest gap rescued, perfect foresight, withhold only (m<=1) : shorter lead 0.275   longer lead 0.014   ratio 19.7   [longer: S2 (3,100), beta 0.340, resident T 10, rare T 20]
+    largest gap rescued, perfect foresight (m<=4)                : shorter lead 0.275   longer lead 0.014   ratio 19.7   [longer: S1 tau=100, beta 0.340, resident T 10, rare T 20]
 
-=== F  surface plus hazard: law L3 hazard 0.01, rho = 5, sigma 0.6, leak ('eps', 0.1); turnover times 5, 9, 17, 29, 44, 62, 76; residents T = 9, 29, 62; 9 costs of durability 0.100 to 0.290; 3 supplies; 40000 time units; seed 7101; 45 s
-    consistency (could fail): optimum below another rule of the same cap, or above the ceiling of Result 2a: 0 of 1134 comparisons
+=== F  surface plus hazard: law L3 hazard 0.01, rho = 5, sigma 0.6, leak ('eps', 0.1); turnover times 5, 9, 17, 29, 44, 62, 76; residents T = 9, 29, 62; 9 costs of durability 0.100 to 0.290; 3 supplies; 40000 time units; seed 7101; 32 s
+    consistency (could fail): optimum below another rule of the same cap by more than 3 paired standard errors and 0.2 per cent of the loss rate (finite run), or above the ceiling of Result 2a at all: 0 of 1134 comparisons
     inferior rare designs that invade with an INFORMATION-FREE rule (not counted as rescued): 0
-    share of the room under the ceiling (ceiling minus no-forecast growth, where that exceeds 2 per cent of the loss rate) that the perfect-foresight optimum takes: median 0.88, range 0.27 to 1.00 (267 cases)
+    median standard error of a growth rate per turnover, by rare size (T as above): raw blocks 0.0026, 0.0027, 0.0029, 0.0033, 0.0034, 0.0033, 0.0032;  with the resident's own wobble removed 0.0024, 0.0022, 0.0022, 0.0022, 0.0020, 0.0019, 0.0018
+    rescued by the perfect-foresight optimum, criterion on raw standard errors against the control-variate ones: shorter lead 28 against 30 of 159; longer lead 6 against 6 of 108
+    share of the room under the ceiling (ceiling minus no-forecast growth, where that exceeds 2 per cent of the loss rate) that the perfect-foresight optimum takes: median 0.88, range 0.28 to 1.00 (267 cases)
     share of inferior rare designs RESCUED, by gap in break-even stock; columns: theorist: present stock | theorist: oracle | threshold, present stock | threshold, oracle | perfect foresight, withhold only (m<=1) | perfect foresight (m<=4)
     rare design has the SHORTER lead than the resident
       gap 0.00 to 0.02:   6 cases [ 0 free]    6 (1.00)    6 (1.00)    6 (1.00)    6 (1.00)    6 (1.00)    6 (1.00)
-      gap 0.02 to 0.04:   6 cases [ 0 free]    3 (0.50)    6 (1.00)    4 (0.67)    6 (1.00)    6 (1.00)    6 (1.00)
+      gap 0.02 to 0.04:   6 cases [ 0 free]    4 (0.67)    6 (1.00)    4 (0.67)    6 (1.00)    6 (1.00)    6 (1.00)
       gap 0.04 to 0.06:   3 cases [ 0 free]    3 (1.00)    3 (1.00)    3 (1.00)    3 (1.00)    3 (1.00)    3 (1.00)
-      gap 0.06 to 0.10:   9 cases [ 0 free]    1 (0.11)    5 (0.56)    3 (0.33)    8 (0.89)    8 (0.89)    8 (0.89)
-      gap 0.10 to 0.20:  30 cases [ 0 free]    0 (0.00)    0 (0.00)    0 (0.00)    2 (0.07)    7 (0.23)    7 (0.23)
+      gap 0.06 to 0.10:   9 cases [ 0 free]    2 (0.22)    2 (0.22)    2 (0.22)    7 (0.78)    8 (0.89)    8 (0.89)
+      gap 0.10 to 0.20:  30 cases [ 0 free]    0 (0.00)    0 (0.00)    1 (0.03)    2 (0.07)    7 (0.23)    7 (0.23)
       gap 0.20 to 0.40:  36 cases [ 0 free]    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)
       gap 0.40 to 1.00:  69 cases [ 0 free]    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)
     rare design has the LONGER lead than the resident
-      gap 0.02 to 0.04:   6 cases [ 0 free]    0 (0.00)    3 (0.50)    2 (0.33)    4 (0.67)    6 (1.00)    6 (1.00)
+      gap 0.02 to 0.04:   6 cases [ 0 free]    1 (0.17)    2 (0.33)    2 (0.33)    2 (0.33)    6 (1.00)    6 (1.00)
       gap 0.04 to 0.06:   3 cases [ 0 free]    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)
-      gap 0.06 to 0.10:  12 cases [ 0 free]    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    1 (0.08)    1 (0.08)
+      gap 0.06 to 0.10:  12 cases [ 0 free]    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)
       gap 0.10 to 0.20:  21 cases [ 0 free]    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)
       gap 0.20 to 0.40:  30 cases [ 0 free]    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)
       gap 0.40 to 1.00:  36 cases [ 0 free]    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)
-    largest gap rescued, theorist: present stock                 : shorter lead 0.063   longer lead 0.000   ratio nan
-    largest gap rescued, theorist: oracle                        : shorter lead 0.091   longer lead 0.037   ratio 2.5   [longer: S1 tau=100, beta 0.230, resident T 29, rare T 44]
-    largest gap rescued, threshold, present stock                : shorter lead 0.091   longer lead 0.037   ratio 2.5   [longer: S1 tau=100, beta 0.230, resident T 29, rare T 44]
+    largest gap rescued, theorist: present stock                 : shorter lead 0.063   longer lead 0.023   ratio 2.8   [longer: S1 tau=100, beta 0.190, resident T 29, rare T 62]
+    largest gap rescued, theorist: oracle                        : shorter lead 0.063   longer lead 0.037   ratio 1.7   [longer: S1 tau=100, beta 0.230, resident T 29, rare T 44]
+    largest gap rescued, threshold, present stock                : shorter lead 0.117   longer lead 0.037   ratio 3.2   [longer: S1 tau=100, beta 0.230, resident T 29, rare T 44]
     largest gap rescued, threshold, oracle                       : shorter lead 0.117   longer lead 0.037   ratio 3.2   [longer: S1 tau=100, beta 0.230, resident T 29, rare T 44]
-    largest gap rescued, perfect foresight, withhold only (m<=1) : shorter lead 0.130   longer lead 0.061   ratio 2.1   [longer: S3 d=0.4, beta 0.290, resident T 9, rare T 29]
-    largest gap rescued, perfect foresight (m<=4)                : shorter lead 0.130   longer lead 0.061   ratio 2.1   [longer: S3 d=0.4, beta 0.290, resident T 9, rare T 29]
+    largest gap rescued, perfect foresight, withhold only (m<=1) : shorter lead 0.130   longer lead 0.037   ratio 3.5   [longer: S1 tau=100, beta 0.230, resident T 29, rare T 44]
+    largest gap rescued, perfect foresight (m<=4)                : shorter lead 0.130   longer lead 0.037   ratio 3.5   [longer: S1 tau=100, beta 0.230, resident T 29, rare T 44]
 
-=== G  as A at amplitude 1.0 (beyond the pre-registered range, to see how the band scales): law L2, rho = 5, sigma 1.0, leak ('eps', 0.1); turnover times 5, 10, 20, 40, 80, 160, 320; residents T = 10, 40, 160; 11 costs of durability 0.300 to 0.400; 3 supplies; 40000 time units; seed 7101; 48 s
-    consistency (could fail): optimum below another rule of the same cap, or above the ceiling of Result 2a: 0 of 1386 comparisons
+=== G  as A at amplitude 1.0 (beyond the pre-registered range, to see how the band scales): law L2, rho = 5, sigma 1.0, leak ('eps', 0.1); turnover times 5, 10, 20, 40, 80, 160, 320; residents T = 10, 40, 160; 11 costs of durability 0.300 to 0.400; 3 supplies; 40000 time units; seed 7101; 35 s
+    consistency (could fail): optimum below another rule of the same cap by more than 3 paired standard errors and 0.2 per cent of the loss rate (finite run), or above the ceiling of Result 2a at all: 0 of 1386 comparisons
     inferior rare designs that invade with an INFORMATION-FREE rule (not counted as rescued): 0
-    share of the room under the ceiling (ceiling minus no-forecast growth, where that exceeds 2 per cent of the loss rate) that the perfect-foresight optimum takes: median 0.74, range 0.16 to 0.95 (297 cases)
+    median standard error of a growth rate per turnover, by rare size (T as above): raw blocks 0.0111, 0.0119, 0.0123, 0.0125, 0.0126, 0.0127, 0.0129;  with the resident's own wobble removed 0.0052, 0.0056, 0.0060, 0.0061, 0.0058, 0.0049, 0.0036
+    rescued by the perfect-foresight optimum, criterion on raw standard errors against the control-variate ones: shorter lead 134 against 135 of 135; longer lead 74 against 89 of 162
+    share of the room under the ceiling (ceiling minus no-forecast growth, where that exceeds 2 per cent of the loss rate) that the perfect-foresight optimum takes: median 0.75, range 0.17 to 0.96 (297 cases)
     share of inferior rare designs RESCUED, by gap in break-even stock; columns: theorist: present stock | theorist: oracle | threshold, present stock | threshold, oracle | perfect foresight, withhold only (m<=1) | perfect foresight (m<=4)
     rare design has the SHORTER lead than the resident
-      gap 0.00 to 0.02:  36 cases [ 0 free]   32 (0.89)   36 (1.00)   36 (1.00)   36 (1.00)   36 (1.00)   36 (1.00)
-      gap 0.02 to 0.04:  15 cases [ 0 free]   11 (0.73)   15 (1.00)   15 (1.00)   15 (1.00)   15 (1.00)   15 (1.00)
-      gap 0.04 to 0.06:  21 cases [ 0 free]   16 (0.76)   21 (1.00)   21 (1.00)   21 (1.00)   21 (1.00)   21 (1.00)
-      gap 0.06 to 0.10:  21 cases [ 0 free]   15 (0.71)   20 (0.95)   19 (0.90)   21 (1.00)   21 (1.00)   21 (1.00)
-      gap 0.10 to 0.20:  24 cases [ 0 free]   15 (0.62)   22 (0.92)   22 (0.92)   24 (1.00)   24 (1.00)   24 (1.00)
-      gap 0.20 to 0.40:  15 cases [ 0 free]    2 (0.13)    3 (0.20)   11 (0.73)   15 (1.00)   15 (1.00)   15 (1.00)
-      gap 0.40 to 1.00:   3 cases [ 0 free]    0 (0.00)    0 (0.00)    1 (0.33)    1 (0.33)    2 (0.67)    2 (0.67)
+      gap 0.00 to 0.02:  36 cases [ 0 free]   36 (1.00)   36 (1.00)   36 (1.00)   36 (1.00)   36 (1.00)   36 (1.00)
+      gap 0.02 to 0.04:  15 cases [ 0 free]   14 (0.93)   15 (1.00)   15 (1.00)   15 (1.00)   15 (1.00)   15 (1.00)
+      gap 0.04 to 0.06:  21 cases [ 0 free]   18 (0.86)   21 (1.00)   21 (1.00)   21 (1.00)   21 (1.00)   21 (1.00)
+      gap 0.06 to 0.10:  21 cases [ 0 free]   19 (0.90)   21 (1.00)   21 (1.00)   21 (1.00)   21 (1.00)   21 (1.00)
+      gap 0.10 to 0.20:  24 cases [ 0 free]   15 (0.62)   23 (0.96)   24 (1.00)   24 (1.00)   24 (1.00)   24 (1.00)
+      gap 0.20 to 0.40:  15 cases [ 0 free]    3 (0.20)    6 (0.40)   15 (1.00)   15 (1.00)   15 (1.00)   15 (1.00)
+      gap 0.40 to 1.00:   3 cases [ 0 free]    0 (0.00)    0 (0.00)    1 (0.33)    3 (1.00)    3 (1.00)    3 (1.00)
     rare design has the LONGER lead than the resident
-      gap 0.00 to 0.02:   9 cases [ 0 free]    3 (0.33)    7 (0.78)    6 (0.67)    7 (0.78)    9 (1.00)    9 (1.00)
-      gap 0.02 to 0.04:  24 cases [ 0 free]    9 (0.38)   16 (0.67)   15 (0.62)   20 (0.83)   24 (1.00)   24 (1.00)
-      gap 0.04 to 0.06:  24 cases [ 0 free]    3 (0.12)   11 (0.46)   10 (0.42)   13 (0.54)   19 (0.79)   19 (0.79)
-      gap 0.06 to 0.10:  18 cases [ 0 free]    0 (0.00)    1 (0.06)    2 (0.11)    3 (0.17)    9 (0.50)    9 (0.50)
-      gap 0.10 to 0.20:  45 cases [ 0 free]    0 (0.00)    2 (0.04)    5 (0.11)    9 (0.20)   16 (0.36)   16 (0.36)
-      gap 0.20 to 0.40:  24 cases [ 0 free]    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)
+      gap 0.00 to 0.02:   9 cases [ 0 free]    7 (0.78)    9 (1.00)    9 (1.00)    9 (1.00)    9 (1.00)    9 (1.00)
+      gap 0.02 to 0.04:  24 cases [ 0 free]   13 (0.54)   23 (0.96)   22 (0.92)   24 (1.00)   24 (1.00)   24 (1.00)
+      gap 0.04 to 0.06:  24 cases [ 0 free]    5 (0.21)   13 (0.54)   13 (0.54)   16 (0.67)   23 (0.96)   23 (0.96)
+      gap 0.06 to 0.10:  18 cases [ 0 free]    1 (0.06)    1 (0.06)    3 (0.17)    5 (0.28)   10 (0.56)   10 (0.56)
+      gap 0.10 to 0.20:  45 cases [ 0 free]    1 (0.02)    4 (0.09)    9 (0.20)   14 (0.31)   22 (0.49)   22 (0.49)
+      gap 0.20 to 0.40:  24 cases [ 0 free]    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    1 (0.04)    1 (0.04)
       gap 0.40 to 1.00:  18 cases [ 0 free]    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)
-    largest gap rescued, theorist: present stock                 : shorter lead 0.279   longer lead 0.056   ratio 5.0   [longer: S1 tau=100, beta 0.360, resident T 10, rare T 20]
-    largest gap rescued, theorist: oracle                        : shorter lead 0.279   longer lead 0.101   ratio 2.8   [longer: S2 (3,100), beta 0.380, resident T 10, rare T 20]
-    largest gap rescued, threshold, present stock                : shorter lead 0.420   longer lead 0.148   ratio 2.8   [longer: S1 tau=100, beta 0.400, resident T 10, rare T 20]
-    largest gap rescued, threshold, oracle                       : shorter lead 0.420   longer lead 0.148   ratio 2.8   [longer: S1 tau=100, beta 0.400, resident T 40, rare T 80]
-    largest gap rescued, perfect foresight, withhold only (m<=1) : shorter lead 0.420   longer lead 0.148   ratio 2.8   [longer: S1 tau=100, beta 0.400, resident T 40, rare T 80]
-    largest gap rescued, perfect foresight (m<=4)                : shorter lead 0.420   longer lead 0.148   ratio 2.8   [longer: S1 tau=100, beta 0.400, resident T 40, rare T 80]
+    largest gap rescued, theorist: present stock                 : shorter lead 0.279   longer lead 0.101   ratio 2.8   [longer: S1 tau=100, beta 0.380, resident T 10, rare T 20]
+    largest gap rescued, theorist: oracle                        : shorter lead 0.279   longer lead 0.148   ratio 1.9   [longer: S1 tau=100, beta 0.400, resident T 40, rare T 80]
+    largest gap rescued, threshold, present stock                : shorter lead 0.420   longer lead 0.149   ratio 2.8   [longer: S1 tau=100, beta 0.400, resident T 160, rare T 320]
+    largest gap rescued, threshold, oracle                       : shorter lead 0.420   longer lead 0.149   ratio 2.8   [longer: S1 tau=100, beta 0.400, resident T 160, rare T 320]
+    largest gap rescued, perfect foresight, withhold only (m<=1) : shorter lead 0.420   longer lead 0.214   ratio 2.0   [longer: S1 tau=100, beta 0.380, resident T 40, rare T 160]
+    largest gap rescued, perfect foresight (m<=4)                : shorter lead 0.420   longer lead 0.214   ratio 2.0   [longer: S1 tau=100, beta 0.380, resident T 40, rare T 160]
 
-=== H  as B (rho = 1) at amplitude 0.3: law L2, rho = 1, sigma 0.3, leak ('eps', 0.1); turnover times 5, 10, 20, 40, 80, 160, 320; residents T = 10, 40, 160; 11 costs of durability 0.300 to 0.400; 3 supplies; 40000 time units; seed 7101; 50 s
-    consistency (could fail): optimum below another rule of the same cap, or above the ceiling of Result 2a: 0 of 1386 comparisons
-    inferior rare designs that invade with an INFORMATION-FREE rule (not counted as rescued): 3
-    share of the room under the ceiling (ceiling minus no-forecast growth, where that exceeds 2 per cent of the loss rate) that the perfect-foresight optimum takes: median 0.71, range 0.09 to 1.00 (292 cases)
+=== H  as B (rho = 1) at amplitude 0.3: law L2, rho = 1, sigma 0.3, leak ('eps', 0.1); turnover times 5, 10, 20, 40, 80, 160, 320; residents T = 10, 40, 160; 11 costs of durability 0.300 to 0.400; 3 supplies; 40000 time units; seed 7101; 35 s
+    consistency (could fail): optimum below another rule of the same cap by more than 3 paired standard errors and 0.2 per cent of the loss rate (finite run), or above the ceiling of Result 2a at all: 0 of 1386 comparisons
+    inferior rare designs that invade with an INFORMATION-FREE rule (not counted as rescued): 6
+    median standard error of a growth rate per turnover, by rare size (T as above): raw blocks 0.0023, 0.0024, 0.0024, 0.0025, 0.0025, 0.0025, 0.0026;  with the resident's own wobble removed 0.0014, 0.0013, 0.0012, 0.0011, 0.0011, 0.0008, 0.0006
+    rescued by the perfect-foresight optimum, criterion on raw standard errors against the control-variate ones: shorter lead 32 against 34 of 135; longer lead 3 against 6 of 162
+    share of the room under the ceiling (ceiling minus no-forecast growth, where that exceeds 2 per cent of the loss rate) that the perfect-foresight optimum takes: median 0.71, range 0.09 to 1.00 (289 cases)
     share of inferior rare designs RESCUED, by gap in break-even stock; columns: theorist: present stock | theorist: oracle | threshold, present stock | threshold, oracle | perfect foresight, withhold only (m<=1) | perfect foresight (m<=4)
     rare design has the SHORTER lead than the resident
-      gap 0.00 to 0.02:  30 cases [ 3 free]   22 (0.73)   22 (0.73)   22 (0.73)   22 (0.73)   25 (0.83)   25 (0.83)
-      gap 0.02 to 0.04:  18 cases [ 0 free]    2 (0.11)    2 (0.11)    3 (0.17)    3 (0.17)    2 (0.11)    7 (0.39)
-      gap 0.04 to 0.06:  15 cases [ 0 free]    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)
+      gap 0.00 to 0.02:  30 cases [ 6 free]   22 (0.73)   22 (0.73)   22 (0.73)   22 (0.73)   23 (0.77)   24 (0.80)
+      gap 0.02 to 0.04:  18 cases [ 0 free]    3 (0.17)    4 (0.22)    4 (0.22)    5 (0.28)    5 (0.28)    9 (0.50)
+      gap 0.04 to 0.06:  15 cases [ 0 free]    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    1 (0.07)
       gap 0.06 to 0.10:  24 cases [ 0 free]    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)
       gap 0.10 to 0.20:  30 cases [ 0 free]    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)
       gap 0.20 to 0.40:  15 cases [ 0 free]    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)
       gap 0.40 to 1.00:   3 cases [ 0 free]    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)
     rare design has the LONGER lead than the resident
-      gap 0.00 to 0.02:  12 cases [ 0 free]    2 (0.17)    1 (0.08)    3 (0.25)    2 (0.17)    2 (0.17)    5 (0.42)
+      gap 0.00 to 0.02:  12 cases [ 0 free]    2 (0.17)    0 (0.00)    3 (0.25)    2 (0.17)    4 (0.33)    6 (0.50)
       gap 0.02 to 0.04:  24 cases [ 0 free]    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)
       gap 0.04 to 0.06:  21 cases [ 0 free]    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)
       gap 0.06 to 0.10:  24 cases [ 0 free]    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)
       gap 0.10 to 0.20:  39 cases [ 0 free]    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)
       gap 0.20 to 0.40:  24 cases [ 0 free]    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)
       gap 0.40 to 1.00:  18 cases [ 0 free]    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)    0 (0.00)
-    largest gap rescued, theorist: present stock                 : shorter lead 0.028   longer lead 0.009   ratio 3.1   [longer: S2 (3,100), beta 0.340, resident T 10, rare T 20]
-    largest gap rescued, theorist: oracle                        : shorter lead 0.028   longer lead 0.009   ratio 3.1   [longer: S3 d=0.4, beta 0.340, resident T 10, rare T 20]
-    largest gap rescued, threshold, present stock                : shorter lead 0.028   longer lead 0.009   ratio 3.1   [longer: S1 tau=100, beta 0.340, resident T 10, rare T 20]
-    largest gap rescued, threshold, oracle                       : shorter lead 0.028   longer lead 0.009   ratio 3.1   [longer: S2 (3,100), beta 0.340, resident T 10, rare T 20]
-    largest gap rescued, perfect foresight, withhold only (m<=1) : shorter lead 0.020   longer lead 0.009   ratio 2.2   [longer: S2 (3,100), beta 0.340, resident T 10, rare T 20]
-    largest gap rescued, perfect foresight (m<=4)                : shorter lead 0.038   longer lead 0.019   ratio 2.0   [longer: S3 d=0.4, beta 0.345, resident T 10, rare T 20]
+    largest gap rescued, theorist: present stock                 : shorter lead 0.037   longer lead 0.009   ratio 4.2   [longer: S2 (3,100), beta 0.340, resident T 10, rare T 20]
+    largest gap rescued, theorist: oracle                        : shorter lead 0.037   longer lead 0.000   ratio nan
+    largest gap rescued, threshold, present stock                : shorter lead 0.037   longer lead 0.009   ratio 4.2   [longer: S1 tau=100, beta 0.340, resident T 10, rare T 20]
+    largest gap rescued, threshold, oracle                       : shorter lead 0.037   longer lead 0.009   ratio 4.2   [longer: S2 (3,100), beta 0.340, resident T 10, rare T 20]
+    largest gap rescued, perfect foresight, withhold only (m<=1) : shorter lead 0.037   longer lead 0.014   ratio 2.7   [longer: S1 tau=100, beta 0.340, resident T 160, rare T 320]
+    largest gap rescued, perfect foresight (m<=4)                : shorter lead 0.058   longer lead 0.014   ratio 4.2   [longer: S1 tau=100, beta 0.340, resident T 160, rare T 320]
 
 VERDICTS
- (i)  largest gap at which a LONGER-lead inferior design is rescued, any rule, any configuration: 0.148  ->  the report's '4 to 6 per cent' is CONTRADICTED as a statement about what a signal can do
- (ii) configuration A: at the optimum, largest rescued gap shorter / longer = 0.158 / 0.057, ratio 2.8
- (ii) configuration B: at the optimum, largest rescued gap shorter / longer = 0.171 / 0.056, ratio 3.1
- (ii) configuration C: at the optimum, largest rescued gap shorter / longer = 0.036 / 0.024, ratio 1.5   <- the asymmetry is NOT 'several times'
- (ii) configuration D: at the optimum, largest rescued gap shorter / longer = 0.006 / 0.011, ratio 0.5   <- the asymmetry is NOT 'several times'
- (ii) configuration E: at the optimum, largest rescued gap shorter / longer = 0.275 / 0.025, ratio 11.2
- (ii) configuration F: at the optimum, largest rescued gap shorter / longer = 0.130 / 0.061, ratio 2.1
- (ii) configuration G: at the optimum, largest rescued gap shorter / longer = 0.420 / 0.148, ratio 2.8
- (ii) configuration H: at the optimum, largest rescued gap shorter / longer = 0.038 / 0.019, ratio 2.0   <- the asymmetry is NOT 'several times'
- (iii) theorist: present stock                 : rho = 5: 0.153 / 0.034    rho = 1: 0.171 / 0.030   (shorter / longer)
- (iii) theorist: oracle                        : rho = 5: 0.153 / 0.034    rho = 1: 0.171 / 0.052   (shorter / longer)
- (iii) threshold, present stock                : rho = 5: 0.158 / 0.034    rho = 1: 0.171 / 0.034   (shorter / longer)
- (iii) threshold, oracle                       : rho = 5: 0.158 / 0.035    rho = 1: 0.171 / 0.052   (shorter / longer)
- (iii) perfect foresight, withhold only (m<=1) : rho = 5: 0.158 / 0.057    rho = 1: 0.162 / 0.056   (shorter / longer)
- (iii) perfect foresight (m<=4)                : rho = 5: 0.158 / 0.057    rho = 1: 0.171 / 0.056   (shorter / longer)
+ (i)  largest gap at which a LONGER-lead inferior design is rescued, any rule, any configuration: 0.214  ->  the report's '4 to 6 per cent' is CONTRADICTED as a statement about what a signal can do
+ (ii) configuration A: at the optimum, largest rescued gap shorter / longer = 0.216 / 0.102, ratio 2.1
+ (ii) configuration B: at the optimum, largest rescued gap shorter / longer = 0.226 / 0.102, ratio 2.2
+ (ii) configuration C: at the optimum, largest rescued gap shorter / longer = 0.054 / 0.014, ratio 3.9
+ (ii) configuration D: at the optimum, largest rescued gap shorter / longer = 0.036 / 0.000, ratio nan
+ (ii) configuration E: at the optimum, largest rescued gap shorter / longer = 0.275 / 0.014, ratio 19.7
+ (ii) configuration F: at the optimum, largest rescued gap shorter / longer = 0.130 / 0.037, ratio 3.5
+ (ii) configuration G: at the optimum, largest rescued gap shorter / longer = 0.420 / 0.214, ratio 2.0   <- the asymmetry is NOT 'several times'
+ (ii) configuration H: at the optimum, largest rescued gap shorter / longer = 0.058 / 0.014, ratio 4.2
+ (iii) theorist: present stock                 : rho = 5: 0.153 / 0.034    rho = 1: 0.171 / 0.034   (shorter / longer)
+ (iii) theorist: oracle                        : rho = 5: 0.153 / 0.035    rho = 1: 0.171 / 0.052   (shorter / longer)
+ (iii) threshold, present stock                : rho = 5: 0.158 / 0.035    rho = 1: 0.171 / 0.035   (shorter / longer)
+ (iii) threshold, oracle                       : rho = 5: 0.158 / 0.035    rho = 1: 0.171 / 0.056   (shorter / longer)
+ (iii) perfect foresight, withhold only (m<=1) : rho = 5: 0.216 / 0.102    rho = 1: 0.171 / 0.102   (shorter / longer)
+ (iii) perfect foresight (m<=4)                : rho = 5: 0.216 / 0.102    rho = 1: 0.226 / 0.102   (shorter / longer)

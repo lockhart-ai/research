@@ -60,7 +60,8 @@ for p, (sname, sup) in enumerate(SUPS):
     Uavg = w["IU"] / H_
     zU = std_(Uavg); zU = np.concatenate([zU[:1], zU[:-1]]); zJ = std_(kernel_average(Uavg, lam_s, H_))
     lamr = np.tile(lam_s, (C, 1)); dlr = np.tile(dl_s, (C, 1)); phir = np.array([PHI0 * S3 ** (-3 * BETAS[ib]) for ib, _ in cells])
-    r, se, _ = rare_growth(w["IU"], w["U0"], lamr, phir, dlr, RHO, H_, R, zU=zU, zJ=zJ, burn=2000.0, tail=4 / lam_s.min())
+    r, se, _ = rare_growth(w, lamr, phir, dlr, RHO, H_, R, zU=zU, zJ=zJ, burn=2000.0, tail=4 / lam_s.min(),
+                           ref=dict(lam=lam[:, 0], phi=phi[:, 0], delta=dl[:, 0]))
     for q, (k, kl) in enumerate(zip(sig_rules, lagged)):
         mr = r[..., k] - r[..., kl]; s_mr = se[..., k] + se[..., kl]
         adv = r[..., k] - r[..., iN]; s_adv = se[..., k] + se[..., iN]

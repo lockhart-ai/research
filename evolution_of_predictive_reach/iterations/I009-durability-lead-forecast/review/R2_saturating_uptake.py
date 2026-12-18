@@ -28,9 +28,12 @@ Part C. With a no-forecast fast and slow pair coexisting through saturation, wha
 WHAT WOULD CONTRADICT:
  - the report's "fast and slow coexist only when one holds a signal the other lacks", as
    a statement beyond linear uptake: any mutually invasible pair in Part A with H finite,
-   confirmed by a joint run in which both keep more than 1 per cent of capacity.
- - the reviewer's own prediction: coexistence in the control arrangement (fast
-   saturating), or coexistence at H = infinity (that would be a coding error).
+   confirmed by a joint run in which both keep more than 1 per cent of uptake capacity
+   on average over each of the last three fifths of the run.
+ - the reviewer's own prediction (coexistence needs the SLOW design to be the saturating
+   one): coexistence in the control arrangement (fast saturating).
+ - the theorist's Question 1 (and the reviewer's code): any mutually invasible pair at
+   H = infinity.
  - Part B: simulated variance fraction off the formula by more than 20 per cent in the
    theorist's class at amplitude 0.6.
 
@@ -82,7 +85,8 @@ for sig in (0.3, 0.6):
             w = residents(sup, sig, lam[:, [res]], phi[:, [res]], dl[:, [res]], RHO, H_, 40_000.0, 4000.0, 7200 + res, H=HH[:, [res]])
             assert w["resid"] < 1e-9
             o = 1 - res
-            r, se, _ = rare_growth(w["IU"], w["U0"], lam[:, [o]], phi[:, [o]], dl[:, [o]], RHO, H_, N0, H=HH[:, [o]], burn=2000.0)
+            r, se, _ = rare_growth(w, lam[:, [o]], phi[:, [o]], dl[:, [o]], RHO, H_, N0, H=HH[:, [o]], burn=2000.0,
+                                   ref=dict(lam=lam[:, res], phi=phi[:, res], delta=dl[:, res], H=HH[:, res]))
             inv[:, o] = (r[:, 0, 0] > 3 * se[:, 0, 0]) & (r[:, 0, 0] > 1e-5)
         for arr in ARR:
             sat = 0 if arr == "slow-sat" else 1
@@ -107,18 +111,22 @@ if nslow:
     print(f"  widest gap in break-even stock with mutual invasibility and NO signal: {mx:.2f}  (the report's widest band WITH a signal: 0.04 to 0.06 for a long-lead reader, 0.10 to 0.20 for a short-lead one)")
 
 print("\n  joint runs (both designs act on the stock; 200,000 time units; each starts with half the capacity needed to hold the stock); share of uptake capacity phi K held by the SLOW design")
-JR = [("slow-sat", 0.6, 0, 4.0, 0.20), ("slow-sat", 0.6, 0, 4.0, 0.50), ("slow-sat", 0.6, 2, 8.0, 0.10), ("slow-sat", 0.3, 0, 2.0, 0.10),
-      ("slow-sat", 0.6, 0, np.inf, 0.20), ("slow-sat", 0.6, 0, np.inf, 0.02), ("fast-sat", 0.6, 0, 4.0, 0.20)]
+sid = {n_: k for k, (n_, _) in enumerate(SUPS)}
+pick = lambda arr: sorted([f for f in found if f[0] == arr and np.isfinite(f[3])], key=lambda f: -f[4])
+JR = [(f[0], f[1], sid[f[2]], f[3], f[4]) for f in pick("slow-sat")[:3] + pick("slow-sat")[-1:] + pick("fast-sat")[:2]]
+JR += [("slow-sat", 0.6, 0, np.inf, 0.02), ("fast-sat", 0.6, 0, np.inf, 0.02), ("slow-sat", 0.6, 0, 4.0, 0.50)]     # controls: mass action at the smallest gap; a gap outside the band
 for arr, sig, isup, Hsat, gap in JR:
     lam, phi, dl, HH, us = pair(arr, gap, Hsat)
     w = residents(SUPS[isup][1], sig, lam[None], phi[None], dl[None], RHO, H_, 200_000.0, 0.0, 7300, H=HH[None], keep_K=2000)
     cap = w["Kh"][:, 0, :] * phi / (1 + np.array(us) / HH)       # uptake capacity at each design's own break-even stock
     sh = cap[:, 0] / cap.sum(1)
-    n = len(sh); seg = [sh[int(n * a):int(n * b)].mean() for a, b in ((0.0, 0.1), (0.3, 0.4), (0.6, 0.7), (0.8, 0.9), (0.9, 1.0))]
-    mn = min(sh[n // 2:].min(), (1 - sh[n // 2:]).min())
-    print(f"    {arr}, sigma {sig}, {SUPS[isup][0]}, H = {Hsat:g}, gap {gap:.2f}: slow share over five windows " + ", ".join(f"{x:.4f}" for x in seg)
-          + f"; smaller design's least share in the second half {mn:.4f}; budget residual {w['resid']:.0e}"
-          + ("   -> COEXIST" if mn > 0.01 else "   -> one excluded (or heading there)"))
+    n = len(sh); seg = [sh[int(n * a):int(n * b)].mean() for a, b in ((0.0, 0.2), (0.2, 0.4), (0.4, 0.6), (0.6, 0.8), (0.8, 1.0))]
+    minor = np.minimum(sh, 1 - sh)[n // 5:]
+    ok = min(min(x, 1 - x) for x in seg[2:]) > 0.01
+    print(f"    {arr}, sigma {sig}, {SUPS[isup][0]}, H = {Hsat:g}, gap {gap:.2f}: slow share, means over five fifths of the run " + ", ".join(f"{x:.4f}" for x in seg)
+          + f"; the scarcer design's share after the first fifth: median {np.median(minor):.4f}, least {minor.min():.1e}, below 0.001 in {np.mean(minor < 1e-3):.2f} of samples"
+          + ("   -> BOTH PERSIST" if ok else "   -> one excluded"))
+print("    (a design that persists here can pass through deep troughs: the equations have no floor, so a share of 1e-6 recovers; with finite numbers it might not)")
 
 print("\nR2 part B: the stock's log-variance as a fraction of the log-feed's under a no-forecast resident: simulated / formula T'/(T'+tau), T' = T/share  (S1; 60,000 time units)")
 for tau in (100.0, 10.0):
@@ -134,13 +142,13 @@ for tau in (100.0, 10.0):
             Tp = Tr / w["share"]; pred = Tp / (Tp + tau)
             print(f"    sigma {sig}: " + "   ".join(f"{a:.3f} / {b:.3f} ({a / b:.2f})" for a, b in zip(fr, pred)) + f"     shares {w['share'].min():.2f} to {w['share'].max():.2f}")
 
-print("\nR2 part C: a pair coexisting with no signal (slow saturating H = 4, gap 0.20, S1 tau = 100, sigma 0.6); the present-stock signal (g = 2) given to one or both; 200,000 time units")
-lam, phi, dl, HH, us = pair("slow-sat", 0.20, 4.0)
+print("\nR2 part C: a pair that is mutually invasible with no signal (slow saturating H = 2, gap 0.10, S1 tau = 100, sigma 0.6); the present-stock signal (g = 2) given to one or both; 200,000 time units")
+lam, phi, dl, HH, us = pair("slow-sat", 0.10, 2.0)
 for lab, g, lag in (("no signal", (0.0, 0.0), 0), ("slow reads", (2.0, 0.0), 0), ("slow reads, lagged (matched removal)", (2.0, 0.0), 10000),
                     ("fast reads", (0.0, 2.0), 0), ("fast reads, lagged", (0.0, 2.0), 10000), ("both read", (2.0, 2.0), 0), ("both read, lagged", (2.0, 2.0), 10000)):
     w = residents(SUPS[0][1], 0.6, lam[None], phi[None], dl[None], RHO, H_, 200_000.0, 0.0, 7500, H=HH[None], keep_K=2000,
                   g=np.array(g)[None] if any(g) else None, lagsteps=lag)
     cap = w["Kh"][:, 0, :] * phi / (1 + np.array(us) / HH); sh = cap[:, 0] / cap.sum(1); n = len(sh)
-    print(f"    {lab:38s}: slow design's share of uptake capacity, last half: mean {sh[n // 2:].mean():.3f} (min {sh[n // 2:].min():.3f}, max {sh[n // 2:].max():.3f}); "
+    print(f"    {lab:38s}: slow design's share of uptake capacity after the first fifth: mean {sh[n // 5:].mean():.3f} (min {sh[n // 5:].min():.3f}, max {sh[n // 5:].max():.3f}); "
           f"share of the feed taken up: slow {w['share_i'][0, 0]:.3f}, fast {w['share_i'][0, 1]:.3f}")
 print(f"\n({time.time() - t0:.0f} s)")
