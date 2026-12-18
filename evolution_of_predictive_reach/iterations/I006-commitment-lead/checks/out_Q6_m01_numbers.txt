@@ -1,0 +1,72 @@
+== A. the covariance fraction against a direct simulation ==
+tau=  11.0 preview=  0.0: simulated 0.8944 +- 0.0007; (6.1) 0.8900; closed form (6.2) 0.8900  ok
+tau=  11.0 preview=  8.0: simulated 0.9248 +- 0.0005; (6.1) 0.9237  ok
+tau=  11.0 preview= 23.0: simulated 0.8495 +- 0.0010; (6.1) 0.8528  ok
+tau= 300.0 preview=  0.0: simulated 0.1498 +- 0.0022; (6.1) 0.1496; closed form (6.2) 0.1496  ok
+tau= 300.0 preview= 23.0: simulated 0.2037 +- 0.0021; (6.1) 0.2038  ok
+tau= 300.0 preview= 40.0: simulated 0.2300 +- 0.0020; (6.1) 0.2302  ok
+tau=  50.0 preview= 30.0: simulated 0.6882 +- 0.0020; (6.1) 0.6883  ok
+failures: 0
+
+== B. M01 as built: how much of the local feed each capacity tracks ==
+   capacity            tau    D1 (p_stay 0.9)   D3 or D2 at a point   ratio D3/D1
+   amplitude            11.0      0.978              0.890              0.910
+   number, tau=200     200.0      0.694              0.213              0.307
+   number, tau=300     300.0      0.601              0.150              0.249
+   number, tau=450     450.0      0.501              0.103              0.206
+   I002 (under review) measured, as the cost of breaking the relation to the drive, pulse count over (0, 200]:
+   D1 -20.1% [-26.2, -14.0]; D3 inside an interval -5.3% [-9.1, -1.5]; ratio 0.26 (from the intervals, about 0.06 to 0.65).
+
+== C. M01 as built, travelling drive D2: what a preview could add ==
+   preview available through the substrate: diffusion length / speed = 4.5/0.25 = 18, 5.8/0.25 = 23, 10/0.25 = 40
+   amplitude        tau=   11: no preview 0.890; best shift within   18:   7.7 -> 0.924 (relative gain +0.038); full shift   18 -> 0.887
+   amplitude        tau=   11: no preview 0.890; best shift within   23:   7.5 -> 0.924 (relative gain +0.038); full shift   23 -> 0.853
+   amplitude        tau=   11: no preview 0.890; best shift within   40:   8.0 -> 0.924 (relative gain +0.038); full shift   40 -> 0.704
+   number, tau=300  tau=  300: no preview 0.150; best shift within   18:  18.0 -> 0.194 (relative gain +0.296); full shift   18 -> 0.194
+   number, tau=300  tau=  300: no preview 0.150; best shift within   23:  23.0 -> 0.204 (relative gain +0.362); full shift   23 -> 0.204
+   number, tau=300  tau=  300: no preview 0.150; best shift within   40:  40.0 -> 0.230 (relative gain +0.539); full shift   40 -> 0.230
+   In I002's units (tracking under D3 worth 5.3% of the pulse count, 4.9% of consumption):
+   amplitude, on consumption    preview up to   18: +0.19 per cent (interval of the measured worth gives +0.06 to +0.35)
+   amplitude, on consumption    preview up to   23: +0.19 per cent (interval of the measured worth gives +0.06 to +0.34)
+   amplitude, on consumption    preview up to   40: +0.19 per cent (interval of the measured worth gives +0.06 to +0.34)
+   number, on pulse count       preview up to   18: +1.57 per cent (interval of the measured worth gives +0.44 to +2.69)
+   number, on pulse count       preview up to   23: +1.92 per cent (interval of the measured worth gives +0.54 to +3.29)
+   number, on pulse count       preview up to   40: +2.86 per cent (interval of the measured worth gives +0.81 to +4.91)
+
+== D. the travelling drive at other speeds, same geometry (region 25, substrate length 5.8) ==
+   c      T=25/c  preview=5.8/c |  amplitude (tau 11): no preview, with, relative gain |  number (tau 300): no preview, with, relative gain
+    0.02  1250.0    290.0      |  0.991  0.994  +0.003   |  0.764  0.836  +0.094
+    0.05   500.0    116.0      |  0.978  0.985  +0.007   |  0.513  0.630  +0.227
+    0.10   250.0     58.0      |  0.956  0.969  +0.014   |  0.322  0.420  +0.305
+    0.25   100.0     23.2      |  0.890  0.924  +0.038   |  0.150  0.204  +0.365
+    0.50    50.0     11.6      |  0.782  0.849  +0.085   |  0.079  0.109  +0.387
+    1.00    25.0      5.8      |  0.605  0.715  +0.182   |  0.041  0.057  +0.398
+    2.00    12.5      2.9      |  0.402  0.513  +0.274   |  0.021  0.029  +0.404
+    4.00     6.2      1.4      |  0.237  0.317  +0.336   |  0.010  0.015  +0.407
+
+== E. what the medium would have to carry for the number of pulses ==
+   tau=200: no preview 0.213; preview 40 (= 10 length units upstream): 0.318; preview 100 (= 25 length units upstream): 0.310; preview 200 (= 50 length units upstream): 0.188; preview 300 (= 75 length units upstream): 0.114; preview 400 (= 100 length units upstream): 0.069
+   tau=300: no preview 0.150; preview 40 (= 10 length units upstream): 0.230; preview 100 (= 25 length units upstream): 0.241; preview 200 (= 50 length units upstream): 0.173; preview 300 (= 75 length units upstream): 0.124; preview 400 (= 100 length units upstream): 0.089
+   tau=450: no preview 0.103; preview 40 (= 10 length units upstream): 0.162; preview 100 (= 25 length units upstream): 0.179; preview 200 (= 50 length units upstream): 0.143; preview 300 (= 75 length units upstream): 0.115; preview 400 (= 100 length units upstream): 0.092
+
+== F. a test that the restart facility allows: fields displaced along the travelling pattern at a fork ==
+tau=200: independent arm changes the window mean by -0.0323 (the unit below)
+     d =   5.8 length units ( 23 time units): leading arm new(x)=old(x-d) +0.746, lagging arm new(x)=old(x+d) -0.520 -> +4.0% and -2.8% of the pulse number by analogy (lagging arm, interval -0.8 to -4.7)
+     d =  10.0 length units ( 40 time units): leading arm new(x)=old(x-d) +1.374, lagging arm new(x)=old(x+d) -0.758 -> +7.3% and -4.0% of the pulse number by analogy (lagging arm, interval -1.1 to -6.9)
+     d =  17.5 length units ( 70 time units): leading arm new(x)=old(x-d) +2.472, lagging arm new(x)=old(x+d) -0.946 -> +13.1% and -5.0% of the pulse number by analogy (lagging arm, interval -1.4 to -8.6)
+     d =  25.0 length units (100 time units): leading arm new(x)=old(x-d) +3.384, lagging arm new(x)=old(x+d) -0.976 -> +17.9% and -5.2% of the pulse number by analogy (lagging arm, interval -1.5 to -8.9)
+tau=300: independent arm changes the window mean by -0.0237 (the unit below)
+     d =   5.8 length units ( 23 time units): leading arm new(x)=old(x-d) +0.762, lagging arm new(x)=old(x+d) -0.515 -> +4.0% and -2.7% of the pulse number by analogy (lagging arm, interval -0.8 to -4.7)
+     d =  10.0 length units ( 40 time units): leading arm new(x)=old(x-d) +1.427, lagging arm new(x)=old(x+d) -0.744 -> +7.6% and -3.9% of the pulse number by analogy (lagging arm, interval -1.1 to -6.8)
+     d =  17.5 length units ( 70 time units): leading arm new(x)=old(x-d) +2.659, lagging arm new(x)=old(x+d) -0.919 -> +14.1% and -4.9% of the pulse number by analogy (lagging arm, interval -1.4 to -8.4)
+     d =  25.0 length units (100 time units): leading arm new(x)=old(x-d) +3.791, lagging arm new(x)=old(x+d) -0.944 -> +20.1% and -5.0% of the pulse number by analogy (lagging arm, interval -1.4 to -8.6)
+tau=450: independent arm changes the window mean by -0.0177 (the unit below)
+     d =   5.8 length units ( 23 time units): leading arm new(x)=old(x-d) +0.731, lagging arm new(x)=old(x+d) -0.483 -> +3.9% and -2.6% of the pulse number by analogy (lagging arm, interval -0.7 to -4.4)
+     d =  10.0 length units ( 40 time units): leading arm new(x)=old(x-d) +1.387, lagging arm new(x)=old(x+d) -0.697 -> +7.4% and -3.7% of the pulse number by analogy (lagging arm, interval -1.0 to -6.3)
+     d =  17.5 length units ( 70 time units): leading arm new(x)=old(x-d) +2.652, lagging arm new(x)=old(x+d) -0.866 -> +14.1% and -4.6% of the pulse number by analogy (lagging arm, interval -1.3 to -7.9)
+     d =  25.0 length units (100 time units): leading arm new(x)=old(x-d) +3.892, lagging arm new(x)=old(x+d) -0.892 -> +20.6% and -4.7% of the pulse number by analogy (lagging arm, interval -1.3 to -8.1)
+tau=11: independent arm changes the window mean by -0.0439 (the unit below)
+     d =   5.8 length units ( 23 time units): leading arm new(x)=old(x-d) +0.101, lagging arm new(x)=old(x+d) -0.289
+     d =  10.0 length units ( 40 time units): leading arm new(x)=old(x-d) -0.034, lagging arm new(x)=old(x+d) -0.498
+     d =  17.5 length units ( 70 time units): leading arm new(x)=old(x-d) -0.384, lagging arm new(x)=old(x+d) -0.840
+     d =  25.0 length units (100 time units): leading arm new(x)=old(x-d) -0.757, lagging arm new(x)=old(x+d) -0.998

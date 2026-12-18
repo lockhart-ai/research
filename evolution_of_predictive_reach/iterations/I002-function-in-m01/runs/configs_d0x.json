@@ -1,0 +1,88 @@
+{
+ "note": "I002, added after the pre-registration. The pre-registered calibration under the constant drive came out at +1.4% with a 95% interval excluding zero (six histories). The prereg says no effect is reported until the cause is found. Twin and independent fields are exchangeable under D0, so the candidate cause is chance; these 24 further histories, with new seeds and the drive arms only, test that. Not pre-registered.",
+ "common": {
+  "N": 4000,
+  "dx": 0.2,
+  "dt": 0.1,
+  "Du": 1.0,
+  "Dv": 0.01,
+  "kappa": 0.09,
+  "F_lo": 0.01,
+  "F_hi": 0.05,
+  "Lr": 125,
+  "t_switch": 100,
+  "sigma_u": 0.002,
+  "sigma_v": 0.02,
+  "n_init": 16
+ },
+ "general": {
+  "theta": 0.1,
+  "t_out": 10,
+  "T_cont": 600,
+  "T_comb": 400,
+  "horizons": [
+   100,
+   200,
+   400,
+   600
+  ],
+  "radii": [
+   -1,
+   0,
+   1,
+   2,
+   4,
+   8
+  ],
+  "comb_W": 125,
+  "comb_zone": 50,
+  "comb_bins": [
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    50
+   ],
+   [
+    50,
+    100
+   ],
+   [
+    100,
+    200
+   ],
+   [
+    200,
+    300
+   ],
+   [
+    300,
+    400
+   ]
+  ]
+ },
+ "conditions": {
+  "D0x": {
+   "drive": 0,
+   "p_stay": 0.9,
+   "n_hist": 24,
+   "seed0": 24000,
+   "forks": [
+    {
+     "t": 2000,
+     "arms": [
+      "drive"
+     ]
+    },
+    {
+     "t": 2600,
+     "arms": [
+      "drive"
+     ]
+    }
+   ]
+  }
+ }
+}

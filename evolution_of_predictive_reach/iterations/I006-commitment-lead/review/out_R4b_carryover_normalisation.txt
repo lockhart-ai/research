@@ -1,0 +1,13 @@
+r0 = 0.0: lead-1 consumer at gL = 1/theta:
+   value / its own undisturbed value                              = 0.469
+   variance of its forecast, disturbed / undisturbed               = 1.000
+   value per unit forecast variance, disturbed / undisturbed       = 0.469   (the theorist's 0.467 and 0.704)
+   variance of the stock, disturbed / undisturbed                  = 1.000
+r0 = 0.6: lead-1 consumer at gL = 1/theta:
+   value / its own undisturbed value                              = 0.423
+   variance of its forecast, disturbed / undisturbed               = 0.602
+   value per unit forecast variance, disturbed / undisturbed       = 0.702   (the theorist's 0.467 and 0.704)
+   variance of the stock, disturbed / undisturbed                  = 0.635
+Reading: with carry-over the crowd's activity lowers the variance of the stock and of every forecast of it.
+Per unit of forecast variance the lead-1 consumer keeps 0.70; of the value it had before the crowd forecast, it
+keeps 0.42, which is LESS than the 0.47 without carry-over. 'With carry-over it keeps more' holds only in the first sense.

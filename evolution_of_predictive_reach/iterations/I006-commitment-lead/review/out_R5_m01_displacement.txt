@@ -1,0 +1,13 @@
+tau = 300: untouched window mean of capacity x feed 0.1586; independent arm changes it by -0.0275
+   d =  6 length units (24 time units):  content moved WITH the pattern (to larger x): +0.662   content moved AGAINST the pattern (to smaller x, 'upstream'): -0.444   (units of the independent arm's loss)
+   d = 10 length units (40 time units):  content moved WITH the pattern (to larger x): +1.183   content moved AGAINST the pattern (to smaller x, 'upstream'): -0.626   (units of the independent arm's loss)
+   d = 18 length units (72 time units):  content moved WITH the pattern (to larger x): +2.276   content moved AGAINST the pattern (to smaller x, 'upstream'): -0.787   (units of the independent arm's loss)
+   d = 25 length units (100 time units):  content moved WITH the pattern (to larger x): +3.159   content moved AGAINST the pattern (to smaller x, 'upstream'): -0.804   (units of the independent arm's loss)
+tau = 11: untouched window mean of capacity x feed 0.9073; independent arm changes it by -0.0349
+   d =  6 length units (24 time units):  content moved WITH the pattern (to larger x): +0.133   content moved AGAINST the pattern (to smaller x, 'upstream'): -0.318   (units of the independent arm's loss)
+   d = 10 length units (40 time units):  content moved WITH the pattern (to larger x): +0.016   content moved AGAINST the pattern (to smaller x, 'upstream'): -0.527   (units of the independent arm's loss)
+   d = 18 length units (72 time units):  content moved WITH the pattern (to larger x): -0.369   content moved AGAINST the pattern (to smaller x, 'upstream'): -0.902   (units of the independent arm's loss)
+   d = 25 length units (100 time units):  content moved WITH the pattern (to larger x): -0.738   content moved AGAINST the pattern (to smaller x, 'upstream'): -1.019   (units of the independent arm's loss)
+Reading: the arm that gains is the one whose fields are carried in the direction the pattern travels, so that each
+point receives the arrangement that stood UPSTREAM of it. If 'displace the fields upstream' is read as moving the
+fields toward smaller x, the report's signs are reversed. The test must be stated as an index map.

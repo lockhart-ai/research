@@ -71,6 +71,9 @@ unless stated.
    that could not persist without it and whose store barely leaks. With a
    store that loses 10 per cent a step the advantage is gone.
 
+After the review the theorist applied all ten required changes (commit
+5dd05e2) and disputed nothing.
+
 ## What was wrong with the process
 
 - The same error as I005, a third time: an exclusion stated from a special
