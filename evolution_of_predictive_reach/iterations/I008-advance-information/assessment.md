@@ -59,6 +59,10 @@ number and arises after the switch, by spread from the neighbour, which is
 delivery and not anticipation. The reviewer of I002 was right that in a
 model where the cue is the supply such a value cannot be attributed.
 
+After the review the builder applied all required changes (commit 211cc89)
+and disputed one minor point that changes no verdict. The zone measure now
+lives in `lib/zones.py` with known-answer tests.
+
 ## What was wrong with the process
 
 - The design, written by a reviewer and adopted by the coordinating session
