@@ -70,6 +70,12 @@ In one stock it leaves the stock and enters the harvest. A by-product puts
 it back in front of the next consumer, and what that consumer finds depends
 on what the exploiters knew.
 
+After the review the theorist applied all eleven required changes (commit
+bed95a7) and disputed no verdict. The exclusion is withdrawn. A no-forecast
+control with the same uptake slope was added and reproduces the growth of
+relative variance (1.53 to 1.55 per stage), which confirms that result 4 is
+about uptake slope and not forecasting.
+
 ## What was wrong with the process
 
 - The derivation assumed away the case that mattered (forecasters with
