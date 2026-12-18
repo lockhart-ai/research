@@ -1,2 +1,8 @@
 H3 h0 ran 273 s (elapsed 273 s)
 H1 h0 ran 331 s (elapsed 331 s)
+H3 h1 ran 275 s (elapsed 606 s)
+H1 h1 ran 334 s (elapsed 607 s)
+H3 h2 ran 222 s (elapsed 828 s)
+H1 h2 ran 277 s (elapsed 882 s)
+H1 h3 ran 237 s (elapsed 1065 s)
+H3 h3 ran 186 s (elapsed 1068 s)

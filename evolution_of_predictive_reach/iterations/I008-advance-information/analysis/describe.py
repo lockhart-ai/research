@@ -118,6 +118,58 @@ for cname in (gen["far_condition"], gen["near_condition"]):
                 out.setdefault(cname + "_boundary", {})[f"{sname}|{own}|{nb}"] = dict(near=float(near[:, side, own, nb].mean()), far=float(far[:, side, own, nb].mean()), diff=m, lo=lo, hi=hi)
     L.append("")
 
+# Is the near arms' edge-zone count what the far arms give for the same two-interval history of the two regions
+# at a boundary? (Added after the pre-registration and before any production output was analysed; post hoc.)
+def cells(H, i):
+    """For arm i: per (bin >= 1, region, side), the history cell 8*own_prev + 4*own_cur + 2*nb_prev + nb_cur and the
+    pulse count of the edge zone; side 0 is the low-x edge (neighbour j - 1), side 1 the high-x edge (neighbour j + 1)."""
+    z = H["zone"][i][:, :, :, 0]; lev = H["levels"][i].astype(int)
+    code, val = [], []
+    for b in range(1, z.shape[0]):
+        row = []
+        for zone, shift in ((0, 1), (2, -1)):
+            row.append(8 * lev[b - 1] + 4 * lev[b] + 2 * np.roll(lev[b - 1], shift) + np.roll(lev[b], shift))
+        code.append(np.stack(row, axis=1)); val.append(z[b][:, [0, 2]])
+    return np.array(code), np.array(val)                      # (bin, region, side)
+
+
+L.append("## Edge zones of the near arms against the far arms at the same recent history of the boundary (post hoc)\n")
+L.append("For each edge zone the history cell is (this region's previous and present level, the facing neighbour's previous and present level). "
+         "The far arms give a mean pulse count for each of the 16 cells. 'Expected' is that mean averaged over the cells the near arms' "
+         "edge zones are in; 'observed' is the near arms' own count. Per edge zone and interval; 95% intervals over histories.\n")
+for cname in (gen["far_condition"], gen["near_condition"]):
+    hs = load(cname)
+    rows = {k: [] for k in ("adv_obs", "adv_exp", "ret_obs", "ret_exp", "far")}
+    for H in hs:
+        num, den = np.zeros(16), np.zeros(16)
+        for i in np.flatnonzero(np.abs(H["arm_s"]) == FAR):
+            c, v = cells(H, i)
+            np.add.at(num, c.ravel(), v.ravel()); np.add.at(den, c.ravel(), 1.0)
+        far_mean = num / np.where(den > 0, den, np.nan)
+        obs = {0: [], 1: []}; exp = {0: [], 1: []}
+        for i in np.flatnonzero(np.abs(H["arm_s"]) == NEAR):
+            c, v = cells(H, i)
+            adv_side = 0 if H["arm_s"][i] > 0 else 1
+            for side, name in ((adv_side, 0), (1 - adv_side, 1)):
+                obs[name].append(v[:, :, side].mean()); exp[name].append(np.nanmean(far_mean[c[:, :, side]]))
+        rows["adv_obs"].append(np.mean(obs[0])); rows["adv_exp"].append(np.mean(exp[0]))
+        rows["ret_obs"].append(np.mean(obs[1])); rows["ret_exp"].append(np.mean(exp[1])); rows["far"].append(np.nansum(num) / den.sum())
+    r = {k: np.array(v) for k, v in rows.items()}
+    L.append(f"### {cname}\n")
+    L.append("| Quantity | Mean | 95% interval |")
+    L.append("| --- | --- | --- |")
+    for name, x in (("far arms, any edge", r["far"]), ("advance side, observed", r["adv_obs"]), ("advance side, expected from the far arms at the same history", r["adv_exp"]),
+                    ("advance side, observed minus expected", r["adv_obs"] - r["adv_exp"]),
+                    ("retrospective side, observed", r["ret_obs"]), ("retrospective side, expected", r["ret_exp"]),
+                    ("retrospective side, observed minus expected", r["ret_obs"] - r["ret_exp"]),
+                    ("advance minus retrospective, observed (contrast 2 per edge zone)", r["adv_obs"] - r["ret_obs"]),
+                    ("advance minus retrospective, expected from history alone", r["adv_exp"] - r["ret_exp"]),
+                    ("advance minus retrospective, observed minus expected", (r["adv_obs"] - r["ret_obs"]) - (r["adv_exp"] - r["ret_exp"]))):
+        m, lo, hi = ci(x)
+        L.append(f"| {name} | {m:+.3f} | [{lo:+.3f}, {hi:+.3f}] |")
+        out.setdefault(cname + "_history", {})[name] = dict(mean=m, lo=lo, hi=hi)
+    L.append("")
+
 # first contrast against the pattern's unmatched pair counts
 hs = load(gen["far_condition"])
 BIN, TC = gen["bin_len"], gen["T_cont"]
