@@ -162,10 +162,132 @@ are the roots of lambda^2 + c0 g lambda - a c0 g = 0. Two consequences.
   feed, whatever its memory.* Exploiters confined to their own record are
   then limited by what they can see, not by how much they can remember.
 
-## 2. Results at a glance
+## 2. What a reader below needs (questions 2 and 3)
 
-Filled in from the checks; see the report for the tables. Section numbers
-below match the brief's questions.
+Setting for the linear statements: the reader's own position is
+constant-fraction and every position above it holds k-symbol exploiters
+(assumptions 1 to 7, 9, 13, 14). n95 is the least window that captures 95
+per cent of the forecast variance the reader's whole own record offers.
 
-(The remaining sections are written in `report.md` with the numbers; the
-statements and their status are listed in the report's "Result".)
+**2a. The need tracks the writers' window (computed; `check_02`; 36
+parameter sets, k = 0..8, g = 1 and 1/theta, nu = 0 and 0.02).** Four or
+more positions down, n95 is about k + 1 to k + 2: with noise at position 8
+its median over the 36 sets is 1, 3, 4, 5, 6, 7, 8, 8, 9 for k = 0..8.
+Without noise n95 > k for every k = 1..8 in 32 of 36 sets at position 8 and
+in 0 of 36 at position 2. The share jumps just beyond the writers' own
+window: at the reference set, position 6, a reader holding k symbols gets
+0.54 to 0.77 of the forecastable variance and one holding k + 2 gets 0.93
+to 0.96 (k = 2..8). The part beyond k has median 0.41, 0.34, 0.24, 0.26,
+0.18, 0.21, 0.15, 0.16 for k = 1..8: declining slowly, not geometrically.
+Next to the feed the effect is small (position 2: 0.11, 0.04, 0.02, 0.01).
+
+**2b. Argued, not derived:** why k + 2 several positions down and not the
+k + 1 of 1b. Each stage contributes the factor D(L) of degree k + 1 to the
+autoregressive side and M(L) of degree k to the moving-average side; the
+reader's own stage adds one more lag. I have no closed form for the valued
+part.
+
+**2c. Recursive readers (computed; `check_04`; numerical optima, so lower
+bounds on the share).** Three recursively kept numbers capture at least 95
+per cent in every case with k = 1 (72 of 72) and in 71 of 72 with k = 2. So
+for the reviewer's original cases the demand is for a different kind of
+memory, as X20 warned. For k = 4 and 8 at position 8 they capture 95 per
+cent in 11 and 28 per cent of sets (median share 0.93 and 0.90): there the
+demand is not closed by a small fixed state.
+
+**2d. From simulation (`sim_03`; mass-conserving, stocks and efforts
+non-negative, six base sets, three amplitudes, value by matched removal
+out of sample; the reader is inside the crowd at its own position).** The
+least window giving 95 per cent of a twelve-symbol reader's value is 1 in
+the passive chain at every position and, at positions 3 to 6, has median 3
+to 4 (k = 1), 5 (k = 2), 7 to 8 (k = 3), 8 to 9 (k = 4) at sigma = 0.1;
+at sigma = 0.3, 4 to 4.5, 3.5 to 4, 7 to 8, 5 to 8.
+
+## 3. Forecasting, slope or delay (question 4)
+
+- **C1, C1x (computed, 36 sets; from simulation, 6 sets).** Consumers with
+  the exploiters' mean uptake and regression slope who respond to the stock
+  they meet leave n95 of 1 or 2 and a one-symbol share of 0.87 to 0.99.
+  It is not the uptake slope.
+- **C2 (computed; from simulation).** Full-information exploiters leave
+  n95 = 1 at the median (up to 7 in a few sets with e = 0.7 or large r0).
+- **C3 (proved for k = 1, theory 1d; computed; from simulation).** Lagged
+  responders with a hand-set coefficient of 0.5 to 1 leave n95 = 3 at the
+  median, as one-symbol exploiters do. A numerical-response pool leaves 1
+  or 2.
+
+So the pattern needs a response through a finite window of lags applied
+after a delay. It needs neither a forecast nor a particular slope.
+
+## 4. Writers with recursive memory (question 3, turned on the writers)
+
+- **Proved (1f):** two recursive numbers are full information at position
+  1 when c0 g (1 + a) < 1. Checked: the stage equals C2 to 1e-15 in the
+  five sets of seven where the condition holds (`check_05` part A).
+- **Computed (`check_05` part B; linear; seven sets; m = 1, 2, 3).** The
+  self-consistent filter is found by damped iteration on the kernel. The
+  iteration reaches a state in which the crowd's forecast is within 0.02
+  of the variance that the whole own record forecasts in 11 of 21 cases;
+  only those are used. In them the reader below needs n95 = 1 or 2 (nine
+  cases, four parameter sets) or 3 to 4 (two cases, the set where the
+  full-information chain itself leaves 4). The other ten cases, which
+  include every case in the two sets with c0 (1 + a) >= 1, did not reach a
+  self-consistent state and say nothing.
+- **From simulation (`sim_06`):** see the report.
+
+## 5. What bounds it (question 5)
+
+- **Computed.** Relative variance grows per stage below window exploiters:
+  about 2.2 (k = 1), 2.2 falling to 1.4 down the chain (k = 2), about 1.7
+  (k = 3) at the reference set, against 1.52 = 1/e_eff^2 for fixed-residual
+  and full-information consumers and a fall in the passive chain.
+- **From simulation.** The growth slows where effort begins to be held at
+  zero and had not stopped by position 10: per stage between positions 9
+  and 10 it is 1.1 to 1.6 at sigma = 0.1 and 1.2 to 1.3 at sigma = 0.3,
+  with the stock's coefficient of variation between 0.5 and 1.9 and effort
+  at zero on 4 to 49 per cent of steps (medians by k). Mass conservation
+  bounds the stock; nothing diverges.
+- **The reference mean (derived under the linearisation).** Exploiters
+  measure the stock against a reference mean. The map from the reference
+  mean to the realised mean has slope s/(1 + s), s = c0 g sum(b)/(1 - c0).
+  For windows whose weights sum to a negative number (even k, deep in the
+  chain) the slope is below -1 once s < -1/2, so adjusting the reference
+  by plain or half-damped averaging diverges although the self-consistent
+  state exists; at s = -1 the linear loop has a pole at 1 and the state
+  itself is lost. In simulation half-damped adjustment failed in 13 of 150
+  chains, all but one with even k; damping of 0.15 leaves 5 of 150.
+
+## 6. Memory chosen against a cost (questions 1 and 6; heredity assumed)
+
+**Computed (`check_01`; assumptions 11, 12; window designs 0..6, positions
+1..6, four costs, 36 sets; cap 12 at the reference set).**
+
+- With window designs there is no equilibrium among lone designs at g = 1
+  in 33 to 36 of 36 sets at each cost: against a crowd holding k a lone
+  design holding more does better, up to the cap. This is 1f seen from the
+  other side: no finite window is the best response to itself because a
+  window never reaches what two recursive numbers hold.
+- A sole owner's chosen window rises down the chain and reaches the cap:
+  at the reference set and a cost of 1e-4 per symbol it is 2, 3, 6, 7, 11,
+  12 at positions 1 to 6 (cap 12), against 2, 2, 1, 1, 1, 1 in the passive
+  chain and 1 at every position of the fixed-residual chain. Over the 36
+  sets the chosen window at position 6 exceeds the passive chain's in 18 to
+  29 sets and the fixed-residual chain's in 23 to 35, depending on cost.
+- At g = 1/theta shared information is worth nothing, so no window held by
+  all is an equilibrium at positive cost (P22; Grossman and Stiglitz). The
+  least window that no longer one invades is at the cap in 18 to 35 of 36
+  sets.
+
+The rise is real within the class of window designs and has no bound short
+of the cap in that class. It says nothing about designs that hold memory
+recursively.
+
+## 7. Where the derivation stops
+
+1. No closed form for the valued part several positions down (2b).
+2. Recursive writers: proved at position 1 only; below it computed, with
+   an iteration that fails in half the cases.
+3. The nonlinear chain beyond the point where the reference-mean
+   adjustment fails.
+4. No return path, no space. What form of memory a consumer would hold is
+   not derived, and section 4 shows the answer to the question turns on it.
