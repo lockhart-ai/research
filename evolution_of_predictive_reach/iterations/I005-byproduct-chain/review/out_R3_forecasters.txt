@@ -72,3 +72,21 @@
    e=0.1: own stock, stock 1, feed AND the forecasters' forecast (theorist's reader): 3.55e-13;  own stock, stock 1 and feed: 2.776;  own stock and stock 1 only: 51.336
    e=0.3: own stock, stock 1, feed AND the forecasters' forecast (theorist's reader): 1.97e-14;  own stock, stock 1 and feed: 0.068;  own stock and stock 1 only: 2.944
    e=0.7: own stock, stock 1, feed AND the forecasters' forecast (theorist's reader): -9.06e-16;  own stock, stock 1 and feed: 0.000;  own stock and stock 1 only: 0.037
+
+== (e) cross-check of this file's linear calculation against the nonlinear simulation R4 part B: every position occupied by
+   k-symbol forecasters (g=1), conversion noise 2 per cent of mean flux, feed innovation sd 0.03; stock at each position:
+   share of own-record forecast variance in 1 / 2 / 4 symbols (12-symbol window as the whole), relative variance x1e4, crowd's weights
+   k=1:
+     j=1: 0.728 / 0.971 / 1.000   cv2     3.22   weights [0.6701]
+     j=2: 0.612 / 0.957 / 0.999   cv2     6.88   weights [0.6758]
+     j=3: 0.535 / 0.945 / 0.998   cv2    15.11   weights [0.6695]
+     j=4: 0.483 / 0.937 / 0.997   cv2    33.76   weights [0.6596]
+     j=5: 0.449 / 0.935 / 0.998   cv2    76.04   weights [0.6497]
+     j=6: 0.426 / 0.937 / 0.998   cv2   171.71   weights [0.6414]
+   k=2:
+     j=1: 0.685 / 0.854 / 1.000   cv2     3.08   weights [ 0.908  -0.4151]
+     j=2: 0.463 / 0.704 / 0.997   cv2     6.69   weights [ 0.8275 -0.4844]
+     j=3: 0.301 / 0.592 / 0.985   cv2    12.83   weights [ 0.7231 -0.5277]
+     j=4: 0.195 / 0.526 / 0.969   cv2    21.65   weights [ 0.6185 -0.5615]
+     j=5: 0.126 / 0.494 / 0.956   cv2    32.51   weights [ 0.5222 -0.5929]
+     j=6: 0.080 / 0.488 / 0.947   cv2    44.42   weights [ 0.4332 -0.6257]

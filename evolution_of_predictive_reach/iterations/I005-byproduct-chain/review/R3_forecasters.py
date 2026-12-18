@@ -108,3 +108,15 @@ for ee in (0.1, 0.3, 0.7):
     stocks = ch.var_given_present(c, [ch.cvec('u', 2), ch.cvec('u', 1), ch.cvec('f1')])
     two = ch.var_given_present(c, [ch.cvec('u', 2), ch.cvec('u', 1)])
     print(f"   e={ee}: own stock, stock 1, feed AND the forecasters' forecast (theorist's reader): {with_p/inn:.2e};  own stock, stock 1 and feed: {stocks/inn:.3f};  own stock and stock 1 only: {two/inn:.3f}")
+
+print("\n== (e) cross-check of this file's linear calculation against the nonlinear simulation R4 part B: every position occupied by")
+print("   k-symbol forecasters (g=1), conversion noise 2 per cent of mean flux, feed innovation sd 0.03; stock at each position:")
+print("   share of own-record forecast variance in 1 / 2 / 4 symbols (12-symbol window as the whole), relative variance x1e4, crowd's weights")
+for k in (1, 2):
+    f = feed_ar1(a); v = {'eps': 0.03 ** 2}; out = []
+    for j in range(1, 7):
+        u, h, b, stable, it = stage_window_selfconsistent(f, v, e, r0, 1.0, k)
+        gam = acov(spec(u, v), 40); full = fvar(gam, 12, 1); Ub = gamma ** (j - 1) / (1 - c0)
+        out.append(f"     j={j}: {fvar(gam,1,1)/full:.3f} / {fvar(gam,2,1)/full:.3f} / {fvar(gam,4,1)/full:.3f}   cv2 {gam[0]/Ub**2*1e4:8.2f}   weights {b}")
+        _, f = convert(h, kap, 1.0, f'eta{j+1}'); v[f'eta{j+1}'] = (0.02 * gamma ** j) ** 2
+    print(f"   k={k}:\n" + "\n".join(out))
