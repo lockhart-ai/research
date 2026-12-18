@@ -437,9 +437,10 @@ selection. K10 assumes heredity; K09 does not.
 
 ## Length
 
-The three section 3 pages and Q4.1 are longer than the 1,000-word aim (about
-1,200 to 1,300 words of text). The corrections added conditions and two
-measures where one stood before, and sourced content was not dropped.
+All seven pages are over the 1,000-word aim: about 1,100 to 1,320 words of
+text, against 1,030 to 1,130 as drafted. The corrections added conditions,
+strengths and a second measure where one stood before, and sourced content
+was not dropped. Q3.3 and Q4.1 are the longest.
 
 ## Not changed, for the next assessment
 
