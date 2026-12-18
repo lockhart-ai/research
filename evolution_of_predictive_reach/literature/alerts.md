@@ -5,6 +5,137 @@ programme plans. Newest request first. Each entry separates what the source
 reports from our reading and names what it bears on. Nothing here changes
 the programme; that happens only through `log/decisions.md`.
 
+## From L003 (2026-12-17)
+
+Request L003 read Still's papers on the thermodynamics of prediction and
+memory in full, with the work that extends them. Details and equation
+numbers are in the notes named below and in
+`requests/L003-still-results/report.md`. Numbering continues from L001.
+
+### Summary
+
+- Nothing found pre-empts a planned iteration.
+- One work touches the framing of the root question (A6).
+- Five points constrain how Still's results may be used (C8 to C12). Two
+  of them concern entries in `log/known-results.md` (K04, K11, K12) and
+  are for assessment to decide.
+
+### Works that touch the framing
+
+**A6. A principle for the emergence of predictive observers has been
+proposed by Still's group.** Daimer D., Still S., "Physical observers and
+quantum reconstructions", arXiv:2506.01561 (preprint, v2 June 2025; no
+journal version found). https://arxiv.org/abs/2506.01561 . Main text read
+in full. Note: `notes/daimer2025-observers.md`.
+
+- Source reports: a proposal, called a working hypothesis, that
+  information-processing strategies emerge in physical observers so that
+  strategy-dependent bounds come as close as possible to fundamental
+  limits. Applied to dissipation it selects the most predictive record
+  for a given amount stored. The authors note that keeping no record
+  satisfies it equally. There is no model or dynamics.
+- Bears on: the root's framing; acquisition; Q4.2.
+- Our reading: a precedent to cite if the programme states a principle of
+  its own. It pre-empts no planned result. Its acknowledged tie between
+  predicting and doing nothing is the gap the programme's function part
+  has to close.
+
+### Points that constrain an assumption or a method
+
+**C8. At one temperature, information cannot return more than it costs.**
+Still 2020 (https://doi.org/10.1103/PhysRevLett.124.050601 , full text
+read) bounds a cycle's dissipation below by kT times the stored
+information that is irrelevant to work extraction, so the best case is
+break-even. Net work needs the memory to be formed at a lower temperature
+than the one at which work is extracted. Still and Daimer 2022
+(https://doi.org/10.1088/1367-2630/ac6b30 , main text read) find that
+with partial observation the single-temperature optimum is to store
+nothing. Leighton, Ehrich and Sivak 2024
+(https://doi.org/10.1103/PhysRevX.14.041038 , read in part) prove the
+steady-state counterpart for an autonomous pair of subsystems. Saha et
+al. 2023 (https://doi.org/10.1103/PhysRevLett.131.057101 , main text of
+the preprint read) is the one experiment found. Notes:
+`still2020-memory.md`, `still2022-szilard.md`,
+`leighton2024-information-arbitrage.md`,
+`saha2023-nonequilibrium-bath.md`. Bears on: Q1.2, Q1.4, P05, K05, K06,
+K11, and alert C2, which this extends. Our reading: a "saving" from
+prediction is a smaller loss out of a supply that something else
+provides. Any claim that a subsystem gains by predicting needs a second
+source of fluctuations, out of equilibrium with the first, to be
+identified in the model.
+
+**C9. The Still amount is the whole difference only when relaxation
+losses are recovered.** Still et al. 2012
+(https://doi.org/10.1103/PhysRevLett.109.120604 , full text of the
+preprint read) give an equality for the work step and, for the whole
+protocol, a further non-negative relaxation term. Quenneville and Sivak
+2018 (https://doi.org/10.3390/e20090707 , read in large part) report that
+the Still term is between 1/(1 + k_env/k_sys) and all of the total. The
+July manuscript's cycle removes the relaxation term with a controlled
+recovery protocol. Without recovery, and with the manuscript's own
+Section 6.2 parameters, the predictive and nuisance slots differ by
+1.192 kT of absorbed work per update, against a Still amount of 0.379 kT
+(our calculation). Notes: `still2012-prediction.md`,
+`quenneville2018-nostalgia-dissipation.md`. Bears on: K05, K12, and the
+function step planned after I001, which uses K12 as its template. Our
+reading: for a free-running subsystem the pre-registered prediction
+should be stated for total work absorbed, with the Still amount as the
+part fixed by information alone.
+
+**C10. Still's equality assumes the environment is not affected by the
+subsystem.** The 2012 paper states the assumption. Ehrich and Sivak 2023
+(https://doi.org/10.3389/fphy.2023.1108357 , Sections I, V and VI A
+read) report that with feedback from the subsystem to its environment the
+information flow that plays the part of nostalgia has no fixed sign.
+Crooks and Still 2019 (https://doi.org/10.1209/0295-5075/125/40005 , full
+text of the preprint read) give the accounting that replaces it. For
+signals with memory longer than one step the sign is also not guaranteed
+(our reading; K01 covers the Markov case). Notes:
+`ehrich2023-autonomous-flows.md`, `crooks2019-local-second-laws.md`.
+Bears on: K04, whose conditions column omits this; I001, where spots
+deplete the feed they respond to; the programme's position that a trace
+left in the environment is a record. Our reading: m - q should not be
+read as a dissipation for a subsystem that alters its own supply.
+
+**C11. Compression is derived only as the minimiser of a bound.** Still
+2020 and Still and Daimer 2022 show that the memory map minimising the
+lower bound on dissipation solves the Information Bottleneck with the
+temperature ratio as trade-off. That the map is so chosen is put in by
+hand, and at equal temperatures the minimum is shared with storing
+nothing. The optimal curve of relevant against stored information is
+concave, so at a fixed temperature ratio the best memory is finite.
+Bears on: Q4.2, Q1.3, Q3.1 (a derived case of the concavity premise; see
+alert C3) and K06. Our reading: the programme can cite
+this for the form of the trade-off and the price of a stored nat. It
+cannot cite it for why a self-organised subsystem would hold a compact
+predictive record, or for extent covered per bit.
+
+**C12. Free-running relaxation cannot follow a changing input.**
+Stopnitzky, Still, Ouldridge and Altenberg 2019
+(https://doi.org/10.1103/PhysRevE.99.042115 , main text of the preprint
+read; L001 had the abstract) show that dynamics obeying detailed balance
+with one bath have only positive eigenvalues and so cannot track even a
+period-2 input, and that an applied protocol removes the limit. The
+authors say efficient extractors would need active driving and a
+higher-level control structure. Note: `stopnitzky2019-free-running.md`.
+Bears on: K11 and K13 (the external clock), Q1.2, and alert C2, which
+this makes specific. Our reading: the limit is for passive relaxation. A
+subsystem kept out of equilibrium by a second source could have
+oscillatory internal dynamics, and would pay for them. Whether the
+working model's subsystems do is worth measuring before a function claim
+is made.
+
+### What was searched
+
+Works by Still and co-authors were collected from a Crossref author
+search and web searches; the arXiv author listing could not be retrieved.
+Work citing the 2012 and 2020 papers was sought by web search under:
+nostalgia and non-predictive information with dissipation; experimental
+tests; partially observable information engines; learning rate; finite
+models; free-running and autonomous information engines. The citation
+index was not available, so the forward step was by keyword only. No
+experimental test of the 2012 equality was found by these searches.
+
 ## From L001 (2026-12-17)
 
 ### Summary

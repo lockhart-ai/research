@@ -76,17 +76,17 @@ that share assumptions and results, and says to use the July version
 The guide's first reading page ties nine questions to project entries.
 The pairing is the guide's.
 
-| Question, as the guide puts it | Projects |
+| Question (paraphrased) | Projects |
 | --- | --- |
-| Can prediction pay for its own improvement? | p02, p03 |
-| When does access require a prediction? | p04, p09 |
-| What would it take to enter the process? | p10 |
-| How can the opportunity recur? | p05, p06, p08 |
-| What if prediction stays cheap and simple? | p04, p10 |
-| Is the frontier actually moving? | p01, p04 |
-| Does each bit cover more of the world? | p01, p10 |
-| How much can be stored and recovered? | p10 |
-| How far could intelligence develop? | p01 |
+| Can prediction finance its own improvement? | p02, p03 |
+| When is a prediction needed to gain access? | p04, p09 |
+| What is needed to enter the process at all? | p10 |
+| How can the opportunity come round again? | p05, p06, p08 |
+| What if prediction remains cheap and simple? | p04, p10 |
+| Is the frontier in fact moving? | p01, p04 |
+| Does a bit come to cover more of the world? | p01, p10 |
+| How much can be stored and got back? | p10 |
+| How far could intelligence go? | p01 |
 
 ## What is and is not in this repository
 
