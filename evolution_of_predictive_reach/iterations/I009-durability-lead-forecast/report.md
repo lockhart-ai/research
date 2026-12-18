@@ -46,6 +46,35 @@ surface plus a hazard to whole units; L4 quarter power.
 
 ## Result
 
+### In brief
+
+1. **Baseline.** With no forecast one design persists, the one with the
+   lowest break-even stock, whatever the supply does; no two coexist.
+   Durability is limited only by a part of the loss that does not fall with
+   size. Restated theory, confirmed over the whole range.
+2. **What a forecast changes.** A signal lowers a design's break-even stock
+   by a few per cent at most, bounded by a proved ceiling that contains no
+   information quantity; a design more durable than its reserve gains
+   nothing from timing. A signal can make a long-lead design persist, and
+   even displace a faster design, when their break-even stocks are within
+   about 4 to 6 per cent; for a shorter-lead design the band is several
+   times wider. What is worth forecasting is the stock the design will
+   meet, not the supply.
+3. **Who keeps the value.** Each design's own turnover removes the stock's
+   structure on timescales longer than its response time, without any
+   forecast. So most of the value is left for the faster design. Fast and
+   slow coexist only when one holds a signal the other lacks.
+4. **A loop.** None. With signals open to every size the population moves
+   toward shorter leads, or does not move. One step toward larger, slower
+   designs appears if memory costs a fixed amount per unit that the
+   smallest cannot bear; it does not repeat.
+5. **Class.** One well-mixed stock, uptake linear in the stock, the timing
+   of building as the only decision. Nothing is excluded beyond it.
+
+Three statements in the first draft of this report were stronger than the
+grid behind them and were overturned by checks added afterwards (C7, C8);
+they are listed under Deviations 11.
+
 ### Reproduction of the review's numbers (required first)
 
 `check_C0_reproduce.py`, own code. (a) Single builder with loss through its
@@ -215,8 +244,10 @@ So:
 
 - **A forecast can be what lets a long-lead design persist**, against a
   faster resident, when its break-even stock is within about 4 per cent of
-  the resident's (0 of 75 cases above 4 per cent, by any signal). The
-  conjecture is supported in that band, in the rare-invader sense.
+  the resident's (0 of 75 cases above 4 per cent, by any signal at the two
+  strengths tried; the joint runs below, with a more strongly modulated
+  rule, have one persisting at 5.8). The conjecture is supported in that
+  band.
 - **The band for a shorter-lead design is several times wider** (rescues
   out to between 10 and 20 per cent with the oracle), and at every gap a
   larger share is rescued. Result 3 gives the reason: a faster resident leaves little of
@@ -309,7 +340,8 @@ signal the faster wins (Question 4, scenarios G, J, M).
 
 ### Question 4: is there a loop
 
-**No loop in this class; one step in the conjectured direction appears under one assumption about the cost of memory (E4 not contradicted).**
+**No loop in this class; one step in the conjectured direction appears
+under one assumption about the cost of memory (E4 not contradicted).**
 `check_C4_loop.py`: 200 lineages, heritable size class and forecast
 strength, 12 runs of 300 generations per arm, shadow traits from
 `lib/frontier_null.py`, ablation on the same feed.
@@ -453,9 +485,10 @@ is never rescued and never the member of a pair that needs the signal. Checks th
     signal. They changed the answers to questions 2 and 3 (a long-lead
     design can be rescued and can displace a faster one, in a narrow
     band) and qualified question 4 (scenario L). The first draft's
-    statements that an inferior long-lead design is never rescued, and
-    that the durable member of a coexisting pair never needs the signal,
-    were wrong beyond the first grid and are withdrawn.
+    statements that an inferior long-lead design is never rescued, that
+    the durable member of a coexisting pair never needs the signal, and
+    that the population with signals is never larger than the one denied
+    them, were wrong beyond the first grid and are withdrawn.
 
 ## Candidate principles
 
@@ -471,7 +504,8 @@ is never rescued and never the member of a pair that needs the signal. Checks th
    timescales longer than its response time and leaves the shorter. A
    forecast can make a design persist against a resident on either side,
    but the band of break-even stocks in which it can is several times
-   wider for the faster design (to 10 to 20 per cent against 4 here).
+   wider for the faster design (to 10 to 20 per cent against 4 to 6
+   here, with the rules tried).
 4. **What is worth forecasting is the stock the design will meet, not the
    supply**, and the two differ by exactly what the residents have
    removed.
@@ -557,6 +591,8 @@ restated.
   a forecast of the stock within about 4 per cent of break-even (as a rare
   design entering residents that use no signal); other decisions than the
   timing of building were not tried.
+- The widths of the rescue bands depend on the rule and its strength,
+  which were not optimised; only their ratio is offered as a finding.
 - The rescue bands are from one law (L2), one amplitude (0.6), one leak
   rule and three resident sizes; the joint runs of the reverse arrangement
   are six cases with one strength.
@@ -580,6 +616,8 @@ Space. Result 3 rests on a fast consumer equalising the whole stock. Where
 supply arrives by transport, a consumer removes structure only where it
 is, and a larger one spans more of the medium. Does the fraction left to a
 long-lead design at its own lead then grow with its extent, and is that
-enough to reverse the direction found here? A second, cheaper step: the
-same model with a forecast of the stock in place of the feed, and with a
+enough to reverse the direction found here? A second, cheaper step: what
+could give the slower design a signal the faster lacks, other than an
+assumed cost of memory per unit (2.6 and scenario L show that this, and
+not scale as such, is what a step toward larger designs needs here); and a
 decision other than timing (two kinds of capacity).
