@@ -89,7 +89,7 @@ def contrast(c, arm_x, arm_y, key, forks, windows, scale_arm=None):
         r.update(scale=scale, rel=100 * r["mean"] / scale, rel_lo=100 * r["lo"] / scale, rel_hi=100 * r["hi"] / scale,
                  rel_half=100 * r["half"] / scale, rel_half_bonf=100 * r["half_bonf"] / scale,
                  sd_fork=float(np.nanstd(dx, ddof=1)), y_mean=float(np.nanmean(window_mean(Y, t, lo, hi))),
-                 x_mean=float(np.nanmean(window_mean(X, t, lo, hi))))
+                 x_mean=float(np.nanmean(window_mean(X, t, lo, hi))), per_hist=per_h.tolist())
         res["windows"][f"{lo}-{hi}"] = r
     per_h_t = np.nanmean(X - Y, axis=1)                                   # [hist, time]
     n = per_h_t.shape[0]

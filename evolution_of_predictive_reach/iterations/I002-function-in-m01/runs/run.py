@@ -24,11 +24,15 @@ from then on and A's noise stream) with fields substituted as the arm says:
                        travelling sequence from the fork on (nothing substituted)
 
 Measures are extracted from the frames (analysis/extract.py), frames and
-states are deleted, and one file <outdir>/<condition>.npz is written.
+states are deleted, and one file <outdir>/<condition>.npz is written. Each
+finished history is also kept in <outdir>/parts/ (not committed) so that an
+interrupted campaign resumes where it stopped; delete that folder to rerun
+from nothing.
 """
 import argparse
 import json
 import os
+import pickle
 import shutil
 import subprocess
 import sys
@@ -81,7 +85,10 @@ def region_donor(A, B, Lr, rng, match):
 
 
 def job(args):
-    cname, cond, common, h, scratch_root, gen = args
+    cname, cond, common, h, scratch_root, gen, part = args
+    if os.path.exists(part):                  # finished in an earlier, interrupted invocation
+        with open(part, "rb") as f:
+            return pickle.load(f)
     t_start = time.time()
     p = dict(common); p.update({k: v for k, v in cond.items() if k in MODEL_KEYS})
     theta, dt = gen["theta"], p["dt"]
@@ -150,7 +157,11 @@ def job(args):
             for ext in (".fields", ".drive", ".ts", ".meta.json"):
                 os.remove(pre + ext)
     shutil.rmtree(scratch, ignore_errors=True)
-    return cname, h, rows, {k: {kk: vv for kk, vv in v.items() if kk != "prefix"} for k, v in base.items()}, time.time() - t_start
+    res = cname, h, rows, {k: {kk: vv for kk, vv in v.items() if kk != "prefix"} for k, v in base.items()}, time.time() - t_start
+    with open(part + ".tmp", "wb") as f:
+        pickle.dump(res, f)
+    os.replace(part + ".tmp", part)
+    return res
 
 
 def main():
@@ -167,7 +178,9 @@ def main():
     conds = [c for c in cfg["conditions"] if a.only is None or c in a.only.split(",")]
     for cname in conds:
         cond = cfg["conditions"][cname]
-        tasks = [(cname, cond, cfg["common"], h, a.scratch, cfg["general"]) for h in range(cond["n_hist"])]
+        parts = os.path.join(outdir, "parts"); os.makedirs(parts, exist_ok=True)   # per-history results, so an interrupted campaign resumes
+        tasks = [(cname, cond, cfg["common"], h, a.scratch, cfg["general"], os.path.join(parts, f"{cname}_h{h}.pkl"))
+                 for h in range(cond["n_hist"])]
         rows, bases = [], {}
         with Pool(a.jobs) as pool:
             for cn, h, r, b, secs in pool.imap_unordered(job, tasks):
