@@ -1,0 +1,147 @@
+C3 competition, law L2: 3 supplies x 16 cells (beta, leak, sigma) x 28 residents x 63 rare designs; rho = 5.0; step 0.5; 60000 time units; 359 s; seed 9301
+mass-budget residuals (stock, reserve, capacity ledgers): 4.2e-14, 3.7e-14, 2.2e-14
+turnover times T by size: 5.0, 10.0, 20.0, 40.0, 80.0, 160.0, 320.0
+
+== E2f. Does a signal flip the outcome, and for whom? (no-forecast residents; rare design of another size) ==
+   S1 tau=100, rare design with shorter lead than resident (284 cases): fails as N, invades by reacting (R): 49 (0.173); fails under every rule: 203 (0.715); invades with no forecast: 32 (0.113)
+   S1 tau=100, rare design with longer lead than resident (328 cases): fails as N, invades by reacting (R): 7 (0.021); fails under every rule: 103 (0.314); invades with no forecast: 218 (0.665)
+   S2 (3,100), rare design with shorter lead than resident (276 cases): fails as N and R, invades by forecasting (F): 17 (0.062); fails as N, invades by reacting (R): 34 (0.123); fails under every rule: 201 (0.728); invades with no forecast: 24 (0.087)
+   S2 (3,100), rare design with longer lead than resident (324 cases): fails as N and R, invades by forecasting (F): 2 (0.006); fails as N, invades by reacting (R): 5 (0.015); fails under every rule: 91 (0.281); invades with no forecast: 226 (0.698)
+   S3 d=0.4, rare design with shorter lead than resident (276 cases): fails as N and R, invades by forecasting (F): 15 (0.054); fails as N, invades by reacting (R): 39 (0.141); fails under every rule: 198 (0.717); invades with no forecast: 24 (0.087)
+   S3 d=0.4, rare design with longer lead than resident (324 cases): fails as N, invades by reacting (R): 4 (0.012); fails under every rule: 89 (0.275); invades with no forecast: 231 (0.713)
+   cases contradicting E2f (longer-lead design that fails as N and invades with a signal): 18
+      S1 tau=100, beta 0.33, leak ('eps', 0.1), sigma 0.3: resident s^(1/3) = 4, invader 8: r(N) = +9.36e-05, best r(F) = +1.08e-04 (se 3.3e-05)
+      S1 tau=100, beta 0.33, leak ('eps', 0.1), sigma 0.6: resident s^(1/3) = 4, invader 8: r(N) = +1.04e-04, best r(F) = +5.33e-04 (se 1.0e-04)
+      S1 tau=100, beta 0.33, leak ('eps', 0.1), sigma 0.6: resident s^(1/3) = 4, invader 16: r(N) = +8.13e-05, best r(F) = +2.15e-04 (se 4.7e-05)
+      S1 tau=100, beta 0.33, leak ('eps', 0.1), sigma 0.6: resident s^(1/3) = 4, invader 32: r(N) = +4.81e-05, best r(F) = +8.51e-05 (se 2.2e-05)
+      S1 tau=100, beta 0.33, leak ('eps', 0.1), sigma 0.6: resident s^(1/3) = 4, invader 64: r(N) = +2.59e-05, best r(F) = +3.55e-05 (se 1.0e-05)
+      S1 tau=100, beta 0.33, leak ('eps', 0.1), sigma 0.6: resident s^(1/3) = 8, invader 16: r(N) = +2.36e-05, best r(F) = +2.71e-04 (se 6.3e-05)
+      S1 tau=100, beta 0.33, leak ('eps', 0.1), sigma 0.6: resident s^(1/3) = 8, invader 32: r(N) = +1.97e-05, best r(F) = +9.01e-05 (se 3.0e-05)
+      S2 (3,100), beta 0.33, leak ('eps', 0.1), sigma 0.3: resident s^(1/3) = 8, invader 16: r(N) = +1.92e-05, best r(F) = +3.44e-05 (se 1.4e-05)
+      S2 (3,100), beta 0.33, leak ('eps', 0.1), sigma 0.3: resident s^(1/3) = 8, invader 32: r(N) = +1.61e-05, best r(F) = +1.93e-05 (se 6.9e-06)
+      S2 (3,100), beta 0.33, leak ('eps', 0.1), sigma 0.3: resident s^(1/3) = 8, invader 64: r(N) = +9.65e-06, best r(F) = +1.04e-05 (se 3.5e-06)
+      S2 (3,100), beta 0.33, leak ('eps', 0.1), sigma 0.6: resident s^(1/3) = 4, invader 8: r(N) = +9.96e-05, best r(F) = +2.69e-04 (se 4.4e-05)
+      S2 (3,100), beta 0.33, leak ('eps', 0.1), sigma 0.6: resident s^(1/3) = 8, invader 16: r(N) = +1.86e-05, best r(F) = +1.38e-04 (se 3.3e-05)
+      S2 (3,100), beta 0.33, leak ('eps', 0.1), sigma 0.6: resident s^(1/3) = 8, invader 32: r(N) = +1.72e-05, best r(F) = +4.51e-05 (se 1.6e-05)
+      S2 (3,100), beta 0.33, leak ('eps', 0.1), sigma 0.6: resident s^(1/3) = 16, invader 32: r(N) = +1.70e-07, best r(F) = +7.65e-05 (se 2.5e-05)
+      S3 d=0.4, beta 0.33, leak ('eps', 0.1), sigma 0.3: resident s^(1/3) = 8, invader 16: r(N) = +2.33e-05, best r(F) = +1.77e-05 (se 3.3e-05)
+      S3 d=0.4, beta 0.33, leak ('eps', 0.1), sigma 0.6: resident s^(1/3) = 8, invader 16: r(N) = +2.63e-05, best r(F) = +9.75e-05 (se 4.1e-05)
+      S3 d=0.4, beta 0.33, leak ('eps', 0.1), sigma 0.6: resident s^(1/3) = 8, invader 32: r(N) = +2.11e-05, best r(F) = +3.58e-05 (se 2.1e-05)
+      S3 d=0.4, beta 0.33, leak ('eps', 0.1), sigma 0.6: resident s^(1/3) = 8, invader 64: r(N) = +1.25e-05, best r(F) = +1.44e-05 (se 1.0e-05)
+
+== the size of what a signal adds, against the gap it would have to close (shorter-lead invader, one step in size below the resident) ==
+   per cell: gap = -r(N)/lam of the invader in the resident's world; add = (best r(F) - r(N))/lam; a flip needs add > gap
+   S1 tau=100  beta 0.15 (gap/add at resident s^(1/3) = 4, 16, 64): [fixed s0.3: +0.315/+0.068 +0.317/+0.001 +0.317/-0.012] [fixed s0.6: +0.316/+0.078 +0.317/+0.010 +0.316/-0.007] [eps s0.3: +0.316/+0.068 +0.317/+0.049 +0.317/+0.023] [eps s0.6: +0.316/+0.078 +0.317/+0.058 +0.316/+0.024]
+   S1 tau=100  beta 0.25 (gap/add at resident s^(1/3) = 4, 16, 64): [fixed s0.3: +0.161/+0.030 +0.160/-0.004 +0.159/-0.015] [fixed s0.6: +0.162/+0.051 +0.160/+0.004 +0.158/-0.008] [eps s0.3: +0.162/+0.030 +0.160/+0.031 +0.159/+0.018] [eps s0.6: +0.163/+0.051 +0.161/+0.048 +0.158/+0.024]
+   S1 tau=100  beta 0.33 (gap/add at resident s^(1/3) = 4, 16, 64): [fixed s0.3: +0.007/+0.003 +0.002/-0.008 -0.001/-0.018] [fixed s0.6: +0.009/+0.029 +0.003/+0.004 -0.002/-0.009] [eps s0.3: +0.008/+0.003 +0.002/+0.014 -0.001/+0.013] [eps s0.6: +0.009/+0.029 +0.003/+0.044 -0.002/+0.024]
+   S1 tau=100  beta 0.45 (gap/add at resident s^(1/3) = 4, 16, 64): [fixed s0.3: -0.255/-0.012   n.v.     n.v.  ] [fixed s0.6: -0.252/+0.025 -0.240/+0.009   n.v.  ] [eps s0.3: -0.254/-0.012   n.v.     n.v.  ] [eps s0.6: -0.251/+0.025 -0.241/+0.064   n.v.  ]
+   S2 (3,100)  beta 0.15 (gap/add at resident s^(1/3) = 4, 16, 64): [fixed s0.3: +0.316/+0.070 +0.317/+0.001 +0.318/-0.016] [fixed s0.6: +0.316/+0.080 +0.318/+0.006 +0.318/-0.010] [eps s0.3: +0.316/+0.070 +0.317/+0.055 +0.318/+0.027] [eps s0.6: +0.317/+0.080 +0.318/+0.063 +0.318/+0.030]
+   S2 (3,100)  beta 0.25 (gap/add at resident s^(1/3) = 4, 16, 64): [fixed s0.3: +0.161/+0.032 +0.160/-0.006 +0.160/-0.021] [fixed s0.6: +0.162/+0.048 +0.161/+0.001 +0.161/-0.014] [eps s0.3: +0.162/+0.032 +0.160/+0.031 +0.160/+0.019] [eps s0.6: +0.163/+0.048 +0.161/+0.047 +0.161/+0.026]
+   S2 (3,100)  beta 0.33 (gap/add at resident s^(1/3) = 4, 16, 64): [fixed s0.3: +0.007/+0.003 +0.003/-0.013 +0.002/-0.026] [fixed s0.6: +0.009/+0.018 +0.004/-0.002 +0.003/-0.017] [eps s0.3: +0.008/+0.003 +0.003/+0.007 +0.002/+0.010] [eps s0.6: +0.010/+0.018 +0.004/+0.034 +0.003/+0.023]
+   S2 (3,100)  beta 0.45 (gap/add at resident s^(1/3) = 4, 16, 64): [fixed s0.3: -0.255/-0.018   n.v.     n.v.  ] [fixed s0.6: -0.252/+0.010   n.v.     n.v.  ] [eps s0.3: -0.254/-0.018   n.v.     n.v.  ] [eps s0.6: -0.251/+0.010   n.v.     n.v.  ]
+   S3 d=0.4    beta 0.15 (gap/add at resident s^(1/3) = 4, 16, 64): [fixed s0.3: +0.315/+0.064 +0.317/-0.000 +0.318/-0.028] [fixed s0.6: +0.316/+0.075 +0.317/+0.004 +0.318/-0.022] [eps s0.3: +0.316/+0.064 +0.317/+0.049 +0.318/+0.031] [eps s0.6: +0.316/+0.075 +0.317/+0.055 +0.318/+0.035]
+   S3 d=0.4    beta 0.25 (gap/add at resident s^(1/3) = 4, 16, 64): [fixed s0.3: +0.161/+0.033 +0.160/-0.008 +0.160/-0.036] [fixed s0.6: +0.162/+0.050 +0.161/-0.001 +0.161/-0.028] [eps s0.3: +0.162/+0.033 +0.160/+0.026 +0.160/+0.018] [eps s0.6: +0.163/+0.050 +0.161/+0.039 +0.161/+0.026]
+   S3 d=0.4    beta 0.33 (gap/add at resident s^(1/3) = 4, 16, 64): [fixed s0.3: +0.007/+0.004 +0.002/-0.017 +0.002/-0.044] [fixed s0.6: +0.009/+0.025 +0.003/-0.006 +0.003/-0.033] [eps s0.3: +0.008/+0.004 +0.003/+0.005 +0.002/+0.004] [eps s0.6: +0.009/+0.025 +0.004/+0.024 +0.003/+0.018]
+   S3 d=0.4    beta 0.45 (gap/add at resident s^(1/3) = 4, 16, 64): [fixed s0.3: -0.255/-0.018   n.v.     n.v.  ] [fixed s0.6: -0.252/+0.008   n.v.     n.v.  ] [eps s0.3: -0.254/-0.018   n.v.     n.v.  ] [eps s0.6: -0.251/+0.008   n.v.     n.v.  ]
+
+== E3a. A crowd that all forecast (F4 resident): member's value by matched removal against the lone forecaster's (N resident), same size ==
+   S1 tau=100  beta 0.25, leak eps, sigma 0.3: lone/member value per turnover by size: +0.0116/-0.0746  +0.0149/-0.1044  +0.0183/-0.1125  +0.0209/-0.0904  +0.0215/-0.0457  +0.0189/-0.0084  +0.0136/+0.0055
+   S1 tau=100  beta 0.25, leak eps, sigma 0.6: lone/member value per turnover by size: +0.0382/+0.0101  +0.0382/-0.0087  +0.0407/-0.0167  +0.0426/-0.0101  +0.0410/+0.0079  +0.0335/+0.0202  +0.0228/+0.0182
+   S2 (3,100)  beta 0.25, leak eps, sigma 0.3: lone/member value per turnover by size: +0.0111/-0.0908  +0.0102/-0.1499  +0.0112/-0.1832  +0.0137/-0.1710  +0.0162/-0.1050  +0.0162/-0.0337  +0.0126/-0.0013
+   S2 (3,100)  beta 0.25, leak eps, sigma 0.6: lone/member value per turnover by size: +0.0304/-0.0119  +0.0279/-0.0545  +0.0292/-0.0822  +0.0332/-0.0790  +0.0357/-0.0392  +0.0329/+0.0034  +0.0243/+0.0177
+   S3 d=0.4    beta 0.25, leak eps, sigma 0.3: lone/member value per turnover by size: +0.0195/-0.0513  +0.0196/-0.0837  +0.0179/-0.1138  +0.0173/-0.1330  +0.0169/-0.1219  +0.0163/-0.0854  +0.0135/-0.0484
+   S3 d=0.4    beta 0.25, leak eps, sigma 0.6: lone/member value per turnover by size: +0.0421/+0.0075  +0.0399/-0.0173  +0.0350/-0.0467  +0.0323/-0.0684  +0.0305/-0.0664  +0.0290/-0.0433  +0.0238/-0.0208
+   cells (supply, cell, size) where the lone value is above five standard errors: 211; member's value below the lone value in 206 (0.976)
+   the no-forecast design of the same size invades the forecasting crowd (F4) in 247 of 302 cells: where it does, the crowd's rule is worse than none
+
+== E3b. Who keeps the value: forecast value (F4, matched removal, per turnover) of a rare design of size i, by who holds the stock ==
+   (beta 0.25, leak eps = 0.1, sigma 0.6). Rows: rare size; columns: resident size (no-forecast resident / F4 resident)
+   S1 tau=100
+      rare T=   5.0: +0.038/+0.010  +0.028/-0.013  +0.026/-0.018  +0.027/-0.010  +0.028/+0.004  +0.026/+0.014  +0.021/+0.015
+      rare T=  10.0: +0.052/+0.021  +0.038/-0.009  +0.034/-0.018  +0.034/-0.011  +0.034/+0.006  +0.031/+0.017  +0.024/+0.018
+      rare T=  20.0: +0.066/+0.034  +0.048/-0.003  +0.041/-0.017  +0.039/-0.012  +0.038/+0.005  +0.034/+0.017  +0.025/+0.018
+      rare T=  40.0: +0.079/+0.049  +0.056/+0.006  +0.046/-0.013  +0.043/-0.010  +0.040/+0.005  +0.034/+0.017  +0.024/+0.017
+      rare T=  80.0: +0.091/+0.062  +0.063/+0.015  +0.051/-0.007  +0.045/-0.007  +0.041/+0.008  +0.034/+0.018  +0.023/+0.017
+      rare T= 160.0: +0.097/+0.071  +0.067/+0.022  +0.053/-0.002  +0.046/-0.002  +0.041/+0.011  +0.033/+0.020  +0.023/+0.018
+      rare T= 320.0: +0.098/+0.076  +0.067/+0.026  +0.053/+0.002  +0.045/+0.001  +0.040/+0.013  +0.032/+0.021  +0.023/+0.018
+   S2 (3,100)
+      rare T=   5.0: +0.030/-0.012  +0.037/-0.026  +0.045/-0.024  +0.053/-0.006  +0.060/+0.023  +0.063/+0.046  +0.062/+0.055
+      rare T=  10.0: +0.019/-0.033  +0.028/-0.054  +0.038/-0.053  +0.049/-0.030  +0.059/+0.009  +0.065/+0.041  +0.064/+0.055
+      rare T=  20.0: +0.007/-0.052  +0.017/-0.080  +0.029/-0.082  +0.042/-0.056  +0.054/-0.009  +0.061/+0.031  +0.061/+0.049
+      rare T=  40.0: -0.006/-0.071  +0.005/-0.102  +0.019/-0.107  +0.033/-0.079  +0.046/-0.027  +0.053/+0.019  +0.053/+0.040
+      rare T=  80.0: -0.018/-0.087  -0.005/-0.120  +0.009/-0.124  +0.024/-0.095  +0.036/-0.039  +0.042/+0.008  +0.041/+0.029
+      rare T= 160.0: -0.024/-0.097  -0.011/-0.130  +0.003/-0.133  +0.017/-0.103  +0.028/-0.045  +0.033/+0.003  +0.031/+0.021
+      rare T= 320.0: -0.028/-0.100  -0.014/-0.132  -0.000/-0.134  +0.013/-0.103  +0.022/-0.046  +0.026/-0.001  +0.024/+0.018
+   S3 d=0.4
+      rare T=   5.0: +0.042/+0.008  +0.038/-0.007  +0.035/-0.012  +0.032/-0.010  +0.029/-0.002  +0.024/+0.007  +0.019/+0.008
+      rare T=  10.0: +0.046/+0.006  +0.040/-0.017  +0.036/-0.027  +0.034/-0.024  +0.030/-0.012  +0.025/+0.001  +0.019/+0.006
+      rare T=  20.0: +0.048/+0.006  +0.039/-0.026  +0.035/-0.047  +0.032/-0.046  +0.030/-0.029  +0.026/-0.009  +0.019/+0.001
+      rare T=  40.0: +0.054/+0.012  +0.042/-0.027  +0.036/-0.056  +0.032/-0.068  +0.030/-0.050  +0.026/-0.023  +0.020/-0.006
+      rare T=  80.0: +0.061/+0.021  +0.047/-0.023  +0.039/-0.056  +0.034/-0.075  +0.031/-0.066  +0.027/-0.035  +0.021/-0.013
+      rare T= 160.0: +0.069/+0.030  +0.053/-0.016  +0.043/-0.052  +0.037/-0.075  +0.033/-0.070  +0.029/-0.043  +0.023/-0.017
+      rare T= 320.0: +0.075/+0.037  +0.056/-0.012  +0.045/-0.050  +0.038/-0.076  +0.033/-0.072  +0.029/-0.046  +0.024/-0.021
+   a slower rare design under a faster no-forecast resident keeps under a quarter of its own-size value in 127 of 481 cases (0.264)
+   a faster rare design under a slower no-forecast resident keeps over three quarters of its own-size value in 458 of 657 cases (0.697)
+
+== what the resident leaves in the stock: sd of the stock over its mean, raw and averaged over windows of 32 and 512 time units ==
+   (beta 0.25, leak eps, sigma 0.6; no-forecast residents by size, then F4 residents)
+   S1 tau=100  N : 0.252/0.199/0.042  0.348/0.308/0.078  0.437/0.409/0.150  0.547/0.525/0.262  0.644/0.626/0.354  0.650/0.633/0.366  0.650/0.633/0.366
+   S1 tau=100  F4: 0.209/0.170/0.049  0.247/0.208/0.057  0.352/0.322/0.106  0.496/0.473/0.210  0.625/0.607/0.340  0.650/0.633/0.366  0.650/0.633/0.366
+   S2 (3,100)  N : 0.301/0.154/0.018  0.333/0.230/0.036  0.381/0.315/0.082  0.440/0.394/0.160  0.477/0.442/0.236  0.477/0.442/0.237  0.477/0.442/0.237
+   S2 (3,100)  F4: 0.273/0.163/0.052  0.287/0.185/0.035  0.334/0.258/0.066  0.408/0.357/0.133  0.477/0.441/0.236  0.477/0.442/0.237  0.477/0.442/0.237
+   S3 d=0.4    N : 0.318/0.162/0.016  0.350/0.238/0.036  0.381/0.304/0.083  0.407/0.352/0.152  0.421/0.379/0.193  0.421/0.379/0.193  0.421/0.379/0.193
+   S3 d=0.4    F4: 0.272/0.149/0.044  0.298/0.189/0.032  0.339/0.257/0.064  0.385/0.326/0.124  0.421/0.378/0.193  0.421/0.379/0.193  0.421/0.379/0.193
+
+== E3c. Coexistence by mutual invasibility among residents (N, F1, F4 of every size) ==
+   S1 tau=100  fast F with slow F: mutual invasibility in 51 of 1136 pairs (0.0449)
+   S1 tau=100  fast F with slow N: mutual invasibility in 44 of 568 pairs (0.0775)
+   S1 tau=100  fast N with slow F: mutual invasibility in 4 of 568 pairs (0.0070)
+   S1 tau=100  fast N with slow N: mutual invasibility in 0 of 284 pairs (0.0000)
+   S2 (3,100)  fast F with slow F: mutual invasibility in 46 of 1104 pairs (0.0417)
+   S2 (3,100)  fast F with slow N: mutual invasibility in 46 of 552 pairs (0.0833)
+   S2 (3,100)  fast N with slow F: mutual invasibility in 8 of 552 pairs (0.0145)
+   S2 (3,100)  fast N with slow N: mutual invasibility in 0 of 276 pairs (0.0000)
+   S3 d=0.4    fast F with slow F: mutual invasibility in 43 of 1104 pairs (0.0389)
+   S3 d=0.4    fast F with slow N: mutual invasibility in 55 of 552 pairs (0.0996)
+   S3 d=0.4    fast N with slow F: mutual invasibility in 6 of 552 pairs (0.0109)
+   S3 d=0.4    fast N with slow N: mutual invasibility in 0 of 276 pairs (0.0000)
+   examples (first 25): supply, beta, leak, sigma | fast member, slow member | growth of fast when rare, of slow when rare | mean stock under N monoculture of fast size, of slow size
+      S1 tau=100, beta 0.33, ('fixed', 0.01), sigma 0.3 | N T=5, F1 T=10 | +3.62e-03, +5.54e-04 | 4.119, 4.063
+      S1 tau=100, beta 0.33, ('fixed', 0.01), sigma 0.3 | F4 T=5, N T=80 | +2.32e-03, +2.74e-03 | 4.119, 4.013
+      S1 tau=100, beta 0.33, ('fixed', 0.01), sigma 0.3 | F4 T=10, N T=80 | +8.60e-04, +2.32e-03 | 4.063, 4.013
+      S1 tau=100, beta 0.33, ('fixed', 0.01), sigma 0.3 | F4 T=5, N T=160 | +4.76e-03, +1.38e-03 | 4.119, 4.011
+      S1 tau=100, beta 0.33, ('fixed', 0.01), sigma 0.3 | F4 T=10, N T=160 | +2.07e-03, +1.17e-03 | 4.063, 4.011
+      S1 tau=100, beta 0.33, ('fixed', 0.01), sigma 0.3 | F4 T=5, N T=320 | +6.79e-03, +6.94e-04 | 4.119, 4.013
+      S1 tau=100, beta 0.33, ('fixed', 0.01), sigma 0.3 | F4 T=10, N T=320 | +3.09e-03, +5.87e-04 | 4.063, 4.013
+      S1 tau=100, beta 0.33, ('fixed', 0.01), sigma 0.3 | F1 T=5, F1 T=320 | +4.81e-03, +7.07e-05 | 4.119, 4.013
+      S1 tau=100, beta 0.33, ('fixed', 0.01), sigma 0.3 | F4 T=5, F1 T=80 | +3.38e-03, +2.00e-03 | 4.119, 4.013
+      S1 tau=100, beta 0.33, ('fixed', 0.01), sigma 0.3 | F4 T=10, F1 T=80 | +1.46e-03, +1.62e-03 | 4.063, 4.013
+      S1 tau=100, beta 0.33, ('fixed', 0.01), sigma 0.3 | F4 T=5, F1 T=160 | +6.69e-03, +1.03e-03 | 4.119, 4.011
+      S1 tau=100, beta 0.33, ('fixed', 0.01), sigma 0.3 | F4 T=10, F1 T=160 | +3.15e-03, +8.28e-04 | 4.063, 4.011
+      S1 tau=100, beta 0.33, ('fixed', 0.01), sigma 0.3 | F4 T=5, F1 T=320 | +9.35e-03, +5.20e-04 | 4.119, 4.013
+      S1 tau=100, beta 0.33, ('fixed', 0.01), sigma 0.3 | F4 T=10, F1 T=320 | +4.50e-03, +4.20e-04 | 4.063, 4.013
+      S1 tau=100, beta 0.33, ('fixed', 0.01), sigma 0.3 | F4 T=20, F1 T=320 | +1.23e-03, +3.44e-04 | 4.034, 4.013
+      S1 tau=100, beta 0.33, ('fixed', 0.01), sigma 0.3 | F4 T=5, F4 T=40 | +4.34e-03, +3.46e-04 | 4.119, 4.020
+      S1 tau=100, beta 0.33, ('fixed', 0.01), sigma 0.3 | F4 T=5, F4 T=320 | +1.80e-02, +7.67e-05 | 4.119, 4.013
+      S1 tau=100, beta 0.33, ('fixed', 0.01), sigma 0.6 | N T=5, F4 T=10 | +3.51e-03, +1.10e-03 | 4.130, 4.070
+      S1 tau=100, beta 0.33, ('fixed', 0.01), sigma 0.6 | F4 T=5, N T=10 | +2.59e-03, +5.04e-03 | 4.130, 4.070
+      S1 tau=100, beta 0.33, ('fixed', 0.01), sigma 0.6 | F4 T=5, N T=20 | +4.66e-03, +2.94e-03 | 4.130, 4.039
+      S1 tau=100, beta 0.33, ('fixed', 0.01), sigma 0.6 | F4 T=10, N T=20 | +2.06e-03, +2.05e-03 | 4.070, 4.039
+      S1 tau=100, beta 0.33, ('fixed', 0.01), sigma 0.6 | F4 T=5, N T=40 | +7.76e-03, +1.58e-03 | 4.130, 4.022
+      S1 tau=100, beta 0.33, ('fixed', 0.01), sigma 0.6 | F4 T=10, N T=40 | +3.57e-03, +1.13e-03 | 4.070, 4.022
+      S1 tau=100, beta 0.33, ('fixed', 0.01), sigma 0.6 | F4 T=5, N T=80 | +1.13e-02, +8.17e-04 | 4.130, 4.015
+      S1 tau=100, beta 0.33, ('fixed', 0.01), sigma 0.6 | F4 T=10, N T=80 | +5.30e-03, +5.94e-04 | 4.070, 4.015
+   of 303 coexisting pairs listed: the slow member has the lower no-forecast mean stock in 303; pairs of the form fast forecaster with slow no-forecast design: 145
+
+== absolute terms: share of the feed a monoculture secures, with its forecast (F4), with the matched removal (F4'), with none (N) ==
+   (beta 0.25, leak eps, sigma 0.6)
+   S1 tau=100  N : 0.6127  0.5139  0.3851  0.2172  0.0288  0.0000  0.0000
+               F4: 0.5904  0.5221  0.4212  0.2727  0.0580  0.0000  0.0000
+               F4': 0.4248  0.3691  0.2857  0.1590  0.0151  0.0000  0.0000
+   S2 (3,100)  N : 0.5800  0.4739  0.3355  0.1574  0.0022  0.0000  0.0000
+               F4: 0.5541  0.4652  0.3543  0.2021  0.0034  0.0000  0.0000
+               F4': 0.4542  0.3584  0.2451  0.0963  0.0004  0.0000  0.0000
+   S3 d=0.4    N : 0.5793  0.4729  0.3346  0.1569  0.0000  0.0000  0.0000
+               F4: 0.5622  0.4705  0.3489  0.1898  0.0003  0.0000  0.0000
+               F4': 0.4596  0.3705  0.2553  0.1029  0.0000  0.0000  0.0000
+   over all cells where the no-forecast monoculture secures more than 0.9 of the feed (36 cases): largest |share with forecast - share with matched removal| = 0.0507

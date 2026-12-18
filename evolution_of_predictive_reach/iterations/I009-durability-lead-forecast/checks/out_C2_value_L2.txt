@@ -1,6 +1,7 @@
-C2 value, law L2: 5 supplies x 7 sizes x 42 cells (leak rule, sigma, beta); build rate rho = 5.0; step 0.5; 60000 time units; 137 s; seed 9201
-mass-budget residuals (stock, reserve, capacity ledgers): 4.5e-14, 4.7e-14, 2.0e-14
-growth rate of the rare no-forecast copy of the resident (must be zero): largest |r| = 7.7e-05
+C2 value, law L2: 5 supplies x 7 sizes x 42 cells (leak rule, sigma, beta); build rate rho = 5.0; step 0.5; 60000 time units; re-analysis of the saved run (see the _first_run output for the run's own header and mass budget); seed 9201
+mass-budget residuals (stock, reserve, capacity ledgers): nan, nan, nan
+cells in which the no-forecast resident of the size secures under 10 per cent of the feed or is not stationary (not viable; excluded everywhere below, printed as nan): 0 of 1470
+growth rate of the rare no-forecast copy of the resident in viable cells (must be zero): largest |r| = 7.7e-05
 turnover times T: 5.0, 10.0, 20.0, 40.0, 80.0, 160.0, 320.0
 
 == exact information at each design's own lead (nats): available from the feed's full state / held by the present value ==
@@ -127,6 +128,8 @@ turnover times T: 5.0, 10.0, 20.0, 40.0, 80.0, 160.0, 320.0
    ('eps', 0.3)     sigma 0.3: F/R value per turnover by size: +0.0072/+0.0046  +0.0027/+0.0023  +0.0023/+0.0017  +0.0009/+0.0009  +0.0020/+0.0006  +0.0006/+0.0016  +0.0005/+0.0009
    ('eps', 0.3)     sigma 0.6: F/R value per turnover by size: +0.0105/+0.0071  +0.0053/+0.0040  +0.0061/+0.0132  +0.0029/+0.0158  +0.0030/+0.0147  +0.0113/+0.0078  +0.0188/+0.0054
    sizes with turnover time strictly between 3 and 100 and F's value above five standard errors: 37; ratio F/R above 1.2 in 9; below 1.05 in 24
+   the same count on ADVANTAGE OVER NO FORECAST (the quantity that bears on persistence):
+   sizes with turnover time between 3 and 100 where F or R beats no forecast by three standard errors: 29; F's advantage above 1.2 x R's in 1; below 1.05 x R's in 28; R's advantage the larger in 28
    code check (identity, not evidence): under S1 the columns F and R must agree: largest |difference| in growth rate = 0.0e+00
 
 == (e) decline with size under long memory against one timescale: value per turnover at the largest size over its greatest value over sizes ==

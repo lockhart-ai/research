@@ -94,7 +94,7 @@ frac = got / np.maximum(room, 1e-9)
 print(f"   over all {room.size} (supply, cell, size) entries: ceiling over no forecast has median {np.median(room):.3f} and largest {room.max():.3f} of the loss rate; "
       f"attained: median {np.median(got):+.4f}, largest {got.max():+.4f}; share of the ceiling attained: median {np.median(frac):+.3f}, largest {frac.max():+.3f}")
 print(f"   building at once against the no-forecast design that builds at rate rho: (r_once - r_N)/lam has median {np.median((O_ - R_[..., 0]) / lam_b):+.4f} "
-      f"(the cost of the finite build rate; expected about delta / rho = {EPS * 1.0 / RHO_:.3f} x lam / lam... i.e. eps lam / rho, at most {EPS * lam_s.max() / RHO_:.4f})")
+      f"(the cost of the finite build rate; to first order delta / rho = eps lam / rho, at most {EPS * lam_s.max() / RHO_:.4f})")
 
 t1 = time.time()
 bl2, C2, once2 = run(0.25, 40_000.0, 9501)

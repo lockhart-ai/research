@@ -10,8 +10,18 @@ independent one. Nonlinear, mass-conserving; the information figures are exact.
 
 Pre-registered expectations (E2) and WHAT WOULD CONTRADICT EACH:
  (b) PROVED before the run: where capacity is at least as durable as the reserve
-     (lam <= delta) no signal has value for the timing of building. Contradicted (proof or
-     code wrong) by a value above three standard errors and above 1e-5 in any such cell.
+     (lam <= delta) no rule beats building at once. AS FIRST WRITTEN this was tested on
+     value by matched removal, which the first (smoke) run showed to be the wrong test:
+     a rule that withholds loses less with a true signal than with an independent one
+     and still loses to no forecast. The test is now: advantage over the no-forecast
+     design at most lam delta / rho (what that design loses by building at the finite
+     rate rho). Contradicted (proof or code wrong) by an advantage above that bound by
+     more than three standard errors in any such cell.
+ The build rate is rho = 5 (pre-registered: 1; changed before the main runs because at
+ rho = 1 the no-forecast design is not the best design without a signal; see report,
+ Deviations). Two quantities are printed everywhere: value by MATCHED REMOVAL and
+ ADVANTAGE OVER NO FORECAST (same size, rule N). Cells whose no-forecast resident is
+ not viable are excluded.
  (c) value per unit of capacity is positive for lam > delta, greatest where the turnover
      time is below the supply's timescale, and falls with size: under S1 with the reserve
      leaking through the surface (leak = eps x lam), value at T = 16 tau_c is under a tenth
@@ -25,7 +35,8 @@ Pre-registered expectations (E2) and WHAT WOULD CONTRADICT EACH:
  Under S1 the rules F and R are the same rule (P27): the two columns must agree to
  rounding. That is an identity, printed as a code check, NOT offered as evidence.
 
-Run: python3 check_C2_value.py L2 > out_C2_value_L2.txt ; python3 check_C2_value.py L3 > out_C2_value_L3.txt
+Run: python3 check_C2_value.py L2 > out_C2_value_L2.txt ; python3 check_C2_value.py L3 > out_C2_value_L3.txt   (about 2.5 minutes each)
+     python3 check_C2_value.py L2 0.5 60000 "" 5.0 load     re-analyses the saved run without simulating
 """
 import sys, time, itertools
 import numpy as np
@@ -69,23 +80,37 @@ for p in range(P):
         delta[p, w] = LEAKS[ik][1] if LEAKS[ik][0] == "fixed" else LEAKS[ik][1] * lam_s[j]
         sigma[p, w] = SIGMAS[isg]
 cpl = np.zeros((P, W, n)); cpl[..., 0] = 1.0
+LOAD = len(sys.argv) > 6 and sys.argv[6] == "load"       # re-analyse the saved run without simulating again
 t0 = time.time()
-B = Batch(sup_list, lam, phi, delta, np.array(g), np.array(sig), np.array(abl), lam_sig, cpl, sigma, h=H, seed=9201, rho=RHO_)
-blocks = B.run(4000.0, TOTAL, nblocks=20)        # (20, P, W, n)
-mU, sdU, share = B.stock_stats()
-bud = B.budget()
-r, se = mean_se(blocks)
-# value by matched removal, paired within blocks: columns 2.. come in (true, ablated) pairs
-val_b = blocks[..., 2::2] - blocks[..., 3::2]    # (20, P, W, 2*len(GS))
-val, vse = mean_se(val_b)
-np.savez_compressed(f"../runs/C2_value_{LAW}{TAG}.npz", r=r.astype(np.float32), se=se.astype(np.float32), val=val, vse=vse, mU=mU, sdU=sdU,
-                    share=share, cfgs=np.array(cfgs))
-adv_b = blocks[..., 2::2] - blocks[..., 1:2]     # advantage over the rare no-forecast copy of the same size, paired
-adv, ase = mean_se(adv_b)
+if not LOAD:
+    B = Batch(sup_list, lam, phi, delta, np.array(g), np.array(sig), np.array(abl), lam_sig, cpl, sigma, h=H, seed=9201, rho=RHO_)
+    blocks = B.run(4000.0, TOTAL, nblocks=20)        # (20, P, W, n)
+    mU, sdU, share = B.stock_stats()
+    bud = B.budget()
+    r, se = mean_se(blocks)
+    # value by matched removal, paired within blocks: columns 2.. come in (true, ablated) pairs
+    val, vse = mean_se(blocks[..., 2::2] - blocks[..., 3::2])
+    adv, ase = mean_se(blocks[..., 2::2] - blocks[..., 1:2])     # advantage over the rare no-forecast copy of the same size, paired
+    np.savez_compressed(f"../runs/C2_value_{LAW}{TAG}.npz", r=r.astype(np.float32), se=se.astype(np.float32), val=val, vse=vse, adv=adv, ase=ase,
+                        mU=mU, sdU=sdU, share=share, cfgs=np.array(cfgs), bud=np.array(bud))
+    note = f"{time.time() - t0:.0f} s"
+else:
+    d_ = np.load(f"../runs/C2_value_{LAW}{TAG}.npz")
+    r, se, val, vse, share = d_["r"].astype(float), d_["se"].astype(float), d_["val"], d_["vse"], d_["share"]
+    if "adv" in d_:
+        adv, ase = d_["adv"], d_["ase"]
+    else:                                            # first run saved no paired advantage: use unpaired standard errors (larger)
+        adv = r[..., 2::2] - r[..., 1:2]; ase = np.hypot(se[..., 2::2], se[..., 1:2])
+    bud = d_["bud"] if "bud" in d_ else (np.nan, np.nan, np.nan)
+    note = "re-analysis of the saved run (see the _first_run output for the run's own header and mass budget)"
+VIA = (share > 0.10) & (np.abs(r[..., 1]) < 2e-4)   # (P, W): the no-forecast resident of this size holds the stock and is stationary
 print(f"C2 value, law {LAW}{' (hazard %.2f)' % LAMH if LAW == 'L3' else ''}: {nsup} supplies x {ns} sizes x {W} cells (leak rule, sigma, beta); build rate rho = {RHO_}; step {H}; "
-      f"{TOTAL:.0f} time units; {time.time() - t0:.0f} s; seed 9201")
+      f"{TOTAL:.0f} time units; {note}; seed 9201")
 print(f"mass-budget residuals (stock, reserve, capacity ledgers): {bud[0]:.1e}, {bud[1]:.1e}, {bud[2]:.1e}")
-print(f"growth rate of the rare no-forecast copy of the resident (must be zero): largest |r| = {np.abs(r[..., 1]).max():.1e}")
+print(f"cells in which the no-forecast resident of the size secures under 10 per cent of the feed or is not stationary (not viable; excluded everywhere below, printed as nan): "
+      f"{int((~VIA).sum())} of {VIA.size}")
+print(f"growth rate of the rare no-forecast copy of the resident in viable cells (must be zero): largest |r| = {np.abs(r[..., 1][VIA]).max():.1e}")
+val = np.where(VIA[..., None], val, np.nan); adv = np.where(VIA[..., None], adv, np.nan)
 T = 1.0 / lam_s
 print("turnover times T: " + ", ".join(f"{x:.1f}" for x in T))
 
@@ -111,7 +136,7 @@ for k in range(nsup):
     for j in range(ns):
         for w, (ik, isg, ib) in enumerate(cfgs):
             d = LEAKS[ik][1] if LEAKS[ik][0] == "fixed" else LEAKS[ik][1] * lam_s[j]
-            if lam_s[j] <= d:
+            if lam_s[j] <= d and VIA[k * ns + j, w]:
                 a_, s_ = ADV[k, j, w], AS[k, j, w]
                 bound = lam_s[j] * d / RHO_
                 nb += a_.size; viol += int(np.sum(a_ - bound > 3 * s_ + FLOOR)); worst = max(worst, float(((a_ - bound) / lam_s[j]).max()))
@@ -124,6 +149,8 @@ def best(k, j, w, cls):
     """Value at the strength that gives the forecaster the highest growth rate (not the highest value)."""
     base = 2 + cls * 2 * len(GS)
     rr = r[k * ns + j, w, base:base + 2 * len(GS):2]
+    if not VIA[k * ns + j, w]:
+        return np.nan, np.nan, GS[0], np.nan
     ig = int(np.argmax(rr))
     return V[k, j, w, cls, ig], VS[k, j, w, cls, ig], GS[ig], ADV[k, j, w, cls, ig]
 
@@ -148,8 +175,8 @@ for lk in (4, 5, 6):
             for k, tauc in ((0, 10.0), (1, 100.0)):
                 v = np.array([best(k, j, w, 1)[0] for j in range(ns)])
                 jn = int(np.argmin(np.abs(T - tauc / 2))); jf = np.where(T >= 16 * tauc)[0]
-                rising += bool(np.all(np.diff(v) > 0))
-                if len(jf):
+                rising += bool(np.all(np.isfinite(v)) and np.all(np.diff(v) > 0))
+                if len(jf) and np.isfinite(v[jf[0]]) and np.isfinite(v[jn]):
                     tot += 1; ratio = v[jf[0]] / v[jn]; ok += ratio < 0.1
                     print(f"   {LEAKS[lk]}, sigma {SIGMAS[isg]}, beta {BETAS[ib]}, {SUPS[k][0]}: value at T = {T[jn]:.0f}: {v[jn]:.2e}; at T = {T[jf[0]]:.0f}: {v[jf[0]]:.2e}; ratio {ratio:.3f}")
 print(f"   ratio below 0.1 in {ok} of {tot} cells that have a size with T >= 16 tau_c; cells where value per unit of capacity rises with size across the whole range: {rising}")
@@ -163,11 +190,22 @@ for lk in range(len(LEAKS)):
         row = []
         for j in range(ns):
             vf, sf, _, _ = best(k, j, w, 1); vr, sr, _, _ = best(k, j, w, 0)
-            if 3 < T[j] < 100 and vf > 5 * sf and vf > FLOOR:
+            if np.isfinite(vf) and 3 < T[j] < 100 and vf > 5 * sf and vf > FLOOR:
                 cnt += 1; hi += vf / max(vr, 1e-12) > 1.2; lo += vf / max(vr, 1e-12) < 1.05
             row.append(f"{vf / lam_s[j]:+.4f}/{vr / lam_s[j]:+.4f}")
         print(f"   {str(LEAKS[lk]):16s} sigma {SIGMAS[isg]}: F/R value per turnover by size: " + "  ".join(row))
 print(f"   sizes with turnover time strictly between 3 and 100 and F's value above five standard errors: {cnt}; ratio F/R above 1.2 in {hi}; below 1.05 in {lo}")
+print("   the same count on ADVANTAGE OVER NO FORECAST (the quantity that bears on persistence):")
+cnt = hi = lo = rbetter = 0
+for lk in range(len(LEAKS)):
+    for isg in range(len(SIGMAS)):
+        w = cidx[(lk, isg, 0)]
+        for j in range(ns):
+            af = best(k, j, w, 1)[3]; ar = best(k, j, w, 0)[3]
+            if np.isfinite(af) and 3 < T[j] < 100 and max(af, ar) > 3 * AS[k, j, w].max() and max(af, ar) > FLOOR:
+                cnt += 1; hi += af > 1.2 * ar; lo += af < 1.05 * ar; rbetter += ar > af
+print(f"   sizes with turnover time between 3 and 100 where F or R beats no forecast by three standard errors: {cnt}; F's advantage above 1.2 x R's in {hi}; "
+      f"below 1.05 x R's in {lo}; R's advantage the larger in {rbetter}")
 print("   code check (identity, not evidence): under S1 the columns F and R must agree: largest |difference| in growth rate = "
       f"{np.abs(r.reshape(nsup, ns, W, n)[:2, :, :, 2:2 + 2 * len(GS)] - r.reshape(nsup, ns, W, n)[:2, :, :, 2 + 2 * len(GS):]).max():.1e}")
 
@@ -178,6 +216,7 @@ for lk in (4, 5, 6):
         out = []
         for k in range(nsup):
             v = np.array([best(k, j, w, 1)[0] / lam_s[j] for j in range(ns)])
+            v = v[np.isfinite(v)]
             out.append(f"{SUPS[k][0]}: {v[-1] / v.max():.3f}")
         print(f"   {LEAKS[lk]}, sigma {SIGMAS[isg]}: " + ";  ".join(out))
 
@@ -187,7 +226,7 @@ print("   largest bearable c_m is value x s^(1 - xi). xi = 0: a cost per unit th
 w = cidx[(5, 1, 0)]
 s = SIZES3 ** 3
 for k in range(nsup):
-    v = np.array([max(best(k, j, w, 1)[0], 0.0) for j in range(ns)])
+    v = np.array([np.fmax(best(k, j, w, 1)[0], 0.0) if np.isfinite(best(k, j, w, 1)[0]) else np.nan for j in range(ns)])
     print(f"   {SUPS[k][0]:11s} value/capacity: " + " ".join(f"{x:9.2e}" for x in v))
     for xi in (0.0, 2.0 / 3.0, 1.0):
         print(f"   {'':11s} c_m max, xi={xi:.2f}: " + " ".join(f"{x:9.2e}" for x in v * s ** (1 - xi)))

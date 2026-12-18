@@ -17,7 +17,11 @@ Tests and WHAT WOULD CONTRADICT EACH:
       its own size; under a slower resident a faster rare design keeps over three
       quarters. Contradicted by the reverse in most cases. Both measures are printed; the
       pre-registered wording did not say which, so a failure under either is reported.
- D1 (derived, linearised; theory note Result 4). Under a no-forecast resident with
+ E3c (pre-registered). Coexistence only with a signal; the durable member has the lower
+      break-even stock and the faster member is the one that needs the signal.
+      Contradicted by a robust coexisting pair of two no-forecast designs, or by robust
+      pairs in which the slower member is the one that needs its signal.
+ D1 (derived, linearised; theory note Result 3). Under a no-forecast resident with
       turnover time T and share theta of the feed secured, the stock keeps the fraction
       T' / (T' + tau) of a feed component's log-variance, T' = T / theta. Tested on S1
       (tau = 100) at sigma = 0.3 over every viable resident: contradicted if the simulated
@@ -99,6 +103,89 @@ for p in range(P):
 for key in sorted(cnt):
     k = cnt[key]
     print(f"   {key[0]:11s} rare design {key[1]:22s}: forecasting beats no forecast in {k[1]} of {k[0]} cases ({k[1] / k[0]:.3f}); mean advantage per turnover {k[2] / k[0]:+.4f}")
+
+print("\n== E2f with the matched-removal control: does INFORMATION turn failure into persistence, and for whom? ==")
+print("   A case counts only if (i) the rare design fails with no forecast, (ii) it invades under a signal rule (R1, R4, F1 or F4), and (iii) the")
+print("   SAME rule fed an independent feed does not invade. (ii) without (iii) is withholding, not information. No-forecast residents only.")
+def pos_(x, s_):
+    return (x > 3 * s_) & (x > FLOOR)
+tl = {}
+longlist = []
+for p in range(P):
+    for c, (ib, ik, isg) in enumerate(cfgs):
+        for j in range(ns):
+            q = ridx[(j, 0)]
+            if not viable[p, c, q]:
+                continue
+            for i in range(ns):
+                if i == j:
+                    continue
+                r_, s_ = Rr[p, c, q, i], Se[p, c, q, i]
+                side = "shorter lead than resident" if i < j else "longer lead than resident"
+                t_ = tl.setdefault((SUPS[p], side), [0, 0, 0, 0, 0])
+                t_[0] += 1
+                if pos_(r_[0], s_[0]):
+                    continue
+                t_[1] += 1                                             # fails with no forecast
+                react = any(pos_(r_[k], s_[k]) and not pos_(r_[k + 1], s_[k + 1]) for k in (1, 3))
+                fore = any(pos_(r_[k], s_[k]) and not pos_(r_[k + 1], s_[k + 1]) for k in (5, 7))
+                withhold = any(pos_(r_[k], s_[k]) and pos_(r_[k + 1], s_[k + 1]) for k in (1, 3, 5, 7))
+                t_[2] += react; t_[3] += (fore and not react); t_[4] += (withhold and not (react or fore))
+                if i > j and (react or fore):
+                    gapU = MU_[p, c, ridx[(i, 0)]] / MU_[p, c, q] - 1 if viable[p, c, ridx[(i, 0)]] else np.nan
+                    longlist.append((SUPS[p], BETAS[ib], LEAKS[ik], SIGMAS[isg], T[j], T[i], gapU))
+for key in sorted(tl):
+    t_ = tl[key]
+    print(f"   {key[0]:11s} rare design with {key[1]:26s}: {t_[0]} cases; fails with no forecast {t_[1]}; of those, information lets it invade by reacting {t_[2]} "
+          f"({t_[2] / t_[0]:.3f} of all cases), only by forecasting {t_[3]} ({t_[3] / t_[0]:.3f}); invades under a rule whose matched removal also invades {t_[4]}")
+gaps = np.array([g_[6] for g_ in longlist]) if longlist else np.array([])
+print(f"   longer-lead designs that information lets invade a shorter-lead no-forecast resident: {len(longlist)}"
+      + (f"; the excess of their no-forecast break-even stock over the resident's ranges {np.nanmin(gaps):+.4f} to {np.nanmax(gaps):+.4f}" if len(longlist) else ""))
+for g_ in longlist[:12]:
+    print(f"      {g_[0]}, beta {g_[1]:.2f}, leak {g_[2]}, sigma {g_[3]}: resident T={g_[4]:.0f}, invader T={g_[5]:.0f}, break-even excess {g_[6]:+.4f}")
+
+print("\n== E3c again: coexistence by mutual invasibility, with and without self-handicapping residents ==")
+print("   A forecasting monoculture whose rule does worse than none (the no-forecast design of its own size invades it) holds the stock above its")
+print("   own no-forecast break-even, and lets in designs that the same size without a forecast would exclude. Such pairs are counted separately.")
+def pos(x, s_):
+    return (x > 3 * s_) & (x > FLOOR)
+RNAME = {0: "N", 5: "F1", 7: "F4"}
+tab = {}
+ex = []
+for p in range(P):
+    for c, (ib, ik, isg) in enumerate(cfgs):
+        ents = [(j, rr_) for rr_ in (0, 5, 7) for j in range(ns) if viable[p, c, ridx[(j, rr_)]]]
+        for a_i, A in enumerate(ents):
+            for Bn in ents[a_i + 1:]:
+                if A[0] == Bn[0]:
+                    continue
+                qa, qb = ridx[A], ridx[Bn]
+                if not (pos(Rr[p, c, qb, A[0], A[1]], Se[p, c, qb, A[0], A[1]]) and pos(Rr[p, c, qa, Bn[0], Bn[1]], Se[p, c, qa, Bn[0], Bn[1]])):
+                    kind = None
+                else:
+                    handicap = any(m[1] != 0 and pos(Rr[p, c, ridx[m], m[0], 0], Se[p, c, ridx[m], m[0], 0]) for m in (A, Bn))
+                    kind = "self-handicapping member" if handicap else "robust"
+                fast, slow = (A, Bn) if A[0] < Bn[0] else (Bn, A)
+                key = ("fast " + ("N" if fast[1] == 0 else "F") + " with slow " + ("N" if slow[1] == 0 else "F"))
+                t_ = tab.setdefault(key, [0, 0, 0, 0, 0])
+                t_[0] += 1
+                if kind == "robust":
+                    t_[1] += 1
+                    slow_lower = MU_[p, c, ridx[(slow[0], 0)]] < MU_[p, c, ridx[(fast[0], 0)]]
+                    t_[3] += slow_lower
+                    # does the forecasting member need its signal? (its no-forecast version fails to invade the other member's monoculture)
+                    for m, o in ((fast, slow), (slow, fast)):
+                        if m[1] != 0 and not pos(Rr[p, c, ridx[o], m[0], 0], Se[p, c, ridx[o], m[0], 0]):
+                            t_[4] += (m is slow)
+                    if len(ex) < 12:
+                        ex.append(f"{SUPS[p]}, beta {BETAS[ib]:.2f}, {LEAKS[ik]}, sigma {SIGMAS[isg]}: {RNAME[fast[1]]} T={T[fast[0]]:.0f} with {RNAME[slow[1]]} T={T[slow[0]]:.0f}")
+                elif kind:
+                    t_[2] += 1
+for key in sorted(tab):
+    t_ = tab[key]
+    print(f"   {key}: pairs {t_[0]}; mutual invasibility, robust: {t_[1]} ({t_[1] / t_[0]:.4f}); with a self-handicapping member: {t_[2]}; "
+          f"robust pairs in which the slow member has the lower no-forecast mean stock: {t_[3]}; robust pairs in which the SLOW member is the one that needs its signal: {t_[4]}")
+print("   examples of robust pairs: " + " | ".join(ex))
 
 print("\n== what the resident leaves in the stock: sd of the stock over its mean, raw / averaged over 32 / over 512 time units ==")
 print("   (beta 0.25, leak eps = 0.1, sigma 0.6; no-forecast residents by size, then F4 residents)")
