@@ -66,6 +66,12 @@ constant stock at which a design neither grows nor shrinks.
    are unchanged, but their positive values are gross of the cost of
    modulation.
 
+After the review the theorist applied all required changes (commit 78af2a6)
+and disputed nothing. Reruns with the value of information as the measure:
+about half of the entries that were positive under matched removal have no
+value; with equal-power criteria long-lead rescues are 17 to 21 of 108;
+tracking accounts for 0.70 and 0.81 of what a perfect forecast rescues.
+
 ## What was wrong with the process
 
 - Three first-draft exclusions were overturned by the theorist's own later

@@ -1,8 +1,7 @@
 # Checkpoint, morning of 18 December 2026
 
-Status: complete. All eight iterations have been through independent review
-and assessment. I009's revision after review was being merged as this was
-finalised.
+Status: complete. All eight iterations have been through independent review,
+revision and assessment, and are merged into `main`.
 
 ## In one paragraph
 
