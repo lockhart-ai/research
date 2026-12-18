@@ -331,8 +331,9 @@ The pre-registration named three outcomes that would exclude by-products as
 a source of a sequence of opportunities.
 
 (a) Memory needed by a recursive reader does not grow with position. False
-    exactly (1b), close to true in effect: two or three numbers come within
-    0.05 to 13.5 per cent of the full record's error up to position 4.
+    exactly (1b), close to true in effect: at position 4 two numbers come
+    within 13.5 per cent of the full record's error and three within 0.05
+    per cent.
 (b) The greatest memory sustained stays bounded as supply grows. False, but
     it grows only as the logarithm of supply (4b).
 (c) Everything that grows along the chain grows in the constant-fraction
