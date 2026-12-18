@@ -334,8 +334,7 @@ What it says.
 
 Check: `check_T4_value.py`. Exact nonlinear uptake by Gauss-Hermite
 quadrature against (4.2) and (4.3) for Ebar = 0.02 to 3 and g from 0 to 2.5:
-agreement to better than 2e-3 at a fluctuation of 0.2% of the mean and to
-about 1e-3 at 2%. `check_T5b_range.py` for the last two bullets.
+agreement to better than 2e-3 at fluctuations of 0.2% and of 2% of the mean. `check_T5b_range.py` for the last two bullets.
 
 ## 5. Result 5: K09's law when the consumers produce its ceiling
 
@@ -442,8 +441,9 @@ never exceeded the feed in any run.
 
 So where the linear loop has no fixed point, information and the private
 return to modulation rise together, and what the consumers jointly secure
-because of forecasts stays within two per cent of a supply that was there
-all along. A rising ceiling is not a rising return.
+because of forecasts is about two per cent of a supply that was there all
+along (0.017 of the feed at g = 3, 0.023 at g = 6). A rising ceiling is not a
+rising return.
 
 ## 7. Relation to Lee, Flack and Krakauer 2024 (KL03)
 
