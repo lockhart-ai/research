@@ -1,0 +1,6 @@
+Per cent of the mean of the two far arms; mean over 120 patterns (sd over patterns, standard error)
+histories under +3, pattern balanced for jumps 1, 3, 5: +1 minus -1: -0.44 (sd 0.46, se 0.04) | +3 minus -3: -1.23 (sd 0.90, se 0.08) | +3 minus +5: -0.02 (sd 1.99, se 0.18)
+   first contrast +3.79 (sd 1.64)
+histories under +7, pattern balanced for jumps 1, 3, 7: +1 minus -1: +0.14 (sd 0.63, se 0.06) | +3 minus -3: -0.27 (sd 0.83, se 0.08) | +3 minus +7: -0.48 (sd 1.98, se 0.18)
+   first contrast +3.86 (sd 1.32)
+histories under +1, pattern balanced for jumps 1, 3, 5: +1 minus -1: -1.35 (sd 0.51, se 0.05)

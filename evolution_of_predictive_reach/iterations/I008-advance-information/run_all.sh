@@ -19,3 +19,4 @@ python3 analysis/describe.py runs/configs.json runs/out analysis/out > /dev/null
 python3 runs/run.py runs/configs_stage2.json --jobs 2 --only H7 --outdir runs/out
 python3 analysis/analyse.py runs/configs_stage2.json runs/out analysis/out_stage2 > /dev/null
 python3 analysis/describe.py runs/configs_stage2.json runs/out analysis/out_stage2 > /dev/null
+python3 analysis/posthoc.py runs/out analysis/out_stage2 > /dev/null                 # post hoc tables

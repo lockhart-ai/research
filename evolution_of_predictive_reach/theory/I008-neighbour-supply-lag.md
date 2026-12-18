@@ -2,7 +2,7 @@
 id: I008-theory
 date: 2026-12-18
 principles: [P26, P27, P07]
-status: written before the production runs of I008; comparison added afterwards
+status: written before the production runs of I008; comparison added afterwards (2026-12-18)
 ---
 
 # What a neighbour that holds the next level is worth: a reduced calculation
@@ -87,4 +87,43 @@ uses one diffusion length for both levels.
 
 ## Comparison with the production runs
 
-(added after the runs; see the report)
+Added after the runs. Numbers are from the second stage of I008 (histories
+under a jump of 7; the first stage's mirror calibration failed, see the
+report), brackets are 95% intervals over 12 histories.
+
+| Quantity | Predicted here | Measured |
+| --- | --- | --- |
+| First contrast | +3.7% (+2.6 to +5.7) | +1.9% [-0.6, +4.4]; Bonferroni [-1.3, +5.1] |
+| Second contrast | +0.3% | +26.2% [+21.5, +30.9] |
+| Advance edge against far arms | +4.3% | +16.8% [+12.3, +21.2] |
+| Retrospective edge against far arms | +4.0% | -9.5% [-11.6, -7.4] |
+| Middle zone against far arms | (not stated; positive in the calculation) | -8.0% [-11.1, -4.9] |
+
+The first contrast is neither confirmed nor excluded: the measurement
+resolves 2.5%, and its interval holds both zero and the lower part of the
+predicted range. The picture behind the prediction is wrong. The calculation
+has both edges gaining alike from a smoother supply; in the model one edge
+gains and the other edge and the middle lose, so the near arms differ from
+the far arms mainly in where pulses stand. The supply felt at the two edges
+is the same process read forwards and backwards, so no local response,
+whatever its rise and fall times, can give an asymmetry of this size (the
+calculation's own is +0.3%). The break is where "Where it is expected to
+break" put it: transport of pulses, or their consumption of substrate.
+
+A second use of the same calculation, made after the first production
+histories and before any calibration was computed (`python3
+theory/I008_lag_model.py designs`; prereg addendum of I008). It asks whether
+an arm that reverses the history's jump is a fair mirror of one that
+continues it. It is not: the reversed arm returns each region to levels it
+held before, and the density still reflects them.
+
+| Quantity | Calculated | Measured |
+| --- | --- | --- |
+| Histories under +3: arm +3 minus arm -3 | -1.23% | -2.99% [-4.58, -1.39] |
+| Histories under +3: arm +1 minus arm -1 | -0.44% | -0.92% [-2.44, +0.59] |
+| Histories under +1: arm +1 minus arm -1 | -1.35% | -3.34% [-5.33, -1.35] |
+| Histories under +7: arm +1 minus -1; +3 minus -3; +3 minus +7 | +0.14, -0.27, -0.48% | +0.06, +0.29, +0.50%, all within their intervals |
+
+The sign is right each time and the size is a third to a half of what is
+measured. Memory in the calculation is in pulse density alone, with one rise
+time and one fall time; the model also has positions and substrate.
