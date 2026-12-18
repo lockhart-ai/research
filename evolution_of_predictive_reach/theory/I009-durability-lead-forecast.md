@@ -267,15 +267,17 @@ Stated in the report with ranges; the structure is:
   below a lone user's, and strong use is worse than none (P22 with a
   numerical response).
 - Mutual invasibility (coexistence) occurs only with a signal, and in every
-  coexisting pair the more durable member has the lower mean stock: the
+  pair in which no member's rule is worse than none the more durable member
+  has the lower mean stock: the
   gleaner and opportunist arrangement, with the reserve as the buffered
   stage (the storage effect; Chesson) and information supplying the
   nonlinearity that mass action lacks.
 
 ## 5. Result 5: the cost of memory and scale (question 2; computed from the simulated values)
 
-To first order a signal pays while kappa < advantage. The largest bearable
-c_m is advantage x s^(1 - xi). The advantage per unit of capacity falls with
+To first order a signal pays while kappa is below what it adds. The largest
+bearable c_m is that amount times s^(1 - xi) (tabulated from the value by
+matched removal, an upper estimate). The advantage per unit of capacity falls with
 size (it is at most a few per cent of lambda, and lambda falls with size).
 At xi = 0 the factor s more than makes up for it, and the bearable cost
 rises steeply with size; at xi = 1 it falls with size; at xi = 2/3 it is
@@ -330,7 +332,12 @@ Not covered, nearest first.
 ## 8. Where it stops
 
 - (2.2) is proved; how close a supplied forecast comes to it is measured
-  only for the two strengths and two signal types run.
+  only for the two strengths and two signal types run (median 13 per cent
+  of the ceiling, at most 57).
+- Advantage over no forecast includes what a design gains by withholding
+  as such when the stock is below its break-even on average. Persistence
+  is therefore judged by three conditions together: fails with no
+  forecast, invades with the signal, fails with the matched removal.
 - (3.1) to (3.4) are linearisations for a one-compartment resident; checked
   in simulation at sigma = 0.3 for one timescale.
 - The loop simulation hands capacity from a replaced lineage to its

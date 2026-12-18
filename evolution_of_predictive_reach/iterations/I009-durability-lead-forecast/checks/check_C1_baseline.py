@@ -22,7 +22,8 @@ Pre-registered expectation E1 and WHAT WOULD CONTRADICT IT:
        formula puts it inside by more than one grid step.
 The script prints the fraction of the grid in which each holds and lists every failure.
 
-Run: python3 check_C1_baseline.py > out_C1_baseline.txt     (several minutes)
+Run: python3 check_C1_baseline.py > out_C1_baseline.txt     (build rate 1, as pre-registered; 5 to 8 minutes)
+     python3 check_C1_baseline.py 0.5 60000 _rho5 5.0 > out_C1_baseline_rho5.txt     (build rate 5, as used for the forecast runs)
 """
 import sys, time, itertools
 import numpy as np
