@@ -126,3 +126,38 @@ stated. Nothing here should be cited as a source for a claim.
 | Boyd A. B., Crutchfield J. P., Gu M. (2022) "Thermodynamic machine learning through maximum work production", New J. Phys. | Named in the L001 brief; preprint fetched and not read | A separate derivation of learning from work maximisation, to compare with Still 2020 |
 | Correction to Saha et al. 2023 (Crossref lists one under the article's DOI) | Not opened | Needed before any number from that paper is reused |
 
+## From L005 (2026-12-18)
+
+Works not reached, or found and not read, while checking the programme's
+citations. Nothing here should be cited as a source for a claim.
+
+**Not reached (a fetch failed or was refused; not retried)**
+
+| Work | Status | Why it matters |
+| --- | --- | --- |
+| Creutzig, Globerson and Tishby (2009) "Past-future information bottleneck in dynamical systems", Phys. Rev. E 79, 041925 | Authors and year from the L005 brief; title and journal reference from search-result titles, not checked against a record. The PubMed page (record 19518274) returned a browser check; nothing was read | Named in `knowledge/Q4.2.md` as needing reading: compression for prediction in dynamical systems |
+| Kachman, Owen and England (2017), full text. https://doi.org/10.1103/PhysRevLett.119.038001 | Abstract read. The file link on the MIT repository record (handle 1721.1/110820) failed to load | The mechanism by which higher work absorption stabilises a structure; the condition in alert C15 depends on it |
+| Horowitz and England (2017), full text. https://doi.org/10.1073/pnas.1700617114 | Abstract and significance statement read; PubMed Central (PMC5530660) supplied no body text; the MIT repository record (handle 1721.1/114919) lists a file without exposing its address | How often each extreme of forcing occurs and what decides which |
+| Mitchell et al. (2009), full text. https://doi.org/10.1038/nature08112 | Abstract read; the journal page shows the abstract only | Generations to loss, size of benefit, any measured cost of pre-induction |
+| Woelfle et al. (2004), full text. https://doi.org/10.1016/j.cub.2004.08.023 | Abstract read | The period-matching experiments and their caveats |
+| McShea (1994), full text. https://doi.org/10.1111/j.1558-5646.1994.tb02211.x | Abstract read | Whether the paper treats the behaviour of the maximum, which is leaf 4.1's frontier |
+| Knoll and Bambach (2000), full text | Abstract read from the Harvard repository record, which is metadata only | The rival accounts of direction |
+
+**Found and not read**
+
+| Work | Status | Why it matters |
+| --- | --- | --- |
+| Tagkopoulos, Liu and Tavazoie (2008) Science 320, 1313 | Already listed above from another reference list. López García de Lomana et al. and Mahilkar et al. cite it for anticipation of an oxygen downshift from a temperature upshift in E. coli and for its loss within a few hundred generations. Not opened | A second loss of anticipation, and the origin of the term adaptive prediction alongside Mitchell et al. |
+| Ouyang Y. et al. (1998) "Resonating circadian clocks enhance fitness in cyanobacteria", PNAS 95, 8660-8664. https://doi.org/10.1073/pnas.95.15.8660 | Read through a tool's account of the PubMed Central page (PMC21132); no note of its own | The period-matching competition experiments the programme attributes to Woelfle et al. 2004 |
+| Ma P., Woelfle M. A., Johnson C. H. (2012) Chaos Solitons Fractals 50, 65-74 | Review, read through a tool's account (PMC3633149) | Summary of the cyanobacterial competition work |
+| Perunov, Marsland and England (2016), on dissipative adaptation | Named in Kedia et al. 2019 as the source of the general idea, per a tool's account; not opened; title and journal not looked up | A candidate to replace England 2013 in the programme's section 6.1 row (alert C16) |
+| "Energetic costs of reaching the physical limits of sensing", arXiv:2611.14145 | Search-result title only | Possibly a direct cost-against-precision result for leaf 1.3 |
+| "Fundamental limits on nonequilibrium sensing", arXiv:2407.17831 | Search-result title only | As above |
+| "Predicting a noisy signal: the costs and benefits of time averaging", arXiv:2307.03006 | Search-result title only; probably the Tjalma et al. 2023 that `knowledge/Q1.3.md` asks for; match not confirmed | Cost against predictive bits |
+| Das et al., a bound on sensing involving instantaneous mutual information | Named in Brittain et al. 2017 as their reference 31; not looked up | The alternative to the learning-rate bound |
+| "Optimal control of bit erasure in stochastic random access memory", arXiv:2601.14387; "Thermodynamic constraints in dynamic random-access memory cells", arXiv:2505.23087 | Search-result titles only | Refresh-type memory costs, to set beside Chiuchiù et al. |
+| "Estimating the mutual information between two discrete, asymmetric variables with limited samples", arXiv:1905.02034 | Search-result title only | Unbalanced classes, the case in I001 |
+| "Estimating mutual information by local Gaussian approximation", arXiv:1508.00536 | Search-result title only | A further correction for strongly dependent variables |
+| Chiuchiù et al. (2018), journal text | arXiv version read through a tool's account | Check the continuous-refresh limit computed in our note before use |
+| Chvykov et al. (2021), journal version in Science | Not opened | Compare with the preprint read in part |
+

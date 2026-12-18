@@ -59,5 +59,5 @@ replicator's durability and growth rate set a floor on its dissipation.
 The dissipative-adaptation claim needs a different source; see
 `horowitz2017-fine-tuning.md`, `kachman2017-resonance.md`,
 `gold2019-novelty-detection.md` and `kedia2019-bistable-springs.md`.
-England's 2015 paper and Perunov, Marsland and England 2016, which later
-work cites for the general idea, were not opened (`leads.md`).
+Perunov, Marsland and England 2016, which Kedia et al. cite for the general
+idea, was not opened (`leads.md`).

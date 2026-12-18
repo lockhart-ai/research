@@ -1,6 +1,6 @@
 ---
 key: still2010-optimal-causal-inference
-citation: Still, Crutchfield and Ellison. "Optimal causal inference: estimating stored information and approximating causal architecture." Preprint arXiv:0708.1580 (version dated August 2010). Published in Chaos (2010) according to the L005 brief and search-result titles; the journal page was not opened.
+citation: Still, Crutchfield and Ellison. "Optimal causal inference: estimating stored information and approximating causal architecture." Chaos 20, 037111 (2010), https://doi.org/10.1063/1.3489885 (journal details as checked by L003 in `leads.md`; the journal page was not opened). Read as the preprint arXiv:0708.1580, version dated August 2010.
 link: https://arxiv.org/abs/0708.1580
 type: peer-reviewed (read as the arXiv preprint)
 read: first 100,000 of about 230,000 characters of the ar5iv rendering through a tool's account: through the proof of the first corollary. Finite-data estimation, examples and conclusions were not read
