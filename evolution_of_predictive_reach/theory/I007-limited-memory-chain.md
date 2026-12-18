@@ -112,15 +112,17 @@ archive's relay assigned by hand (X11, K22: record length k writes lag
 k + 1) and the form of the minority game's result (KL13: memory m leaves
 structure at m + 1). Here it is a consequence of a window plus a one-step
 commitment delay. It is a statement about where structure sits, not about
-its value.
+its value. With an autoregressive feed the order is k + 2. Check
+(`check_07`): the partial autocorrelation at lag k + 1 equals -c0 g b_k to
+1e-15 for k = 1, 2, 3, 4, 6 and vanishes beyond the stated order.
 
 **1c. Exact order below (proved by counting degrees, nu = 0, a > 0).** A
 reader at position J whose own position is constant-fraction, below J - 1
 positions of k-symbol exploiters, meets a stock with autoregressive order
 (k + 1)(J - 1) + 2 and moving-average order k (J - 1). The exact own-record
 forecast needs (k + 1)(J - 1) + 2 recursively kept numbers, against J + 1 in
-the passive chain. (The count agrees with the I005 reviewer's numerical
-ranks 4 and 8 for k = 1 at J = 2 and 4, and 5 for k = 2 at J = 2.) This is a
+the passive chain. (`check_07`: the numerical rank equals the count in the six cases tried,
+k = 1, 2, 3 at J = 2, 3.) This is a
 count of hidden state. What part of it carries value is section 2.
 
 **1d. The forecast is not what matters downstream; the kernel is (proved).**
@@ -201,7 +203,10 @@ out of sample; the reader is inside the crowd at its own position).** The
 least window giving 95 per cent of a twelve-symbol reader's value is 1 in
 the passive chain at every position and, at positions 3 to 6, has median 3
 to 4 (k = 1), 5 (k = 2), 7 to 8 (k = 3), 8 to 9 (k = 4) at sigma = 0.1;
-at sigma = 0.3, 4 to 4.5, 3.5 to 4, 7 to 8, 5 to 8.
+at sigma = 0.3, 4 to 5, 4, 7 to 8, 5 to 8. A probe reader whose own
+position is constant-fraction (`sim_06`, sigma = 0.1) needs 3, 3.5 to 4.5
+and 5 to 6 at positions 4 to 8 for k = 1, 2, 4, against 1 in the passive
+chain and 1.5 below full information.
 
 ## 3. Forecasting, slope or delay (question 4)
 
@@ -227,13 +232,21 @@ after a delay. It needs neither a forecast nor a particular slope.
 - **Computed (`check_05` part B; linear; seven sets; m = 1, 2, 3).** The
   self-consistent filter is found by damped iteration on the kernel. The
   iteration reaches a state in which the crowd's forecast is within 0.02
-  of the variance that the whole own record forecasts in 11 of 21 cases;
-  only those are used. In them the reader below needs n95 = 1 or 2 (nine
-  cases, four parameter sets) or 3 to 4 (two cases, the set where the
-  full-information chain itself leaves 4). The other ten cases, which
-  include every case in the two sets with c0 (1 + a) >= 1, did not reach a
-  self-consistent state and say nothing.
-- **From simulation (`sim_06`):** see the report.
+  of the variance that the whole own record forecasts in 13 of 21 cases;
+  only those are used. In them the reader below needs n95 = 1 or 2 (eleven
+  cases, four parameter sets) or 3 to 4 (two cases, in the set where the
+  full-information chain itself leaves 4). At the 99 per cent level the
+  need is 2 to 5 in nine of the thirteen and 8 to 13 in four. The other
+  eight cases, which include every case in the two sets with
+  c0 (1 + a) >= 1, did not reach a self-consistent state and say nothing.
+- **From simulation (`sim_06`; six sets, sigma = 0.1; filters fitted by
+  least squares in the running chain; probe reader).** Below exploiters
+  who keep one number, or a two-pole filter, the least window for 95 per
+  cent has median 2 at positions 4 to 8 (range 1 to 3), against 1.5 below
+  full information, 3 below one-symbol windows, 4.5 below two-symbol and 5
+  to 6 below four-symbol windows. It is within one symbol of the
+  full-information control in five of six sets and does not rise from one
+  number to two.
 
 ## 5. What bounds it (question 5)
 
@@ -243,9 +256,9 @@ after a delay. It needs neither a forecast nor a particular slope.
   and full-information consumers and a fall in the passive chain.
 - **From simulation.** The growth slows where effort begins to be held at
   zero and had not stopped by position 10: per stage between positions 9
-  and 10 it is 1.1 to 1.6 at sigma = 0.1 and 1.2 to 1.3 at sigma = 0.3,
-  with the stock's coefficient of variation between 0.5 and 1.9 and effort
-  at zero on 4 to 49 per cent of steps (medians by k). Mass conservation
+  and 10 it is 1.1 to 1.6 at sigma = 0.1 and 1.1 to 1.3 at sigma = 0.3,
+  with the stock's coefficient of variation between 0.5 and 1.7 and effort
+  at zero on 7 to 44 per cent of steps (medians by k, valid chains). Mass conservation
   bounds the stock; nothing diverges.
 - **The reference mean (derived under the linearisation).** Exploiters
   measure the stock against a reference mean. The map from the reference
@@ -254,8 +267,10 @@ after a delay. It needs neither a forecast nor a particular slope.
   chain) the slope is below -1 once s < -1/2, so adjusting the reference
   by plain or half-damped averaging diverges although the self-consistent
   state exists; at s = -1 the linear loop has a pole at 1 and the state
-  itself is lost. In simulation half-damped adjustment failed in 13 of 150
-  chains, all but one with even k; damping of 0.15 leaves 5 of 150.
+  itself is lost. In simulation half-damped adjustment ended with effort at
+  zero throughout in 13 of 150 chains, all but one with even k; with
+  damping of 0.15 in 16 of 342, and in 105 of 342 the last round was still
+  moving the weights or the mean by more than 5 per cent somewhere.
 
 ## 6. Memory chosen against a cost (questions 1 and 6; heredity assumed)
 

@@ -36,41 +36,44 @@ removal out of sample), **argued**.
 
 ## The plain answer
 
-**Counted in window symbols it is a sequence. Counted in memory it is
-nothing beyond the controls.**
+**For memories that are windows it is a sequence. For memory as such it is
+at most a single step.**
 
 - Exploiters confined to a window of k symbols of their own stock write a
-  pattern one lag beyond their window (proved), and four or more positions
-  below them a reader needs about k + 1 to k + 2 symbols, for every k from 1
-  to 8, with the part beyond the exploiters' own k carrying 15 to 45 per
-  cent of the forecastable variance (computed, 36 parameter sets;
-  confirmed from simulation for k = 1 to 4). A reader that keeps a fixed
-  small number of values recursively does not close this for large k. The
-  controls with matched uptake slope and with full information leave a
-  reader needing one or two symbols. So the reviewer's lead (P25) is real,
-  and within this class each step in the exploiters' window does leave a
-  further step below.
+  pattern one lag beyond their window (proved). Four or more positions
+  below them a reader needs about k + 1 to k + 2 symbols, for every k from
+  1 to 8, and the part beyond the exploiters' own k carries 15 to 45 per
+  cent of the forecastable variance (computed, 36 parameter sets; from
+  simulation for k = 1 to 4, six sets, three amplitudes, two kinds of
+  reader). The controls with matched uptake slope and with full
+  information leave a reader needing one or two symbols. So the reviewer's
+  lead (P25) is real, and within this class each step in the exploiters'
+  window leaves a further step below.
 - The sequence belongs to the window, not to the amount remembered.
   Exploiters who keep **two numbers recursively** are full-information
-  forecasters at position 1 (proved), and exploiters who keep one, two or
-  three numbers recursively leave the reader below needing one or two
-  symbols, as in the passive chain (computed; three parameter sets
-  finished of seven, see "What did not work"). X20's lesson applies to the
-  writers as it did to the readers.
+  forecasters at position 1 (proved). Below exploiters who keep one or two
+  numbers recursively a reader needs 1 to 3 symbols: no more than below
+  one-symbol window exploiters, no more for two numbers than for one, and within
+  one symbol of what the full-information control leaves in five of six
+  parameter sets (from simulation; computed in the linear model where its
+  iteration converged). For the reviewer's own cases, k = 1 and 2, a
+  reader keeping three numbers recursively captures 95 per cent in 143 of
+  144 cases. X20's lesson applies to the writers and, for short windows,
+  to the readers.
 - Forecasting is not what does it. Consumers who forecast nothing but
   respond to last step's stock with a hand-set coefficient leave the same
   demand as one-symbol exploiters (proved to be the same stage; computed
-  and simulated). What creates the demand is a response with a finite
-  window and a commitment delay.
+  and simulated). What creates the demand is a response through a finite
+  window of lags applied after a delay.
 
 Relation to the two precedents. The minority game's result (agents of
 memory m leave structure at m + 1; KL13) and the archive's assigned rule
 (record length k writes lag k + 1; X11) have the same form and, here, the
-same cause: a population restricted to a window of a public record, acting
-on it one step later. X11's rule is **reproduced exactly at the exploiters'
-own position and derived, not assigned**; it is reproduced approximately
-(k + 1 to k + 2) several positions down. Like X20 it does not survive
-letting the population hold memory in another form.
+same cause: a population restricted to a window of a public record and
+acting on it one step later. X11's rule is **reproduced exactly at the
+exploiters' own position and derived, not assigned**; several positions
+down it holds approximately (k + 1 to k + 2). Like X20 it does not survive
+letting the population hold its memory in another form.
 
 ## Result
 
@@ -112,9 +115,13 @@ map's spectral radius is below 1 in 87 per cent of stages (all of k = 1;
 it is above 1 the fixed point exists and is reached only with damping. At
 g = 1/theta, 49 chains with k >= 5 have no stable self-consistent state at
 some position. In the simulation, ten undamped rounds diverge for k = 2
-from position 3 (`check_00b`), and adjustment damped by one half failed in
-9 of 96 chains at sigma = 0.1, all but one with even k (below). The reviewer
-used damping without saying it was needed.
+from position 3 (`check_00b`). The exploiters' reference mean needs more
+damping still (theory section 5): with half-damping, effort ended at zero
+throughout in 13 of 150 chains, all but one with even k; with damping of
+0.15 in 16 of 342, and in 105 of 342 the last round still moved the weights
+or the mean by more than 5 per cent at some position (mostly deep in the
+chain and at g = 1/theta). Rows from such a position down are excluded
+from every summary. The reviewer used damping without saying it was needed.
 
 ### Question 2. Reader at a fixed position, exploiters' window raised step by step: E2 fails
 
@@ -137,7 +144,7 @@ forecast variance captured by k' symbols:
 
 (The last two rows are without noise.) The share jumps at k' = k + 2: a
 reader holding what the exploiters hold gets 0.54 to 0.77 and one holding
-two symbols more gets 0.93 to 0.96.
+two symbols more gets 0.93 or more.
 
 Over the 36 sets at g = 1 with noise, reader at position 8, the median n95
 is 1, 3, 4, 5, 6, 7, 8, 8, 9 for k = 0 to 8 (range at k = 4: 5 to 9; at
@@ -164,28 +171,38 @@ where a stable state exists (median n95 at position 4: 4, 5.5, 8, 9, 11,
 13 for k = 1 to 6), and from k = 5 an increasing number of chains have
 none (9 of 36 at k = 5, 18 at k = 8, by position 8).
 
-**From simulation** (`sim_03`, sigma = 0.1, six base sets, every position
-occupied by the crowd, value by matched removal). Least window, among 1,
-2, 3, 4, 6, 8, 12, giving 95 per cent of a twelve-symbol reader's value;
-median over base sets at positions 3, 6, 10:
+**From simulation**, two readers. (i) *Inside the crowd* (`sim_03`: every
+position occupied by the crowd, the reader one of them; the reviewer's R4
+setting). (ii) *Probe* (`sim_06`: the reader's own position
+constant-fraction, fed by the by-product of the crowds above; the
+reviewer's R3 setting, and the one the linear tables use). Least window,
+among 1, 2, 3, 4, 5, 6, 8, 10, 12, giving 95 per cent of a twelve-symbol
+reader's value by matched removal; median over the valid base sets of six,
+sigma = 0.1:
 
-| Chain | Position 3 | 6 | 10 | One-symbol share at 6 |
-| --- | --- | --- | --- | --- |
-| Passive (C0) | 1 | 1 | 1 | 0.99 |
-| Exploiters k = 1, g = 1 | 3 | 4 | 5 | 0.51 |
-| k = 2 | 6 | 6 | 5 | 0.12 |
-| k = 3 | 7 | 8 | 10 | 0.38 |
-| k = 4 | 8 | 8 | 6 | 0.29 |
-| C1, slope-matched, no forecast | 1 | 1 | 1 | 0.96 |
-| C1x, fixed residual | 1 | 1 | 1 | 1.00 |
-| C2, full information | 1.5 | 2 | 2.5 | 0.90 |
-| C3, lagged responder 0.25 / 0.5 / 1.0 | 2 / 3 / 3 | 2 / 3 / 5 | 2 / 4 / 8 | 0.93 / 0.72 / 0.35 |
+| Chain | Inside, position 3 / 6 / 10 | Probe, position 3 / 6 / 8 | One-symbol share inside at 6 |
+| --- | --- | --- | --- |
+| Passive (C0) | 1 / 1 / 1 | 1 / 1 / 1 | 0.99 |
+| Window exploiters k = 1, g = 1 | 3 / 4 / 4 | 3 / 3 / 2.5 | 0.49 |
+| k = 2 | 5 / 5 / 5 | 3 / 4.5 / 4.5 | 0.24 |
+| k = 3 | 7 / 8 / 8 | not run | 0.35 |
+| k = 4 | 8 / 8 / 6 | 5 / 5 / 6 | 0.46 |
+| C1, slope-matched, no forecast | 1 / 1 / 1 | not run | 0.96 |
+| C1x, fixed residual | 1 / 1 / 1 | not run | 1.00 |
+| C2, full information | 1.5 / 2 / 2.5 | 1.5 / 1.5 / 1.5 | 0.90 |
+| C3, lagged responder 0.5 | 3 / 3 / 4 | not run | 0.77 |
+| C3, lagged responder 1.0 | 3 / 4 / 4.5 | not run | 0.49 |
 
-At the reference set below four-symbol exploiters, position 6, the value
-(assumption 11, x 1e-4) of readers with 1, 2, 4, 8, 12 symbols is 22, 38,
-55, 197, 212: the eight-symbol reader secures 3.6 times what the
-four-symbol reader does. Linear and nonlinear agree to 0.01 in shares
-where effort is never at zero.
+At sigma = 0.03 the inside reader's least window at positions 3 and 6 is
+3, 3 (k = 1), 4, 5 (k = 2), 4.5, 5.5 (k = 3), 5.5, 8 (k = 4); at sigma =
+0.3 it is 4, 4 / 4, 4 / 7, 7 / 8, 5. At the reference set below
+four-symbol exploiters, position 6, sigma = 0.1, the value (assumption 11,
+x 1e-4) of inside readers with 1, 2, 4, 8, 12 symbols is 22, 37, 55, 197,
+213: the eight-symbol reader secures 3.6 times what the four-symbol reader
+does. A second seed (sigma = 0.1) changes the twelve-symbol value by 1.8
+per cent at the median (9 per cent at the 90th percentile) and leaves the
+least window unchanged in 94 per cent of 931 chain-positions. Linear and
+nonlinear shares agree to 0.01 where effort is never at zero.
 
 ### Question 3. Memory, or a window? E3 fails for readers; holds, decisively, for the exploiters
 
@@ -209,37 +226,67 @@ A recursive reader is far better than a window of the same size, and for
 k = 1 to 3 three numbers capture 98 per cent: there the demand is for a
 different kind of memory, as X20 warned. For k = 4 to 8 it is not closed:
 four numbers capture 0.98, 0.90, 0.89. The pre-registered kill (m <= 3
-captures 95 per cent everywhere) does not happen. Over the 36 sets
-(k = 1, 2, 4, 8; positions 4 and 8; m = 2, 3): RECURSIVE_SCAN.
+captures 95 per cent everywhere) does not happen. Over the 36 sets (k = 1,
+2, 4, 8; positions 4 and 8; 288 cases) three numbers capture at least 95
+per cent in 73 per cent of cases: 72 of 72 for k = 1, 71 of 72 for k = 2,
+78 and 11 per cent (positions 4 and 8) for k = 4, 72 and 28 per cent for
+k = 8. Two numbers do so in 52 per cent; a window of three symbols in 23.
+The cases that fail are listed in `out_04_recursive_reach.txt`.
 
 **Reach, proved** (theory 1e; `check_04` part B is a test of the code): a
 reader who sees the stock one position up needs its present value and the
 k earlier values the exploiters used. With reach the memory needed equals
-the exploiters' and never exceeds it. REACH_NUMBERS.
+the exploiters' and never exceeds it. Computed (324 cases): a reach reader
+with no memory leaves a median 3.9 per cent of the available forecast
+variance uncaptured (up to 74) and does worse than a reader of the whole
+own record in 51 per cent of cases; with one value fewer than the
+exploiters hold it leaves 0.1 per cent at the median and up to 57. Reach
+is worth having only together with the writers' memory.
 
 **Recursive exploiters** (assumption 15, added after the pre-registration;
-theory 1f; `check_05`). Proved: at position 1 the full-information forecast
-is a two-number recursive filter of the own record, stable when
-c0 g (1 + a) < 1; the stage it gives equals the full-information stage to
-1e-15 (5 of 7 sets; in the other 2 the filter is unstable and no reader of
-the own record recovers the feed with any memory). Computed, reference
-set, reader at positions 4 and 6: one-symbol share, n95, n99:
+theory 1f and section 4; `check_05`, `sim_06`).
 
-| Above the reader | Position 4 | Position 6 |
+*Proved.* At position 1 the full-information forecast is a two-number
+recursive filter of the own record, stable when c0 g (1 + a) < 1. The
+stage it gives equals the full-information stage to 1e-15 in the five of
+seven sets where the condition holds; in the other two no reader of the
+own record recovers the feed with any memory.
+
+*From simulation* (`sim_06`; sigma = 0.1; exploiters' filters fitted by
+least squares in the running chain, as window weights are; probe reader).
+Least window for 95 per cent, positions 1 to 8, median over six base sets:
+
+| Above the probe | Least window by position | Range over sets at positions 4 to 8 |
 | --- | --- | --- |
-| Passive | 0.965, 1, 2 | 0.978, 1, 2 |
-| Full information | 0.959, 1, 2 | 0.959, 1, 2 |
-| Window exploiters, 1 / 2 / 3 symbols | 0.67, 3, 5 / 0.40, 6, 8 / 0.69, 5, 8 | 0.56, 3, 5 / 0.08, 6, 10 / 0.67, 5, 10 |
-| Recursive exploiters, 1 / 2 / 3 numbers | 0.977, 1, 2 / 0.965, 1, 2 / 0.961, 1, 2 | 0.977, 1, 2 / 0.959, 1, 2 / 0.964, 1, 2 |
+| Passive | 1 1 1 1 1 1 1 1 | 1 to 2 |
+| Full information | 1 1.5 1.5 1.5 1.5 1.5 1.5 1.5 | 1 to 3 |
+| Window, 1 symbol | 1 2 3 3 3 3 3 2.5 | 2 to 3 |
+| Window, 2 symbols | 1 3 3 3.5 4 4.5 4.5 4.5 | 3 to 8 |
+| Window, 4 symbols | 1 2 5 5 5.5 5 5.5 6 | 5 to 8 |
+| Recursive, 1 number | 1 1.5 1.5 2 2.5 2 2 2 | 1 to 3 |
+| Recursive, 2 poles | 1 1.5 1 1 2.5 2 2 2 | 1 to 3 |
 
-With one recursive number the exploiters' forecast already covers 0.576
-of their stock's variance where their whole own record offers 0.578.
-RECURSIVE_EXPLOITERS_OTHER_SETS. Caveat: the iteration that finds the
-recursive exploiters' filter did not converge in its coefficients at most
-stages (the coefficients are ill-conditioned); what is reported is the
-last iterate, whose forecast is within 1 per cent of the best its class
-allows in the loop it creates. This result is computed in the linear
-model only.
+Below recursive exploiters the probe needs 1 or 2 at the reference set
+(1 below full information) and 3 in the set with a = 0.9, where
+c0 (1 + a) >= 1 and full information leaves 1, and in the set with
+e = 0.7; in both, one-symbol window exploiters also leave 3. It is within
+one symbol of the full-information control in five of the six sets, never
+exceeds what one-symbol window exploiters leave, and does not rise from
+one number to two. At the 99 per cent level it is 2 to 5 at most
+chain-positions and 6 or 8 at three.
+
+*Computed* (`check_05` part B, linear, m = 1, 2, 3, seven sets). The
+iteration for the self-consistent filter reached a state whose forecast is
+within 0.02 of the variance the whole own record forecasts in 13 of 21
+cases. In those the reader needs n95 = 1 or 2 in eleven and 3 to 4 in two
+(the set where full information itself leaves 4). The other eight cases
+did not converge and are not used. Where both exist the simulation and
+the linear computation agree.
+
+*A reader inside a recursive crowd* (`out_06a`): a lone window reader
+among exploiters who keep one number needs 6 to 10 symbols to secure what a
+twelve-symbol reader does. That measures how poorly a window holds what
+the crowd holds; it is not a demand created downstream.
 
 ### Question 4. Forecasting, or uptake slope? Neither
 
@@ -266,37 +313,67 @@ is the window that adds it.
 
 ### Question 1. Memory chosen against a cost, positions solved in order
 
-CHOSEN_MEMORY
+**Computed** (`check_01`; assumptions 11 and 12; heredity assumed;
+relative valuation; window designs 0 to 6, positions 1 to 6, costs 1e-6 to
+1e-3 per symbol, sigma = 0.1, nu = 0.02; 36 sets; cap raised to 12 at the
+reference set). E1 fails: there is no plateau below the cap.
+
+| Way of choosing, reference set, cost 1e-4 | Chosen window at positions 1 to 6 (cap 12) |
+| --- | --- |
+| Sole owner, g = 1 | 2, 3, 6, 7, 11, 12 |
+| Lone designs in a crowd at g = 1 | 1, 6, 12, 12, 12, 12 (no equilibrium: each window is invaded by a longer one) |
+| Passive chain | 2, 2, 1, 1, 1, 1 |
+| Fixed-residual chain | 1, 1, 1, 1, 1, 1 |
+
+At a cost of 1e-3, which is of the order of the whole forecastable
+relative variance at position 1, the sole owner chooses 1 at every
+position and lone designs 0. Over the 36 sets (cap 6) the mean chosen
+window of a sole owner at positions 1 to 6 is 1.7, 3.1, 4.1, 4.4, 4.6, 4.4
+at cost 1e-4 against 1.5 falling to 1.4 in the passive chain and 0.6 to
+0.7 in the fixed-residual chain; it exceeds the passive chain's at
+position 6 in 28 of 36 sets and the fixed-residual chain's in 33 (18 and
+23 at cost 1e-3; 27 to 29 and 33 to 35 at the lower costs), and is at the
+cap somewhere in 24 to 30 of 36 sets for costs up to 1e-4. Among lone
+designs there is no equilibrium window in 33 to 36 of 36 sets at every
+cost. So, for window designs, the memory worth holding does rise along the
+chain and beats both controls, and nothing in the class stops it. That is
+theory 1f again: no finite window is a best response to itself, because
+two recursive numbers hold what no window does. With recursive designs
+allowed the escalation has nowhere to go at position 1; below it this was
+not computed.
 
 ### Question 5. What bounds it
 
 - **Computed.** Relative variance grows per stage below exploiters: at
-  the reference set by about 2.2 (k = 1), 1.2 to 1.9 (k = 2), 1.7 (k = 3)
-  against 1.52 for fixed-residual consumers and full information, and it
-  falls in the passive chain.
-- **From simulation** (sigma = 0.1, six base sets). Growth per stage
-  between positions 4 and 5 has median 2.2 (k = 1), 1.4, 1.8, 1.7; between
-  9 and 10 it is 1.35, 1.1, 1.6, 1.1. What slows it is effort held at
-  zero: at position 10 below one-symbol exploiters effort is at zero on a
-  third of steps (median) and the stock's coefficient of variation is 1.3.
-  The chain does not go unstable in the sense of unbounded growth (mass
-  conservation); what does fail is the adjustment of the exploiters' own
-  reference mean and weights (9 of 96 chains at sigma = 0.1). E5 is half
-  right: growth slows where effort starts to be held at zero but had not
-  stopped by position 10 at sigma = 0.1. LARGE_AMPLITUDE
-- **Where the value peaks.** Per unit of mean stock (relative valuation)
-  a twelve-symbol reader's value below one-symbol exploiters at the
-  reference set, sigma = 0.1, is 9.7, 33, 83, 197, 437, 888, 1,560, 2,260,
-  2,750, 2,990 (x 1e-4) at positions 1 to 10: it rises with the relative
-  variance and levels off where effort is at zero on a third of steps. The
-  fraction of the stock's variance that the own record forecasts peaks
-  earlier (0.94 at position 4, 0.60 at position 10). In absolute terms
-  the value falls from position 1, because mean supply falls by gamma =
-  0.41 per stage and its square outruns the growth.
+  the reference set by about 2.2 (k = 1), 2.2 falling to 1.4 down the
+  chain (k = 2), about 1.7 (k = 3), against 1.52 for fixed-residual
+  consumers and full information, and it falls in the passive chain.
+- **From simulation** (six base sets, valid chains). Growth per stage
+  between positions 4 and 5 has median 2.2, 1.7, 1.6, 1.8 for k = 1 to 4
+  at sigma = 0.1 and 1.9, 1.3, 1.6, 1.5 at sigma = 0.3; between 9 and 10
+  it is 1.4, 1.1, 1.6, 1.2 and 1.2, 1.1, 1.3, 1.2. What slows it is effort
+  held at zero: at position 10 below one-symbol exploiters effort is at
+  zero on 28 per cent of steps and the stock's coefficient of variation is
+  1.1 (44 per cent and 1.7 at sigma = 0.3). Nothing diverges; mass
+  conservation bounds the stock. E5 is half right: growth slows where
+  effort starts to be held at zero and had not stopped by position 10.
+  What does fail is the adjustment of the exploiters' own reference mean
+  (theory section 5), and that is where the chain stops being followed.
+- **Where the value peaks.** Per unit of mean stock a twelve-symbol
+  reader's value below one-symbol exploiters at the reference set is 9.7,
+  33, 84, 196, 436, 885, 1,550, 2,250, 2,740, 2,990 (x 1e-4) at positions
+  1 to 10 for sigma = 0.1, still rising, and 91, 312, 690, 1,290, 1,980,
+  2,460, 2,670, 2,690, 2,610, 2,480 for sigma = 0.3: it peaks at position
+  8, where effort is at zero on 45 per cent of steps. Over the six sets at
+  sigma = 0.3 the peak is at position 8, 9, 9.5, 10 (medians, k = 1 to 4); under
+  competition it comes earlier in the chains that remain valid. The fraction of the stock's variance
+  the own record forecasts peaks earlier (0.94 at position 4, 0.60 at
+  position 10, k = 1, sigma = 0.1). In absolute terms the value falls from
+  position 1, because mean supply falls by gamma = 0.41 per stage.
 - **Exact information** (entropy differences; no Gaussian equivalent).
   Available about the next stock at the reference set, sigma = 0.1, below
   one-symbol exploiters: 0.48, 2.41, 2.81, 3.21, 3.60, 3.94, 4.19, 4.32,
-  4.37, 4.38 nats at positions 1 to 10 (1.8 to 2.2 in the passive chain
+  4.37, 4.39 nats at positions 1 to 10 (1.8 to 2.2 in the passive chain
   from position 2). Held by a reader's forecast (histogram mutual
   information, reads low by 0.03 nats at 1.2 nats): with 1, 4, 12 symbols
   at position 6, 0.29, 1.09, 1.17 nats below one-symbol exploiters and
@@ -309,9 +386,14 @@ CHOSEN_MEMORY
 Everything above is given at g = 1; at g = 1/theta: larger effects where a
 state exists, no stable linear state for many chains with k >= 5, plain
 adjustment converging in half of stages, and in simulation effort at zero
-on 18 to 36 per cent of steps by positions 3 and 4 at sigma = 0.1 with
-deeper memory still valued (least window 3.5 to 8 at position 3 for k = 1
-to 4). COMPETITION_Q1
+on 18 to 36 per cent of steps by positions 3 and 4 (reference set, k = 1,
+sigma = 0.1) with deeper memory still valued (least window 3, 6, 8, 10 at
+position 3 for k = 1 to 4, medians over valid chains). For chosen memory: at g = 1/theta shared information is worth
+nothing (P22), so no window held by all is an equilibrium at positive
+cost; the least window that no longer window invades is at the cap in 35
+of 36 sets at costs up to 1e-4 and in 18 at 1e-3. The answer to question
+1 survives competition in the same sense as at g = 1: within windows,
+rising and unbounded.
 
 ## Ablation
 
@@ -319,39 +401,50 @@ Matched removal of the reader's forecast gives every value above. Removing
 the exploiters' forecast at matched slope (C1) removes the effect. Removing
 the limit on their information (C2) removes it. Removing the forecast and
 keeping a one-lag response (C3) keeps it. Replacing the window by a
-recursive memory of equal or smaller size removes it.
+recursive memory of one or two numbers reduces it to 1 to 3 symbols and
+stops it growing with the writers' memory.
 
 ## Deviations
 
-1. Assumption 15 and `check_05` (recursive exploiters) were added after the
-   pre-registration, when question 3's result for readers made the same
-   question for writers unavoidable.
-2. The second seed was run only in the reproduction (`check_00b`, seven
-   chains), not for `sim_03`. Run-to-run scatter there is 1 to 7 per cent.
-3. Chosen memory (`check_01`) was computed for candidates 0 to 6,
-   positions 1 to 6, sigma = 0.1 and nu = 0.02 only.
+1. Assumption 15, `check_05` and `sim_06` (recursive exploiters) were
+   added after the pre-registration, when question 3's result for readers
+   made the same question for writers unavoidable. C3 was pre-registered as
+   my addition.
+2. The second seed was run for sigma = 0.1 only (and in the reproduction).
+3. Chosen memory (`check_01`) was computed for window candidates 0 to 6,
+   positions 1 to 6, sigma = 0.1 and nu = 0.02 only; cap 12 at the
+   reference set. No recursive designs.
 4. The recursive-reader scan covers k in {1, 2, 4, 8}, positions 4 and 8,
    m in {2, 3} over the 36 sets, and the full grid only at the reference
    set. No recursive reader was run in the nonlinear simulation.
-5. The nonlinear runs cover sigma = 0.1 and 0.3; the sigma = 0.03 batch
-   was dropped for time (the reproduction covers the reference set there
-   and the linear model the small-amplitude regime).
+5. The nonlinear runs were made twice. The first (kept in
+   `checks/v1_adjust_half/`) adjusted the reference mean with damping one
+   half and failed in 13 of 150 chains; the second uses 14 rounds and
+   damping 0.15, and reader windows 1, 2, 3, 4, 5, 6, 8, 10, 12. Weights
+   are warm-started from the position above.
 6. The linear scans use 8,192 or 4,096 frequencies. At position 8 without
    noise the "whole own record" forecast is at round-off in a few sets with
    r0 = 0.99 (shares printed as -0.00 or 1.04); figures at position 8 are
    quoted from the runs with noise, where this does not occur.
-7. In `sim_03` the exploiters' weights were warm-started from the position
-   above with six damped rounds, not ten from zero.
+7. The probe reader of `sim_06` was added after its first run, which had
+   only the reader inside the crowd (kept as `out_06a`).
+8. Value in the tables is assumption 11's v and least windows; the
+   reviewer's ratio of four symbols to one is given only in the
+   reproduction, because it diverges where the one-symbol value crosses
+   zero.
 
 ## Expectations that failed
 
+- **E1** (chosen memory rises, then a plateau at no more than six): failed.
+  It rises to whatever cap the window class is given.
 - **E2** (a hump in the reader's need as the exploiters' window grows):
   failed. The need rises with k throughout 1 to 8.
 - **E3** (two or three recursive numbers suffice for the reader
-  everywhere): failed for k >= 4.
+  everywhere): failed for k >= 4 (held for k = 1 and 2).
 - **E5**: growth of relative variance slows but had not stopped by
-  position 10 at sigma = 0.1.
-- **E1, E6**: see question 1.
+  position 10.
+- **E6**: the part about more memory under competition holds only as "the
+  cap is reached more often"; there is no equilibrium to compare.
 - E0 and E4 held.
 
 ## Candidate principle
@@ -362,13 +455,14 @@ its window, and passes it down any chain fed by its by-product. Readers of
 the by-product then need a window about as long as the writers' plus one or
 two, and the need is created by the writers' window length whether or not
 their correction is a forecast. Writers whose memory is a small recursive
-state write nothing of the kind. So in this setting exploitation creates
-demand for longer windows, and does not create demand for more memory.
+state leave at most the first step, and no more for two numbers than for
+one. So in this setting exploitation creates demand for longer windows,
+and does not create a rising demand for memory.
 
 ## Attempted derivation
 
 Theory note, section 1. Proved: the stage's transfer; the lag k + 1 at
-the writers' own position; the exact count of hidden state below,
+the writers' own position (and checked to 1e-15, `check_07`); the exact count of hidden state below,
 (k + 1)(J - 1) + 2; that only the response kernel matters downstream; that
 reach needs exactly the writers' memory; that two recursive numbers are
 full information at position 1 when c0 g (1 + a) < 1. Where it breaks:
@@ -465,33 +559,44 @@ of preprints or publisher pages; nothing was read in the original.
 - The writers do not benefit from what they write. Why a population would
   hold a window and not two recursive numbers is not addressed; if it
   would not, there is no mechanism here.
-- Recursive writers: linear model only, three sets finished, iteration not
-  converged in coefficients.
+- Recursive writers: one number and two poles only; simulated at one
+  amplitude and one seed; in the linear model the iteration converged in
+  13 of 21 cases; nothing proved below position 1.
 - Recursive readers: numerical optima (bounds), linear model only.
-- Nonlinear results: six base sets, one seed, windows up to 4 for the
-  writers and 12 for the readers, candidate reader windows 1, 2, 3, 4, 6,
-  8, 12 only.
+- Nonlinear results: six base sets, writers' windows up to 4, readers' up
+  to 12 on a coarse set of candidates, two seeds at one amplitude only;
+  between a quarter and two fifths of chains are cut short where the
+  adjustment had not settled.
 - Chosen memory rests on assumption 11 (relative valuation, quadratic cost
   of modulation, a cost per symbol) and on heredity.
 
 ## Where it stops
 
-1. At the first position where the adjustment of the exploiters' reference
-   mean and weights fails in simulation (9 of 96 chains at sigma = 0.1,
-   mostly even k, earliest at position 2 under competition): the rows below
-   are not valid and are excluded. Whether a self-consistent state exists
-   there and is merely not reached was not settled.
-2. At g = 1/theta with k >= 5 in the linear model: no stable state in up
-   to half the sets by position 8.
-3. At recursive writers below position 1: computed only.
-4. At the question that now matters: what form of memory a consumer would
+1. In simulation, at the first position where the adjustment of the
+   exploiters' reference mean and weights has not settled: effort at zero
+   throughout in 16 of 342 chains, and by the stricter test (last round
+   still moving by more than 5 per cent) 105 of 342, mostly even windows,
+   deep positions and g = 1/theta. The reason is derived (theory section
+   5): for windows whose weights sum to a negative number the realised
+   mean responds to the reference mean with slope below -1, and at
+   s = -1 the linear state itself is lost. Rows below are excluded.
+2. In the linear model at g = 1/theta with k >= 5: no stable
+   self-consistent state in up to half the sets by position 8.
+3. Recursive writers below position 1: simulated and partly computed, not
+   derived.
+4. Chosen memory: at the cap of the window class.
+5. At the question that now matters: what form of memory a consumer would
    hold. The answer to leaf 3.2 in this setting turns on it.
 
 ## Suggested next question
 
 Let the form of the writers' memory be chosen, not supplied: at equal
-storage, does a window or a recursive state secure more for its holder at
-position 1? If the recursive state wins, as two numbers reaching full
-information suggests, by-products join depletion as excluded for the same
-reason (X20), and the remaining candidate for a sequence is what cannot be
-seen rather than what cannot be remembered: reach.
+storage, does a window or a recursive state secure more for its holder?
+If the recursive state wins, as two numbers reaching full information
+suggests, by-products offer one step and no sequence, for the same reason
+as depletion (X20). Two things would then be worth carrying into the
+spatial model. A record laid down in the environment is a window by
+construction (a trail has a length), where an internal state need not be;
+and where c0 g (1 + a) >= 1 no memory of the own record recovers the
+supply, so what limits a consumer there is what it can see, which is
+reach. Both are pointers, not results.

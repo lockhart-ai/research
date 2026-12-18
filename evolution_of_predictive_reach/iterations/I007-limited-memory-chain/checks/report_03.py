@@ -11,7 +11,7 @@ nbad = 0; nch = 0
 for o in out:
     bad = False
     for r in o['rows']:
-        bad = bad or r['z0'] >= 0.99
+        bad = bad or r['z0'] >= 0.99 or r.get('chg', 0) > 0.05      # also: last adjustment round still moving by more than 5 per cent
         r['valid'] = not bad
     nch += 1; nbad += bad
 print(f"chains: {nch}; chains in which the adjustment failed at some position (rows from there on excluded from summaries): {nbad}")

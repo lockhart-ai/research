@@ -8,10 +8,11 @@ def lab(c):
 def least(r, frac=0.95):
     ks = sorted(int(x) for x in r['v']); full = r['v']['12']
     return next(k for k in ks if r['v'][str(k)] >= frac * full)
-def ok(o, j): return not any(r['z0'] >= 0.99 for r in o['rows'][:j + 1])
+BAD = lambda r: r['z0'] >= 0.99 or r.get('chg', 0) > 0.05      # effort at zero throughout, or the last adjustment round still moved the weights or the reference mean by more than 5 per cent
+def ok(o, j): return not any(BAD(r) for r in o['rows'][:j + 1])
 sig = d[0]['cfg']['sigma']
 bad = [o for o in d if not ok(o, 9)]
-print(f"seed {D['seed']} sigma {sig}: {len(d)} chains; adjustment failed in {len(bad)}: " + "; ".join(f"({o['cfg']['a']},{o['cfg']['e']},{o['cfg']['r0']}) {lab(o['cfg'])} from {next(r['j'] for r in o['rows'] if r['z0'] >= 0.99)}" for o in bad))
+print(f"seed {D['seed']} sigma {sig}: {len(d)} chains; adjustment failed in {len(bad)}: " + "; ".join(f"({o['cfg']['a']},{o['cfg']['e']},{o['cfg']['r0']}) {lab(o['cfg'])} from {next(r['j'] for r in o['rows'] if BAD(r))}" for o in bad))
 kinds = []
 for o in d:
     if lab(o['cfg']) not in kinds: kinds.append(lab(o['cfg']))
