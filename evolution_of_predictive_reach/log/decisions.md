@@ -4,6 +4,7 @@ Changes to the programme or to the method, newest first, each with what prompted
 
 | ID | Date | Decision | Prompted by |
 | --- | --- | --- | --- |
+| D012 | 2026-12-17 | Groundwork comes before further models. Every source we hold (the July manuscript, the legacy models, the archive, the literature, iteration I001) is digested into `knowledge/`, one file per leaf of the question tree. New iterations are chosen from the resulting gap ranking. No new model iteration starts until then. | The first iteration re-derived known results, and prior work and literature had not yet been laid against the programme |
 | D011 | 2026-12-17 | The archive of the earlier workstream is kept under `legacy/archive-2026-12-17/` in quarantine. Its results enter only through the ledgers after an inventory. Its programme editions are superseded and are not to be used for framing (rule 9). | The programme owner supplied the archive and asked that past versions of the programme not affect the current one |
 | D010 | 2026-12-17 | Ideas that arrive between assessments are logged in `log/proposals.md` and resolved at the next assessment or synthesis. | Proposals N001 to N004 arrived from a separate pass while an iteration was under review |
 | D009 | 2026-12-17 | The reference guide of 17 December (101 works) is the bibliography of record, kept in `literature/sources/`. The first literature pass is merged. | The guide already pairs each work with a use and a check |

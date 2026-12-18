@@ -16,6 +16,7 @@ record of working on it.
 ```
 evolution_of_predictive_reach/
   programme/        where the research programme lives, and dated snapshots of it
+  knowledge/        what is already known for each question, one file per leaf
   log/
     index.md        one line per iteration: ID, question, verdict
     known-results.md  what was established before these iterations began
