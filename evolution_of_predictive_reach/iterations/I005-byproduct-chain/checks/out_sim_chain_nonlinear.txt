@@ -1,0 +1,81 @@
+== estimator tests on known answers
+  entropy of a unit Gaussian: 1.4201 (exact 1.4189)
+  information of a Gaussian pair, correlation 0.5: 0.1431 (exact 0.1438)
+  information of a Gaussian pair, correlation 0.9: 0.8198 (exact 0.8304)
+  information of a Gaussian pair, correlation 0.98: 1.5524 (exact 1.6145)
+
+== feed innovation sd 0.03 (feed cv 0.035); conversion noise 0.02 of mean flux; a=0.5 e=0.3 r0=0.9 kappa=0.5
+  constant-fraction chain (g=0): the KL08 baseline
+    j  mean supply  uptake/supply  cv^2 x1e4  lag-1 corr  effort=0   A exact  A gauss-eq  I(next;last) exact  gauss-eq | value by matched removal / first-order formula
+    1     1.00014      0.8108        5.22     0.8587    0.0000      nan       nan         0.661          0.669 | 3.341e-04 / 3.354e-04  ratio  0.996
+    2     0.40546      0.8108        4.49     0.8850    0.0000    1.051     1.052         0.756          0.764 | 3.306e-04 / 3.308e-04  ratio  0.999
+    3     0.16437      0.8108        4.25     0.8916    0.0000    1.024     1.024         0.783          0.792 | 3.117e-04 / 3.112e-04  ratio  1.002
+    4     0.06664      0.8108        4.20     0.8952    0.0000    1.018     1.018         0.798          0.808 | 3.062e-04 / 3.065e-04  ratio  0.999
+    5     0.02701      0.8108        4.21     0.8977    0.0000    1.020     1.020         0.808          0.819 | 3.073e-04 / 3.082e-04  ratio  0.997
+    6     0.01095      0.8108        4.29     0.9003    0.0000    1.029     1.029         0.822          0.832 | 3.129e-04 / 3.141e-04  ratio  0.996
+    summed uptake over the chain / external feed: 1.3575;  uptake at position 1 / feed: 0.8108
+  forecasting chain, mass-action effort rule, g=1 at every position
+    j  mean supply  uptake/supply  cv^2 x1e4  lag-1 corr  effort=0   A exact  A gauss-eq  I(next;last) exact  gauss-eq | value by matched removal / first-order formula
+    1     1.00014      0.8108        2.91     0.6160    0.0000      nan       nan         0.237          0.239 | 7.448e-05 / 7.469e-05  ratio  0.997
+    2     0.40545      0.8108        3.49     0.4583    0.0000    0.926     0.927         0.118          0.118 | 1.313e-04 / 1.310e-04  ratio  1.002
+    3     0.16436      0.8109        5.31     0.4523    0.0000    1.136     1.136         0.114          0.114 | 2.130e-04 / 2.124e-04  ratio  1.003
+    4     0.06664      0.8109        8.11     0.4482    0.0000    1.347     1.347         0.113          0.112 | 3.371e-04 / 3.363e-04  ratio  1.002
+    5     0.02702      0.8110       12.36     0.4450    0.0000    1.557     1.558         0.112          0.110 | 5.272e-04 / 5.257e-04  ratio  1.003
+    6     0.01096      0.8111       18.86     0.4414    0.0000    1.767     1.769         0.112          0.108 | 8.159e-04 / 8.150e-04  ratio  1.001
+    summed uptake over the chain / external feed: 1.3575;  uptake at position 1 / feed: 0.8108
+  forecasting chain, exact constant escapement at every position
+    j  mean supply  uptake/supply  cv^2 x1e4  lag-1 corr  effort=0   A exact  A gauss-eq  I(next;last) exact  gauss-eq | value by matched removal / first-order formula
+    1     1.00014      0.8107        3.75     0.5885    0.0000      nan       nan         0.212          0.213 | 1.118e-04 / 1.121e-04  ratio  0.997
+    2     0.40543      0.8107        4.83     0.2564    0.0000    1.089     1.089         0.034          0.034 | 1.910e-04 / 1.907e-04  ratio  1.001
+    3     0.16434      0.8107        7.49     0.2150    0.0000    1.308     1.308         0.024          0.024 | 3.107e-04 / 3.097e-04  ratio  1.003
+    4     0.06662      0.8107       11.59     0.1901    0.0000    1.526     1.526         0.019          0.018 | 4.925e-04 / 4.911e-04  ratio  1.003
+    5     0.02700      0.8107       17.79     0.1745    0.0000    1.740     1.740         0.016          0.015 | 7.702e-04 / 7.669e-04  ratio  1.004
+    6     0.01095      0.8107       27.18     0.1650    0.0000    1.952     1.953         0.014          0.014 | 1.191e-03 / 1.186e-03  ratio  1.004
+    summed uptake over the chain / external feed: 1.3573;  uptake at position 1 / feed: 0.8107
+  forecasting chain, mass-action effort rule, g=2 (open-access level of I003)
+    j  mean supply  uptake/supply  cv^2 x1e4  lag-1 corr  effort=0   A exact  A gauss-eq  I(next;last) exact  gauss-eq | value by matched removal / first-order formula
+    1     1.00014      0.8107        3.38     0.1013    0.0000      nan       nan         0.006          0.005 | 1.056e-05 / 1.072e-05  ratio  0.985
+    2     0.40543      0.8107       30.23    -0.8196    0.0004    2.006     2.006         0.552          0.557 | 1.558e-04 / 1.482e-04  ratio  1.052
+    3     0.16434      0.8262      317.92    -0.8465    0.1901    3.086     3.129         0.787          0.631 | 7.180e-03 / 1.574e-03  ratio  4.560
+    4     0.06789      0.8951     1923.01    -0.7652    0.3816    3.661     3.779         0.895          0.440 | 7.009e-02 / 9.323e-03  ratio  7.518
+    5     0.03038      0.9410     5289.40    -0.6219    0.5010    3.931     4.155         1.071          0.244 | 1.469e-01 / 2.589e-02  ratio  5.676
+    6     0.01429      0.9716    11373.79    -0.4682    0.5911    3.819     4.495         0.858          0.124 | 2.412e-01 / 5.777e-02  ratio  4.175
+    summed uptake over the chain / external feed: 1.3784;  uptake at position 1 / feed: 0.8107
+
+== feed innovation sd 0.1 (feed cv 0.115); conversion noise 0.02 of mean flux; a=0.5 e=0.3 r0=0.9 kappa=0.5
+  constant-fraction chain (g=0): the KL08 baseline
+    j  mean supply  uptake/supply  cv^2 x1e4  lag-1 corr  effort=0   A exact  A gauss-eq  I(next;last) exact  gauss-eq | value by matched removal / first-order formula
+    1     1.00048      0.8108       57.91     0.8587    0.0000      nan       nan         0.661          0.669 | 3.708e-03 / 3.722e-03  ratio  0.996
+    2     0.40560      0.8108       40.49     0.9424    0.0000    2.152     2.152         1.075          1.095 | 3.346e-03 / 3.356e-03  ratio  0.997
+    3     0.16442      0.8108       33.07     0.9625    0.0000    2.051     2.051         1.273          1.304 | 2.725e-03 / 2.733e-03  ratio  0.997
+    4     0.06666      0.8108       28.89     0.9692    0.0000    1.983     1.983         1.364          1.401 | 2.370e-03 / 2.381e-03  ratio  0.995
+    5     0.02702      0.8108       26.13     0.9720    0.0000    1.933     1.933         1.410          1.449 | 2.137e-03 / 2.150e-03  ratio  0.994
+    6     0.01096      0.8108       24.22     0.9734    0.0000    1.895     1.895         1.432          1.473 | 1.974e-03 / 1.989e-03  ratio  0.993
+    summed uptake over the chain / external feed: 1.3575;  uptake at position 1 / feed: 0.8108
+  forecasting chain, mass-action effort rule, g=1 at every position
+    j  mean supply  uptake/supply  cv^2 x1e4  lag-1 corr  effort=0   A exact  A gauss-eq  I(next;last) exact  gauss-eq | value by matched removal / first-order formula
+    1     1.00048      0.8110       32.38     0.6166    0.0000      nan       nan         0.238          0.239 | 8.325e-04 / 8.328e-04  ratio  1.000
+    2     0.40571      0.8113       31.10     0.4571    0.0000    2.018     2.019         0.119          0.117 | 1.361e-03 / 1.360e-03  ratio  1.000
+    3     0.16458      0.8117       47.41     0.4531    0.0000    2.227     2.229         0.120          0.115 | 2.083e-03 / 2.087e-03  ratio  0.998
+    4     0.06680      0.8123       72.69     0.4443    0.0000    2.436     2.442         0.122          0.110 | 3.186e-03 / 3.210e-03  ratio  0.993
+    5     0.02713      0.8132      112.29     0.4276    0.0000    2.646     2.658         0.127          0.101 | 4.894e-03 / 4.972e-03  ratio  0.984
+    6     0.01103      0.8146      175.87     0.3981    0.0004    2.856     2.881         0.134          0.086 | 7.564e-03 / 7.799e-03  ratio  0.970
+    summed uptake over the chain / external feed: 1.3588;  uptake at position 1 / feed: 0.8110
+  forecasting chain, exact constant escapement at every position
+    j  mean supply  uptake/supply  cv^2 x1e4  lag-1 corr  effort=0   A exact  A gauss-eq  I(next;last) exact  gauss-eq | value by matched removal / first-order formula
+    1     1.00048      0.8106       41.55     0.5885    0.0000      nan       nan         0.212          0.213 | 1.240e-03 / 1.243e-03  ratio  0.998
+    2     0.40548      0.8106       43.52     0.1985    0.0000    2.188     2.188         0.021          0.020 | 1.915e-03 / 1.914e-03  ratio  1.001
+    3     0.16433      0.8106       66.35     0.1938    0.0001    2.399     2.399         0.020          0.019 | 2.938e-03 / 2.931e-03  ratio  1.002
+    4     0.06660      0.8105      101.24     0.1920    0.0015    2.610     2.610         0.019          0.019 | 4.501e-03 / 4.481e-03  ratio  1.004
+    5     0.02699      0.8106      154.46     0.1958    0.0081    2.820     2.821         0.021          0.020 | 6.927e-03 / 6.851e-03  ratio  1.011
+    6     0.01094      0.8111      235.48     0.2095    0.0270    3.024     3.030         0.028          0.022 | 1.072e-02 / 1.046e-02  ratio  1.025
+    summed uptake over the chain / external feed: 1.3569;  uptake at position 1 / feed: 0.8106
+  forecasting chain, mass-action effort rule, g=2 (open-access level of I003)
+    j  mean supply  uptake/supply  cv^2 x1e4  lag-1 corr  effort=0   A exact  A gauss-eq  I(next;last) exact  gauss-eq | value by matched removal / first-order formula
+    1     1.00048      0.8106       37.56     0.1024    0.0001      nan       nan         0.007          0.005 | 1.188e-04 / 1.194e-04  ratio  0.995
+    2     0.40548      0.8185      221.99    -0.7032    0.1262    2.973     2.976         0.409          0.341 | 3.652e-03 / 1.101e-03  ratio  3.316
+    3     0.16594      0.8816     1606.90    -0.6351    0.3586    3.697     3.738         0.602          0.258 | 5.451e-02 / 7.826e-03  ratio  6.965
+    4     0.07315      0.9424     5826.03    -0.5156    0.5098    3.935     4.170         0.844          0.155 | 1.547e-01 / 2.840e-02  ratio  5.449
+    5     0.03447      0.9732    12450.94    -0.4131    0.6016    3.758     4.507         0.720          0.094 | 2.518e-01 / 6.281e-02  ratio  4.008
+    6     0.01677      0.9843    17949.25    -0.3606    0.6562    3.500     4.790         0.585          0.070 | 3.110e-01 / 9.161e-02  ratio  3.395
+    summed uptake over the chain / external feed: 1.4075;  uptake at position 1 / feed: 0.8106
