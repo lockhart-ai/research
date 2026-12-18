@@ -101,3 +101,28 @@ unread), Brand et al. 2024 (`notes/brand2024-semantic-chemotaxis.md`).
 
 - The exchange over "How particular is the physics of the free energy principle?" (Aguilera et al. 2022) has at least four published comments on arXiv (2204.13576, 2205.07793, 2205.09595, 2205.10190). Titles seen; none read.
 - Biehl M., Pollock F. A., Kanai R. (2021) Entropy, https://doi.org/10.3390/e23030293 . Abstract read. Already cited by the programme.
+
+## From L003 (2026-12-17)
+
+Works found while reading Still's results and not read, or read only as
+stated. Nothing here should be cited as a source for a claim.
+
+| Work | Status | Why it matters |
+| --- | --- | --- |
+| Grimsmo A. L., Still S. (2016) "Quantum predictive filtering", Phys. Rev. A 94, 012338. https://doi.org/10.1103/PhysRevA.94.012338 | Metadata checked; not opened | Cited by Daimer and Still 2025 for the claim that the 2012 bound holds for quantum systems |
+| Still S. (2014) "Information bottleneck approach to predictive inference", Entropy 16, 968. https://doi.org/10.3390/e16020968 | About two thirds read through a fetch tool's account | Review joining the 2009 and 2012 results; its section on interactive learning was not reached |
+| Still S. (2014) "Lossy is lazy", Workshop on Information Theoretic Methods in Science and Engineering, pp. 17-21 | Reference taken from Still 2020's list; not located | Cited there for the cost of memory |
+| Still S., "Dynamical information bottleneck method" | Cited as under review in Ehrich, Still and Sivak 2023; not located | Said to link recursive, lower-dissipation update rules to the bottleneck family |
+| Still S. (2024) "To Work is to Think", in Foundational Papers in Complexity Science, vol. 1, pp. 17-46. https://doi.org/10.37911/9781947864528.02 | Metadata checked; not opened | Possibly Still's own account of this line of work |
+| Still S., Precup D. (2012) "An information-theoretic approach to curiosity-driven reinforcement learning", Theory in Biosciences 131, 139. https://doi.org/10.1007/s12064-011-0142-z | Metadata checked; not opened | The reinforcement-learning form of Still 2009 |
+| Still S., Crutchfield J. P., Ellison C. J. (2010) "Optimal causal inference", Chaos 20, 037111. https://doi.org/10.1063/1.3489885 | Metadata checked; not opened | Passive case: predictive bottleneck recovers causal states |
+| "Thermodynamics of physical observers", an item in the University of Hawaii repository | Seen as a search result next to Daimer and Still's papers; not opened; author and type not confirmed | May be a thesis covering the 2022 to 2025 papers |
+| Daimer D., Still S. (2023) arXiv:2309.10580 | Abstract, introduction and conclusion read | Body has the analytic results summarised in the companion letter |
+| Stopnitzky E., Still S. (2019) "Nonequilibrium abundances for the building blocks of life", Phys. Rev. E 99, 052101. https://doi.org/10.1103/PhysRevE.99.052101 | Metadata checked; not opened | Origin-of-life work by the same authors; relevance not established |
+| Barato A. C., Hartich D., Seifert U. (2014) New J. Phys. 16, 103024. https://doi.org/10.1088/1367-2630/16/10/103024 | In the L001 map from the abstract; not opened in L003 | Defines the learning rate that equals the nostalgia rate at steady state |
+| Marzen S. E., Crutchfield J. P. (2020) "Prediction and dissipation in nonequilibrium molecular sensors", Bull. Math. Biol. https://doi.org/10.1007/s11538-020-00694-2 | Found by a Crossref title match as the likely journal version of arXiv:1707.03962; not opened, match not confirmed | L001 cites the preprint |
+| Muruga L., Ginot F., Loos S. A. M., Bechinger C. (2026) "Extracting work from hidden degrees of freedom", arXiv:2603.06160 | Abstract read | Experiment on work from environmental memory; may bear on partial observability |
+| du Buisson J., Sivak D. A., Bechhoefer J. (2024) "Performance limits of information engines", Adv. Phys. X 9, 2352112. https://doi.org/10.1080/23746149.2024.2352112 | Abstract read | Review of the colloidal engine used in Saha et al. 2023 |
+| Boyd A. B., Crutchfield J. P., Gu M. (2022) "Thermodynamic machine learning through maximum work production", New J. Phys. | Named in the L001 brief; preprint fetched and not read | A separate derivation of learning from work maximisation, to compare with Still 2020 |
+| Correction to Saha et al. 2023 (Crossref lists one under the article's DOI) | Not opened | Needed before any number from that paper is reused |
+

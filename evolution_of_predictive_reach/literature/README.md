@@ -8,12 +8,17 @@ literature/
   map.md          the landscape, organised by the parts of the root question
   alerts.md       prior work that pre-empts, contradicts or constrains something we plan
   leads.md        works not yet read or verified
+  bibliography.md index of the reference guide: one row per work, with key, use, check and where it appears here
+  project-history.md  the guide's project entries (p01 to p18), as the guide describes them
   notes/          one file per important work: <firstauthor><year>-<keyword>.md
   sources/        the reference guide of 17 December 2026: 101 works, each with a use and a check
   requests/
     L001-landscape/
       brief.md    what was asked
       report.md   what was found
+    L003-still-results/
+      brief.md
+      report.md
 ```
 
 ## IDs

@@ -49,9 +49,7 @@ of 18 December.
       spot-check the most important claims against the archive files, then
       enter what holds into the ledgers. Merge.
 - [x] L002 (closest prior art): merged.
-- [ ] L003 (Still's results, reference index)
-      return: check the key claims, update `literature/alerts.md`, correct any
-      ledger entry L003 finds inaccurate. Merge.
+- [x] L003 (Still's results, reference index): merged. K04, K11, K12 corrected.
 - [ ] Fill `knowledge/`, one file per leaf, from the ledgers, the inventory and
       the literature notes. Use one agent per section of the question tree.
       Have a separate agent check each leaf file against its sources.
@@ -107,3 +105,4 @@ system clock (`TZ=America/Toronto date`), not from memory.
 - 2026-12-17, about 23:25 (Toronto). I001 assessed (supported, narrowed) and merged. Programme
   comparison A002 merged. A001, L002 and L003 running.
 - 2026-12-17 23:31 (Toronto). L002 merged. Main points: function has been shown in Gray-Scott spots only with designed memory (Bartlett and Louapre 2022) and in an undesigned multistable network without any information or energy measure (Rivoire and Bunin, now PNAS 2026). Lee, Flack and Krakauer 2024 derive that optimal memory grows as the square root of environmental persistence, and that feedback on the environment lengthens memory when returns are private and shortens it when they are shared. Both nearest models saturate. A001 and L003 still running.
+- 2026-12-17 23:34 (Toronto). L003 merged, with its alerts renumbered A7 and C10 to C14. The result that most constrains what comes next is KL01: at one temperature information cannot return more than it costs, so a subsystem that gains by predicting needs two sources of fluctuation, and the model has to name them. Load-bearing literature results are now KL01 to KL06 in `known-results.md`. A001 still running.

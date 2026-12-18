@@ -42,8 +42,8 @@ every leaf file has been reviewed.
 | Archive: superseded programme, differences only | `legacy/archive-2026-12-17/PROGRAMME-DIFFERENCES.md` | `log/proposals.md` | Compared: 71 differences, 6 conflicts, none adopted. Seven results without ledger entries passed to inventory A001. |
 | Literature landscape | `literature/map.md`, `literature/alerts.md` | All leaves | First pass done, mostly from abstracts |
 | Closest prior art, full reads | `literature/requests/L002-closest-prior-art/report.md` | Leaves 1.2, 1.3, 1.4, 2.2, 3.2, 3.3 | Done and merged. Two citations spot-checked. Not reached: Lindgren et al. 2004, the journal text of Rivoire and Bunin 2026, Liang 2022. |
-| Still's results | `literature/requests/L003-still-results/` | Leaves 1.3, 4.2 | L003 running |
-| Reference guide, 101 works | `literature/sources/` | All leaves | Index being built by L003. Not yet mapped to leaves. |
+| Still's results | `literature/requests/L003-still-results/report.md` | Leaves 1.2, 1.3, 1.4, 4.2; KL01, KL02, KL06 | Done and merged. All read as arXiv versions. K04, K11 and K12 corrected. |
+| Reference guide, 101 works | `literature/bibliography.md` | All leaves | Indexed by key with the leaf each bears on. 87 of the 101 had not been covered by the first literature pass. |
 
 ## Leaves
 
