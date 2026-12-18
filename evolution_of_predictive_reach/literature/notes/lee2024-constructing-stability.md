@@ -4,7 +4,7 @@ citation: Lee E. D., Flack J. C., Krakauer D. C. "Constructing stability: optima
 link: https://doi.org/10.1098/rspb.2024.1606
 type: peer-reviewed
 read: full main text of the published version, including footnotes, from the PubMed Central copy (PMC11606325); figures through captions; the electronic supplementary material was not read, so the derivation details it holds are reported as the authors' statements. Of the preprint v2, the significance statement, the section on costs and on outsourcing, and the discussion were read, because that material is not in the published main text.
-checked: 2026-12-17 (L002; new note; lead supplied by the programme owner, citation confirmed here)
+checked: 2026-12-17 (L002; new note; lead supplied by the programme owner, citation confirmed here); 2026-12-18 (L004; section added on the preprint's appendices)
 bears_on: [Q3, Q3.3, D004, K09, K10, environmental records, self-reinforcement]
 ---
 
@@ -95,6 +95,53 @@ duration already at its optimum when types compete; heredity and a
 population; a hand-written rule by which fit to the environment changes the
 environment's persistence. Nothing is stored in the environment that the
 agent later reads: the environment has no trail variable.
+
+## Added in L004: what the preprint's appendices say about a cost of memory
+
+Read in L004: the preprint v2 (8 January 2023) from the arXiv PDF, Results
+3 and 4 and SI Appendix C in full, Appendices A and B skimmed. The
+published article's electronic supplement was not reached, so whether it
+keeps this material is not known.
+
+Source reports (preprint v2):
+
+- **Two different things are called a cost of memory.** The first is
+  metabolic: neural tissue needed for a longer memory, treated by a scaling
+  argument from the literature on metabolic rates (Result 3) and never put
+  into the competition between types. The second is a "complexity" cost
+  used in the game, equal to log2(1 + 1/tau_m) for memory duration tau_m.
+  It is largest for short memory and falls to zero as memory lengthens.
+  The authors describe it as a cost of exploring more configurations in a
+  short time, and say it is distinct from the cost of persistence.
+- **Effect in the model.** Total fitness penalty is the divergence plus
+  weighted complexity, stabilisation and sensory-precision costs. Appendix
+  C states that, since the complexity term decreases with memory duration,
+  adding it only moves the optimal memory to a larger value. Under
+  perturbative assumptions (mutations of small effect, one type dominant,
+  population always at its optimal memory) the gradient drives a passive
+  population toward stronger stabilisation and lower sensory precision.
+  On which way the complexity weight tips the contest between stabilisers
+  and destabilisers the preprint is not consistent: the text says a large
+  weight leaves stabilisers safe from invasion by destabilisers, and the
+  caption of the corresponding figure says a high value favours
+  destabilisers. I did not resolve this.
+
+Our reading:
+
+- **The one cost of memory that enters the feedback reinforces it.** It
+  penalises short memory, so it pushes the same way as the ratchet. KL03's
+  condition "no cost of memory" should be read as "no cost that rises with
+  memory duration inside the model".
+- **Whether a cost that rises with memory would stop the ratchet is not
+  answered by the source.** The pieces are there: the benefit of a slower
+  environment is a lower error that falls toward zero as the inverse
+  square root of persistence, while the authors' own metabolic estimate
+  rises with persistence. A falling benefit against a rising cost would
+  give a finite end point. That is my inference from their two scalings,
+  not a result of theirs, and they do not combine them in the game.
+- The stabilisation cost is charged for how far the switching rate is
+  moved, so in the preprint's game the stabiliser does pay for the
+  feedback. The conclusion that private returns are needed is unchanged.
 
 ## What it leaves open
 

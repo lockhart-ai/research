@@ -126,3 +126,43 @@ stated. Nothing here should be cited as a source for a claim.
 | Boyd A. B., Crutchfield J. P., Gu M. (2022) "Thermodynamic machine learning through maximum work production", New J. Phys. | Named in the L001 brief; preprint fetched and not read | A separate derivation of learning from work maximisation, to compare with Still 2020 |
 | Correction to Saha et al. 2023 (Crossref lists one under the article's DOI) | Not opened | Needed before any number from that paper is reused |
 
+
+## From L004 (2026-12-18)
+
+Works not reached, reached only in part, or found and not read. Nothing
+here should be cited as a source for a claim.
+
+**Not reached in full (a fetch was refused or only a preview was served; not retried)**
+
+| Work | Status | Why it matters |
+| --- | --- | --- |
+| Mitchell A. et al. (2009) "Adaptive prediction of environmental changes by microorganisms", Nature 460, 220-224. https://doi.org/10.1038/nature08112 | Citation confirmed in PubMed. Abstract only: the publisher's page serves a preview and there is no PubMed Central copy. Note `mitchell2009-adaptive-prediction` | Needed for whether learning one regularity changes the value of a second, and for the paper's criteria and cost-benefit analysis. Needs a person with access |
+| Tagkopoulos I., Liu Y.-C., Tavazoie S. (2008) Science 320, 1313-1317. https://doi.org/10.1126/science.1154456 | Read only through a tool's account of the PubMed Central author manuscript (PMC2931280); the connector returns no text for it. Supplement not on that page. A copy on an author's university page appeared in search results and was not tried | The simulation details and the competition data are in the supplement |
+| Moffett A. S., Eckford A. W. (2022) Phys. Rev. E 105, 014403. https://doi.org/10.1103/PhysRevE.105.014403 ; arXiv:2112.02193 | Read only through a tool's account of the arXiv abstract page, which the tool said held the full body. The one search-returned address for the PDF was on a host the network proxy refuses | The reported non-convex rate-distortion functions (alert C18) must be read directly before they are used |
+| Lee, Flack and Krakauer (2024), electronic supplementary material of the published article | Not located. The preprint's appendices were read instead | Whether the published supplement keeps the preprint's cost terms (alert C19) |
+| Seoane and Solé (2023), supplementary figures (the paper's reference 46) | Not in the supplied copy | The 100 repeats per setting and the parameter scans behind the open-endedness claim |
+| Journal texts of Leighton et al. 2024, Ehrich and Sivak 2023, Penocchio et al. 2022, Lathouwers and Sivak 2022, Tottori and Kobayashi 2025, Seoane and Solé 2023 | arXiv versions read; journal pages not opened | Differences between preprint and published text are unknown |
+
+**Reached in part**
+
+- Goldford et al. 2018 and Marsland et al. 2019: main texts read; the supplements, which hold the model equations and robustness checks, were not.
+- Cremer et al. 2019: main text read; supplementary text (model equations and parameters) not read; extended-data captions in part.
+- Tweedy et al. 2016: main text read; methods and supplementary text not read.
+- Penocchio et al. 2022: appendices and the numerical results for the light-driven motor.
+- Tottori and Kobayashi 2025: the companion paper with the derivations (their reference 32; an arXiv record 2409.14003 with a neighbouring number appeared in search results, not opened, identity not confirmed).
+
+**New leads**
+
+| Work | Status | Why it matters |
+| --- | --- | --- |
+| Amano S., Esposito M., Kreidt E., Leigh D. A., Penocchio E., Roberts B. M. W. (2022) "Insights from an information thermodynamics analysis of a synthetic molecular motor", Nature Chem. 14, 530-537. https://doi.org/10.1038/s41557-022-00899-z | PubMed abstract read (PMID 35301472) | An autonomous, chemically fuelled motor analysed by energy flow and information flow: an experimental-scale chemical information engine at one temperature |
+| Barato A. C., Seifert U. (2017) "Thermodynamic cost of external control", New J. Phys. 19, 073021 | Reference taken from Ehrich and Sivak 2023; not opened | Said to contain the same bound as their Eq. 46 for bipartite Markov processes |
+| Wachtel A., Rao R., Esposito M. (2022) "Free-energy transduction in chemical reaction networks: from enzymes to metabolism", arXiv:2202.01316 | Reference taken from Ehrich and Sivak 2023; not opened | Transduction between chemical reservoirs in general networks, without the two-part assumption |
+| Freitas N., Esposito M. (2022) "Maxwell demon that can work at macroscopic scales", Phys. Rev. Lett. 129, 120602; and "Information flows in macroscopic Maxwell's demons", arXiv:2210.09758 | References taken from Ehrich and Sivak 2023; not opened | Information engines in deterministic macroscopic systems; the nearest in kind to a reaction-diffusion subsystem |
+| Brown A. I., Sivak D. A. (2020) "Theory of nonequilibrium free energy transduction by molecular machines", Chem. Rev. 120, 434 | Reference taken from Ehrich and Sivak 2023; not opened | Review of transduction between chemical reservoirs |
+| Horowitz J. M., Esposito M. (2014), the bipartite information-flow paper | Named in `knowledge/Q3.2.md` as abstract only; cited throughout the works read here; still not opened | Origin of the subsystem second laws; contains the autonomous double-dot demon |
+| Leighton M. P., Sivak D. A. and co-authors (2024) "Flow of energy and information in molecular machines", arXiv:2406.10355 | Title seen in search results; not opened | Later review from the same group |
+| Narla A. V., Cremer J., Hwa T. (2021) "A traveling-wave solution for bacterial chemotaxis with growth", PNAS 118. https://doi.org/10.1073/pnas.2105138118 | PubMed record seen (PMID 34819366; PMC8640786); not read | Analytical solution of the model in Cremer et al. 2019 |
+| Tweedy L. et al. (2020) "Seeing around corners: cells solve mazes and respond at a distance using attractant breakdown", Science 369. https://doi.org/10.1126/science.aay9792 | PubMed record seen (PMID 32855311); not read | Self-generated gradients as information about distant geometry |
+| Tweedy L., Susanto O., Insall R. H. (2016) "Self-generated chemotactic gradients: cells steering themselves", Curr. Opin. Cell Biol. 42, 46-51. https://doi.org/10.1016/j.ceb.2016.04.003 | PubMed record seen (PMID 27105308); not read | A second 2016 paper by the same group; the programme's citation "Tweedy et al. 2016" was taken here to be the PLoS Biology article |
+| Goyal et al. and Taillefumier et al., consumer-resource models with metabolite exchange | Named in the discussion of Marsland et al. 2019 (their references 21 and 22); not looked up. Unverified | The first is said to give tree-like chains in which each species makes the next one's food: the nearest thing to a generated sequence |
