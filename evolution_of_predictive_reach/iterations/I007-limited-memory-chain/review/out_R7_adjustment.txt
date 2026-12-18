@@ -1,0 +1,14 @@
+   activity | k | stages with a state (of those reached) | batch replacement diverges (modulus >= 1) | slow adjustment diverges (real part >= 1) | reference mean: s < -1/2 | s <= -1 | chains with no state by position 8 (of 12)
+   g = 1       | 1 |  96 |   0 (0.00) |   0 (0.00) |   0 |   0 | 0
+   g = 1       | 2 |  96 |  23 (0.24) |   0 (0.00) |   8 |   0 | 0
+   g = 1       | 3 |  96 |   7 (0.07) |   0 (0.00) |   0 |   0 | 0
+   g = 1       | 4 |  96 |  24 (0.25) |   0 (0.00) |   3 |   0 | 0
+   g = 1       | 6 |  96 |  21 (0.22) |   0 (0.00) |   3 |   0 | 0
+   g = 1       | 8 |  96 |  20 (0.21) |   0 (0.00) |   1 |   0 | 0
+   g = 1/theta | 1 |  96 |   2 (0.02) |   0 (0.00) |   0 |   0 | 0
+   g = 1/theta | 2 |  96 |  71 (0.74) |   0 (0.00) |  60 |   0 | 0
+   g = 1/theta | 3 |  96 |  41 (0.43) |   1 (0.01) |   0 |   0 | 0
+   g = 1/theta | 4 |  88 |  67 (0.76) |   2 (0.02) |  46 |   0 | 1
+   g = 1/theta | 6 |  83 |  61 (0.73) |   3 (0.04) |  34 |   0 | 4
+   g = 1/theta | 8 |  68 |  48 (0.71) |   7 (0.10) |  19 |   0 | 6
+time 115 s

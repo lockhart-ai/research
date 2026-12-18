@@ -1,0 +1,15 @@
+== estimator tests: mutual information of a bivariate Gaussian with correlation 0.8: 0.499 (exact 0.511); entropy of a unit Gaussian: 1.4168 (exact 1.4189)
+
+== part pool: sigma 0.1, 8 positions, kappa 0.5, conversion noise 0.02; 150000 steps of adjustment, 200000 measured
+   per chain: PROBE n95 by position | INSIDE n95 by position | cv2 of the crowd's stock at the last position | effort at zero there | largest wander of a weight over the last 10 blocks (sd), at positions 1, 4, last
+   passive                                       : P  1  1  1  1  1  1  1  1 | I  1  1  1  1  1  1  1  1 | 0.0018 | 0.000 | 0.000 0.000 0.000
+   window 1                                      : P  1  2  2  2  2  2  2  2 | I  3  3  3  3  3  3  3  3 | 0.0276 | 0.001 | 0.001 0.001 0.001
+   window 2                                      : P  1  2  2  2  2  2  2  2 | I  3  4  4  4  4  4  4  4 | 0.0112 | 0.000 | 0.002 0.004 0.004
+   window 4                                      : P  1  2  2  2  2  2  2  2 | I  5  6  6  6  6  6  6  6 | 0.0121 | 0.000 | 0.005 0.010 0.011
+
+   relative variance of the crowd's stock by position (x 1e4) and, in brackets, fraction of steps with effort at zero
+   passive                                       : 58[0.00] 36[0.00] 29[0.00] 25[0.00] 22[0.00] 21[0.00] 19[0.00] 18[0.00]
+   window 1                                      : 36[0.00] 37[0.00] 49[0.00] 68[0.00] 96[0.00] 136[0.00] 193[0.00] 276[0.00]
+   window 2                                      : 34[0.00] 33[0.00] 39[0.00] 47[0.00] 58[0.00] 71[0.00] 88[0.00] 112[0.00]
+   window 4                                      : 33[0.00] 30[0.00] 34[0.00] 42[0.00] 53[0.00] 69[0.00] 91[0.00] 121[0.00]
+time 70 s

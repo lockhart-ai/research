@@ -1,0 +1,53 @@
+seed 20261218; sigma 0.1; per position 1..8: least window for 95 per cent of the twelve-symbol reader's value by matched removal | one-symbol share at positions 4 and 8 | relative variance x1e4 at 4 and 8 | effort at zero at 8
+for recursive crowds also: fraction of the stock's variance their forecast covers / what a twelve-symbol window covers, at positions 1, 4, 8; and the last change of their coefficients at position 8
+   a=0.5 e=0.3 r0=0.9
+     C0 passive                    : 1 1 1 1 1 1 1 1 | 0.981 0.994 | 29 22 | 0.000
+     C2 full information           : 6 1 1 1 1 1 1 2 | 0.989 0.949 | 72 467 | 0.017
+     window exploiters, 1 symbol   : 3 3 3 4 4 5 4 4 | 0.465 0.438 | 347 5808 | 0.249
+     window exploiters, 2 symbols  : 3 5 5 5 5 8 6 8 | 0.162 0.034 | 217 346 | 0.013
+     recursive exploiters, 1 number: 6 8 8 8 8 8 6 8 | 0.519 0.545 | 139 438 | 0.003 | 0.575/0.573 0.482/0.453 0.458/0.446 | 4e-03
+     recursive exploiters, 2 poles : 8 10 10 3 8 10 10 4 | 0.725 0.579 | 99 577 | 0.004 | 0.573/0.579 0.551/0.536 0.459/0.432 | 2e-03
+   a=0.0 e=0.3 r0=0.9
+     C0 passive                    : 1 1 1 1 1 1 1 1 | 0.989 0.998 | 9 8 | 0.000
+     C2 full information           : 3 2 2 2 2 2 2 2 | 0.826 0.891 | 25 146 | 0.000
+     window exploiters, 1 symbol   : 2 3 3 3 3 4 5 4 | 0.462 0.420 | 106 2363 | 0.100
+     window exploiters, 2 symbols  : 3 5 5 5 5 5 5 5 | 0.162 0.078 | 56 5 | 1.000   (adjustment failed from position 8: rows from there not valid)
+     recursive exploiters, 1 number: 3 8 8 8 8 8 8 8 | 0.497 0.529 | 45 140 | 0.000 | 0.283/0.286 0.468/0.438 0.474/0.454 | 2e-03
+     recursive exploiters, 2 poles : 3 10 10 8 6 10 10 3 | 0.671 0.749 | 35 135 | 0.000 | 0.283/0.286 0.471/0.449 0.378/0.365 | 5e-03
+   a=0.9 e=0.3 r0=0.9
+     C0 passive                    : 1 1 1 1 1 1 1 1 | 0.990 0.994 | 343 295 | 0.000
+     C2 full information           : 3 1 1 1 1 2 2 2 | 0.984 0.658 | 324 2565 | 0.240
+     window exploiters, 1 symbol   : 3 3 3 5 5 5 5 5 | 0.534 0.487 | 1255 12748 | 0.377
+     window exploiters, 2 symbols  : 3 4 4 3 4 6 5 4 | 0.283 0.159 | 1623 4555 | 0.126
+     recursive exploiters, 1 number: 4 6 8 8 8 8 8 8 | 0.295 0.350 | 911 4005 | 0.079 | 0.836/0.852 0.523/0.660 0.377/0.437 | 1e-03
+     recursive exploiters, 2 poles : 4 6 8 8 8 8 10 10 | 0.544 0.537 | 717 5454 | 0.228 | 0.851/0.846 0.638/0.660 0.458/0.433 | 3e-03
+   a=0.5 e=0.7 r0=0.9
+     C0 passive                    : 1 1 2 2 1 1 1 1 | 0.944 0.969 | 70 57 | 0.000
+     C2 full information           : 2 3 3 3 3 3 3 3 | 0.822 0.858 | 85 125 | 0.000
+     window exploiters, 1 symbol   : 2 3 3 3 3 3 3 3 | 0.666 0.597 | 118 224 | 0.000
+     window exploiters, 2 symbols  : 3 4 4 4 4 4 5 5 | 0.499 0.266 | 123 209 | 0.000
+     recursive exploiters, 1 number: 2 6 6 8 8 8 8 8 | 0.649 0.605 | 118 166 | 0.000 | 0.403/0.406 0.534/0.523 0.487/0.470 | 5e-04
+     recursive exploiters, 2 poles : 2 8 6 6 8 8 8 8 | 0.681 0.598 | 116 173 | 0.000 | 0.403/0.405 0.538/0.529 0.510/0.491 | 4e-03
+   a=0.5 e=0.1 r0=0.95
+     C0 passive                    : 1 1 1 1 1 1 1 1 | 0.997 0.999 | 10 7 | 0.000
+     C2 full information           : 5 1 1 1 2 2 2 3 | 0.973 0.730 | 40 1352 | 0.606
+     window exploiters, 1 symbol   : 3 3 3 4 4 4 6 6 | 0.501 0.573 | 799 19275 | 0.729
+     window exploiters, 2 symbols  : 3 4 5 5 6 6 6 8 | 0.137 0.064 | 223 433 | 0.034
+     recursive exploiters, 1 number: 8 8 10 10 10 8 8 8 | 0.286 0.557 | 144 3096 | 0.537 | 0.647/0.641 0.535/0.550 0.417/0.411 | 5e-03
+     recursive exploiters, 2 poles : 10 10 10 10 10 8 8 8 | 0.591 0.617 | 76 2989 | 0.570 | 0.628/0.656 0.538/0.543 0.449/0.446 | 6e-03
+   a=0.5 e=0.5 r0=0.5
+     C0 passive                    : 1 1 2 2 2 1 1 1 | 0.945 0.968 | 73 60 | 0.000
+     C2 full information           : 2 3 3 3 3 2 1 1 | 0.820 0.942 | 578 11416 | 0.322
+     window exploiters, 1 symbol   : 2 3 3 3 4 4 4 4 | 0.672 0.696 | 561 8947 | 0.000
+     window exploiters, 2 symbols  : 3 5 5 5 5 4 5 5 | 0.407 0.140 | 584 4619 | 0.067
+     recursive exploiters, 1 number: 2 8 5 6 6 6 6 6 | 0.692 0.593 | 538 4164 | 0.013 | 0.392/0.395 0.459/0.463 0.355/0.359 | 9e-05
+     recursive exploiters, 2 poles : 2 8 4 4 6 5 6 6 | 0.717 0.637 | 518 4880 | 0.013 | 0.392/0.394 0.498/0.501 0.389/0.390 | 1e-03
+
+median over the six base sets of the least window, by position:
+   C0 passive                    : 1.0 1.0 1.0 1.0 1.0 1.0 1.0 1.0
+   C2 full information           : 3.0 1.5 1.5 1.5 2.0 2.0 2.0 2.0
+   window exploiters, 1 symbol   : 2.5 3.0 3.0 3.5 4.0 4.0 4.5 4.0
+   window exploiters, 2 symbols  : 3.0 4.5 5.0 5.0 5.0 5.5 5.0 5.0
+   recursive exploiters, 1 number: 3.5 8.0 8.0 8.0 8.0 8.0 8.0 8.0
+   recursive exploiters, 2 poles : 3.5 9.0 9.0 7.0 8.0 8.0 9.0 7.0
+time 1162 s

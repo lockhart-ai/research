@@ -1,0 +1,32 @@
+   crowd read-out noise 0.0, cost 0.0001, cap 12:
+      position 1: BR(k) for k = 0..12: [2, 2, 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]; equilibria none; path ends at 3
+      position 2: BR(k) for k = 0..12: [4, 4, 4, 5, 6, 7, 8, 9, 4, 4, 4, 3, 3]; equilibria none; path ends at 6
+   crowd read-out noise 0.0, cost 0.0001, cap 16:
+      position 1: BR(k) for k = 0..16: [2, 2, 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]; equilibria none; path ends at 3
+      position 2: BR(k) for k = 0..16: [4, 4, 4, 5, 6, 7, 8, 9, 4, 4, 4, 3, 3, 3, 3, 3]; equilibria none; path ends at 6
+   crowd read-out noise 0.0, cost 1e-05, cap 12:
+      position 1: BR(k) for k = 0..12: [2, 3, 4, 5, 5, 6, 7, 8, 9, 6, 6, 6, 6]; equilibria none; path ends at 6
+      position 2: BR(k) for k = 0..12: [7, 7, 7, 8, 8, 8, 8, 9, 12, 13, 13, 14, 14]; equilibria none; path ends at 12
+   crowd read-out noise 0.0, cost 1e-05, cap 16:
+      position 1: BR(k) for k = 0..16: [2, 3, 4, 5, 5, 6, 7, 8, 9, 6, 6, 6, 6, 5, 5, 5, 5]; equilibria none; path ends at 6
+      position 2: BR(k) for k = 0..16: [7, 7, 7, 8, 8, 8, 8, 9, 12, 13, 13, 14, 14, 15, 16, 18, 19]; equilibria none; path ends at 16
+   crowd read-out noise 0.1, cost 0.0001, cap 12:
+      position 1: BR(k) for k = 0..12: [2, 2, 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]; equilibria none; path ends at 3
+      position 2: BR(k) for k = 0..12: [4, 4, 4, 5, 6, 7, 7, 4, 4, 4, 4, 4, 4]; equilibria none; path ends at 6
+   crowd read-out noise 0.1, cost 0.0001, cap 16:
+      position 1: BR(k) for k = 0..16: [2, 2, 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]; equilibria none; path ends at 3
+      position 2: BR(k) for k = 0..16: [4, 4, 4, 5, 6, 7, 7, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4]; equilibria none; path ends at 6
+   crowd read-out noise 0.1, cost 1e-05, cap 12:
+      position 1: BR(k) for k = 0..12: [2, 3, 4, 5, 5, 6, 7, 6, 6, 6, 6, 6, 6]; equilibria none; path ends at 6
+      position 2: BR(k) for k = 0..12: [7, 7, 7, 7, 8, 8, 8, 9, 10, 11, 11, 11, 12]; equilibria [11, 12]; path ends at 11
+   crowd read-out noise 0.1, cost 1e-05, cap 16:
+      position 1: BR(k) for k = 0..16: [2, 3, 4, 5, 5, 6, 7, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6]; equilibria none; path ends at 6
+      position 2: BR(k) for k = 0..16: [7, 7, 7, 7, 8, 8, 8, 9, 10, 11, 11, 11, 12, 12, 12, 12, 12]; equilibria [11, 12]; path ends at 11
+
+== deeper positions: cost 1e-4, cap 16, no noise; each position below crowds holding the end of the best-response path above
+   position 1: BR(k) for k = 0..16: [2, 2, 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]; equilibria none; crowds invaded by a longer window: 3, by a shorter one: 14; path [0, 2, 3, 1, 2, 3, 1, 2, 3, 1, 2, 3]
+   position 2: BR(k) for k = 0..16: [4, 4, 4, 5, 6, 7, 8, 9, 4, 4, 4, 3, 3, 3, 3, 3]; equilibria none; crowds invaded by a longer window: 8, by a shorter one: 8; path [0, 4, 6, 8, 4, 6, 8, 4, 6, 8, 4, 6]
+   position 3: BR(k) for k = 0..16: [7, 7, 7, 8, 8, 8, 8, 12, 13, 13, 14, 14, 14, 7, 7, 7, 7]; equilibria none; crowds invaded by a longer window: 13, by a shorter one: 4; path [0, 7, 12, 14, 7, 12, 14, 7, 12, 14, 7, 12]
+   position 4: BR(k) for k = 0..16: [15, 13, 13, 13, 13, 13, 13, 13, 13, 14, 13, 13, 13, 20, 20, 20, 20]; equilibria none; crowds invaded by a longer window: 17, by a shorter one: 0; path [0, 15, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16]
+   position 5: BR(k) for k = 0..16: [14, 14, 15, 15, 15, 15, 15, 15, 15, 16, 15, 14, 14, 15, 15, 16, 15]; equilibria none; crowds invaded by a longer window: 16, by a shorter one: 1; path [0, 14, 15, 16, 15, 16, 15, 16, 15, 16, 15, 16]
+time 70 s

@@ -1,0 +1,20 @@
+== 1b: partial autocorrelations of the exploiters' own stock at position 1 (g = 1, e = 0.3, r0 = 0.9)
+   a=0.0 k=1: pacf at lag k+1 = -0.304301; -c0 g b_k = -0.304301; largest beyond lag 2: 2.2e-16
+   a=0.0 k=2: pacf at lag k+1 = +0.169528; -c0 g b_k = +0.169528; largest beyond lag 3: 2.0e-17
+   a=0.0 k=3: pacf at lag k+1 = -0.100581; -c0 g b_k = -0.100581; largest beyond lag 4: 2.8e-17
+   a=0.0 k=4: pacf at lag k+1 = +0.061518; -c0 g b_k = +0.061518; largest beyond lag 5: 6.9e-18
+   a=0.0 k=6: pacf at lag k+1 = +0.023899; -c0 g b_k = +0.023899; largest beyond lag 7: 6.9e-18
+   a=0.5 k=1: pacf at lag k+1 = -0.521897; at lag k+2 = +0.211084; largest beyond lag 3: 8.9e-16
+   a=0.5 k=2: pacf at lag k+1 = +0.406732; at lag k+2 = -0.130769; largest beyond lag 4: 1.1e-16
+   a=0.5 k=3: pacf at lag k+1 = -0.306372; at lag k+2 = +0.106156; largest beyond lag 5: 5.6e-17
+   a=0.5 k=4: pacf at lag k+1 = +0.251369; at lag k+2 = -0.083000; largest beyond lag 6: 7.5e-16
+   a=0.5 k=6: pacf at lag k+1 = +0.178712; at lag k+2 = -0.059107; largest beyond lag 8: 9.9e-16
+   largest discrepancy: 9.9e-16
+
+== 1c: numerical Hankel rank of the reader's stock against the count (k + 1)(J - 1) + 2  (a = 0.5, e = 0.3, r0 = 0.9, g = 1)
+   k=1 J=2: rank 4, count 4
+   k=1 J=3: rank 6, count 6
+   k=2 J=2: rank 5, count 5
+   k=2 J=3: rank 8, count 8
+   k=3 J=2: rank 6, count 6
+   k=3 J=3: rank 10, count 10

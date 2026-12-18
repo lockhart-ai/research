@@ -1,0 +1,66 @@
+
+== Part C: tuned recursive writers (free real poles, read-out and poles both fitted to their own loop), position 1 and below
+   a=0.5 e=0.3 r0=0.9, feed with one mode, activity g = 1.00 (c0 g (1 + a) = 0.95 for the one-mode feed):
+      passive           : probe W95 at positions 2..6: [1, 1, 1, 1, 1]
+      full information  : probe W95 at positions 2..6: [1, 1, 1, 1, 1]
+      window 2          : probe W95 at positions 2..6: [3, 4, 4, 5, 5]
+      tuned, 1 pole(s)  :  | probe W95 at positions 2..: [] [pole iteration did not converge at position 1]
+      tuned, 2 pole(s)  :  | probe W95 at positions 2..: [] [pole iteration did not converge at position 1]
+      tuned, 3 pole(s)  :  | probe W95 at positions 2..: [] [pole iteration did not converge at position 1]
+   a=0.5 e=0.3 r0=0.9, feed with four modes, activity g = 1.00 (c0 g (1 + a) = 0.95 for the one-mode feed):
+      passive           : probe W95 at positions 2..6: [1, 1, 1, 1, 1]
+      full information  : probe W95 at positions 2..6: [1, 1, 1, 1, 1]
+      window 2          : probe W95 at positions 2..6: [1, 3, 3, 3, 4]
+      tuned, 1 pole(s)  : position 1: writers' forecast covers 0.9260 of the available variance (whole own record 0.9800); poles [-0.999] | probe W95 at positions 2..: [1, 1, 3, 3, 3]
+      tuned, 2 pole(s)  :  | probe W95 at positions 2..: [] [pole iteration did not converge at position 1]
+      tuned, 3 pole(s)  :  | probe W95 at positions 2..: [] [pole iteration did not converge at position 1]
+   a=0.5 e=0.3 r0=0.9, feed with one mode, activity g = 2.13 (c0 g (1 + a) = 2.01 for the one-mode feed):
+      passive           : probe W95 at positions 2..6: [1, 1, 1, 1, 1]
+      full information  : probe W95 at positions 2..6: [2, 2, 1, 1, 1]
+      window 2          : probe W95 at positions 2..6: [4, 4, 5, 3, 3]
+      tuned, 1 pole(s)  : position 1: writers' forecast covers 0.7374 of the available variance (whole own record 1.0000); poles [-0.999] | probe W95 at positions 2..: [4, 5, 5] [pole iteration did not converge at position 4]
+      tuned, 2 pole(s)  :  | probe W95 at positions 2..: [] [pole iteration did not converge at position 1]
+      tuned, 3 pole(s)  :  | probe W95 at positions 2..: [] [pole iteration did not converge at position 1]
+   a=0.0 e=0.3 r0=0.9, feed with one mode, activity g = 1.00 (c0 g (1 + a) = 0.63 for the one-mode feed):
+      passive           : probe W95 at positions 2..6: [1, 1, 1, 1, 1]
+      full information  : probe W95 at positions 2..6: [2, 2, 2, 2, 2]
+      window 2          : probe W95 at positions 2..6: [3, 3, 4, 4, 5]
+      tuned, 1 pole(s)  : position 1: writers' forecast covers 1.0000 of the available variance (whole own record 1.0000); poles [-0.63] | probe W95 at positions 2..: [2, 2] [pole iteration did not converge at position 3]
+      tuned, 2 pole(s)  :  | probe W95 at positions 2..: [] [pole iteration did not converge at position 1]
+      tuned, 3 pole(s)  :  | probe W95 at positions 2..: [] [pole iteration did not converge at position 1]
+   a=0.0 e=0.3 r0=0.9, feed with four modes, activity g = 1.00 (c0 g (1 + a) = 0.63 for the one-mode feed):
+      passive           : probe W95 at positions 2..6: [1, 1, 1, 1, 1]
+      full information  : probe W95 at positions 2..6: [1, 1, 1, 1, 1]
+      window 2          : probe W95 at positions 2..6: [1, 3, 3, 3, 4]
+      tuned, 1 pole(s)  : position 1: writers' forecast covers 0.9260 of the available variance (whole own record 0.9800); poles [-0.999] | probe W95 at positions 2..: [1, 1, 3, 3, 3]
+      tuned, 2 pole(s)  :  | probe W95 at positions 2..: [] [pole iteration did not converge at position 1]
+      tuned, 3 pole(s)  :  | probe W95 at positions 2..: [] [pole iteration did not converge at position 1]
+   a=0.0 e=0.3 r0=0.9, feed with one mode, activity g = 2.13 (c0 g (1 + a) = 1.34 for the one-mode feed):
+      passive           : probe W95 at positions 2..6: [1, 1, 1, 1, 1]
+      full information  : probe W95 at positions 2..6: [2, 2, 1, 1, 1]
+      window 2          : probe W95 at positions 2..6: [3, 5, 5, 5, 5]
+      tuned, 1 pole(s)  : position 1: writers' forecast covers 0.8307 of the available variance (whole own record 1.0000); poles [-0.999] | probe W95 at positions 2..: [3, 3, 5] [pole iteration did not converge at position 4]
+      tuned, 2 pole(s)  :  | probe W95 at positions 2..: [] [pole iteration did not converge at position 1]
+      tuned, 3 pole(s)  :  | probe W95 at positions 2..: [] [pole iteration did not converge at position 1]
+   a=0.5 e=0.5 r0=0.5, feed with one mode, activity g = 1.00 (c0 g (1 + a) = 0.38 for the one-mode feed):
+      passive           : probe W95 at positions 2..6: [1, 2, 2, 1, 1]
+      full information  : probe W95 at positions 2..6: [3, 3, 3, 3, 3]
+      window 2          : probe W95 at positions 2..6: [3, 4, 4, 5, 5]
+      tuned, 1 pole(s)  : position 1: writers' forecast covers 0.9969 of the available variance (whole own record 1.0000); poles [-0.424] | probe W95 at positions 2..: [3, 2, 3, 2, 3]
+      tuned, 2 pole(s)  : position 1: writers' forecast covers 1.0000 of the available variance (whole own record 1.0000); poles [-0.5   0.25] | probe W95 at positions 2..: [3] [pole iteration did not converge at position 2]
+      tuned, 3 pole(s)  :  | probe W95 at positions 2..: [] [pole iteration did not converge at position 1]
+   a=0.5 e=0.5 r0=0.5, feed with four modes, activity g = 1.00 (c0 g (1 + a) = 0.38 for the one-mode feed):
+      passive           : probe W95 at positions 2..6: [1, 1, 1, 1, 1]
+      full information  : probe W95 at positions 2..6: [1, 1, 1, 1, 1]
+      window 2          : probe W95 at positions 2..6: [1, 3, 3, 3, 4]
+      tuned, 1 pole(s)  : position 1: writers' forecast covers 0.9387 of the available variance (whole own record 0.9720); poles [-0.269] | probe W95 at positions 2..: [1, 1, 3, 3, 3]
+      tuned, 2 pole(s)  : position 1: writers' forecast covers 0.9699 of the available variance (whole own record 0.9713); poles [-0.489  0.797] | probe W95 at positions 2..: [1, 1, 1, 1, 1]
+      tuned, 3 pole(s)  : position 1: writers' forecast covers 0.9712 of the available variance (whole own record 0.9713); poles [-0.521  0.641  0.953] | probe W95 at positions 2..: [1]
+   a=0.5 e=0.5 r0=0.5, feed with one mode, activity g = 2.26 (c0 g (1 + a) = 0.85 for the one-mode feed):
+      passive           : probe W95 at positions 2..6: [1, 2, 2, 1, 1]
+      full information  : probe W95 at positions 2..6: [1, 2, 2, 2, 1]
+      window 2          : probe W95 at positions 2..6: [4, 5, 6, 6, 7]
+      tuned, 1 pole(s)  : position 1: writers' forecast covers 0.9685 of the available variance (whole own record 1.0000); poles [-0.863] | probe W95 at positions 2..: [1, 1, 3, 2, 6]
+      tuned, 2 pole(s)  :  | probe W95 at positions 2..: [] [pole iteration did not converge at position 1]
+      tuned, 3 pole(s)  :  | probe W95 at positions 2..: [] [pole iteration did not converge at position 1]
+time 140 s
