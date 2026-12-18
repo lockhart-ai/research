@@ -38,3 +38,12 @@ The earlier papers that introduced it (Mahara and co-workers, J. Chem. Phys.
 2004 and later) were located and not read; see `leads.md`. The modern
 general framework is `falasco2018-turing-information` and the papers listed
 with it in `map.md`.
+
+## Addendum, L002 (2026-12-17)
+
+The 2004 paper that introduced the model is now noted in
+`mahara2004-reversible-gray-scott` (read through a tool's account). This
+2010 paper was not re-read. For what the reversible model still lacks, and
+for closed and chemostatted alternatives, see
+`hao2025-variational-gray-scott` and `falasco2018-turing-information`.
+

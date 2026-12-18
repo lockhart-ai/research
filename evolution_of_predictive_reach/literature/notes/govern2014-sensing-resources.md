@@ -36,8 +36,9 @@ Source reports:
   protein cost with little gain in independent samples. The stated optimum:
   sample about once per correlation time, with the number of independent
   measurements, the number of readout molecules and the work in kT all
-  about equal. Applied to *E. coli* chemotaxis, the authors find rough
-  agreement.
+  about equal. The PNAS abstract states that the chemotaxis network of
+  *E. coli* obeys this rule; the preprint derives from it a testable ratio
+  of time scales for that network.
 
 ## What it leaves open
 

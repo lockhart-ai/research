@@ -47,3 +47,20 @@ holds about a varying supply. The two should not be confused in the I001
 report, and the scale-resolved density may be a useful companion measure in
 `lib/`. The identification of fine-scale information outflow with entropy
 production also offers a route to the consistency the working model lacks.
+
+## Addendum, L002 (2026-12-17)
+
+The 2004 paper could not be reached in L002 either: the publisher link
+could not be followed by our fetch tool, the Chalmers record holds no file,
+and a title search found no other copy. A second pass over this 2015 paper
+(again through a fetch tool's account of the publisher's page, which was
+cut off within the reference list) confirms that it defers to the 2004
+paper for the details of the Gray-Scott analysis, gives no reactions, rates
+or numbers for that example itself, and treats it as an illustration. What
+the 2004 paper shows quantitatively is therefore still unknown to us. The
+expression this paper gives for entropy production density (a diffusion
+term, squared gradient over concentration, plus a reaction term weighted
+by the logarithm of concentration over its equilibrium value) has the same
+form as in `mahara2004-reversible-gray-scott` and
+`falasco2018-turing-information`.
+

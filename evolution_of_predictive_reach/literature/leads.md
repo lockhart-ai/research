@@ -10,18 +10,38 @@ opened and nothing more.
 
 | Work | Status | Why it matters |
 | --- | --- | --- |
-| Bunin G., Rivoire O. (2025) "Evolutionary features in a minimal physical system", PNAS 122, e2425753122. https://doi.org/10.1073/pnas.2425753122 | Abstract, introduction and part of the discussion read | Results sections needed: directionality, selection, the statement on saturation |
-| Lindgren K., Eriksson A., Eriksson K.-E. (2004) "Flows of information in spatially extended chemical dynamics", Artificial Life IX, MIT Press. https://doi.org/10.7551/mitpress/1429.003.0077 | Metadata from a Crossref title match; not opened | Said to contain the quantitative information analysis of Gray-Scott spots |
-| Mahara H. et al. (2004) "Three-variable reversible Gray-Scott model", J. Chem. Phys. https://doi.org/10.1063/1.1803531 | Metadata from a Crossref title match; not opened | Original reversible model for the working model's consistency fix |
+| Lindgren K., Eriksson A., Eriksson K.-E. (2004) "Flows of information in spatially extended chemical dynamics", Artificial Life IX, MIT Press, pp. 456-460. https://doi.org/10.7551/mitpress/1429.003.0077 | DOI resolved in Crossref. Not reachable in L001 or L002: publisher link refused by our fetch tool (OpenAlex marks it open access), no file at Chalmers, no other copy found | Said by Lindgren 2015 to hold the details of the information analysis of Gray-Scott spots. Needs a person to open the publisher page |
 | Hazen R. M., Griffin P. L., Carothers J. M., Szostak J. W. (2007) "Functional information and the emergence of biocomplexity", PNAS. https://doi.org/10.1073/pnas.0701744104 | Metadata from a Crossref title match; the one copy tried returned a browser check | Definition needed for P06 |
 | Thomsen K. R., Kolchinsky A., Rasmussen S. (2024) "Metabolism, information, and viability in a simulated physically-plausible protocell", arXiv:2405.04654 | Abstract read | Uses Hazen-type functional information in a protocell with a co-author of the semantic information paper; may connect the two for P06 |
-| Corominas-Murtra B., Seoane L., Solé R. (2018) "Zipf's law, unbounded complexity and open-ended evolution", J. R. Soc. Interface. https://doi.org/10.1098/rsif.2018.0395 | Abstract read | Claims Shannon information is unsuited to tracking growth in open-ended processes (alert C4) |
 | Ueltzhöffer K., Da Costa L., Cialfi D., Friston K. (2021) "A drive towards thermodynamic efficiency for dissipative structures in chemical reaction networks", Entropy. https://doi.org/10.3390/e23091115 | Metadata from a Crossref title match; page redirected and was not read | Peer-reviewed simulation follow-up to alert A4 |
 | Gold J. M., England J. L. (2019) arXiv:1911.07216 | Abstract and introduction read | Results needed: whether predictive information is computed, and how |
 | Penocchio E., Avanzini F., Esposito M. (2022) "Information thermodynamics for deterministic chemical reaction networks", J. Chem. Phys. https://doi.org/10.1063/5.0094849 | Abstract read | Closest existing formalism for mutual information between chemical subsystems with a second law |
 | Virgo N. (2011) "Thermodynamics and the structure of living systems", DPhil thesis, University of Sussex. https://sro.sussex.ac.uk/id/eprint/6334/ | Repository abstract read | Chapter 5 is the cited origin of "precarious, individuated dissipative structures" for reaction-diffusion spots |
 | Chen W., Ward M. J. (2010) "The stability and dynamics of localized spot patterns in the two-dimensional Gray-Scott model", arXiv:1009.2805 | Abstract read | Reduced equations for spot strengths and positions; a possible analytical handle on spot memory |
-| Brand L. et al. (2024) "Semantic information in MC: Chemotaxis beyond Shannon", arXiv:2402.18465 | Read in part | Second application of the semantic information method |
+
+## Moved to notes in L002 (2026-12-17)
+
+Read in full or in part in L002 and no longer leads: Bunin and Rivoire 2025
+(`notes/bunin2025-minimal-evolution.md`), Mahara et al. 2004
+(`notes/mahara2004-reversible-gray-scott.md`, through a tool's account),
+Corominas-Murtra et al. 2018 (`notes/corominas2018-zipf-oee.md`, appendices
+unread), Brand et al. 2024 (`notes/brand2024-semantic-chemotaxis.md`).
+
+## New leads from L002 (2026-12-17)
+
+| Work | Status | Why it matters |
+| --- | --- | --- |
+| Rivoire O., Bunin G. (2026) PNAS 123 (35), e2605428123. https://doi.org/10.1073/pnas.2605428123 | Journal version of alert A1. DOI and PubMed record checked; text not opened (publisher refused, PubMed Central returned none). arXiv v2 was read in full | Check the published text and its supplement against the preprint, in particular for anything on productivity of winner and loser |
+| Liang J., Jiang N., Liu C., Wang Y., Zhang T.-F. (2022) "On a reversible Gray-Scott type system from energetic variational approach and its irreversible limit", J. Differ. Equations 309, 427-454. https://doi.org/10.1016/j.jde.2021.11.032 ; arXiv:2107.08237 | Citation resolved in Crossref and arXiv; not opened | Derivation of the closed four-species model summarised in `notes/hao2025-variational-gray-scott.md` |
+| Hao W., Liu C., Wang Y., Yang Y. (2025) Math. Biosci. 385, 109453; arXiv:2409.04663 | Read in part (sections 3 and 4 unread) | Stability analysis and the catalogue of transient patterns |
+| Laurençot P., Walker C. (2025) arXiv:2512.03595 | Introduction read. Preprint | Proof that the closed reversible model has no lasting patterns and converges to the classical one |
+| A "slightly different thermodynamically consistent three-species reaction-diffusion model" cited by Hao et al. as their reference 50, in which a Turing pattern exists only within a finite range of total molecule number | Seen as a sentence in Hao et al.; reference not looked up. Unverified | A closed consistent model with a stabilised pattern |
+| Berg H. C., Purcell E. M. (1977) "Physics of chemoreception", Biophys. J. 20, 193 | Cited by Govern and ten Wolde and by Lee et al.; not opened; citation details from those reference lists, not checked | Origin of the limit on independent measurements |
+| Govern C. C., ten Wolde P. R. (2014) "Energy dissipation and noise correlations in biochemical sensing", Phys. Rev. Lett. 113, 258102. https://doi.org/10.1103/PhysRevLett.113.258102 | PubMed abstract read | States that beating the equilibrium sensing limit costs at least about 1 kT per receptor |
+| Vellinger A., Antonic N., Tuci E. (2025) "From pheromones to policies: reinforcement learning for engineered biological swarms", arXiv:2509.20095 | arXiv abstract read. Conference contribution | Maps pheromone dynamics onto a reinforcement-learning update; reports that persistent trails lock a swarm into outdated choices in changing environments. A case where the external record hurts |
+| Khushiyant (2025) "Emergent collective memory in decentralized multi-agent AI systems", arXiv:2512.10166 | arXiv abstract read. Preprint, single author | Reports that traces without internal memory fail and that traces overtake memory above a density of agents. Bears on substitute or complement |
+| Czaczkes T. J., Grüter C., Jones S. M., Ratnieks F. L. W. (2012) "Uncovering the complexity of ant foraging trails", Commun. Integr. Biol. 5, 78-80. https://doi.org/10.4161/cib.18209 | PubMed abstract read | Follow-up to `notes/czaczkes2011-memory-pheromone.md` |
+| Reid C. R. et al. (2012), slime mould using its own trail as external memory | Named in Martin et al. 2026; reference not looked up. Unverified | A non-neural organism using a self-laid record; close to depletion trails |
 
 ## Landscape, by area
 
