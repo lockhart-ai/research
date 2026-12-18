@@ -1,0 +1,42 @@
+== A. greatest viable pure lead against the fraction of the store committed ==
+p=0.95 eps=0.3 R0=0.9: (4.4) gives 9.43 (floor 9); (4.5) gives 6.72; expected repayment positive on this sample up to L = 9;  greatest viable lead  f=1.0: 6,  f=0.5: 7,  f=0.2: 7,  f=0.05: 8,  f=0.01: 9
+p=0.95 eps=0.3 R0=0.8: (4.4) gives 1.73 (floor 1); (4.5) gives 1.29; expected repayment positive on this sample up to L = 1;  greatest viable lead  f=1.0: 1,  f=0.5: 1,  f=0.2: 1,  f=0.05: 1,  f=0.01: 1
+p=0.98 eps=0.2 R0=0.9: (4.4) gives 14.40 (floor 14); (4.5) gives 11.70; expected repayment positive on this sample up to L = 13;  greatest viable lead  f=1.0: 11,  f=0.5: 11,  f=0.2: 12,  f=0.05: 12,  f=0.01: 13
+p=0.8 eps=0.3 R0=0.85: (4.4) gives 1.04 (floor 1); (4.5) gives 0.76; expected repayment positive on this sample up to L = 1;  greatest viable lead  f=1.0: 0,  f=0.5: 0,  f=0.2: 0,  f=0.05: 1,  f=0.01: 1
+   Reading: committing the whole store is the worst case. As the committed fraction falls the greatest viable lead
+   rises from the (4.5) value to the (4.4) value. Under the lossless store of assumption 13, (4.4) is the condition
+   for the best rule and (4.5) is the condition for one rule (commit everything). The rewritten part E tested the
+   second and reports the first as 'an upper bound'; it is the attained limit.
+
+== B. the persistence threshold with a leaking store (p = 0.95, eps = 0.3, lam = 0.2, D = 0) ==
+   (4.3) gives 1/(1 + eps rhobar) = 0.8383 for a lossless store
+   store loses 0.00 per step: threshold of the consumer that builds only when the supply is high 0.8499; of the consumer that always builds 1.0209
+   store loses 0.02 per step: threshold of the consumer that builds only when the supply is high 0.9229; of the consumer that always builds 1.0209
+   store loses 0.10 per step: threshold of the consumer that builds only when the supply is high 1.2501; of the consumer that always builds 1.0209
+   store loses 0.30 per step: threshold of the consumer that builds only when the supply is high 1.5998; of the consumer that always builds 1.0209
+   store loses 1.00 per step: threshold of the consumer that builds only when the supply is high 1.5998; of the consumer that always builds 1.0209
+   Reading: reported for the record. If the forecaster's threshold rises toward or above the always-builder's as the
+   store leaks, the lowering of the threshold belongs to the lossless store as much as to the forecast.
+
+== C. value per unit variance falls with lead; scale times value need not ==
+   lead L:                                1         3        10        30       100       300      1000      3000     10000
+   one timescale tau_c=   10: P(L)      0.8187    0.5488    0.1353    0.0025    0.0000    0.0000    0.0000    0.0000    0.0000
+                           L x P(L)      0.819     1.646     1.353     0.074     0.000     0.000     0.000     0.000     0.000   (greatest at L = tau_c/2 = 5)
+                      L x sqrt(P(L))     0.905     2.222     3.679     1.494     0.005     0.000     0.000     0.000     0.000   (greatest at L = tau_c = 10)
+   one timescale tau_c=  100: P(L)      0.9802    0.9418    0.8187    0.5488    0.1353    0.0025    0.0000    0.0000    0.0000
+                           L x P(L)      0.980     2.825     8.187    16.464    13.534     0.744     0.000     0.000     0.000   (greatest at L = tau_c/2 = 50)
+                      L x sqrt(P(L))     0.990     2.911     9.048    22.225    36.788    14.936     0.045     0.000     0.000   (greatest at L = tau_c = 100)
+   long memory d=0.2:      P(L)      0.0898    0.0403    0.0185    0.0094    0.0046    0.0024    0.0011    0.0006    0.0003
+                           L x P(L)      0.090     0.121     0.185     0.283     0.455     0.705     1.141     1.770     2.866   (log-log slope over the last four: 0.400; 2d = 0.4)
+                      L x sqrt(P(L))     0.300     0.602     1.361     2.913     6.747    14.546    33.779    72.878   169.278
+   long memory d=0.3:      P(L)      0.2404    0.1431    0.0857    0.0547    0.0337    0.0217    0.0134    0.0086    0.0053
+                           L x P(L)      0.240     0.429     0.857     1.641     3.368     6.504    13.390    25.884    53.302   (log-log slope over the last four: 0.600; 2d = 0.6)
+                      L x sqrt(P(L))     0.490     1.135     2.927     7.016    18.352    44.174   115.717   278.660   730.081
+   long memory d=0.4:      P(L)      0.5169    0.4018    0.3116    0.2491    0.1955    0.1569    0.1233    0.0990    0.0778
+                           L x P(L)      0.517     1.205     3.116     7.474    19.555    47.074   123.316   296.961   778.030   (log-log slope over the last four: 0.800; 2d = 0.8)
+                      L x sqrt(P(L))     0.719     1.902     5.582    14.974    44.221   118.836   351.164   943.866  2789.318
+   Reading: with scale proportional to lead (the theorist's 3d: K = eta H x lead, across designs), the forecastable
+   part of the supply a consumer of that scale can act on is proportional to L x P(L) (cost on modulation) or to
+   L x sqrt(P(L)) (fixed modulation depth). For one timescale it peaks at a lead of the order of the supply's
+   correlation time, so the range IS bounded by the supply. For long memory it rises without bound, as L^(2d) or
+   L^(d + 1/2). Result 4a is a statement per unit of supply variance at fixed scale; it does not cover this product.

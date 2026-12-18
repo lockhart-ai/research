@@ -108,7 +108,11 @@ for cv in (0.02, 0.25):
         print(f"cv={cv} r0={r0}:   (values as fractions of the same consumer's undisturbed value; first-order prediction in brackets is for r0 = 0)")
         for gLm, g1m in ((1.0, 0.0), (1.0, 0.5), (1.0, 1.0), (0.5, 1.0), (0.0, 1.0)):
             gL, g1 = gLm / theta, g1m / theta
-            o = run(f, a, cv, L, gL, g1, r0)
+            with np.errstate(all="ignore"):
+                o = run(f, a, cv, L, gL, g1, r0)
+            if not np.all(np.isfinite(o["U"])) or not np.all(np.isfinite(o["h1"])):
+                print(f"   gL = {gLm:.1f}/theta, g1 = {g1m:.1f}/theta:  the linear forecasting loop is unstable with carry-over at this joint activity (forecasts diverge); not evaluated")
+                continue
             v1, s1 = value(o["h1"], o["Y"]); vL, sL = value(o["hL"], o["Y"])
             p1 = 1 - theta * g1 - theta * gL * a ** (2 * (L - 1)); pL = 1 - theta * (gL + g1)
             upt = np.mean(o["U"] * (-np.expm1(-o["E"]))) / np.mean(o["F"])
@@ -134,31 +138,44 @@ for cv, r0 in ((0.02, 0.0), (0.02, 0.6), (0.25, 0.0)):
         g1 = max(g1 + 0.6 * v1 / theta, 0.0)
 
 print("\n== C. early crowd reactive (one symbol) at lead L on a stock with carry-over r0 = 0.6 ==")
+# The crowd's forecast is k x (relative stock at t - L), k the regression coefficient of the stock on itself at lag L
+# IN THE CLOSED LOOP (self-consistent). Found by a damped fixed-point iteration; the last change in k is printed.
+# First order: a reader sharing the crowd's symbol has value proportional to Var(hL) (1 - theta g) at a self-consistent
+# k, so g = 1/theta is open access among the crowd whatever k is; its measured value there is the test of convergence.
+# Each reader's value is divided by the standard deviation of its own forecast series (value at equal modulation
+# depth) and then by the same quantity in the undisturbed run.
+def per_depth(z, Y):
+    v, s = value(z, Y)
+    sd = z[5000:].std()
+    return v / sd, s / sd
+
+
 for cv in (0.02, 0.25):
     r0 = 0.6
     f = make_feed(N, a, 7300 + int(100 * cv))
     base = run(f, a, cv, L, 0.0, 0.0, r0, crowd="reactive", k_react=0.0)
     ub = base["U"] / base["U"].mean() - 1
     k0 = np.mean(ub[L:] * ub[:-L]) / np.mean(ub * ub)
-    vshare0 = value(np.roll(ub, L), base["Y"])[0]          # a reader of the stock at t - L (the crowd's symbol)
-    vfull0 = value(base["hF"], base["Y"])[0]
-    v1_0 = value(base["h1"], base["Y"])[0]
-    print(f"cv={cv}: undisturbed: one symbol at lead L secures {vshare0 / vfull0:.3f} of what the full state does at the same lead;"
-          f" full state at lead L secures {vfull0 / v1_0:.3f} of full state at lead 1")
-    for gm in (1.0, 2.0):
+    zs0 = np.roll(ub, L)                                     # the stock at t - L
+    vs0 = per_depth(zs0, base["Y"])[0]; vf0 = per_depth(base["hF"], base["Y"])[0]; v10 = per_depth(base["h1"], base["Y"])[0]
+    print(f"cv={cv}: undisturbed, value at equal modulation depth: one symbol at lead L / full state at lead L = {vs0 / vf0:.3f};"
+          f" full state at lead L / full state at lead 1 = {vf0 / v10:.3f};  lag-L regression coefficient of the stock {k0:.3f}")
+    for gm in (0.5, 1.0):
         g = gm / theta
-        k = k0
-        for _ in range(5):                                   # self-consistent regression coefficient
-            o = run(f[:150_000], a, cv, L, g, 0.0, r0, crowd="reactive", k_react=k)
+        k, dk = k0, np.nan
+        for _ in range(16):                                  # damped self-consistency
+            o = run(f[:120_000], a, cv, L, g, 0.0, r0, crowd="reactive", k_react=k)
             uo = o["U"] / o["U"].mean() - 1
-            k = np.mean(uo[L:] * uo[:-L]) / np.mean(uo * uo)
+            knew = np.mean(uo[L:] * uo[:-L]) / np.mean(uo * uo)
+            dk = knew - k
+            k = k + 0.4 * dk
         o = run(f, a, cv, L, g, 0.0, r0, crowd="reactive", k_react=k)
         uo = o["U"] / o["U"].mean() - 1
-        vs, ss = value(o["hL"], o["Y"]); vf, sf = value(o["hF"], o["Y"]); v1, s1 = value(o["h1"], o["Y"])
-        # normalise the sharing reader by the undisturbed value of a reader using the same coefficient on the stock at t - L
-        print(f"   crowd activity g = {gm:.0f}/theta (self-consistent k = {k:.3f}; undisturbed {k0:.3f}):"
-              f"  shares the crowd's symbol {vs / (k * vshare0):+.3f} +- {ss / abs(k * vshare0):.3f}"
-              f" | full state, same lead {vf / vfull0:+.3f} +- {sf / vfull0:.3f}"
-              f" | full state, lead 1 {v1 / v1_0:+.3f} +- {s1 / v1_0:.3f}"
-              f" | effort at zero {np.mean(o['E'] <= 0):.3f}")
-    print("   for comparison, the theorist's full-information crowd with the same carry-over at g = 1/theta: same lead 0, lead 1 keeps 0.704")
+        kfull = np.mean(uo[L:] * uo[:-L]) / np.mean(uo * uo)
+        zs = np.roll(uo, L)
+        vs, ss = per_depth(zs, o["Y"]); vf, sf = per_depth(o["hF"], o["Y"]); v1, s1 = per_depth(o["h1"], o["Y"])
+        print(f"   crowd activity g = {gm:.1f}/theta: self-consistent k = {k:.3f} (last change {dk:+.4f}; lag-L coefficient in the full run {kfull:.3f});"
+              f" stock variance / undisturbed {uo.var() / ub.var():.3f}")
+        print(f"      value kept, at equal modulation depth, relative to the same reader undisturbed:  shares the crowd's symbol {vs / vs0:+.3f} +- {ss / vs0:.3f}"
+              f" | full state, same lead {vf / vf0:+.3f} +- {sf / vf0:.3f} | full state, lead 1 {v1 / v10:+.3f} +- {s1 / v10:.3f} | effort at zero {np.mean(o['E'] <= 0):.3f}")
+    print("   for comparison, the theorist's full-information crowd with the same carry-over at g = 1/theta: same lead keeps 0, lead 1 keeps 0.704 (of the value itself, not per depth)")
