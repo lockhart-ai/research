@@ -24,9 +24,14 @@ Tests and WHAT WOULD CONTRADICT EACH:
  D1 (derived, linearised; theory note Result 3). Under a no-forecast resident with
       turnover time T and share theta of the feed secured, the stock keeps the fraction
       T' / (T' + tau) of a feed component's log-variance, T' = T / theta. Tested on S1
-      (tau = 100) at sigma = 0.3 over every viable resident: contradicted if the simulated
-      sd of the stock over its mean differs from sigma sqrt(T'/(T'+tau)) by more than 20
-      per cent in more than a fifth of cases.
+      (tau = 100) at sigma = 0.3 AND 0.6 over every viable resident: contradicted where
+      the simulated sd of the stock over its mean differs from sigma sqrt(T'/(T'+tau))
+      by more than 20 per cent in more than a fifth of cases. (The first version ran it
+      at sigma 0.3 only, where it holds; the review showed it fails at 0.6 for fast
+      residents. tau = 10 and saturating uptake are in the review's R2, not here.)
+ After the review this script also prints the VALUE OF INFORMATION with both sides
+ optimised and the E2f and E3b counts on it. The first output is kept as
+ out_C3b_who_keeps_<law>_first_run.txt.
 
 Run: python3 check_C3b_who_keeps.py L2 > out_C3b_who_keeps_L2.txt   (seconds)
 """
@@ -103,6 +108,77 @@ for p in range(P):
 for key in sorted(cnt):
     k = cnt[key]
     print(f"   {key[0]:11s} rare design {key[1]:22s}: forecasting beats no forecast in {k[1]} of {k[0]} cases ({k[1] / k[0]:.3f}); mean advantage per turnover {k[2] / k[0]:+.4f}")
+
+print("\n== VALUE OF INFORMATION (both sides optimised; adopted after the review as the headline measure) ==")
+print("   best growth rate over the rules that use a feed signal (R1, R4, F1, F4) minus best over the information-free rules run (no forecast and the four")
+print("   matched removals). It credits neither withholding as such nor a correlation inside a rule that loses. Standard errors here are unpaired and raw")
+print("   (the saved run holds means only), so counts are conservative, and more so for slow designs (review, 2.6).")
+UNF_, INF_ = [0, 2, 4, 6, 8], [1, 3, 5, 7]
+def voi(p, c, q, i, inf=INF_):
+    r = Rr[p, c, q, i]; s_ = Se[p, c, q, i]
+    ki = inf[int(np.argmax(r[inf]))]; ku = UNF_[int(np.argmax(r[UNF_]))]
+    return r[ki] - r[ku], np.hypot(s_[ki], s_[ku])
+print("   per turnover, of a rare design, by who holds the stock (beta 0.25, leak eps = 0.1, sigma 0.6). Rows: rare size; columns: no-forecast resident of each size")
+for p in range(P):
+    print(f"   {SUPS[p]}")
+    for i in range(ns):
+        print(f"      rare T={T[i]:6.1f}: " + "  ".join(f"{voi(p, CREF, ridx[(j, 0)], i)[0] / lam_s[i]:+.4f}" for j in range(ns)))
+resv = {}; cntv = {}
+for p in range(P):
+    for c in range(len(cfgs)):
+        for j in range(ns):
+            if not viable[p, c, ridx[(j, 0)]]:
+                continue
+            for i in range(ns):
+                v, sv = voi(p, c, ridx[(j, 0)], i)
+                key = "same size" if i == j else ("faster than resident" if i < j else "slower than resident")
+                k = cntv.setdefault(key, [0, 0, []])
+                k[0] += 1; k[1] += (v > 3 * sv) and (v > FLOOR); k[2].append(v / lam_s[i])
+        for i in range(ns):
+            if not viable[p, c, ridx[(i, 0)]]:
+                continue
+            own, so = voi(p, c, ridx[(i, 0)], i)
+            if not (own > 3 * so and own > FLOOR):
+                continue
+            for j in range(ns):
+                if j == i or not viable[p, c, ridx[(j, 0)]]:
+                    continue
+                v = voi(p, c, ridx[(j, 0)], i)[0]
+                key = "slower rare design under a faster resident" if j < i else "faster rare design under a slower resident"
+                a_ = resv.setdefault(key, [0, 0, 0, 0])
+                a_[0] += 1; a_[1] += v < 0.25 * own; a_[2] += v > 0.75 * own; a_[3] += v <= 0
+for key in ("faster than resident", "same size", "slower than resident"):
+    k = cntv[key]
+    print(f"   rare design {key:22s}: value of information positive (three standard errors) in {k[1]} of {k[0]} cases ({k[1] / k[0]:.3f}); "
+          f"per turnover: median {np.median(k[2]):+.4f}, largest {np.max(k[2]):+.4f}")
+print("   E3b on the value of information (cases where the design's value among its own size is above three standard errors):")
+for key, a_ in resv.items():
+    print(f"      {key}: {a_[0]} cases; keeps under a quarter of its own-size value in {a_[1]} ({a_[1] / a_[0]:.3f}); over three quarters in {a_[2]} ({a_[2] / a_[0]:.3f}); "
+          f"zero or negative in {a_[3]} ({a_[3] / a_[0]:.3f})")
+print("   E2f on the value of information: the rare design is rescued if no information-free rule invades and a rule that uses the signal does")
+tv = {}
+for p in range(P):
+    for c in range(len(cfgs)):
+        for j in range(ns):
+            q = ridx[(j, 0)]
+            if not viable[p, c, q]:
+                continue
+            for i in range(ns):
+                if i == j:
+                    continue
+                r_, s_ = Rr[p, c, q, i], Se[p, c, q, i]
+                pz = lambda k: (r_[k] > 3 * s_[k]) and (r_[k] > FLOOR)
+                t_ = tv.setdefault((SUPS[p], "shorter" if i < j else "longer"), [0, 0, 0, 0])
+                t_[0] += 1
+                if any(pz(k) for k in UNF_):
+                    continue
+                t_[1] += 1
+                react = pz(1) or pz(3); fore = pz(5) or pz(7)
+                t_[2] += react; t_[3] += (fore and not react)
+for key in sorted(tv):
+    t_ = tv[key]
+    print(f"      {key[0]:11s} rare design with the {key[1]:7s} lead: {t_[0]} cases; no information-free rule invades in {t_[1]}; of those rescued by reacting to the feed "
+          f"{t_[2]} ({t_[2] / t_[0]:.3f} of all), only by forecasting it {t_[3]} ({t_[3] / t_[0]:.3f})")
 
 print("\n== E2f with the matched-removal control: does INFORMATION turn failure into persistence, and for whom? ==")
 print("   A case counts only if (i) the rare design fails with no forecast, (ii) it invades under a signal rule (R1, R4, F1 or F4), and (iii) the")
@@ -197,24 +273,31 @@ for p in range(P):
             row.append(f"{SD_[p, CREF, q] / MU_[p, CREF, q]:.3f}/{W32[p, CREF, q] / MU_[p, CREF, q]:.3f}/{W512[p, CREF, q] / MU_[p, CREF, q]:.3f}")
         print(f"   {SUPS[p]:11s} {nm}: " + "  ".join(row))
 
-print("\n== D1. derived prediction for the stock's variance under a no-forecast resident (S1, tau = 100, sigma = 0.3) ==")
-p = 0; tot = bad = 0; rows = []
-for c, (ib, ik, isg) in enumerate(cfgs):
-    if SIGMAS[isg] != 0.3:
-        continue
-    for j in range(ns):
-        q = ridx[(j, 0)]
-        if not viable[p, c, q]:
+print("\n== D1. derived prediction for the stock's variance under a no-forecast resident (S1, tau = 100), at sigma 0.3 AND 0.6 ==")
+print("   (the first version tested sigma 0.3 only, where the linearisation holds; review, required change 7.) The formula gives the log-variance left in the")
+print("   stock, sigma^2 T'/(T'+tau), T' = T/share. The saved run holds the stock's sd over its mean (cv), not its log-variance, so two comparisons are printed:")
+print("   cv against sigma sqrt(T'/(T'+tau)) (as before; tolerance 20 per cent), and ln(1 + cv^2) over the formula's log-variance (exact for a log-normal stock).")
+p = 0
+for sg in (0.3, 0.6):
+    tot = bad = 0; rows = []; vr = {j: [] for j in range(ns)}
+    for c, (ib, ik, isg) in enumerate(cfgs):
+        if SIGMAS[isg] != sg:
             continue
-        theta = SH_[p, c, q]
-        Tp = T[j] / theta
-        pred = 0.3 * np.sqrt(Tp / (Tp + 100.0))
-        sim = SD_[p, c, q] / MU_[p, c, q]
-        tot += 1; bad += abs(sim / pred - 1) > 0.2
-        if (ib, ik) == (1, 1):
-            rows.append(f"T={T[j]:.0f}, share {theta:.2f}: predicted {pred:.3f}, simulated {sim:.3f}")
-print("   beta 0.25, leak eps: " + "; ".join(rows))
-print(f"   simulated sd/mean differs from the prediction by more than 20 per cent in {bad} of {tot} viable residents ({bad / max(tot, 1):.3f})")
+        for j in range(ns):
+            q = ridx[(j, 0)]
+            if not viable[p, c, q]:
+                continue
+            theta = SH_[p, c, q]
+            Tp = T[j] / theta
+            pred = sg * np.sqrt(Tp / (Tp + 100.0))
+            sim = SD_[p, c, q] / MU_[p, c, q]
+            tot += 1; bad += abs(sim / pred - 1) > 0.2
+            vr[j].append(np.log1p(sim * sim) / (pred * pred))
+            if (ib, ik) == (1, 1):
+                rows.append(f"T={T[j]:.0f}, share {theta:.2f}: predicted {pred:.3f}, simulated {sim:.3f}")
+    print(f"   sigma {sg}, beta 0.25, leak eps: " + "; ".join(rows))
+    print(f"   sigma {sg}: cv differs from the prediction by more than 20 per cent in {bad} of {tot} viable residents ({bad / max(tot, 1):.3f}); "
+          f"log-variance left over the formula, median by resident T: " + ", ".join(f"T={T[j]:.0f}: {np.median(vr[j]):.2f}" for j in range(ns) if vr[j]))
 
 print("\n== absolute terms: share of the feed a monoculture secures with no forecast (N), with its forecast (F1, F4), with the matched removal (F4') ==")
 print("   (beta 0.25, leak eps = 0.1, sigma 0.6)")

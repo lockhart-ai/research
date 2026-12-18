@@ -13,10 +13,13 @@ C - r_once = average of the shortfall (lam - delta - eta phi U)^+.
 
 Checks and WHAT WOULD CONTRADICT EACH:
  (1) every simulated growth rate (no forecast, reacting, forecasting, any strength, any
-     size, any resident) is at or below C, up to three standard errors plus a tolerance
-     of 2 per cent of the loss rate for the time step (the bound is proved for the
-     differential equations; the scheme is second order). A growth rate above that is a
-     counterexample to the proof or an error in the code.
+     size, any resident) is at or below C. Tested with NO tolerance, on growth rate
+     minus ceiling paired block by block (three standard errors). The first version
+     allowed 2 per cent of the loss rate, which the review showed is the size of the
+     one way a step built as two half builds around the uptake can exceed the bound
+     (building in the first half only); the rules here use the same m in both halves.
+     A growth rate above the ceiling is a counterexample to the proof for these rules
+     or an error in the code. The first output is kept as out_C5_ceiling_first_run.txt.
  (2) no design invades (r > 0) where C <= 0. Follows from (1); counted separately.
  (3) how much of the ceiling the supplied feed forecast attains: (best r - r_N) over
      (C - r_N), by size and resident. Reported; no expectation was registered.
@@ -54,29 +57,31 @@ def run(h, total, seed):
     B = Batch([s for _, s in SUPS], rep(lam), rep(phi), rep(delta), g, sig, np.zeros(n, bool), lam_s[size_of], rep(cpl), rep(sigma), h=h, seed=seed, rho=RHO_)
     B.step(int(4000 / h), stats=False)
     nb = 20; per = int(total / h / nb / B.renorm) * B.renorm
-    blocks = np.empty((nb,) + B.shape); ceil = np.zeros(B.shape); once = np.zeros(B.shape); cnt = 0
+    blocks = np.empty((nb,) + B.shape); cblocks = np.empty((nb,) + B.shape); once = np.zeros(B.shape); cnt = 0
     a_ = ETA * B.phi; l_ = B.lam; d_ = B.delta
     for k in range(nb):
-        l0 = B.logw.copy()
+        l0 = B.logw.copy(); ceil = np.zeros(B.shape)
         for _ in range(per):
             B.step(1, stats=False)
-            x = a_ * B.U[..., None] - l_
+            x = a_ * (B.last_intU / h)[..., None] - l_          # the stock averaged over the step just taken
             ceil += np.maximum(x, -d_); once += x; cnt += 1
-        blocks[k] = (B.logw - l0) / (per * h)
-    return blocks, ceil / cnt, once / cnt
+        blocks[k] = (B.logw - l0) / (per * h); cblocks[k] = ceil / per
+    return blocks, cblocks, once / cnt
 
 
 t0 = time.time()
-bl, C, once = run(0.5, 40_000.0, 9501)
-r, se = mean_se(bl)
+bl, cb, once = run(0.5, 40_000.0, 9501)
+r, se = mean_se(bl); C = cb.mean(0)
+dm, ds = mean_se(bl - cb)                         # growth rate minus ceiling, paired block by block
 print(f"C5 ceiling, law {LAW}, rho = {RHO_}, leak eps = {EPS}: {P} supplies x {W} cells (beta, sigma, resident size) x {ns} sizes x {nr} rules; step 0.5; 40000 time units; {time.time() - t0:.0f} s; seed 9501")
 shape = (P, W, ns, nr)
 R_ = r[..., 1:].reshape(shape); S_ = se[..., 1:].reshape(shape); C_ = C[..., 1:].reshape(shape)[..., 0]; O_ = once[..., 1:].reshape(shape)[..., 0]
 lam_b = lam_s[None, None, :]
-excess = R_ - C_[..., None]
-viol = (excess > 3 * S_ + 0.02 * lam_b[..., None])
-print(f"\n(1) growth rates above the ceiling by more than three standard errors plus 2 per cent of the loss rate: {int(viol.sum())} of {viol.size}; "
-      f"largest (r - C) / lam = {(excess / lam_b[..., None]).max():+.4f}")
+excess = dm[..., 1:].reshape(shape); exs = ds[..., 1:].reshape(shape)
+viol = excess > 3 * exs
+print(f"\n(1) NO tolerance (the first version allowed 2 per cent of the loss rate; review, required change 9). Growth rate minus ceiling, paired block by")
+print(f"    block: above three standard errors in {int(viol.sum())} of {viol.size}; positive at all in {int((excess > 0).sum())}; "
+      f"largest (r - C) / lam = {(excess / lam_b[..., None]).max():+.5f}; smallest margin under the ceiling in standard errors: {(-excess / exs).min():.1f}")
 inv = (R_ > 3 * S_) & (R_ > 1e-5)
 print(f"(2) designs that invade where the ceiling is zero or negative: {int((inv & (C_[..., None] <= 0)).sum())}; designs with ceiling <= 0: {int((C_ <= 0).sum()) * nr}; "
       f"designs that invade at all: {int(inv.sum())}")
@@ -97,7 +102,7 @@ print(f"   building at once against the no-forecast design that builds at rate r
       f"(the cost of the finite build rate; to first order delta / rho = eps lam / rho, at most {EPS * lam_s.max() / RHO_:.4f})")
 
 t1 = time.time()
-bl2, C2, once2 = run(0.25, 40_000.0, 9501)
+bl2, cb2, once2 = run(0.25, 40_000.0, 9501)
 r2, se2 = mean_se(bl2)
 R2 = r2[..., 1:].reshape(shape); S2 = se2[..., 1:].reshape(shape)
 adv1 = R_[..., 3:].max(-1) - R_[..., 0]; adv2 = R2[..., 3:].max(-1) - R2[..., 0]

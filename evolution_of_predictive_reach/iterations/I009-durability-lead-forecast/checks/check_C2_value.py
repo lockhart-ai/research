@@ -19,8 +19,10 @@ Pre-registered expectations (E2) and WHAT WOULD CONTRADICT EACH:
      more than three standard errors in any such cell.
  The build rate is rho = 5 (pre-registered: 1; changed before the main runs because at
  rho = 1 the no-forecast design is not the best design without a signal; see report,
- Deviations). Two quantities are printed everywhere: value by MATCHED REMOVAL and
- ADVANTAGE OVER NO FORECAST (same size, rule N). Cells whose no-forecast resident is
+ Deviations). Three quantities are printed: the VALUE OF INFORMATION with both sides
+ optimised (adopted after the review as the headline measure: best rule that uses the
+ signal minus best information-free rule run), value by MATCHED REMOVAL (a diagnostic)
+ and ADVANTAGE OVER NO FORECAST (same size, rule N). Cells whose no-forecast resident is
  not viable are excluded.
  (c) value per unit of capacity is positive for lam > delta, greatest where the turnover
      time is below the supply's timescale, and falls with size: under S1 with the reserve
@@ -81,6 +83,8 @@ for p in range(P):
         sigma[p, w] = SIGMAS[isg]
 cpl = np.zeros((P, W, n)); cpl[..., 0] = 1.0
 LOAD = len(sys.argv) > 6 and sys.argv[6] == "load"       # re-analyse the saved run without simulating again
+INF = [[2 + 2 * k for k in range(len(GS))], [2 + 2 * len(GS) + 2 * k for k in range(len(GS))]]     # rules that use the signal: R, F
+UNF = [1] + list(range(3, 2 + 4 * len(GS), 2))           # information-free rules run: no forecast, and all eight matched removals
 t0 = time.time()
 if not LOAD:
     B = Batch(sup_list, lam, phi, delta, np.array(g), np.array(sig), np.array(abl), lam_sig, cpl, sigma, h=H, seed=9201, rho=RHO_)
@@ -91,8 +95,16 @@ if not LOAD:
     # value by matched removal, paired within blocks: columns 2.. come in (true, ablated) pairs
     val, vse = mean_se(blocks[..., 2::2] - blocks[..., 3::2])
     adv, ase = mean_se(blocks[..., 2::2] - blocks[..., 1:2])     # advantage over the rare no-forecast copy of the same size, paired
+    # value of information, both sides optimised (review, required change 8): best growth rate over the rules that use the signal
+    # minus best growth rate over the information-free rules run (no forecast, and every rule fed the independent feed), paired
+    voi = np.empty(r.shape[:2] + (2,)); voise = np.empty_like(voi)
+    bu = np.argmax(r[..., UNF], -1)
+    for cls in (0, 1):
+        idx = np.array(INF[cls]); bi = np.argmax(r[..., idx], -1)
+        d_b = np.take_along_axis(blocks, idx[bi][None, ..., None], -1)[..., 0] - np.take_along_axis(blocks, np.array(UNF)[bu][None, ..., None], -1)[..., 0]
+        voi[..., cls], voise[..., cls] = mean_se(d_b)
     np.savez_compressed(f"../runs/C2_value_{LAW}{TAG}.npz", r=r.astype(np.float32), se=se.astype(np.float32), val=val, vse=vse, adv=adv, ase=ase,
-                        mU=mU, sdU=sdU, share=share, cfgs=np.array(cfgs), bud=np.array(bud))
+                        voi=voi, voise=voise, mU=mU, sdU=sdU, share=share, cfgs=np.array(cfgs), bud=np.array(bud))
     note = f"{time.time() - t0:.0f} s"
 else:
     d_ = np.load(f"../runs/C2_value_{LAW}{TAG}.npz")
@@ -102,6 +114,15 @@ else:
     else:                                            # first run saved no paired advantage: use unpaired standard errors (larger)
         adv = r[..., 2::2] - r[..., 1:2]; ase = np.hypot(se[..., 2::2], se[..., 1:2])
     bud = d_["bud"] if "bud" in d_ else (np.nan, np.nan, np.nan)
+    if "voi" in d_:
+        voi, voise = d_["voi"], d_["voise"]
+    else:
+        voi = np.empty(r.shape[:2] + (2,)); voise = np.empty_like(voi)
+        bu = np.argmax(r[..., UNF], -1); ru = np.take_along_axis(r[..., UNF], bu[..., None], -1)[..., 0]; su = np.take_along_axis(se[..., UNF], bu[..., None], -1)[..., 0]
+        for cls in (0, 1):
+            bi = np.argmax(r[..., INF[cls]], -1)
+            voi[..., cls] = np.take_along_axis(r[..., INF[cls]], bi[..., None], -1)[..., 0] - ru
+            voise[..., cls] = np.hypot(np.take_along_axis(se[..., INF[cls]], bi[..., None], -1)[..., 0], su)
     note = "re-analysis of the saved run (see the _first_run output for the run's own header and mass budget)"
 VIA = (share > 0.10) & (np.abs(r[..., 1]) < 2e-4)   # (P, W): the no-forecast resident of this size holds the stock and is stationary
 print(f"C2 value, law {LAW}{' (hazard %.2f)' % LAMH if LAW == 'L3' else ''}: {nsup} supplies x {ns} sizes x {W} cells (leak rule, sigma, beta); build rate rho = {RHO_}; step {H}; "
@@ -111,6 +132,8 @@ print(f"cells in which the no-forecast resident of the size secures under 10 per
       f"{int((~VIA).sum())} of {VIA.size}")
 print(f"growth rate of the rare no-forecast copy of the resident in viable cells (must be zero): largest |r| = {np.abs(r[..., 1][VIA]).max():.1e}")
 val = np.where(VIA[..., None], val, np.nan); adv = np.where(VIA[..., None], adv, np.nan)
+voi = np.where(VIA[..., None], voi, np.nan)
+VOI = voi.reshape(nsup, ns, W, 2); VOIS = voise.reshape(nsup, ns, W, 2)                # [..., 0 R / 1 F]
 T = 1.0 / lam_s
 print("turnover times T: " + ", ".join(f"{x:.1f}" for x in T))
 
@@ -165,6 +188,25 @@ for (lk, lname) in ((5, "reserve leaks through the surface, eps = 0.1"), (1, "re
                 print(f"   sigma {sg} {SUPS[k][0]:11s} matched removal: " + "  ".join(f"{v / lam_s[j]:+.4f}({s / lam_s[j]:.4f})" for j, (v, s, _, _) in enumerate(vals))
                       + "   best g: " + ",".join(f"{gg:g}" for _, _, gg, _ in vals))
                 print(f"   {'':9s} {'':11s} over no forecast: " + "  ".join(f"{a_ / lam_s[j]:+.4f}        " for j, (_, _, _, a_) in enumerate(vals)))
+                print(f"   {'':9s} {'':11s} VALUE OF INFORMATION: " + "  ".join(f"{VOI[k, j, w, 1] / lam_s[j]:+.4f}({VOIS[k, j, w, 1] / lam_s[j]:.4f})" for j in range(ns)))
+
+print("\n== the three measures on the same entries (review, 'The measure') ==")
+print("   value of information = best growth rate over the rules that use the signal (four strengths) minus best growth rate over the information-free")
+print("   rules run (no forecast; the eight rules fed an independent feed). It is at most the matched-removal value and at most the advantage of the")
+print("   best informed rule. Counted over viable (supply, size, cell) entries, per signal (R: present feed; F: feed forecast at own lead):")
+for cls, nm in ((0, "R"), (1, "F")):
+    base = 2 + cls * 2 * len(GS)
+    mr = V[..., cls, :]; mrs = VS[..., cls, :]; ad = ADV[..., cls, :]; ads = AS[..., cls, :]
+    ok = np.isfinite(VOI[..., cls])
+    vpos = ok & (VOI[..., cls] > 3 * VOIS[..., cls]) & (VOI[..., cls] > FLOOR)
+    mrpos = ok & np.any((mr > 3 * mrs) & (mr > FLOOR), -1)
+    adpos = ok & np.any((ad > 3 * ads) & (ad > FLOOR), -1)
+    vt = VOI[..., cls][ok] / np.broadcast_to(lam_s[None, :, None], ok.shape)[ok]
+    print(f"   {nm}: entries {int(ok.sum())}; value of information positive (three standard errors) in {int(vpos.sum())}; some strength has positive matched removal in "
+          f"{int(mrpos.sum())}, of which the value of information is not positive in {int((mrpos & ~vpos).sum())}; some strength has positive advantage in "
+          f"{int(adpos.sum())}, of which not in {int((adpos & ~vpos).sum())}; value of information positive with no strength's matched removal positive: "
+          f"{int((vpos & ~mrpos).sum())}")
+    print(f"      value of information per turnover: median {np.median(vt):+.4f}, largest {vt.max():+.4f}; at sigma 0.1 largest {np.nanmax((VOI[..., cls] / lam_s[None, :, None])[:, :, [w for w, c_ in enumerate(cfgs) if c_[1] == 0]]):+.4f}")
 
 print("\n== (c) test: under S1 with leak = eps x lam, value per unit of capacity (not per turnover) at T >= 16 tau_c over value at T ~ tau_c/2 ==")
 tot = ok = 0; rising = 0
@@ -180,6 +222,18 @@ for lk in (4, 5, 6):
                     tot += 1; ratio = v[jf[0]] / v[jn]; ok += ratio < 0.1
                     print(f"   {LEAKS[lk]}, sigma {SIGMAS[isg]}, beta {BETAS[ib]}, {SUPS[k][0]}: value at T = {T[jn]:.0f}: {v[jn]:.2e}; at T = {T[jf[0]]:.0f}: {v[jf[0]]:.2e}; ratio {ratio:.3f}")
 print(f"   ratio below 0.1 in {ok} of {tot} cells that have a size with T >= 16 tau_c; cells where value per unit of capacity rises with size across the whole range: {rising}")
+print("   NOTE (review): this test is a near-corollary of the ceiling. Per unit time no timing rule gains more than lam - delta, and the two sizes compared")
+print("   differ in lam by a factor of 32, so the ratio could exceed 0.1 only if the gain per turnover rose more than threefold with size.")
+rise_v = 0; tot_v = 0
+for lk in range(len(LEAKS)):
+    for isg in range(len(SIGMAS)):
+        for ib in range(len(BETAS)):
+            w = cidx[(lk, isg, ib)]
+            for k in range(nsup):
+                v = VOI[k, :, w, 1]
+                if np.all(np.isfinite(v)):
+                    tot_v += 1; rise_v += bool(np.all(np.diff(v) > 0))
+print(f"   value of information (F) per unit of capacity rises with size across the whole range in {rise_v} of {tot_v} cells with every size viable")
 
 print("\n== (d) forecasting against reacting under S2 (timescales 3 and 100): value of F over value of R, each at its own best strength ==")
 k = 2
@@ -195,7 +249,18 @@ for lk in range(len(LEAKS)):
             row.append(f"{vf / lam_s[j]:+.4f}/{vr / lam_s[j]:+.4f}")
         print(f"   {str(LEAKS[lk]):16s} sigma {SIGMAS[isg]}: F/R value per turnover by size: " + "  ".join(row))
 print(f"   sizes with turnover time strictly between 3 and 100 and F's value above five standard errors: {cnt}; ratio F/R above 1.2 in {hi}; below 1.05 in {lo}")
-print("   the same count on ADVANTAGE OVER NO FORECAST (the quantity that bears on persistence):")
+print("   the same count on the VALUE OF INFORMATION (both sides optimised; paired standard errors in a fresh run):")
+cnt = hi = lo = rbetter = 0
+for lk in range(len(LEAKS)):
+    for isg in range(len(SIGMAS)):
+        w = cidx[(lk, isg, 0)]
+        for j in range(ns):
+            vf, vr = VOI[k, j, w, 1], VOI[k, j, w, 0]
+            if np.isfinite(vf) and 3 < T[j] < 100 and ((vf > 3 * VOIS[k, j, w, 1] and vf > FLOOR) or (vr > 3 * VOIS[k, j, w, 0] and vr > FLOOR)):
+                cnt += 1; hi += vf > 1.2 * vr; lo += vf < 1.05 * vr; rbetter += vr > vf
+print(f"   sizes with turnover time between 3 and 100 where F or R has positive value of information: {cnt}; F's above 1.2 x R's in {hi}; below 1.05 x R's in {lo}; "
+      f"R's the larger in {rbetter}")
+print("   the same count on ADVANTAGE OVER NO FORECAST:")
 cnt = hi = lo = rbetter = 0
 for lk in range(len(LEAKS)):
     for isg in range(len(SIGMAS)):
@@ -220,13 +285,14 @@ for lk in (4, 5, 6):
             out.append(f"{SUPS[k][0]}: {v[-1] / v.max():.3f}")
         print(f"   {LEAKS[lk]}, sigma {SIGMAS[isg]}: " + ";  ".join(out))
 
-print("\n== value per unit of capacity and the largest cost of memory a design can bear, by size (leak eps = 0.1, sigma 0.3, beta 0.25) ==")
+print("\n== VALUE OF INFORMATION per unit of capacity and the largest cost of memory a design can bear, by size (leak eps = 0.1, sigma 0.3, beta 0.25) ==")
+print("   (the first version tabulated the value by matched removal here, an upper estimate; zero where the value of information is not positive)")
 print("   cost of memory kappa(s) = c_m s^(xi - 1) added to the loss rate; the forecast pays (to first order) while kappa < value, so the")
 print("   largest bearable c_m is value x s^(1 - xi). xi = 0: a cost per unit that does not scale with size; xi = 1: a cost per unit of capacity.")
 w = cidx[(5, 1, 0)]
 s = SIZES3 ** 3
 for k in range(nsup):
-    v = np.array([np.fmax(best(k, j, w, 1)[0], 0.0) if np.isfinite(best(k, j, w, 1)[0]) else np.nan for j in range(ns)])
+    v = np.array([np.fmax(VOI[k, j, w, 1], 0.0) if np.isfinite(VOI[k, j, w, 1]) else np.nan for j in range(ns)])     # value of information (F)
     print(f"   {SUPS[k][0]:11s} value/capacity: " + " ".join(f"{x:9.2e}" for x in v))
     for xi in (0.0, 2.0 / 3.0, 1.0):
         print(f"   {'':11s} c_m max, xi={xi:.2f}: " + " ".join(f"{x:9.2e}" for x in v * s ** (1 - xi)))

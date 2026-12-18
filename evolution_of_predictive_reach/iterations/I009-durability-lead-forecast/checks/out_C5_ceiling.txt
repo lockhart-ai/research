@@ -1,31 +1,32 @@
 C5 ceiling, law L2, rho = 5.0, leak eps = 0.1: 3 supplies x 12 cells (beta, sigma, resident size) x 7 sizes x 5 rules; step 0.5; 40000 time units; 4 s; seed 9501
 
-(1) growth rates above the ceiling by more than three standard errors plus 2 per cent of the loss rate: 0 of 1260; largest (r - C) / lam = -0.0021
+(1) NO tolerance (the first version allowed 2 per cent of the loss rate; review, required change 9). Growth rate minus ceiling, paired block by
+    block: above three standard errors in 0 of 1260; positive at all in 0; largest (r - C) / lam = -0.00205; smallest margin under the ceiling in standard errors: 5.1
 (2) designs that invade where the ceiling is zero or negative: 0; designs with ceiling <= 0: 240; designs that invade at all: 559
 
 (3) how much of the ceiling the supplied forecast attains. Per cell: ceiling over no forecast (C - r_N)/lam, attained (best r - r_N)/lam, by rare size
-   S1 tau=100  beta 0.25 resident T=10: 0.132/+0.046(R4)  0.066/+0.014(R1)  0.030/-0.003(R1)  0.015/-0.016(R1)  0.009/-0.024(R1)  0.006/-0.027(R1)  0.005/-0.026(R1)
+   S1 tau=100  beta 0.25 resident T=10: 0.131/+0.046(R4)  0.066/+0.014(R1)  0.030/-0.003(R1)  0.015/-0.016(R1)  0.009/-0.024(R1)  0.006/-0.027(R1)  0.005/-0.026(R1)
    S1 tau=100  beta 0.25 resident T=40: 0.324/+0.133(R4)  0.239/+0.096(R4)  0.160/+0.056(R4)  0.096/+0.018(R4)  0.051/+0.003(R1)  0.025/-0.003(R1)  0.011/-0.005(R1)
    S1 tau=100  beta 0.25 resident T=160: 0.484/+0.191(R4)  0.415/+0.156(R4)  0.341/+0.117(R4)  0.266/+0.076(R4)  0.197/+0.041(R4)  0.137/+0.019(R4)  0.089/+0.006(R4)
    S1 tau=100  beta 0.33 resident T=10: 0.089/+0.023(R1)  0.073/+0.021(R1)  0.064/+0.017(R1)  0.060/+0.012(R1)  0.057/+0.008(R1)  0.056/+0.004(R1)  0.056/+0.002(R1)
    S1 tau=100  beta 0.33 resident T=40: 0.140/+0.056(R4)  0.123/+0.053(R4)  0.113/+0.045(R4)  0.108/+0.034(R4)  0.106/+0.022(R4)  0.104/+0.013(R4)  0.104/+0.007(R4)
    S1 tau=100  beta 0.33 resident T=160: 0.184/+0.099(R4)  0.164/+0.093(R4)  0.154/+0.081(R4)  0.148/+0.061(R4)  0.145/+0.040(R4)  0.143/+0.023(R4)  0.143/+0.012(R4)
    S2 (3,100)  beta 0.25 resident T=10: 0.157/+0.046(F4)  0.091/+0.018(R4)  0.048/+0.002(R1)  0.024/-0.002(R1)  0.013/-0.004(R1)  0.008/-0.004(R1)  0.005/-0.003(R1)
-   S2 (3,100)  beta 0.25 resident T=40: 0.332/+0.113(F4)  0.249/+0.081(F4)  0.172/+0.044(F4)  0.108/+0.010(R4)  0.061/+0.003(R4)  0.031/+0.000(R1)  0.015/-0.000(R1)
-   S2 (3,100)  beta 0.25 resident T=160: 0.486/+0.149(F4)  0.417/+0.126(F4)  0.341/+0.096(F4)  0.265/+0.061(F4)  0.193/+0.031(F4)  0.132/+0.011(F4)  0.083/+0.001(R4)
-   S2 (3,100)  beta 0.33 resident T=10: 0.106/+0.026(R4)  0.089/+0.019(R4)  0.080/+0.012(R4)  0.076/+0.007(R4)  0.073/+0.004(R4)  0.072/+0.002(R4)  0.071/+0.001(R4)
-   S2 (3,100)  beta 0.33 resident T=40: 0.133/+0.043(F4)  0.116/+0.034(F4)  0.107/+0.025(F4)  0.102/+0.015(F4)  0.100/+0.008(F4)  0.098/+0.004(F4)  0.098/+0.002(F4)
+   S2 (3,100)  beta 0.25 resident T=40: 0.331/+0.113(F4)  0.249/+0.081(F4)  0.172/+0.044(F4)  0.107/+0.010(R4)  0.061/+0.003(R4)  0.031/+0.000(R1)  0.014/-0.000(R1)
+   S2 (3,100)  beta 0.25 resident T=160: 0.486/+0.149(F4)  0.416/+0.126(F4)  0.341/+0.096(F4)  0.264/+0.061(F4)  0.193/+0.031(F4)  0.131/+0.011(F4)  0.082/+0.001(R4)
+   S2 (3,100)  beta 0.33 resident T=10: 0.106/+0.026(R4)  0.089/+0.019(R4)  0.080/+0.012(R4)  0.075/+0.007(R4)  0.073/+0.004(R4)  0.072/+0.002(R4)  0.071/+0.001(R4)
+   S2 (3,100)  beta 0.33 resident T=40: 0.133/+0.043(F4)  0.116/+0.034(F4)  0.107/+0.025(F4)  0.102/+0.015(F4)  0.099/+0.008(F4)  0.098/+0.004(F4)  0.098/+0.002(F4)
    S2 (3,100)  beta 0.33 resident T=160: 0.156/+0.070(F4)  0.138/+0.062(F4)  0.129/+0.051(F4)  0.124/+0.038(F4)  0.121/+0.025(F4)  0.120/+0.014(F4)  0.119/+0.008(F4)
-   S1 tau=10   beta 0.25 resident T=10: 0.193/+0.071(R4)  0.130/+0.036(R4)  0.082/+0.011(R4)  0.049/+0.002(R1)  0.028/-0.001(R1)  0.016/-0.002(R1)  0.009/-0.002(R1)
-   S1 tau=10   beta 0.25 resident T=40: 0.349/+0.105(R4)  0.275/+0.063(R4)  0.205/+0.033(R4)  0.143/+0.016(R4)  0.095/+0.007(R4)  0.059/+0.002(R4)  0.034/+0.000(R1)
-   S1 tau=10   beta 0.25 resident T=160: 0.491/+0.111(R4)  0.425/+0.064(R4)  0.355/+0.034(R4)  0.283/+0.017(R4)  0.215/+0.009(R4)  0.155/+0.004(R4)  0.106/+0.002(R4)
+   S1 tau=10   beta 0.25 resident T=10: 0.193/+0.071(R4)  0.130/+0.036(R4)  0.082/+0.011(R4)  0.049/+0.002(R1)  0.027/-0.001(R1)  0.015/-0.002(R1)  0.009/-0.002(R1)
+   S1 tau=10   beta 0.25 resident T=40: 0.349/+0.105(R4)  0.275/+0.063(R4)  0.204/+0.033(R4)  0.143/+0.016(R4)  0.094/+0.007(R4)  0.059/+0.002(R4)  0.034/+0.000(R1)
+   S1 tau=10   beta 0.25 resident T=160: 0.491/+0.111(R4)  0.425/+0.064(R4)  0.354/+0.034(R4)  0.283/+0.017(R4)  0.215/+0.009(R4)  0.155/+0.004(R4)  0.105/+0.002(R4)
    S1 tau=10   beta 0.33 resident T=10: 0.148/+0.052(R4)  0.129/+0.037(R4)  0.119/+0.022(R4)  0.114/+0.012(R4)  0.111/+0.006(R4)  0.110/+0.003(R4)  0.109/+0.002(R4)
-   S1 tau=10   beta 0.33 resident T=40: 0.170/+0.071(R4)  0.151/+0.050(R4)  0.141/+0.030(R4)  0.135/+0.016(R4)  0.132/+0.008(R4)  0.131/+0.004(R4)  0.130/+0.002(R4)
-   S1 tau=10   beta 0.33 resident T=160: 0.179/+0.078(R4)  0.159/+0.056(R4)  0.149/+0.034(R4)  0.143/+0.018(R4)  0.141/+0.009(R4)  0.139/+0.005(R4)  0.138/+0.002(R4)
+   S1 tau=10   beta 0.33 resident T=40: 0.170/+0.071(R4)  0.151/+0.050(R4)  0.140/+0.030(R4)  0.135/+0.016(R4)  0.132/+0.008(R4)  0.131/+0.004(R4)  0.130/+0.002(R4)
+   S1 tau=10   beta 0.33 resident T=160: 0.178/+0.078(R4)  0.159/+0.056(R4)  0.149/+0.034(R4)  0.143/+0.018(R4)  0.140/+0.009(R4)  0.139/+0.005(R4)  0.138/+0.002(R4)
    over all 252 (supply, cell, size) entries: ceiling over no forecast has median 0.073 and largest 0.491 of the loss rate; attained: median +0.0106, largest +0.1906; share of the ceiling attained: median +0.128, largest +0.566
    building at once against the no-forecast design that builds at rate rho: (r_once - r_N)/lam has median +0.0044 (the cost of the finite build rate; to first order delta / rho = eps lam / rho, at most 0.0040)
 
-(4) time step halved (0.25; 8 s; different feed realisation at the finer step). Advantage of the better forecasting rule over no forecast:
+(4) time step halved (0.25; 7 s; different feed realisation at the finer step). Advantage of the better forecasting rule over no forecast:
    entries: 252; moved by more than 10 per cent and more than three standard errors of the difference: 0; among the 65 entries larger than five standard errors, median |relative change| = 0.055
    example (S1 tau=100, beta 0.25, sigma 0.6, resident T=40), per turnover by size: step 0.5: +0.1334 +0.0961 +0.0556 +0.0176 +0.0031 -0.0026 -0.0051; step 0.25: +0.1272 +0.0911 +0.0520 +0.0161 +0.0029 -0.0014 -0.0032
    no-forecast growth rates per turnover (the baseline's invasion rates): largest |difference between steps| = 0.0256; median 0.0034

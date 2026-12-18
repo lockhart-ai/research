@@ -43,6 +43,49 @@ C3b, law L2: analysis of runs/C3_competition_L2.npz; turnover times 5, 10, 20, 4
    S3 d=0.4    rare design same size             : forecasting beats no forecast in 31 of 100 cases (0.310); mean advantage per turnover -0.0047
    S3 d=0.4    rare design slower than resident  : forecasting beats no forecast in 49 of 324 cases (0.151); mean advantage per turnover -0.0773
 
+== VALUE OF INFORMATION (both sides optimised; adopted after the review as the headline measure) ==
+   best growth rate over the rules that use a feed signal (R1, R4, F1, F4) minus best over the information-free rules run (no forecast and the four
+   matched removals). It credits neither withholding as such nor a correlation inside a rule that loses. Standard errors here are unpaired and raw
+   (the saved run holds means only), so counts are conservative, and more so for slow designs (review, 2.6).
+   per turnover, of a rare design, by who holds the stock (beta 0.25, leak eps = 0.1, sigma 0.6). Rows: rare size; columns: no-forecast resident of each size
+   S1 tau=100
+      rare T=   5.0: +0.0138  +0.0280  +0.0256  +0.0267  +0.0278  +0.0260  +0.0206
+      rare T=  10.0: -0.0028  +0.0121  +0.0340  +0.0341  +0.0344  +0.0314  +0.0244
+      rare T=  20.0: -0.0170  -0.0025  +0.0112  +0.0392  +0.0382  +0.0337  +0.0251
+      rare T=  40.0: -0.0270  -0.0135  -0.0004  +0.0153  +0.0400  +0.0341  +0.0242
+      rare T=  80.0: -0.0323  -0.0200  -0.0081  +0.0018  +0.0182  +0.0339  +0.0235
+      rare T= 160.0: -0.0332  -0.0224  -0.0118  -0.0030  +0.0027  +0.0161  +0.0233
+      rare T= 320.0: -0.0310  -0.0218  -0.0127  -0.0051  -0.0001  +0.0045  +0.0121
+   S2 (3,100)
+      rare T=   5.0: +0.0167  +0.0371  +0.0451  +0.0532  +0.0600  +0.0634  +0.0622
+      rare T=  10.0: -0.0007  +0.0174  +0.0384  +0.0495  +0.0591  +0.0646  +0.0644
+      rare T=  20.0: -0.0077  +0.0014  +0.0149  +0.0423  +0.0540  +0.0610  +0.0615
+      rare T=  40.0: -0.0107  -0.0030  +0.0020  +0.0108  +0.0458  +0.0531  +0.0534
+      rare T=  80.0: -0.0111  -0.0048  -0.0006  +0.0030  +0.0119  +0.0387  +0.0415
+      rare T= 160.0: -0.0102  -0.0050  -0.0017  +0.0003  +0.0027  +0.0126  +0.0263
+      rare T= 320.0: -0.0086  -0.0046  -0.0020  -0.0004  +0.0004  +0.0018  +0.0086
+   S3 d=0.4
+      rare T=   5.0: +0.0217  +0.0376  +0.0350  +0.0325  +0.0291  +0.0244  +0.0186
+      rare T=  10.0: +0.0013  +0.0196  +0.0365  +0.0336  +0.0303  +0.0254  +0.0189
+      rare T=  20.0: -0.0047  +0.0022  +0.0148  +0.0324  +0.0299  +0.0256  +0.0194
+      rare T=  40.0: -0.0072  -0.0013  +0.0037  +0.0095  +0.0296  +0.0256  +0.0196
+      rare T=  80.0: -0.0077  -0.0028  -0.0000  +0.0032  +0.0056  +0.0266  +0.0207
+      rare T= 160.0: -0.0070  -0.0032  -0.0009  +0.0004  +0.0022  +0.0049  +0.0231
+      rare T= 320.0: -0.0059  -0.0030  -0.0012  -0.0002  +0.0005  +0.0013  +0.0037
+   rare design faster than resident  : value of information positive (three standard errors) in 324 of 836 cases (0.388); per turnover: median +0.0153, largest +0.1264
+   rare design same size             : value of information positive (three standard errors) in 138 of 302 cases (0.457); per turnover: median +0.0045, largest +0.0706
+   rare design slower than resident  : value of information positive (three standard errors) in 68 of 976 cases (0.070); per turnover: median -0.0056, largest +0.0527
+   E3b on the value of information (cases where the design's value among its own size is above three standard errors):
+      faster rare design under a slower resident: 538 cases; keeps under a quarter of its own-size value in 107 (0.199); over three quarters in 395 (0.734); zero or negative in 92 (0.171)
+      slower rare design under a faster resident: 192 cases; keeps under a quarter of its own-size value in 118 (0.615); over three quarters in 23 (0.120); zero or negative in 93 (0.484)
+   E2f on the value of information: the rare design is rescued if no information-free rule invades and a rule that uses the signal does
+      S1 tau=100  rare design with the longer  lead: 328 cases; no information-free rule invades in 110; of those rescued by reacting to the feed 7 (0.021 of all), only by forecasting it 0 (0.000)
+      S1 tau=100  rare design with the shorter lead: 284 cases; no information-free rule invades in 252; of those rescued by reacting to the feed 49 (0.173 of all), only by forecasting it 0 (0.000)
+      S2 (3,100)  rare design with the longer  lead: 324 cases; no information-free rule invades in 98; of those rescued by reacting to the feed 5 (0.015 of all), only by forecasting it 2 (0.006)
+      S2 (3,100)  rare design with the shorter lead: 276 cases; no information-free rule invades in 252; of those rescued by reacting to the feed 34 (0.123 of all), only by forecasting it 17 (0.062)
+      S3 d=0.4    rare design with the longer  lead: 324 cases; no information-free rule invades in 93; of those rescued by reacting to the feed 4 (0.012 of all), only by forecasting it 0 (0.000)
+      S3 d=0.4    rare design with the shorter lead: 276 cases; no information-free rule invades in 252; of those rescued by reacting to the feed 39 (0.141 of all), only by forecasting it 15 (0.054)
+
 == E2f with the matched-removal control: does INFORMATION turn failure into persistence, and for whom? ==
    A case counts only if (i) the rare design fails with no forecast, (ii) it invades under a signal rule (R1, R4, F1 or F4), and (iii) the
    SAME rule fed an independent feed does not invade. (ii) without (iii) is withholding, not information. No-forecast residents only.
@@ -84,9 +127,14 @@ C3b, law L2: analysis of runs/C3_competition_L2.npz; turnover times 5, 10, 20, 4
    S3 d=0.4    N : 0.318/0.162/0.016  0.349/0.194/0.021  0.388/0.236/0.031  0.427/0.278/0.049  0.466/0.317/0.075  0.500/0.348/0.106  0.527/0.369/0.137
    S3 d=0.4    F4: 0.272/0.149/0.044  0.329/0.213/0.086  0.409/0.303/0.137  0.488/0.386/0.199  0.545/0.440/0.252  0.566/0.449/0.256  0.554/0.416/0.208
 
-== D1. derived prediction for the stock's variance under a no-forecast resident (S1, tau = 100, sigma = 0.3) ==
-   beta 0.25, leak eps: T=5, share 0.60: predicted 0.083, simulated 0.093; T=10, share 0.67: predicted 0.108, simulated 0.115; T=20, share 0.72: predicted 0.140, simulated 0.143; T=40, share 0.77: predicted 0.176, simulated 0.177; T=80, share 0.81: predicted 0.212, simulated 0.213; T=160, share 0.84: predicted 0.243, simulated 0.246; T=320, share 0.86: predicted 0.266, simulated 0.272
-   simulated sd/mean differs from the prediction by more than 20 per cent in 0 of 50 viable residents (0.000)
+== D1. derived prediction for the stock's variance under a no-forecast resident (S1, tau = 100), at sigma 0.3 AND 0.6 ==
+   (the first version tested sigma 0.3 only, where the linearisation holds; review, required change 7.) The formula gives the log-variance left in the
+   stock, sigma^2 T'/(T'+tau), T' = T/share. The saved run holds the stock's sd over its mean (cv), not its log-variance, so two comparisons are printed:
+   cv against sigma sqrt(T'/(T'+tau)) (as before; tolerance 20 per cent), and ln(1 + cv^2) over the formula's log-variance (exact for a log-normal stock).
+   sigma 0.3, beta 0.25, leak eps: T=5, share 0.60: predicted 0.083, simulated 0.093; T=10, share 0.67: predicted 0.108, simulated 0.115; T=20, share 0.72: predicted 0.140, simulated 0.143; T=40, share 0.77: predicted 0.176, simulated 0.177; T=80, share 0.81: predicted 0.212, simulated 0.213; T=160, share 0.84: predicted 0.243, simulated 0.246; T=320, share 0.86: predicted 0.266, simulated 0.272
+   sigma 0.3: cv differs from the prediction by more than 20 per cent in 0 of 50 viable residents (0.000); log-variance left over the formula, median by resident T: T=5: 1.25, T=10: 1.13, T=20: 1.05, T=40: 1.00, T=80: 0.99, T=160: 0.99, T=320: 1.01
+   sigma 0.6, beta 0.25, leak eps: T=5, share 0.61: predicted 0.165, simulated 0.252; T=10, share 0.68: predicted 0.215, simulated 0.262; T=20, share 0.73: predicted 0.278, simulated 0.303; T=40, share 0.78: predicted 0.350, simulated 0.363; T=80, share 0.81: predicted 0.423, simulated 0.433; T=160, share 0.84: predicted 0.486, simulated 0.503; T=320, share 0.87: predicted 0.532, simulated 0.563
+   sigma 0.6: cv differs from the prediction by more than 20 per cent in 16 of 52 viable residents (0.308); log-variance left over the formula, median by resident T: T=5: 2.26, T=10: 1.51, T=20: 1.19, T=40: 1.04, T=80: 0.97, T=160: 0.96, T=320: 0.97
 
 == absolute terms: share of the feed a monoculture secures with no forecast (N), with its forecast (F1, F4), with the matched removal (F4') ==
    (beta 0.25, leak eps = 0.1, sigma 0.6)
