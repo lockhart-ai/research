@@ -1,49 +1,32 @@
 # Checkpoint, morning of 18 December 2026
 
-Status: draft, being filled in overnight. Sections marked "pending" wait on
-iterations that are still running.
+Status: complete except for I009, whose independent review was still running
+when this was written. Its row below says so. Everything else here has been
+through review.
 
 ## In one paragraph
 
-The groundwork is finished: every source we hold has been read into fifteen
-pages, one per leaf of the programme, and each page has been checked against
-its sources by an agent that did not write it. The pages say the same thing
-from several directions. Acquisition has precedents and, where a subsystem
-does not alter its environment, is capped by results already in the July
-manuscript. Function has never been shown outside a designed device.
-Self-reinforcement saturates in every model on record, and no source says
-which assumption is responsible. Three iterations were then started on the
-top-ranked gaps. Their results are below.
+The groundwork is finished and eight iterations were run on top of it. Seven
+are reviewed, revised, assessed and merged. Function, the second part of the
+root, is now shown once with nothing designed, in its weakest form. On
+self-reinforcement, one route is closed for a stated class of models and one
+robust mechanism was found: a consumer that responds late leaves, in what it
+passes on, a pattern just beyond its own reach, with no forecasting
+involved. Nothing found so far is a loop, and every return measured is a
+share of a fixed supply. Independent review narrowed or reversed the
+headline of every iteration, and both positive leads of the night came from
+reviewers.
 
-## What is known, by part of the root
+## Where each part of the root stands
 
-See `knowledge/gaps.md` for the table. The points that changed how I think
-about the programme:
+| Part | Standing this morning | Entries |
+| --- | --- | --- |
+| Acquisition | Unchanged from I001. Where a subsystem alters its environment, the known ceiling gains one term: information about its own imprint, worth nothing by itself. | P20 |
+| Function | Shown once, physics alone: the number of pulses in M01 depends on their relationship to the feed (20 per cent over 200 time units), as a forecast by persistence that equals reaction. Pulse numbers also depend on a region's history of feed levels (3 per cent). No response before a change was detected, and in M01 as built it cannot be tested, because the only thing that travels is the supply. Prediction beyond tracking needs a supply with more than one mode and a lead between commitment and use that lies between them. | P26, P27, P31 |
+| Self-reinforcement | Closed for a fixed, well-mixed supply with shared forecasts: using a forecast erases it and removes its value, and every branch saturates. Open: a lagged response writes structure one step beyond its own lag, and limited exploiters leave readers below needing more memory, with value, if the by-product arrives sharp and unmixed; this is one step, not a sequence. Open: larger consumers commit further ahead if loss scales as a surface; whether a forecast is what lets them persist is I009's question. | P21 to P23, P25, P28 to P30 |
+| Generalisation | A null and a test for a moving frontier. A rising frontier that leaves the simplest in place is what neutrality produces. | P24 |
 
-1. **No net gain at one temperature** (KL01, KL07). Under chemical driving at
-   a single temperature, information cannot return more than it costs. So
-   "use it to capture free energy" has to mean free energy passed from a fuel
-   to a load, or free energy held in a structure, and in the working model it
-   can only mean that persistence depends on information (D015).
-2. **Every case of exploitation raising the value of prediction is loss
-   avoidance over a fixed supply** (P09). Six hand-built models in four
-   families, none showing access to supply the undisturbed environment did
-   not offer.
-3. **Escalation without saturation is known only where the thing predicted is
-   another predictor**, with heredity and a prescribed game (KL10).
-   By-products of consumption open further niches with no information
-   involved (KL08). A claim that exploitation creates demand for prediction
-   has to beat that baseline.
-4. **Returns must stay with whoever paid** (K10, KL03), while the record a
-   consumer leaves in its environment is public (P08). This tension is
-   unresolved in every source.
-5. **The closest prior art** is Bartlett and Louapre 2022 (reaction-diffusion
-   spots with a designed memory), Rivoire and Bunin (adaptation in a
-   reaction-diffusion model, 2025 to 2026) and Lee, Flack and Krakauer 2024
-   (memory and niche construction). None shows function arising without
-   design, and none shows open-ended growth.
-
-## Iterations run overnight
+## Iterations
 
 | ID | Question | Verdict | Result |
 | --- | --- | --- | --- |
@@ -56,37 +39,116 @@ about the programme:
 | I009 | Durability, lead and forecasting under competition | under review | pending |
 | I007 | Do exploiters with limited memory create demand for more? | Supported, narrowed | One robust step: a consumer that responds late writes structure one step beyond its own lag, with no forecast. A window of k symbols writes lag k + 1 and readers below need more, with value, if the by-product arrives sharp and not mixed. It is not a sequence in memory as such. P25, P30; X28. |
 
+Each has `brief.md`, `prereg.md`, `report.md`, `review.md` and
+`assessment.md` under `iterations/`, and a derivation under `theory/`. The
+assessment is the place to start.
+
+## What I now think
+
+`log/synthesis-2026-12-18.md` has the working picture after I002 to I006.
+I007 and I008 sharpen it in three ways.
+
+1. **Delay writes structure.** A consumer does not need to predict anything
+   to leave a predictable pattern behind. It only needs to respond late
+   (P30). This is the one mechanism found tonight that needs no predictor to
+   be supplied, and it explains why what an exploiter leaves is just beyond
+   its own reach.
+2. **Transport decides whether that structure survives.** Passed on as a
+   sharp, delayed copy it survives; through a pool that mixes it does not.
+   In space that is advection against diffusion.
+3. **The form of memory decides whether there is more than one step.** A
+   memory tuned to the system needs little. A memory made of a few fixed
+   timescales needs more. What form a subsystem's memory takes when nothing
+   designs it is now a question the programme has to answer, and it is the
+   same question as what the working model lacks.
+
 ## Decisions made alone, for review
 
 | ID | Decision |
 | --- | --- |
 | D014 | Archive results entered in the ledgers as verified, corrected or not verified, under quarantine rules. |
-| D015 | "Capture free energy" at one temperature means transduction from fuel to load or free energy held in structure, not net gain. In M01, function means persistence depends on information. |
-| D016 | Groundwork closed; gaps ranked; I002 and I003 chosen, function first. |
-| D017 | Proposals N001 to N005 resolved. Citation corrections applied to the programme. N001 adopted as wording in section 3, N002 as a measurement rule in 0.1. Four testing conventions taken from earlier editions; no framing taken. |
+| D015 | "Capture free energy" at one temperature means transduction from a fuel to a load or free energy held in structure, not net gain. In M01, function means persistence depends on information. |
+| D016 | Groundwork closed; gaps ranked; function chosen first. |
+| D017 | Proposals N001 to N005 resolved. Citation corrections applied to the programme. N001 adopted as wording in section 3 and N002 as a reporting rule in 0.1. Four testing conventions taken from earlier editions; no framing taken. |
 
-The programme document was revised once (18 December). The root and the
-leaves are unchanged. The full list of edits is in
-`programme/pending-revision-2026-12-18.md`.
+The programme document was revised once (document revision 41; snapshot
+`programme/2026-12-18-programme.md`). The root and the leaves are unchanged.
+Edits owed at the next revision are listed in each assessment under "Changes
+to the programme": the standing of function in the root table; leaf 1.2's
+three-way distinction; leaf 4.1 on neutrality; leaf 6.4 naming the
+shadow-trait test.
+
+Choices of what to run were also mine: I003 to I009 in that order, each
+following from the assessment before it.
 
 ## What went wrong
 
-- One citation in the programme was mine and was wrong: England 2013 does
-  not support dissipative adaptation. Fixed.
-- The leaf pages as first drafted had about 160 statements corrected out of
-  roughly 520 checked. The commonest errors were candidate results stated as
-  established and "open" items that an archive result had already answered.
-- Several papers were read only as abstracts or through a tool's summary.
-  Each page says which.
+- **I relayed three results to you before they were reviewed, and review
+  reversed two of them and corrected a number in the third**: the exclusion
+  of by-products (I005), the exclusion of a loop through scale and lead
+  (I006), and a ratio of 17 to 25 that is 2 to 3.4. After the second I
+  stopped relaying unreviewed headlines.
+- **Three theorists stated an exclusion that held only for a special case.**
+  My briefs asked for "the outcome that would exclude" a route, which
+  invited it. Later briefs ask for the class a result covers.
+- **Every derivation shipped at least one check that could not fail.**
+  Reviewers found them each time.
+- **One of my own citations in the programme was wrong** (England 2013), and
+  a pointer I gave a theorist from memory about the information-ratchet
+  paper was partly wrong.
+- **A design I adopted from a reviewer without piloting its calibrations
+  failed one of them** (I008).
+- **Two server restarts** stopped running agents, at about 00:42 and 04:48.
+  All were resumed; about 30 minutes were lost the first time and almost
+  nothing the second.
+- **One permission prompt** (an agent's web fetch). Web access through the
+  search and fetch tools was then tested with you and reopened.
 
 ## Questions for you
 
-1. N002 proposes three frontiers (capability, what a subsystem holds, what
-   subsystem and record hold together). I adopted it as a reporting rule and
-   left the definition of the frontier in 4.1 alone. Should the frontier be
-   redefined?
-2. Two papers no agent could reach bear on whether learning one regularity
-   changes the value of learning a second: Mitchell et al. 2009 (Nature) and
-   Tagkopoulos et al. 2008 (Science). If you can get the PDFs, they go to
-   `literature/sources/`.
-3. pending (from the iterations)
+1. **What does "go on acquiring more" require?** Every return found is a
+   share of a fixed supply. More information within a bounded supply is
+   something the picture could deliver. Reaching supply that was not on
+   offer is something nothing tonight addresses. Which does the root mean?
+2. **How should the working model change so that anticipation is possible
+   without design?** Two reviewers independently named what it lacks: a
+   future the local present does not fix, a response slow enough to need a
+   head start, and a cue that is not itself the supply. Each fix is a choice
+   about what counts as arising without design, and I did not want to make
+   it alone.
+3. **Should the frontier be redefined across subsystem and record** (your
+   N002)? The night's picture suggests accumulation across a system before
+   accumulation within a subsystem.
+4. **Two papers no agent could reach**: Mitchell et al. 2009 (Nature) and
+   Tagkopoulos et al. 2008 (Science). PubMed Central holds the second but
+   returns only the abstract.
+
+## Owed: a literature pass
+
+Novelty checks tonight rest largely on reviewers' knowledge and on tool
+summaries. These need reading in the originals before anything is called
+new:
+
+- The economics of information: Grossman and Stiglitz 1980; Muth 1961;
+  Samuelson 1965; open access (Gordon 1954).
+- The minority game: Savit, Manuca and Riolo 1999; Li, Riolo and Savit on
+  evolving memory (short memories win).
+- Prediction with delay: Becker, Mugler and ten Wolde 2015; Kussell and
+  Leibler 2005; minimum-variance control.
+- Consumer-resource theory: the minimum-resource rule; relative
+  nonlinearity and the storage effect; scaling of turnover with size.
+- Supply chains: the bullwhip effect and information sharing.
+- Information ratchets: Boyd, Mandal and Crutchfield 2017, the two thirds
+  not yet read.
+- Seven of the nineteen citations in I004 are unverified.
+
+## Suggested next steps
+
+In order, for discussion:
+
+1. Settle questions 1 and 2 above.
+2. The lagged-response mechanism (P30) in one dimension with physical
+   transport, advection against diffusion, with no predictor supplied. It is
+   the natural bridge from tonight's derivations to a physics-alone model.
+3. A second independent model for P26 (rule 6).
+4. The literature pass.
