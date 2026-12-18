@@ -1,4 +1,8 @@
-(a) Cov(x_t, p_t) = (1-g) V_p: max abs error 1.3e-15 (zero exactly at g = 1)
+(a) slope of residual on forecast, simulated, against 1 - g
+   a=0.0 r=0.5 g=0.3: slope +0.7017, predicted +0.7000, s.e. about 0.0070
+   a=0.5 r=0.9 g=1.0: slope -0.0011, predicted +0.0000, s.e. about 0.0018
+   a=0.9 r=0.9 g=1.7: slope -0.7004, predicted -0.7000, s.e. about 0.0024
+   a=0.3 r=0.6 g=0.8: slope +0.1962, predicted +0.2000, s.e. about 0.0032
 (b) exploiter with k symbols of the record, g = 1
    a=0.5 r=0.7 k=1: max|rho_1..k|=0.0e+00; rho_(k+1)-a^(k+1)=0.0e+00; Var(x)-1/(1-a^(2k+2))=0.0e+00; fixed point 0.0e+00; iteration from zero -> a^j within 5.3e-14 (45 steps)
    a=0.5 r=0.7 k=2: max|rho_1..k|=0.0e+00; rho_(k+1)-a^(k+1)=0.0e+00; Var(x)-1/(1-a^(2k+2))=0.0e+00; fixed point 0.0e+00; iteration from zero -> a^j within 4.4e-14 (68 steps)

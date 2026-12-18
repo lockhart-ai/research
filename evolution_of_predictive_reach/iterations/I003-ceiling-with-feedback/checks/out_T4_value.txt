@@ -41,7 +41,7 @@
  3.0   0.2809  2.500 0.02     +0.29790       +0.29766    -1.49937                    -1.50000
 g_c - 1/theta over Ebar in (0,30], r0 in (0.5..1): smallest margin 0.0001 (positive: free entry stops short of g_c)
 theta(Ebar): 0.01: 0.4992, 0.2: 0.4833, 1: 0.4180, 3: 0.2809, 10: 0.1000
-dither variance 0.0: transfer term T = 0.000 nats, forecast-dependent return = +0.225
-dither variance 1.0: transfer term T = 0.154 nats, forecast-dependent return = +0.100
-dither variance 10.0: transfer term T = 0.763 nats, forecast-dependent return = -1.025
+illustration only, dither variance 0.0: transfer term T = 0.000 nats, forecast-dependent return = +0.225
+illustration only, dither variance 1.0: transfer term T = 0.154 nats, forecast-dependent return = +0.100
+illustration only, dither variance 10.0: transfer term T = 0.763 nats, forecast-dependent return = -1.025
 RESULT 4 CHECK: PASS

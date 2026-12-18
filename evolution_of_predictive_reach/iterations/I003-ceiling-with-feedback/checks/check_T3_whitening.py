@@ -1,5 +1,5 @@
 """Check of Result 3 (constraint 4): what a competent exploiter leaves.
-(a) full information, any g: Cov(residual, forecast) = (1-g) Var(forecast).
+(a) full information, any g: Cov(residual, forecast) = (1-g) Var(forecast), by simulation.
 (b) exploiter holding k symbols of the public record, feed hidden, g = 1:
     its regression weights are (r+a, a^2, ..., a^k); the residual obeys
     x_t = a^(k+1) x_{t-k-1} + eps_t; reached by best-response iteration from other starts.
@@ -31,14 +31,24 @@ def best_response(a, r, b, k):
     return np.linalg.solve(G, cf)                                    # weights on x for predicting f_t
 
 ok = True
-# (a)
-e = 0
-for a, r, g in ((0, .5, .3), (.5, .9, 1.0), (.9, .9, 1.7), (.3, .6, .8)):
-    c = r * (1 - g); M = np.array([[c, a * a], [0, a]]); b = np.array([[r + a], [1.0]])
-    Vp = solve_discrete_lyapunov(M, b @ b.T)[0, 0]
-    # x_t = (1-g) p_t + eps_t ; forecast = p_t
-    e = max(e, abs((1 - g) * Vp - (1 - g) * Vp_closed(a, r, g)))
-print(f"(a) Cov(x_t, p_t) = (1-g) V_p: max abs error {e:.1e} (zero exactly at g = 1)")
+# (a) simulated from the primitive recursions; the forecast is r x_{t-1} + a f_{t-1}.
+#     The regression slope of the residual on the forecast must be 1 - g (it is not put in:
+#     it holds only if that forecast's error is orthogonal to the forecast).
+rng = np.random.default_rng(11); n = 150000
+print("(a) slope of residual on forecast, simulated, against 1 - g")
+for a, r, g in ((0.0, 0.5, 0.3), (0.5, 0.9, 1.0), (0.9, 0.9, 1.7), (0.3, 0.6, 0.8)):
+    eps = rng.standard_normal(n); f = 0.0; x = 0.0
+    X = np.empty(n); P = np.empty(n)
+    for t in range(n):
+        uh = r * x + a * f
+        f = a * f + eps[t]
+        x = r * x + f - g * uh
+        X[t] = x; P[t] = uh
+    X, P = X[2000:], P[2000:]
+    slope = np.dot(X, P) / np.dot(P, P)
+    se = np.std(X - slope * P) / (np.std(P) * np.sqrt(len(P))) * np.sqrt((1 + abs(r * (1 - g))) / (1 - abs(r * (1 - g))))
+    ok &= abs(slope - (1 - g)) < 4 * se
+    print(f"   a={a} r={r} g={g}: slope {slope:+.4f}, predicted {1-g:+.4f}, s.e. about {se:.4f}")
 # (b)
 print("(b) exploiter with k symbols of the record, g = 1")
 for a, r in ((0.5, 0.7), (0.9, 0.9), (0.8, 0.2)):

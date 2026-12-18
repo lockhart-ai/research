@@ -2,7 +2,8 @@
 consumers' own activity g (theory section 5):
     dq/dt = lambda * q * [ R(g) (1 - q/Q(g)) - 1 ],   g = chi * q (one consumer class on its own stock)
     R(g) = R0 (1 - theta g)_+^2 Var_u(g)/Var_u(0),    Q(g) = A(g),   R0 = eta*alpha0/(l*lambda).
-Fixed points, classification by theta, many readers of one stock, the K10 optimum, the K14 control."""
+Fixed points, classification by theta, many readers of one stock, the K10 optimum.
+(A 'K14 control in the law' was removed after review: it computed (1 - eta) times a constant and could not fail.)"""
 import numpy as np
 from scipy.optimize import brentq
 from common import *
@@ -88,9 +89,4 @@ for chi in (0.0, 0.5, 2.0, 10.0):
     print(f"   chi={chi:<5}: best eta = {etas[i]:.3f} (K10: {4**-0.5:.3f}); net return there {v[i]:.4f}; at eta = 0.5 {net(0.5, chi):.4f}")
     if chi == 0: ok &= abs(etas[i] - 0.5) < 0.006
 
-print("\n(5) K14 control: the return to the lineage held at an external constant (the value at eta = 0.5)")
-for chi in (0.0, 2.0):
-    const = net(0.5, chi) / 0.5                                   # gross return at the reference point
-    v = [(1 - e) * const for e in (0.0, 0.25, 0.5, 0.75)]
-    print(f"   chi={chi}: net return at eta = 0, 0.25, 0.5, 0.75 with supply fixed: " + ", ".join(f"{x:.4f}" for x in v) + "  (greatest at eta = 0)")
 print("RESULT 5 CHECK:", "PASS" if ok else "FAIL")

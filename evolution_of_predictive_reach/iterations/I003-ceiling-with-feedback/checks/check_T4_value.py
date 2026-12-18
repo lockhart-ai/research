@@ -29,10 +29,11 @@ for r0 in (0.5, 0.9, 0.99, 1.0):
 print(f"g_c - 1/theta over Ebar in (0,30], r0 in (0.5..1): smallest margin {worst:.4f} (positive: free entry stops short of g_c)")
 ok &= worst > 0
 print(f"theta(Ebar): {', '.join(f'{e}: {float(theta_mass_action(np.array([e]))[0]):.4f}' for e in (0.01, 0.2, 1, 3, 10))}")
-# dither: a private random component in the harvest raises T, leaves the covariance term alone and adds cost
+# dither: an ILLUSTRATION, not a check (one formula evaluated at chosen values): a private random component
+# in the harvest raises T, leaves the covariance term alone and adds cost
 k = 1.0; v = 1.0; gam = 0.5
 for d2 in (0.0, 1.0, 10.0):
     ret = gam * v * (1 - 0.5 * 0.6) - 0.5 * k * gam ** 2 * (v + d2)
     T = 0.5 * np.log(1 + (0.6 ** 2) * d2 / 1.0)
-    print(f"dither variance {d2}: transfer term T = {T:.3f} nats, forecast-dependent return = {ret:+.3f}")
+    print(f"illustration only, dither variance {d2}: transfer term T = {T:.3f} nats, forecast-dependent return = {ret:+.3f}")
 print("RESULT 4 CHECK:", "PASS" if ok else "FAIL")

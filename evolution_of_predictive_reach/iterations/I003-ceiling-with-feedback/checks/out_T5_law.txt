@@ -58,8 +58,4 @@ a=0.5 r=0.9: undisturbed ceiling Q(0) = 1.4589 nats; linear instability at g_c =
    chi=0.5  : best eta = 0.485 (K10: 0.500); net return there 0.0422; at eta = 0.5 0.0421
    chi=2.0  : best eta = 0.485 (K10: 0.500); net return there 0.0116; at eta = 0.5 0.0116
    chi=10.0 : best eta = 0.485 (K10: 0.500); net return there 0.0024; at eta = 0.5 0.0024
-
-(5) K14 control: the return to the lineage held at an external constant (the value at eta = 0.5)
-   chi=0.0: net return at eta = 0, 0.25, 0.5, 0.75 with supply fixed: 0.7295, 0.5471, 0.3647, 0.1824  (greatest at eta = 0)
-   chi=2.0: net return at eta = 0, 0.25, 0.5, 0.75 with supply fixed: 0.0232, 0.0174, 0.0116, 0.0058  (greatest at eta = 0)
 RESULT 5 CHECK: PASS
