@@ -1,0 +1,38 @@
+== Result 1a: order j+1 and last partial autocorrelation (-1)^j a c0^j (quoted: exact)
+  j=1: pacf at lag j+1 -0.315000 (formula -0.315000); largest |pacf| beyond 1.1e-15; held, all own record 0.723 nats; one symbol 0.671; share of forecast variance in one symbol 0.9660, two 1.0000
+  j=2: pacf at lag j+1 +0.198450 (formula +0.198450); largest |pacf| beyond 1.2e-14; held, all own record 1.527 nats; one symbol 1.163; share of forecast variance in one symbol 0.9470, two 0.9980
+  j=3: pacf at lag j+1 -0.125024 (formula -0.125024); largest |pacf| beyond 3.2e-13; held, all own record 2.411 nats; one symbol 1.468; share of forecast variance in one symbol 0.9546, two 0.9962
+  j=4: pacf at lag j+1 +0.078765 (formula +0.078765); largest |pacf| beyond 2.2e-12; held, all own record 3.328 nats; one symbol 1.663; share of forecast variance in one symbol 0.9653, two 0.9970
+  j=5: pacf at lag j+1 -0.049622 (formula -0.049622); largest |pacf| beyond 6.9e-11; held, all own record 4.263 nats; one symbol 1.804; share of forecast variance in one symbol 0.9731, two 0.9980
+  j=6: pacf at lag j+1 +0.031262 (formula +0.031262); largest |pacf| beyond 6.1e-10; held, all own record 5.210 nats; one symbol 1.914; share of forecast variance in one symbol 0.9783, two 0.9988
+  quoted: held 0.72 at position 1 rising to 5.21 at position 6; one-symbol share 94.7 to 97.8 per cent
+
+== Result 2a: relative variance, white feed, closed form (2.1) and slope
+  c0=0.630: largest relative difference from (2.1) over j=1..40: 1.4e-14; log-log slope j=20..40: -0.514 (quoted -0.51)
+  c0=0.200: largest relative difference from (2.1) over j=1..40: 4.8e-15; log-log slope j=20..40: -0.523 (quoted -0.51)
+
+== Result 2c: deepest symbol (2.2)
+  j=1: 1.101551e-01  formula 1.101551e-01
+  j=2: 9.224316e-04  formula 9.224316e-04
+  j=3: 8.038784e-06  formula 8.038784e-06
+  j=4: 7.110738e-08  formula 7.110738e-08
+  j=5: 6.326249e-10  formula 6.326249e-10
+  j=6: 5.641100e-12  formula 5.641100e-12
+
+== Result 2d: six-step lead, share of own-record forecast variance in one symbol (quoted 86, 65, 49, 51 per cent at j=1,2,4,6)
+  j=1: one symbol 0.8620; four symbols 1.0000; own record forecasts 0.0245 of the variance
+  j=2: one symbol 0.6540; four symbols 1.0000; own record forecasts 0.1502 of the variance
+  j=4: one symbol 0.4941; four symbols 0.9986; own record forecasts 0.6231 of the variance
+  j=6: one symbol 0.5137; four symbols 0.9814; own record forecasts 0.9120 of the variance
+
+== Result 3: forecasting chain (g=1 above the reader, reader's own position constant-fraction)
+  position 2: g=0.0: total   39.772, one symbol   35.888, all own   37.898, held 1.527 nats | g=1.0: total   88.412, one symbol   62.021, all own   64.640, held 0.657 nats
+  position 4: g=0.0: total   27.319, one symbol   26.337, all own   27.284, held 3.328 nats | g=1.0: total  204.566, one symbol  143.503, all own  149.562, held 0.657 nats
+  position 6: g=0.0: total   22.050, one symbol   21.570, all own   22.049, held 5.210 nats | g=1.0: total  473.319, one symbol  332.034, all own  346.053, held 0.657 nats
+  quoted at position 6: one symbol 332e-4 below forecasters against 21.6e-4; held 0.657 against 5.21 nats
+  g=1 at every position: ratio of relative variance, successive positions: [0.9346 1.5211 1.5211 1.5211 1.5211 1.5211]  (quoted 1/e_eff^2 = 1.5211 from position 2)
+
+== Result 4: memory profile at cost 1e-6 (units of the theorist's script), one-step lead
+  F = 1e2: chain length 6, K_j = [2, 3, 4, 5, 5, 4]
+  F = 1e4: chain length 11, K_j = [2, 3, 4, 5, 6, 7, 7, 6, 5, 4, 3]
+  quoted: [2, 3, 4, 5, 5, 4] at 1e2 and [2, 3, 4, 5, 6, 7, 7, 6, 5, 4, 3] at 1e4

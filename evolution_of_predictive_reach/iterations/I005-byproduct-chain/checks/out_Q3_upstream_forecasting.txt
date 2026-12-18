@@ -1,0 +1,59 @@
+parameters a=0.5 e=0.3 r0=0.9 kappa=0.5: c0=0.630, e_eff=0.8108, mean flux passed per stage 0.4054
+
+== (a) stage recursion downstream of full-information forecasters
+  largest residual variance / variance over 100 random parameter sets, j = 2..4: 3.29e-11
+
+== (b) order and relative variance along the chain: g = 0 against g = 1 at every position
+  g=0.0: |pacf|>1e-4 up to lag [2, 3, 4, 5, 6] at j=1..5 ('14+' is the cap of the routine: no cut-off found); stage pole c0(1-g) = 0.630
+        cv_j^2 x1e4, j=1..7: [58.10159 39.77182 31.87873 27.31874 24.26909 22.0495  20.34242]
+        ratio cv_(j+1)^2/cv_j^2: [0.68452 0.80154 0.85696 0.88837 0.90854 0.92258]   (zero-frequency gain ratio squared: 1.0000)
+  g=0.5: |pacf|>1e-4 up to lag ['14+', '14+', '14+', '14+', '14+'] at j=1..5 ('14+' is the cap of the routine: no cut-off found); stage pole c0(1-g) = 0.315
+        cv_j^2 x1e4, j=1..7: [38.04691 30.26412 35.57376 43.3349  54.01768 68.39411 87.56971]
+        ratio cv_(j+1)^2/cv_j^2: [0.79544 1.17544 1.21817 1.24652 1.26614 1.28037]   (zero-frequency gain ratio squared: 1.3696)
+  g=1.0: |pacf|>1e-4 up to lag ['14+', 7, 7, 7, 7] at j=1..5 ('14+' is the cap of the routine: no cut-off found); stage pole c0(1-g) = 0.000
+        cv_j^2 x1e4, j=1..7: [ 32.31159  30.19968  45.93706  69.87537 106.28821 161.67617 245.92743]
+        ratio cv_(j+1)^2/cv_j^2: [0.93464 1.52111 1.52111 1.52111 1.52111 1.52111]   (zero-frequency gain ratio squared: 1.5211)
+  1/e_eff^2 = 1.5211
+
+== (c) position 2 below forecasters at position 1 (g=1): error of readers of stock 2, relative to the innovation (kappa e)^2 sigma^2
+    e     own record, all memory   own record k=1   k=2    k=3   | upstream reader (stocks 1,2, feed AND the forecasters' forecast p^1)
+   0.1       166.7616              174.059  166.906 166.785  | 3.55e-13   without the forecasters' forecast: stocks and feed 2.776, the two stocks only 51.336
+   0.2        34.8671               37.271   34.874  34.872  | -4.44e-14   without the forecasters' forecast: stocks and feed 0.344, the two stocks only 9.472
+   0.3        12.6842               14.081   12.735  12.692  | 1.97e-14   without the forecasters' forecast: stocks and feed 0.068, the two stocks only 2.944
+   0.5         2.7874                3.663    3.008   2.863  | -8.88e-15   without the forecasters' forecast: stocks and feed 0.003, the two stocks only 0.400
+   0.7         1.0000                1.514    1.233   1.131  | -9.06e-16   without the forecasters' forecast: stocks and feed 0.000, the two stocks only 0.037
+   0.9         1.0000                1.032    1.003   1.000  | -1.10e-15   without the forecasters' forecast: stocks and feed 0.000, the two stocks only 0.000
+   (same table for the baseline g=0 at position 1: own record with all memory must give 1.0000)
+   0.1         1.0000
+   0.5         1.0000
+
+== (d) forecast variance at position j per squared mean stock (x1e4), by reader; upstream g=0 against g=1
+    (the reader's own position is constant-fraction in both; feed innovation sd 10% of mean feed)
+  position 2:
+    g=0.0: total    39.772 | k=1    35.888  k=2    37.821  k=3    37.898  all own    37.898 | info, all own record  1.527 nats, k=1  1.163
+    g=1.0: total    88.412 | k=1    62.021  k=2    64.545  k=3    64.625  all own    64.640 | info, all own record  0.657 nats, k=1  0.604
+  position 3:
+    g=0.0: total    31.879 | k=1    30.187  k=2    31.502  k=3    31.618  all own    31.622 | info, all own record  2.411 nats, k=1  1.468
+    g=1.0: total   134.484 | k=1    94.341  k=2    98.181  k=3    98.301  all own    98.324 | info, all own record  0.657 nats, k=1  0.604
+  position 4:
+    g=0.0: total    27.319 | k=1    26.337  k=2    27.201  k=3    27.276  all own    27.284 | info, all own record  3.328 nats, k=1  1.663
+    g=1.0: total   204.566 | k=1   143.503  k=2   149.344  k=3   149.527  all own   149.562 | info, all own record  0.657 nats, k=1  0.604
+  position 6:
+    g=0.0: total    22.050 | k=1    21.570  k=2    22.021  k=3    22.046  all own    22.049 | info, all own record  5.210 nats, k=1  1.914
+    g=1.0: total   473.319 | k=1   332.034  k=2   345.548  k=3   345.972  all own   346.053 | info, all own record  0.657 nats, k=1  0.604
+
+== (e) with conversion noise (relative sd 2% of each stage's mean flux), g=0 against g=1 upstream: information available about next stock (nats)
+  upstream g=0.0
+    j=1: avail 0.723, own k=1 0.671, k=2 0.723, all 0.723, cv^2x1e4 58.10
+    j=2: avail 2.154, own k=1 1.098, k=2 1.308, all 1.309, cv^2x1e4 40.68
+    j=3: avail 2.053, own k=1 1.307, k=2 1.516, all 1.529, cv^2x1e4 33.26
+    j=4: avail 1.986, own k=1 1.403, k=2 1.542, all 1.575, cv^2x1e4 29.06
+    j=5: avail 1.936, own k=1 1.450, k=2 1.539, all 1.579, cv^2x1e4 26.30
+    j=6: avail 1.897, own k=1 1.473, k=2 1.532, all 1.572, cv^2x1e4 24.34
+  upstream g=1.0
+    j=1: avail 0.429, own k=1 0.239, k=2 0.296, all 0.429, cv^2x1e4 32.31
+    j=2: avail 2.018, own k=1 0.117, k=2 0.119, all 0.120, cv^2x1e4 30.96
+    j=3: avail 2.227, own k=1 0.117, k=2 0.119, all 0.120, cv^2x1e4 47.11
+    j=4: avail 2.437, own k=1 0.117, k=2 0.119, all 0.119, cv^2x1e4 71.66
+    j=5: avail 2.647, own k=1 0.117, k=2 0.118, all 0.119, cv^2x1e4 109.01
+    j=6: avail 3.391, own k=1 0.601, k=2 0.651, all 0.653, cv^2x1e4 482.59

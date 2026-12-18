@@ -1,0 +1,92 @@
+== (a) full-information forecasters above the reader, activity g
+    g    | J: n  s1/s2/s4  held  cv2  (value of a one-symbol forecast, per squared mean stock x1e4)
+   0.0   | J=2: n=3 0.95/1.00/1.00  1.53      39.8 (    35.9) | J=3: n=4 0.95/1.00/1.00  2.41      31.9 (    30.2) | J=4: n=5 0.97/1.00/1.00  3.33      27.3 (    26.3) | J=6: n=6 0.98/1.00/1.00  5.21      22.0 (    21.6)
+   0.5   | J=2: n=3 0.91/0.99/1.00  1.16      69.2 (    57.0) | J=3: n=4 0.91/0.99/1.00  1.49      86.7 (    75.1) | J=4: n=5 0.92/0.99/1.00  1.83     110.5 (    98.5) | J=6: n=6 0.93/0.99/1.00  2.53     185.1 (   170.5)
+   0.9   | J=2: n=3 0.95/1.00/1.00  0.73      85.0 (    62.0) | J=3: n=4 0.94/1.00/1.00  0.79     124.9 (    93.4) | J=4: n=4 0.94/1.00/1.00  0.85     183.8 (   140.4) | J=6: n=5 0.93/0.99/1.00  0.96     399.5 (   315.7)
+   1.0   | J=2: n=2 0.96/1.00/1.00  0.66      88.4 (    62.0) | J=3: n=2 0.96/1.00/1.00  0.66     134.5 (    94.3) | J=4: n=2 0.96/1.00/1.00  0.66     204.6 (   143.5) | J=6: n=2 0.96/1.00/1.00  0.66     473.3 (   332.0)
+   1.1   | J=2: n=3 0.97/1.00/1.00  0.59      91.8 (    61.6) | J=3: n=4 0.98/1.00/1.00  0.54     144.6 (    93.2) | J=4: n=4 0.99/1.00/1.00  0.49     228.4 (   140.4) | J=6: n=5 1.00/1.00/1.00  0.39     574.0 (   312.3)
+   1.5   | J=2: n=3 1.00/1.00/1.00  0.37     105.5 (    54.6) | J=3: n=4 0.84/1.00/1.00  0.19     205.5 (    54.2) | J=4: n=5 0.13/0.98/1.00  0.10     476.0 (    11.4) | J=6: n=7 0.83/0.90/1.00  0.31    5607.5 (  2157.1)
+   2.0   | J=2: n=3 0.65/0.97/1.00  0.20     132.1 (    28.9) | J=3: n=4 0.48/0.96/1.00  0.32     725.7 (   162.8) | J=4: n=5 0.96/0.96/1.00  1.02   12927.3 ( 10771.1) | J=6: n=7 0.97/1.00/1.00  2.82 9221440.9 (8914484.0)
+   stage pole below full-information forecasters is c0 (1 - g): zero only at g = 1; at g = 2 it is -c0, the baseline's size with the sign reversed
+
+== (b) g = 1 everywhere above the reader, conversion through a pool of turnover mu (theorist varied the pool for order in the baseline only)
+   mu=1.0 g=0 | J=2: n=3 0.95/1.00/1.00  1.53     39.8 | J=3: n=4 0.95/1.00/1.00  2.41     31.9 | J=4: n=5 0.97/1.00/1.00  3.33     27.3 | J=6: n=6 0.98/1.00/1.00  5.21     22.0
+   mu=1.0 g=1 | J=2: n=2 0.96/1.00/1.00  0.66     88.4 | J=3: n=2 0.96/1.00/1.00  0.66    134.5 | J=4: n=2 0.96/1.00/1.00  0.66    204.6 | J=6: n=2 0.96/1.00/1.00  0.66    473.3
+   mu=0.4 g=0 | J=2: n=4 0.95/1.00/1.00  2.35     32.8 | J=3: n=6 0.97/1.00/1.00  4.13     25.1 | J=4: n=6 0.98/1.00/1.00  5.95     21.2 | J=6: n=6 0.99/1.00/1.00  9.27     16.8
+   mu=0.4 g=1 | J=2: n=3 0.94/1.00/1.00  1.39     60.8 | J=3: n=4 0.95/1.00/1.00  2.19     74.4 | J=4: n=5 0.96/1.00/1.00  3.03     97.3 | J=6: n=6 0.97/1.00/1.00  4.76    182.6
+   mu=0.1 g=0 | J=2: n=4 0.98/1.00/1.00  3.35     15.1 | J=3: n=5 0.99/1.00/1.00  6.41      9.5 | J=4: n=5 1.00/1.00/1.00  9.55      7.4 | J=6: n=5 1.00/1.00/1.00 11.55      5.5
+   mu=0.1 g=1 | J=2: n=3 0.98/1.00/1.00  2.30     23.4 | J=3: n=4 0.99/1.00/1.00  4.35     21.7 | J=4: n=5 1.00/1.00/1.00  6.52     25.4 | J=6: n=5 1.00/1.00/1.00 10.45     43.3
+
+== (c) forecasters confined to the last k values of their own stock (self-consistent weights)
+   g=1, forecasters hold k=1 symbol(s)
+     J=2: n= 4  shares 1/2/4 symbols 0.816/0.938/0.995  held  1.51  cv2      94.6  one-symbol value     73.5  lag-1 corr +0.881 | stage above: weights [0.6701], complex poles, modulus 0.650, period 5.9 steps
+     J=3: n= 6  shares 1/2/4 symbols 0.734/0.899/0.985  held  2.31  cv2     170.3  one-symbol value    123.7  lag-1 corr +0.852 | stage above: weights [0.7006], complex poles, modulus 0.664, period 5.8 steps
+     J=4: n= 8  shares 1/2/4 symbols 0.669/0.884/0.983  held  3.16  cv2     320.3  one-symbol value    214.0  lag-1 corr +0.817 | stage above: weights [0.6816], complex poles, modulus 0.655, period 5.9 steps
+     J=6: n=10  shares 1/2/4 symbols 0.564/0.886/0.985  held  4.96  cv2    1254.9  one-symbol value    708.3  lag-1 corr +0.751 | stage above: weights [0.6496], complex poles, modulus 0.640, period 6.0 steps
+     J=8: n=10  shares 1/2/4 symbols 0.495/0.908/0.989  held  6.10  cv2    5435.5  one-symbol value   2688.0  lag-1 corr +0.703 | stage above: weights [0.6327], complex poles, modulus 0.631, period 6.0 steps
+   g=1, forecasters hold k=2 symbol(s)
+     J=2: n= 5  shares 1/2/4 symbols 0.814/0.903/0.996  held  0.99  cv2      84.9  one-symbol value     59.5  lag-1 corr +0.837 | stage above: weights [ 0.908  -0.4151], complex poles, modulus 0.715, period 4.2 steps
+     J=3: n= 8  shares 1/2/4 symbols 0.608/0.715/0.953  held  1.25  cv2     120.8  one-symbol value     67.3  lag-1 corr +0.747 | stage above: weights [ 0.8611 -0.5171], complex poles, modulus 0.729, period 4.0 steps
+     J=4: n=10  shares 1/2/4 symbols 0.395/0.540/0.906  held  1.56  cv2     158.2  one-symbol value     59.8  lag-1 corr +0.615 | stage above: weights [ 0.7243 -0.5533], complex poles, modulus 0.708, period 3.9 steps
+     J=6: n=12  shares 1/2/4 symbols 0.077/0.509/0.874  held  2.36  cv2     228.1  one-symbol value     17.5  lag-1 corr +0.277 | stage above: weights [ 0.4925 -0.6208], complex poles, modulus 0.688, period 3.7 steps
+     J=8: n=12  shares 1/2/4 symbols 0.002/0.888/0.933  held  3.45  cv2     338.2  one-symbol value      0.6  lag-1 corr +0.043 | stage above: weights [ 0.2948 -0.7079], complex poles, modulus 0.689, period 3.5 steps
+   g=1, forecasters hold k=3 symbol(s)
+     J=2: n= 6  shares 1/2/4 symbols 0.876/0.928/0.992  held  0.86  cv2      89.7  one-symbol value     64.4  lag-1 corr +0.847 | stage above: weights [ 0.9942 -0.6685  0.337 ], complex poles, modulus 0.612, period 9.4 steps
+     J=3: n=10  shares 1/2/4 symbols 0.760/0.790/0.956  held  1.04  cv2     141.7  one-symbol value     94.3  lag-1 corr +0.816 | stage above: weights [ 0.9102 -0.6873  0.4532], complex poles, modulus 0.691, period 9.5 steps
+     J=4: n=12  shares 1/2/4 symbols 0.687/0.705/0.927  held  1.34  cv2     229.3  one-symbol value    146.9  lag-1 corr +0.800 | stage above: weights [ 0.775  -0.5928  0.4977], complex poles, modulus 0.756, period 3.2 steps
+     J=6: n=12  shares 1/2/4 symbols 0.666/0.690/0.907  held  2.15  cv2     663.6  one-symbol value    436.2  lag-1 corr +0.811 | stage above: weights [ 0.7031 -0.4869  0.4762], complex poles, modulus 0.725, period 3.2 steps
+     J=8: n=12  shares 1/2/4 symbols 0.680/0.726/0.909  held  2.96  cv2    1988.4  one-symbol value   1348.9  lag-1 corr +0.824 | stage above: weights [ 0.7661 -0.4731  0.3941], complex poles, modulus 0.699, period 3.3 steps
+   g=2, forecasters hold k=1 symbol(s)
+     J=2: n= 4  shares 1/2/4 symbols 0.675/0.864/0.997  held  1.23  cv2     134.9  one-symbol value     83.2  lag-1 corr +0.785 | stage above: weights [0.5338], complex poles, modulus 0.820, period 5.3 steps
+     J=3: n= 6  shares 1/2/4 symbols 0.419/0.797/0.974  held  2.00  cv2     450.4  one-symbol value    185.2  lag-1 corr +0.641 | stage above: weights [0.489], complex poles, modulus 0.785, period 5.4 steps
+     J=4: n= 8  shares 1/2/4 symbols 0.294/0.859/0.975  held  2.96  cv2    1982.5  one-symbol value    580.5  lag-1 corr +0.541 | stage above: weights [0.4628], complex poles, modulus 0.764, period 5.5 steps
+     J=6: n=10  shares 1/2/4 symbols 0.225/0.952/0.991  held  5.13  cv2   56360.3  one-symbol value  12702.2  lag-1 corr +0.475 | stage above: weights [0.4505], complex poles, modulus 0.753, period 5.5 steps
+     J=8: n=11  shares 1/2/4 symbols 0.214/0.975/0.998  held  6.65  cv2 1908732.1  one-symbol value 408453.6  lag-1 corr +0.463 | stage above: weights [0.4495], complex poles, modulus 0.753, period 5.5 steps
+   g=2, forecasters hold k=2 symbol(s)
+     J=2: n= 5  shares 1/2/4 symbols 0.452/0.565/0.995  held  0.77  cv2     110.2  one-symbol value     39.1  lag-1 corr +0.596 | stage above: weights [ 0.6378 -0.4358], complex poles, modulus 0.909, period 4.0 steps
+     J=3: n= 8  shares 1/2/4 symbols 0.007/0.673/0.939  held  1.31  cv2     326.0  one-symbol value      2.0  lag-1 corr +0.079 | stage above: weights [ 0.391  -0.5219], complex poles, modulus 0.856, period 3.6 steps
+     J=4: closed loop unstable at some position above (largest pole modulus 1.414); linear model has no stationary state
+     J=6: closed loop unstable at some position above (largest pole modulus 1.605); linear model has no stationary state
+     J=8: closed loop unstable at some position above (largest pole modulus 1.709); linear model has no stationary state
+   g=2, forecasters hold k=3 symbol(s)
+     J=2: n= 6  shares 1/2/4 symbols 0.548/0.555/0.977  held  0.76  cv2     131.3  one-symbol value     56.2  lag-1 corr +0.654 | stage above: weights [ 0.6688 -0.5579  0.4405], complex poles, modulus 0.792, period 8.7 steps
+     J=3: n=10  shares 1/2/4 symbols 0.124/0.138/0.893  held  1.37  cv2     495.9  one-symbol value     57.6  lag-1 corr +0.341 | stage above: weights [ 0.3936 -0.4256  0.5463], complex poles, modulus 0.914, period 3.1 steps
+     J=4: n=12  shares 1/2/4 symbols 0.043/0.076/0.890  held  2.31  cv2    2791.4  one-symbol value    119.1  lag-1 corr +0.207 | stage above: weights [ 0.3044 -0.3552  0.5373], complex poles, modulus 0.890, period 3.0 steps
+     J=6: n=12  shares 1/2/4 symbols 0.066/0.092/0.951  held  4.31  cv2   98960.5  one-symbol value   6533.2  lag-1 corr +0.257 | stage above: weights [ 0.2966 -0.2984  0.4652], complex poles, modulus 0.848, period 3.0 steps
+     J=8: n=12  shares 1/2/4 symbols 0.122/0.143/0.972  held  5.95  cv2 2440896.5  one-symbol value 297388.4  lag-1 corr +0.349 | stage above: weights [ 0.3291 -0.2844  0.414 ], complex poles, modulus 0.823, period 3.1 steps
+   reference, same reader: baseline (g=0) and full-information g=1 are rows g=0.0 and g=1.0 of part (a)
+   the same at a six-step lead (shares 1/2/4 symbols; fraction of variance the own record forecasts), J=6:
+     baseline g=0            : 0.514/0.803/0.981   [0.912]
+     full information g=1    : 0.894/0.999/1.000   [0.018]
+     window k=1, g=1         : 0.047/0.214/0.629   [0.314]
+     window k=2, g=1         : 0.202/0.204/0.359   [0.617]
+     window k=1, g=2         : 0.634/0.687/0.781   [0.930]
+   other parameter sets, window k=1, g=1, reader at J=6: shares 1/2/4 symbols at one-step lead, and n
+     a=0.0 e=0.3 r0=0.9 (c0=0.630): below window forecasters 0.553/0.889/0.985, n=11 | baseline 0.976/0.998/1.000 | stable above: True
+     a=0.9 e=0.3 r0=0.9 (c0=0.630): below window forecasters 0.689/0.859/0.987, n=10 | baseline 0.991/1.000/1.000 | stable above: True
+     a=0.5 e=0.7 r0=0.9 (c0=0.270): below window forecasters 0.648/0.858/0.969, n=10 | baseline 0.897/0.984/1.000 | stable above: True
+     a=0.5 e=0.1 r0=0.95 (c0=0.855): below window forecasters 0.483/0.923/0.992, n=10 | baseline 0.997/1.000/1.000 | stable above: True
+     a=0.5 e=0.5 r0=0.5 (c0=0.250): below window forecasters 0.693/0.879/0.972, n=10 | baseline 0.894/0.985/1.000 | stable above: True
+
+== (d) the upstream reader at position 2 below full-information forecasters at position 1 (g=1): residual variance of the next stock, relative to (kappa e)^2 sigma^2
+   e=0.1: own stock, stock 1, feed AND the forecasters' forecast (theorist's reader): 3.55e-13;  own stock, stock 1 and feed: 2.776;  own stock and stock 1 only: 51.336
+   e=0.3: own stock, stock 1, feed AND the forecasters' forecast (theorist's reader): 1.97e-14;  own stock, stock 1 and feed: 0.068;  own stock and stock 1 only: 2.944
+   e=0.7: own stock, stock 1, feed AND the forecasters' forecast (theorist's reader): -9.06e-16;  own stock, stock 1 and feed: 0.000;  own stock and stock 1 only: 0.037
+
+== (e) cross-check of this file's linear calculation against the nonlinear simulation R4 part B: every position occupied by
+   k-symbol forecasters (g=1), conversion noise 2 per cent of mean flux, feed innovation sd 0.03; stock at each position:
+   share of own-record forecast variance in 1 / 2 / 4 symbols (12-symbol window as the whole), relative variance x1e4, crowd's weights
+   k=1:
+     j=1: 0.728 / 0.971 / 1.000   cv2     3.22   weights [0.6701]
+     j=2: 0.612 / 0.957 / 0.999   cv2     6.88   weights [0.6758]
+     j=3: 0.535 / 0.945 / 0.998   cv2    15.11   weights [0.6695]
+     j=4: 0.483 / 0.937 / 0.997   cv2    33.76   weights [0.6596]
+     j=5: 0.449 / 0.935 / 0.998   cv2    76.04   weights [0.6497]
+     j=6: 0.426 / 0.937 / 0.998   cv2   171.71   weights [0.6414]
+   k=2:
+     j=1: 0.685 / 0.854 / 1.000   cv2     3.08   weights [ 0.908  -0.4151]
+     j=2: 0.463 / 0.704 / 0.997   cv2     6.69   weights [ 0.8275 -0.4844]
+     j=3: 0.301 / 0.592 / 0.985   cv2    12.83   weights [ 0.7231 -0.5277]
+     j=4: 0.195 / 0.526 / 0.969   cv2    21.65   weights [ 0.6185 -0.5615]
+     j=5: 0.126 / 0.494 / 0.956   cv2    32.51   weights [ 0.5222 -0.5929]
+     j=6: 0.080 / 0.488 / 0.947   cv2    44.42   weights [ 0.4332 -0.6257]

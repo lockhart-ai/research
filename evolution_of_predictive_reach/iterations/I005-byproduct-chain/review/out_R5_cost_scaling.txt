@@ -1,0 +1,42 @@
+== (a) theorist's valuation: K_j = argmax_k [F^2 v_j(k) - cost k]
+   F=1e0: J= 1  K_j=[2]  greatest 2 at position 1
+   F=1e1: J= 3  K_j=[2, 3, 4]  greatest 4 at position 3
+   F=1e2: J= 6  K_j=[2, 3, 4, 5, 5, 4]  greatest 5 at position 4
+   F=1e3: J= 8  K_j=[2, 3, 4, 5, 6, 6, 5, 4]  greatest 6 at position 5
+   F=1e4: J=11  K_j=[2, 3, 4, 5, 6, 7, 7, 6, 5, 4, 3]  greatest 7 at position 6
+   F=1e5: J=13  K_j=[2, 3, 4, 5, 6, 7, 8, 8, 7, 6, 5, 4, 3]  greatest 8 at position 7
+
+== (b) value tracks relative variance: K_j = argmax_k [V0 v_j(k)/Ubar_j^2 - cost k]; V0 chosen so that position 1 is valued as in (a) at F = 1e2, 1e3
+   (reviewer's algebra: the deepest symbol's relative value is (sigma/F)^2 a^2 [c0 (1-c0)]^(2j) / (1 - a^2 c0^(2j)), geometric in j and free of F)
+   V0 as position 1 at F=1e+02: profile over positions 1..16 = [2, 3, 4, 5, 6, 7, 7, 8, 8, 7, 7, 6, 6, 6, 6, 5]
+      greatest memory against supply  1e0: 2  1e1: 4  1e2: 7  1e3: 8  1e4: 8  1e5: 8
+   V0 as position 1 at F=1e+03: profile over positions 1..16 = [2, 3, 4, 5, 6, 7, 8, 9, 9, 9, 9, 9, 9, 8, 8, 7]
+      greatest memory against supply  1e0: 2  1e1: 4  1e2: 7  1e3: 9  1e4: 9  1e5: 9
+
+== (c) one stock, no chain: feed = first-order autoregressive (a=0.5) plus white noise of equal variance; K_1 against supply, theorist's valuation
+   F=1e0: K_1=4  F=1e1: K_1=5  F=1e2: K_1=7  F=1e3: K_1=9  F=1e4: K_1=11  F=1e5: K_1=12  F=1e6: K_1=14
+   ratio of successive increments of forecast variance, symbols 3..8: [0.0708 0.0717 0.0718 0.0718 0.0718 0.0718]: one more symbol per factor 3.73 of supply
+
+== (d) chain with conversion noise of 2 per cent of each stream's mean flux, theorist's valuation
+   F=1e0: J= 1  K_j=[2]  greatest 2 at position 1; flux-weighted median 2
+   F=1e1: J= 3  K_j=[2, 5, 6]  greatest 6 at position 3; flux-weighted median 2
+   F=1e2: J= 6  K_j=[2, 5, 9, 8, 9, 5]  greatest 9 at position 3; flux-weighted median 2
+   F=1e3: J= 8  K_j=[2, 8, 12, 13, 15, 12, 12, 7]  greatest 15 at position 5; flux-weighted median 2
+   F=1e4: J=11  K_j=[2, 10, 14, 18, 21, 23, 20, 21, 15, 8, 8]  greatest 23 at position 6; flux-weighted median 2
+   F=1e5: J=13  K_j=[2, 11, 18, 25, 27, 30, 28, 30, 25, 25, 18, 10, 9]  greatest 30 at position 6; flux-weighted median 2
+
+== (e) cost per symbol proportional to the position's mean supply: K_j = argmax_k [F^2 v_j(k) - cost F gamma^(j-1) k]
+   F=1e0: J= 1  K_j=[2]  greatest 2 at position 1
+   F=1e1: J= 3  K_j=[2, 3, 4]  greatest 4 at position 3
+   F=1e2: J= 6  K_j=[2, 3, 4, 5, 5, 4]  greatest 5 at position 4
+   F=1e3: J= 8  K_j=[2, 3, 4, 5, 5, 5, 4, 3]  greatest 5 at position 4
+   F=1e4: J=11  K_j=[2, 3, 4, 5, 6, 6, 5, 5, 4, 3, 3]  greatest 6 at position 5
+   F=1e5: J=13  K_j=[2, 3, 4, 5, 6, 6, 6, 6, 5, 4, 4, 3, 3]  greatest 6 at position 5
+
+== (f) the flux-weighted median is the memory at position ceil(ln 2 / ln(1/gamma)) whatever the supply
+   gamma=0.3: half the flux lies within the first 1 position(s)
+   gamma=0.41: half the flux lies within the first 1 position(s)
+   gamma=0.5: half the flux lies within the first 1 position(s)
+   gamma=0.64: half the flux lies within the first 2 position(s)
+   gamma=0.8: half the flux lies within the first 4 position(s)
+   gamma=0.9: half the flux lies within the first 7 position(s)

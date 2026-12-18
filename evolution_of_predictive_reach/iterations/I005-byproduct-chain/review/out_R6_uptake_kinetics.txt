@@ -1,0 +1,24 @@
+== proportional uptake
+   relative variance of the stock x1e4, positions 1..10: [58.189 39.918 32.043 27.491 24.448 22.234 20.533 19.174 18.056 17.116]
+   ratio between successive positions:                 [0.686 0.803 0.858 0.889 0.909 0.923 0.934 0.942 0.948]
+   slow-fluctuation gain squared G0^2 from the linearisation, per stage: [1. 1. 1. 1. 1. 1. 1. 1. 1.]
+   lag-1 correlation of the stock, positions 1..10: [0.86  0.95  0.973 0.982 0.986 0.989 0.991 0.992 0.993 0.994]
+   log-log slope of relative variance, positions 5 to 10: -0.51   (power law -1/2 would give -0.50 at large j; geometric decay gives a slope that steepens with j)
+== saturating uptake
+   relative variance of the stock x1e4, positions 1..10: [98.177 38.62  18.796  9.916  5.449  3.067  1.755  1.015  0.592  0.348]
+   ratio between successive positions:                 [0.393 0.487 0.528 0.549 0.563 0.572 0.578 0.583 0.587]
+   slow-fluctuation gain squared G0^2 from the linearisation, per stage: [0.619 0.62  0.62  0.62  0.62  0.62  0.62  0.62  0.62 ]
+   lag-1 correlation of the stock, positions 1..10: [0.915 0.979 0.99  0.993 0.995 0.996 0.997 0.997 0.998 0.998]
+   log-log slope of relative variance, positions 5 to 10: -3.97   (power law -1/2 would give -0.50 at large j; geometric decay gives a slope that steepens with j)
+== steepening uptake
+   relative variance of the stock x1e4, positions 1..10: [37.791 34.837 35.824 38.798 43.251 49.109 56.477 65.562 76.659 90.144]
+   ratio between successive positions:                 [0.922 1.028 1.083 1.115 1.135 1.15  1.161 1.169 1.176]
+   slow-fluctuation gain squared G0^2 from the linearisation, per stage: [1.238 1.238 1.238 1.238 1.238 1.237 1.237 1.237 1.237]
+   lag-1 correlation of the stock, positions 1..10: [0.786 0.898 0.939 0.957 0.967 0.973 0.977 0.98  0.983 0.984]
+   log-log slope of relative variance, positions 5 to 10: +1.06   (power law -1/2 would give -0.50 at large j; geometric decay gives a slope that steepens with j)
+== refuge uptake
+   relative variance of the stock x1e4, positions 1..10: [ 18.23   27.729  42.178  64.161  97.709 149.529 230.953 359.371 558.226 856.794]
+   ratio between successive positions:                 [1.521 1.521 1.521 1.523 1.53  1.545 1.556 1.553 1.535]
+   slow-fluctuation gain squared G0^2 from the linearisation, per stage: [1.521 1.521 1.521 1.52  1.52  1.52  1.518 1.515 1.507]
+   lag-1 correlation of the stock, positions 1..10: [0.501 0.501 0.501 0.501 0.501 0.506 0.518 0.54  0.569 0.599]
+   log-log slope of relative variance, positions 5 to 10: +3.13   (power law -1/2 would give -0.50 at large j; geometric decay gives a slope that steepens with j)
