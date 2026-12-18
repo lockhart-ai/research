@@ -1,0 +1,31 @@
+Ebar = 0.2, theta = 0.4833, 1/theta = 2.069; r_eff = 0.778
+
+linear rule E = max(Ebar + g*(Uhat-Uref)/Uref, 0)
+  sd(log feed)   g    cv(stock)  clipped   corr(X,Uhat)  slope/exp(-Ebar)  [1-g]    value ratio  [1-theta g]   uptake/feed
+  0.05           0.5  0.0178     0.0000    +0.6153       +0.5018          +0.50    +0.7582      +0.7583       0.8157
+  0.05           1.0  0.0159     0.0000    +0.0104       +0.0080          +0.00    +0.5195      +0.5167       0.8157
+  0.05           2.0  0.0201     0.0000    -0.8682       -0.9908          -1.00    +0.0369      +0.0333       0.8156
+  0.3            0.5  0.1091     0.0000    +0.5956       +0.4848          +0.50    +0.7485      +0.7583       0.8176
+  0.3            1.0  0.0977     0.0001    -0.0131       -0.0102          +0.00    +0.5057      +0.5167       0.8174
+  0.3            2.0  0.1122     0.1313    -0.6850       -0.7283          -1.00    +0.1422      +0.0333       0.8245
+  0.8            0.5  0.3340     0.0006    +0.4497       +0.3652          +0.50    +0.6725      +0.7583       0.8312
+  0.8            1.0  0.3158     0.1471    -0.0894       -0.0725          +0.00    +0.4240      +0.5167       0.8348
+  0.8            2.0  0.4118     0.4203    -0.3773       -0.3590          -1.00    +0.1780      +0.0333       0.8831
+  1.5            0.5  1.0750     0.1248    +0.1026       +0.0906          +0.50    +0.3751      +0.7583       0.8678
+  1.5            1.0  1.2089     0.4900    -0.0734       -0.0654          +0.00    +0.1975      +0.5167       0.8931
+  1.5            2.0  1.5286     0.6123    -0.1350       -0.1204          -1.00    +0.0684      +0.0333       0.9291
+
+'constant expected escapement' rule E = max(ln(Uhat/kappa), 0): the exact nonlinear counterpart of g = 1
+  sd(log feed)   mean effort  cv(stock)  clipped   corr(X,Uhat)   corr(X_t, X_t-1)   uptake/feed
+  0.05           0.2000       0.0159     0.0000    -0.0023        -0.0018            0.8157
+  0.3            0.1986       0.0971     0.0004    -0.0018        -0.0013            0.8163
+  0.8            0.1906       0.3014     0.1706    +0.0565        +0.0490            0.8230
+  1.5            0.1702       0.9506     0.5250    +0.0835        +0.0624            0.8456
+  (s.e. of a correlation here is about 0.0029)
+
+where does the valued part change sign when fluctuations are not small? linear rule, value ratio by g
+  (first-order theory: zero at g = 1/theta = 2.069, negative beyond)
+  sd(log feed) 0.05: g=2.0: +0.037 (clipped 0.00, cv 0.02); g=2.5: -0.091 (clipped 0.31, cv 0.09); g=3.0: -0.068 (clipped 0.37, cv 0.11); g=4.0: -0.030 (clipped 0.36, cv 0.16); g=6.0: -0.172 (clipped 0.41, cv 0.24); g=10.0: -0.554 (clipped 0.50, cv 0.31)
+  sd(log feed) 0.3: g=2.0: +0.142 (clipped 0.13, cv 0.11); g=2.5: +0.105 (clipped 0.25, cv 0.14); g=3.0: +0.079 (clipped 0.33, cv 0.18); g=4.0: -0.015 (clipped 0.41, cv 0.25); g=6.0: -0.203 (clipped 0.47, cv 0.33); g=10.0: -0.409 (clipped 0.50, cv 0.38)
+  sd(log feed) 0.8: g=2.0: +0.178 (clipped 0.42, cv 0.41); g=2.5: +0.100 (clipped 0.47, cv 0.47); g=3.0: +0.037 (clipped 0.50, cv 0.52); g=4.0: -0.051 (clipped 0.54, cv 0.59); g=6.0: -0.148 (clipped 0.57, cv 0.66); g=10.0: -0.230 (clipped 0.59, cv 0.71)
+R2 DONE

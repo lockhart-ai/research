@@ -84,6 +84,12 @@ its input's temporal correlations. The pointer the coordinating session gave
 from memory, that a low-memory stage leaves higher-order structure intact,
 was wrong.
 
+After the review the theorist applied all seven required changes (commit
+41ac7b7) and disputed one number: the review's second fixed point was
+computed with a Gaussian-equivalent ceiling and is about 2.0 nats at g near
+4, not 2.4 at 4.8, with exact information. The conclusion is unchanged. The
+peak is 2.54 or 2.57 nats depending on the run; both are recorded.
+
 ## What was wrong with the process
 
 - The coordinating session's pointer to the ratchet paper was from memory

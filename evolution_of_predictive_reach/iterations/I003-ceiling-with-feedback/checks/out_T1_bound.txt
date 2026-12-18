@@ -1,0 +1,6 @@
+finite chains, feedback=True: 4000 random chains; new bound violated 0; K01 form violated 2797; max(q - min(m,P_E)) = 0.4267 nats; max T = 0.6756
+finite chains, feedback=False: 4000 random chains; new bound violated 0; K01 form violated 0; max(q - min(m,P_E)) = -0.0000 nats; max T = 0.0000
+private-coin example: q = 1.0986, m = 0, P_E = 0, T = ln 3 = 1.0986
+linear Gaussian with private signal: 108 parameter sets; bound or T-formula failures 0; cases with q above K01's form 17
+  example a=0 r=0.6 g=1.6 noise var 100: q=0.0004 m=0.0028 P_E=0.2182 T=0.0040 nats
+RESULT 1 CHECK: PASS

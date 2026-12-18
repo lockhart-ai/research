@@ -1,0 +1,21 @@
+closed form against Lyapunov solve, 2000 random (a, r, g): max relative error 3.11e-15
+g = 0 against the undisturbed variance: max relative error 4.44e-16
+g = 1 against (r+a)^2 + a^4/(1-a^2): max abs error 3.55e-15
+625 (a, r) pairs: A not decreasing somewhere on [0,1]: 0; A(g) > A(0) somewhere on [0,2]: 0
+
+ a     r     A(0)    A(0.5)  A(1)    A(1.5)  A(2)    A(g_c-0.01)   [nats]
+ 0     0.5    0.144   0.118   0.112   0.118   0.144   1.630
+ 0     0.9    0.830   0.350   0.297   0.350   0.830   1.917
+ 0     0.99   1.959   0.416   0.342   0.416   1.959   1.963
+ 0.5   0.9    1.459   0.709   0.556   0.582   1.109   2.228
+ 0.9   0.5    1.459   1.136   0.929   0.797   0.731   2.289
+ 0.9   0.9    2.788   1.447   1.020   0.872   1.256   2.339
+ 0.9   0.99   4.216   1.529   1.041   0.904   2.350   2.355
+
+record lifetime: A(0) grows without bound as r -> 1, A(1) does not
+  a=0.5 r=0.9: A(0) = 1.459, A(1) = 0.556, limit of A(1) = 0.602
+  a=0.5 r=0.99: A(0) = 2.645, A(1) = 0.597, limit of A(1) = 0.602
+  a=0.5 r=0.999: A(0) = 3.800, A(1) = 0.602, limit of A(1) = 0.602
+  a=0.5 r=0.9999: A(0) = 4.952, A(1) = 0.602, limit of A(1) = 0.602
+divergence: a=0.5 r=0.8, g_c = 2.25: A at g_c - 1e-2, 1e-4, 1e-6 = 2.20, 4.50, 6.80
+RESULT 2 CHECK: PASS

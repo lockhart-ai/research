@@ -1,0 +1,42 @@
+r_eff = 0.778; linear instability at g_c = 2.286; window crowding limit 1/theta = 2.069
+
+geometry: window
+   g      uptake/feed  part due to forecasts  exact info about next stock (nats)  share per unit modulation (rel. g=0)  first-order prediction  cv(stock)
+   0.0    0.8156       -0.0001                 1.010                                +1.000                                +1.000                0.027
+   0.25   0.8157       -0.0001                 0.745                                +0.463                                +0.462                0.020
+   0.5    0.8157       -0.0000                 0.610                                +0.278                                +0.277                0.018
+   1.0    0.8157       +0.0000                 0.494                                +0.134                                +0.133                0.016
+   1.5    0.8157       +0.0001                 0.500                                +0.073                                +0.072                0.016
+   2.0    0.8157       +0.0004                 0.729                                +0.017                                +0.017                0.020
+   2.2    0.8155       +0.0015                 1.178                                -0.091                                -0.093                0.031
+   2.4    0.8202       +0.0121                 1.620                                -0.943                                  +nan                0.081
+   3.0    0.8535       +0.0155                 1.973                                -0.903                                  +nan                0.109
+   4.0    0.8978       +0.0173                 2.238                                -0.421                                  +nan                0.155
+   6.0    0.9441       +0.0203                 2.286                                -3.380                                  +nan                0.242
+   20.0   0.9747       +0.0225                 1.084                               -14.946                                  +nan                0.325
+
+geometry: pulse
+   g      uptake/feed  part due to forecasts  exact info about next stock (nats)  share per unit modulation (rel. g=0)  first-order prediction  cv(stock)
+   0.0    0.8156       -0.0001                 1.010                                +1.000                                +1.000                0.027
+   0.25   0.8157       -0.0001                 0.745                                +0.526                                +0.525                0.020
+   0.5    0.8157       -0.0000                 0.610                                +0.366                                +0.365                0.018
+   1.0    0.8158       +0.0000                 0.494                                +0.259                                +0.257                0.016
+   1.5    0.8159       +0.0001                 0.501                                +0.265                                +0.262                0.016
+   2.0    0.8162       +0.0004                 0.730                                +0.506                                +0.498                0.020
+   2.2    0.8173       +0.0015                 1.170                                +1.436                                +1.462                0.031
+   2.4    0.8354       +0.0119                 1.748                               +10.063                                  +nan                0.086
+   3.0    0.9082       +0.0172                 2.544                               +26.611                                  +nan                0.210
+   4.0    0.9573       +0.0187                 2.095                               +19.670                                  +nan                0.274
+   6.0    0.9748       +0.0225                 1.094                               +18.400                                  +nan                0.325
+   20.0   0.9748       +0.0225                 1.093                               +18.400                                  +nan                0.325
+
+pulse geometry: exact information 1.01 nats undisturbed, 2.54 at g = 3 (the largest), 1.09 at g = 20
+pulse geometry: uptake/feed 0.8156 undisturbed, 0.9082 at g = 3, of which 0.0172 is due to forecasts
+law (5.1) closed on the measured share and the exact information (pulse geometry): stable fixed points (q*, g*)
+   R0=1.5  chi=0.5: [(0.18, 0.09)]; dq/dt at the largest g: -
+   R0=1.5  chi=2.0: [(0.072, 0.14), (2.012, 4.02)]; dq/dt at the largest g: -
+   R0=4.0  chi=0.5: [(0.442, 0.22)]; dq/dt at the largest g: -
+   R0=4.0  chi=2.0: [(0.229, 0.46), (2.035, 4.07)]; dq/dt at the largest g: -
+   R0=20.0 chi=0.5: [(0.635, 0.32)]; dq/dt at the largest g: -
+   R0=20.0 chi=2.0: [(0.433, 0.87), (2.045, 4.09)]; dq/dt at the largest g: -
+FIRST-ORDER SHARE AGAINST SIMULATION (g <= 2): PASS
