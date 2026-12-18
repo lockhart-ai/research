@@ -1,0 +1,11 @@
+   a=0.5 e=0.3 r0=0.9, g = 1.00 (c0 g (1 + a) = 0.95)
+      full information          : probe W95 at positions 2..6: [1, 1, 1, 1, 1]
+      window 1                  : probe W95 at positions 2..6: [2, 3, 3, 3, 3]
+      one tuned recursive number : probe W95 at positions 2..: [1, 1, 1, 1, 1]; poles [-0.956 -0.98  -0.98  -0.969 -0.93 ]; share of the whole own record's forecast the writers' own forecast covers [0.995 0.994 0.993 0.991 0.991]
+   a=0.5 e=0.3 r0=0.9, g = 2.13 (c0 g (1 + a) = 2.01)
+      full information          : probe W95 at positions 2..6: [2, 2, 1, 1, 1]
+      window 1                  : probe W95 at positions 2..6: [3, 3, 3, 3, 2]
+      one tuned recursive number : probe W95 at positions 2..: [4, 5, 5]; poles [-0.98 -0.98 -0.98]; share of the whole own record's forecast the writers' own forecast covers [0.731 0.495 0.418] [pole iteration did not converge at position 4]
+   a=0.0 e=0.3 r0=0.9, g = 1.00 (c0 g (1 + a) = 0.63)
+      full information          : probe W95 at positions 2..6: [2, 2, 2, 2, 2]
+      window 1                  : probe W95 at positions 2..6: [2, 3, 3, 3, 3]

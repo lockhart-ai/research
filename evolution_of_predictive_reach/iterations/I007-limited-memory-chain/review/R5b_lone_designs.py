@@ -8,6 +8,8 @@ crowd memory k = 0..cap at positions 1 and 2 (position 2 below a crowd holding t
 best-response path at position 1), cost 1e-4 and 1e-5, caps 12 and 16, and the same with read-out
 noise common to the crowd (relative sd 0.1).
 What would CONTRADICT the claim: some k with BR(k) = k (an equilibrium window below the cap).
+What would contradict the REASON given ("each window is invaded by a longer one"): crowds whose
+best invader holds a SHORTER window.
 """
 import time
 import numpy as np
@@ -58,4 +60,16 @@ for cnoise in (0.0, 0.1):
                 line.append(f"position {j}: BR(k) for k = 0..{cap}: {[BR[q] for q in sorted(BR)]}; equilibria {eq if eq else 'none'}; path ends at {k}")
                 h, v2 = hs[k]; f = rv.convert(h, kap, j); var = v2.copy(); var[j] = (0.02 * gamma ** j) ** 2
             print(f"   crowd read-out noise {cnoise}, cost {cost:g}, cap {cap}:\n      " + "\n      ".join(line), flush=True)
+
+print("\n== deeper positions: cost 1e-4, cap 16, no noise; each position below crowds holding the end of the best-response path above")
+f = rv.feed_ar1(a); var = np.zeros(rv.NS); var[0] = 0.01
+for j in range(1, 6):
+    BR, hs = position(f, var, gamma ** (j - 1) / (1 - c0), 16, 1e-4)
+    eq = [k for k in BR if BR[k] == k]
+    k = 0; path = [0]
+    for _ in range(20):
+        k = min(BR[k], 16); path.append(k)
+    longer = sum(1 for q in BR if BR[q] > q); shorter = sum(1 for q in BR if BR[q] < q)
+    print(f"   position {j}: BR(k) for k = 0..16: {[BR[q] for q in sorted(BR)]}; equilibria {eq if eq else 'none'}; crowds invaded by a longer window: {longer}, by a shorter one: {shorter}; path {path[:12]}", flush=True)
+    h, v2 = hs[k]; f = rv.convert(h, kap, j); var = v2.copy(); var[j] = (0.02 * gamma ** j) ** 2
 print(f"time {time.time()-t0:.0f} s")
