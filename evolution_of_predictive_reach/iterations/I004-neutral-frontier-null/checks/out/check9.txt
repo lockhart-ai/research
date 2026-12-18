@@ -1,0 +1,64 @@
+
+== N=100 mu=0.1 (N mu = 10); 200 runs; F with w=10, k=5
+-- null (a)
+   t= 1 N: F   4.21, mean   2.00, share at capacity 0: 0.26, runs with 5+ at 0: 0.93 | reject, F: shadows 0.04, null (a) 0.05, null (b) 0.87 | mean: shadows 0.05, null (a) 0.05, null (b) 0.86
+   t= 5 N: F   8.54, mean   5.28, share at capacity 0: 0.11, runs with 5+ at 0: 0.52 | reject, F: shadows 0.07, null (a) 0.03, null (b) 0.98 | mean: shadows 0.06, null (a) 0.05, null (b) 0.97
+   t=10 N: F  10.89, mean   7.64, share at capacity 0: 0.08, runs with 5+ at 0: 0.41 | reject, F: shadows 0.04, null (a) 0.05, null (b) 0.97 | mean: shadows 0.06, null (a) 0.05, null (b) 0.99
+   t=20 N: F  14.21, mean  10.61, share at capacity 0: 0.05, runs with 5+ at 0: 0.24 | reject, F: shadows 0.04, null (a) 0.04, null (b) 0.99 | mean: shadows 0.03, null (a) 0.05, null (b) 1.00
+-- null (b), N c=5
+   t= 1 N: F   1.68, mean   0.59, share at capacity 0: 0.58, runs with 5+ at 0: 1.00 | reject, F: shadows 0.00, null (a) 0.00, null (b) 0.04 | mean: shadows 0.00, null (a) 0.00, null (b) 0.05
+   t= 5 N: F   1.65, mean   0.57, share at capacity 0: 0.59, runs with 5+ at 0: 1.00 | reject, F: shadows 0.00, null (a) 0.00, null (b) 0.04 | mean: shadows 0.00, null (a) 0.00, null (b) 0.04
+   t=10 N: F   1.67, mean   0.56, share at capacity 0: 0.59, runs with 5+ at 0: 1.00 | reject, F: shadows 0.00, null (a) 0.00, null (b) 0.04 | mean: shadows 0.00, null (a) 0.00, null (b) 0.05
+   t=20 N: F   1.65, mean   0.59, share at capacity 0: 0.57, runs with 5+ at 0: 1.00 | reject, F: shadows 0.00, null (a) 0.00, null (b) 0.04 | mean: shadows 0.00, null (a) 0.00, null (b) 0.04
+-- minority: f=0.1, N s=5, N c=5
+   t= 1 N: F   1.85, mean   0.66, share at capacity 0: 0.55, runs with 5+ at 0: 1.00 | reject, F: shadows 0.00, null (a) 0.00, null (b) 0.12 | mean: shadows 0.00, null (a) 0.00, null (b) 0.11
+   t= 5 N: F   1.81, mean   0.66, share at capacity 0: 0.55, runs with 5+ at 0: 1.00 | reject, F: shadows 0.00, null (a) 0.00, null (b) 0.07 | mean: shadows 0.00, null (a) 0.00, null (b) 0.10
+   t=10 N: F   1.92, mean   0.67, share at capacity 0: 0.54, runs with 5+ at 0: 1.00 | reject, F: shadows 0.00, null (a) 0.00, null (b) 0.13 | mean: shadows 0.00, null (a) 0.00, null (b) 0.14
+   t=20 N: F   1.83, mean   0.67, share at capacity 0: 0.54, runs with 5+ at 0: 1.00 | reject, F: shadows 0.00, null (a) 0.00, null (b) 0.12 | mean: shadows 0.00, null (a) 0.00, null (b) 0.17
+-- minority: f=0.1, N s=20, N c=5
+   t= 1 N: F   2.46, mean   0.89, share at capacity 0: 0.48, runs with 5+ at 0: 1.00 | reject, F: shadows 0.00, null (a) 0.00, null (b) 0.40 | mean: shadows 0.00, null (a) 0.00, null (b) 0.31
+   t= 5 N: F   3.12, mean   0.99, share at capacity 0: 0.47, runs with 5+ at 0: 1.00 | reject, F: shadows 0.02, null (a) 0.02, null (b) 0.40 | mean: shadows 0.00, null (a) 0.00, null (b) 0.37
+   t=10 N: F   5.00, mean   1.24, share at capacity 0: 0.48, runs with 5+ at 0: 1.00 | reject, F: shadows 0.04, null (a) 0.04, null (b) 0.41 | mean: shadows 0.00, null (a) 0.00, null (b) 0.47
+   t=20 N: F  11.21, mean   2.52, share at capacity 0: 0.47, runs with 5+ at 0: 1.00 | reject, F: shadows 0.07, null (a) 0.07, null (b) 0.45 | mean: shadows 0.01, null (a) 0.01, null (b) 0.55
+-- minority: f=0.1, N s=50, N c=5
+   t= 1 N: F  12.69, mean   3.47, share at capacity 0: 0.43, runs with 5+ at 0: 1.00 | reject, F: shadows 0.89, null (a) 0.94, null (b) 0.99 | mean: shadows 0.24, null (a) 0.29, null (b) 1.00
+   t= 5 N: F  68.20, mean   9.09, share at capacity 0: 0.52, runs with 5+ at 0: 1.00 | reject, F: shadows 0.80, null (a) 0.80, null (b) 0.92 | mean: shadows 0.19, null (a) 0.06, null (b) 1.00
+   t=10 N: F 125.12, mean  17.81, share at capacity 0: 0.53, runs with 5+ at 0: 1.00 | reject, F: shadows 0.71, null (a) 0.71, null (b) 0.90 | mean: shadows 0.42, null (a) 0.32, null (b) 1.00
+   t=20 N: F 273.20, mean  35.17, share at capacity 0: 0.53, runs with 5+ at 0: 1.00 | reject, F: shadows 0.78, null (a) 0.78, null (b) 0.91 | mean: shadows 0.72, null (a) 0.79, null (b) 1.00
+-- uniform drive, N s=5
+   t= 1 N: F  11.46, mean  10.45, share at capacity 0: 0.00, runs with 5+ at 0: 0.00 | reject, F: shadows 0.92, null (a) 0.97, null (b) 1.00 | mean: shadows 0.98, null (a) 1.00, null (b) 1.00
+   t= 5 N: F  62.50, mean  61.46, share at capacity 0: 0.00, runs with 5+ at 0: 0.00 | reject, F: shadows 1.00, null (a) 1.00, null (b) 1.00 | mean: shadows 1.00, null (a) 1.00, null (b) 1.00
+   t=10 N: F 127.17, mean 126.16, share at capacity 0: 0.00, runs with 5+ at 0: 0.00 | reject, F: shadows 1.00, null (a) 1.00, null (b) 1.00 | mean: shadows 1.00, null (a) 1.00, null (b) 1.00
+   t=20 N: F 253.90, mean 252.95, share at capacity 0: 0.00, runs with 5+ at 0: 0.00 | reject, F: shadows 1.00, null (a) 1.00, null (b) 1.00 | mean: shadows 1.00, null (a) 1.00, null (b) 1.00
+
+== N=100 mu=0.001 (N mu = 0.1); 200 runs; F with w=10, k=5
+-- null (a)
+   t= 1 N: F   0.10, mean   0.05, share at capacity 0: 0.95, runs with 5+ at 0: 1.00 | reject, F: shadows 0.01, null (a) 0.01, null (b) 0.09 | mean: shadows 0.04, null (a) 0.05, null (b) 0.14
+   t= 5 N: F   0.41, mean   0.26, share at capacity 0: 0.78, runs with 5+ at 0: 0.89 | reject, F: shadows 0.03, null (a) 0.01, null (b) 0.06 | mean: shadows 0.04, null (a) 0.05, null (b) 0.32
+   t=10 N: F   0.58, mean   0.44, share at capacity 0: 0.68, runs with 5+ at 0: 0.78 | reject, F: shadows 0.03, null (a) 0.01, null (b) 0.42 | mean: shadows 0.06, null (a) 0.03, null (b) 0.47
+   t=20 N: F   0.88, mean   0.70, share at capacity 0: 0.52, runs with 5+ at 0: 0.60 | reject, F: shadows 0.02, null (a) 0.03, null (b) 0.58 | mean: shadows 0.03, null (a) 0.05, null (b) 0.59
+-- null (b), N c=5
+   t= 1 N: F   0.04, mean   0.01, share at capacity 0: 0.99, runs with 5+ at 0: 1.00 | reject, F: shadows 0.00, null (a) 0.00, null (b) 0.04 | mean: shadows 0.00, null (a) 0.01, null (b) 0.05
+   t= 5 N: F   0.06, mean   0.02, share at capacity 0: 0.98, runs with 5+ at 0: 1.00 | reject, F: shadows 0.00, null (a) 0.00, null (b) 0.00 | mean: shadows 0.00, null (a) 0.00, null (b) 0.05
+   t=10 N: F   0.03, mean   0.01, share at capacity 0: 0.99, runs with 5+ at 0: 1.00 | reject, F: shadows 0.00, null (a) 0.00, null (b) 0.03 | mean: shadows 0.00, null (a) 0.00, null (b) 0.05
+   t=20 N: F   0.02, mean   0.01, share at capacity 0: 0.99, runs with 5+ at 0: 1.00 | reject, F: shadows 0.00, null (a) 0.00, null (b) 0.02 | mean: shadows 0.00, null (a) 0.00, null (b) 0.04
+-- minority: f=0.1, N s=5, N c=5
+   t= 1 N: F   0.04, mean   0.01, share at capacity 0: 0.99, runs with 5+ at 0: 1.00 | reject, F: shadows 0.00, null (a) 0.00, null (b) 0.04 | mean: shadows 0.01, null (a) 0.00, null (b) 0.08
+   t= 5 N: F   0.06, mean   0.02, share at capacity 0: 0.98, runs with 5+ at 0: 1.00 | reject, F: shadows 0.00, null (a) 0.00, null (b) 0.00 | mean: shadows 0.00, null (a) 0.00, null (b) 0.06
+   t=10 N: F   0.06, mean   0.02, share at capacity 0: 0.98, runs with 5+ at 0: 1.00 | reject, F: shadows 0.00, null (a) 0.00, null (b) 0.06 | mean: shadows 0.00, null (a) 0.00, null (b) 0.11
+   t=20 N: F   0.06, mean   0.02, share at capacity 0: 0.98, runs with 5+ at 0: 1.00 | reject, F: shadows 0.00, null (a) 0.00, null (b) 0.06 | mean: shadows 0.00, null (a) 0.00, null (b) 0.10
+-- minority: f=0.1, N s=20, N c=5
+   t= 1 N: F   0.07, mean   0.02, share at capacity 0: 0.98, runs with 5+ at 0: 1.00 | reject, F: shadows 0.00, null (a) 0.00, null (b) 0.07 | mean: shadows 0.02, null (a) 0.02, null (b) 0.10
+   t= 5 N: F   0.03, mean   0.02, share at capacity 0: 0.98, runs with 5+ at 0: 1.00 | reject, F: shadows 0.00, null (a) 0.00, null (b) 0.00 | mean: shadows 0.00, null (a) 0.00, null (b) 0.04
+   t=10 N: F   0.10, mean   0.04, share at capacity 0: 0.96, runs with 5+ at 0: 0.99 | reject, F: shadows 0.00, null (a) 0.00, null (b) 0.10 | mean: shadows 0.00, null (a) 0.00, null (b) 0.15
+   t=20 N: F   0.09, mean   0.03, share at capacity 0: 0.97, runs with 5+ at 0: 1.00 | reject, F: shadows 0.00, null (a) 0.00, null (b) 0.08 | mean: shadows 0.00, null (a) 0.00, null (b) 0.12
+-- minority: f=0.1, N s=50, N c=5
+   t= 1 N: F   0.23, mean   0.10, share at capacity 0: 0.90, runs with 5+ at 0: 0.99 | reject, F: shadows 0.03, null (a) 0.01, null (b) 0.23 | mean: shadows 0.12, null (a) 0.14, null (b) 0.25
+   t= 5 N: F   0.70, mean   0.49, share at capacity 0: 0.62, runs with 5+ at 0: 0.79 | reject, F: shadows 0.10, null (a) 0.03, null (b) 0.17 | mean: shadows 0.14, null (a) 0.14, null (b) 0.52
+   t=10 N: F   1.35, mean   0.96, share at capacity 0: 0.41, runs with 5+ at 0: 0.59 | reject, F: shadows 0.13, null (a) 0.16, null (b) 0.74 | mean: shadows 0.15, null (a) 0.11, null (b) 0.77
+   t=20 N: F   2.75, mean   1.78, share at capacity 0: 0.30, runs with 5+ at 0: 0.46 | reject, F: shadows 0.34, null (a) 0.30, null (b) 0.87 | mean: shadows 0.28, null (a) 0.32, null (b) 0.89
+-- uniform drive, N s=5
+   t= 1 N: F   0.35, mean   0.23, share at capacity 0: 0.80, runs with 5+ at 0: 0.94 | reject, F: shadows 0.07, null (a) 0.04, null (b) 0.32 | mean: shadows 0.20, null (a) 0.26, null (b) 0.35
+   t= 5 N: F   2.00, mean   1.84, share at capacity 0: 0.13, runs with 5+ at 0: 0.18 | reject, F: shadows 0.44, null (a) 0.34, null (b) 0.63 | mean: shadows 0.57, null (a) 0.65, null (b) 0.89
+   t=10 N: F   4.16, mean   3.99, share at capacity 0: 0.00, runs with 5+ at 0: 0.01 | reject, F: shadows 0.76, null (a) 0.81, null (b) 1.00 | mean: shadows 0.82, null (a) 0.82, null (b) 1.00
+   t=20 N: F   8.44, mean   8.28, share at capacity 0: 0.00, runs with 5+ at 0: 0.00 | reject, F: shadows 0.97, null (a) 0.97, null (b) 1.00 | mean: shadows 0.98, null (a) 1.00, null (b) 1.00
