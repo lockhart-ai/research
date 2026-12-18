@@ -5,6 +5,193 @@ programme plans. Newest request first. Each entry separates what the source
 reports from our reading and names what it bears on. Nothing here changes
 the programme; that happens only through `log/decisions.md`.
 
+## From L002 (2026-12-17)
+
+Full reads of the closest prior art. Each item says what changed and
+whether the change is in what the source reports or in our reading. What
+was read for each work is stated in its note.
+
+### Summary
+
+- A1 is now a peer-reviewed paper, and its controls are stronger than L001
+  recorded. It still leaves the function claim open, for reasons listed in
+  its note.
+- A2's own supplement shows that the stored association is not what the
+  spots use.
+- One new work pre-empts part of the framing of self-reinforcement (A6).
+- C3 and C4 are narrower than L001 stated. C7 stands.
+- Two new constraints on method: what the feed term of the working model
+  means thermodynamically (C8), and what an external record can and cannot
+  be assumed to do (C9).
+
+### Changes to entries from L001
+
+**A1 (Rivoire and Bunin).**
+
+- Source, corrected record: now published as Rivoire O., Bunin G.,
+  "Learning to outgrow the competition: Reaction-diffusion systems that
+  adapt to time-dependent environments", Proc. Natl. Acad. Sci. USA 123
+  (35), e2605428123 (2026), https://doi.org/10.1073/pnas.2605428123 . The
+  arXiv title changed between v1 (30 Nov 2025) and v2 (14 Aug 2026); the
+  current title is the one above. Geometry: an open pair of reactors for
+  all the core tests, a ring for the tests with more than two reactors.
+  Read: arXiv v2 in full; the journal text was not opened.
+- Source, read in full in L002: the companion paper (Bunin and Rivoire
+  2025). Its statements stand as L001 reported them, with one addition:
+  selection there is said not to come from competition for the supplied
+  substrates, which are never exhausted, but from relative stability of
+  states and competition for space.
+- Our reading, changed: L001 said the paper "does not ablate the record
+  while holding supply and cost fixed". That is too strong. Its swap and
+  permutation tests pit two states of equal age whose training sequences
+  contain the same events in a different order, so supply is matched event
+  for event and, the record being free in this model, so is cost. What is
+  still missing for a function claim in our sense: information in bits and
+  a curve of advantage against it; a drive whose future is not a copy of
+  its past; a competitor matched on its own stability and productivity
+  with only the correlation removed; any measure of supply converted or
+  dissipated; persistence in the absolute sense (nothing in the model can
+  cease to exist); a self-bounded subsystem; a cost of the record.
+- Bears on: unchanged. The standing of function as "open for
+  self-organised subsystems" should now be worded with care: open for
+  self-bounded subsystems whose persistence depends on capture, with a
+  measured information quantity. Relative spatial takeover that depends on
+  a record of the supply's history has been shown.
+
+**A2 (Bartlett and Louapre).** Read in full in L002 (arXiv version,
+including its supplement).
+
+- Source, added: the supplement reports that a network with no short-term
+  memory species, in which toxin alone builds the long-lived species,
+  performs as well as the associative network in the environment used. The
+  authors explain that the long-lived species need not track the
+  association. They also report, without showing it, that no value of the
+  pre-emptive network's rate constant lets the spots survive. Eight
+  spatial runs in all; no replicates are mentioned.
+- Our reading, changed: the pre-emptive network is the associative one
+  with the long-lived species replaced by a constant, so the paper does
+  contain a record ablation; it does not hold the cost (antidote made)
+  fixed. The record costs nothing to hold. The predictive step is wired
+  into the response; what is stored is a slow estimate of present hazard.
+- Bears on: unchanged (I001, function step).
+
+**A5 (Lindgren).** No change. The 2004 paper could not be reached in L002
+either; see `leads.md`.
+
+**C3 (viability curves).** Narrowed.
+
+- Source, read in full in L002 (Sowinski et al. 2023, arXiv v2): the
+  threshold is derived from geometry. A target first sensed at the sensing
+  radius is still swept up if the heading error is below the arcsine of
+  collection radius over sensing radius, and the scrambling noise has a
+  hard edge, so below a critical noise no target is ever missed.
+- Source, read in full in L002 (Brand et al. 2024, preprint): in the
+  scarcest environment tested, viability rises roughly linearly with
+  transfer entropy; the curve becomes S-shaped only as resources become
+  abundant.
+- Our reading, changed: "measured viability curves are threshold-shaped"
+  should read "one measured curve has a sharp threshold, for a reason
+  specific to its sensor and actuator; another is close to linear when
+  resources are scarce". The curve in Sowinski et al. is convex below the
+  threshold, so a mixture of fidelities can beat an intermediate one; the
+  concave envelope is the object Q3.1 refers to. No one has checked this.
+
+**C4 (Corominas-Murtra et al.).** Narrowed. Read in L002 (main text of
+arXiv v3; appendices unread).
+
+- Source: the vanishing quantity is the mutual information between the
+  system's own state distribution at a fixed early time and at a late
+  time, for a statistical ensemble whose set of states grows by one per
+  step under a minimal-change rule. One-step transmission stays high and
+  the entropy grows without bound. The authors state that the result does
+  not invalidate statistical treatments of information flows within a
+  system.
+- Our reading, changed: it does not bear on predictive information between
+  a subsystem and its environment at adjacent times. It does argue against
+  defining accumulation by the size of the subsystem's own state, which
+  the programme does not do.
+
+**C7 (saturation).** Stands; the companion paper was read in full. Add from
+Rivoire and Bunin: the benefit of an already adapted neighbour disappears
+at long times because an untaught reactor adapts fully by itself.
+
+### New entries
+
+**A6. A feedback from fit to environmental persistence to longer memory,
+with the condition under which it runs.** Lee E. D., Flack J. C.,
+Krakauer D. C., "Constructing stability: optimal learning in noisy
+ecological niches", Proc. R. Soc. B 291, 20241606 (2024),
+https://doi.org/10.1098/rspb.2024.1606 ; preprint arXiv:2209.00476 under
+the title "Outsourcing memory through niche construction". Published main
+text read in full; supplement unread. Note:
+`notes/lee2024-constructing-stability.md`.
+
+- Source reports: for an agent that tracks a binary environment with
+  exponential forgetting, the best memory duration grows as the square
+  root of the environment's persistence time and the error falls as its
+  inverse square root. If agents that fit the environment well slow its
+  switching, and only they experience the slower environment, they take
+  over and ratchet toward ever slower environments and longer memory. If
+  the slower environment is shared, the stabilisers are displaced by
+  free-riders and the effect unwinds. No costs of memory or sensing are in
+  the published model; the feedback rule is chosen, not derived.
+- Bears on: Q3 and the framing of self-reinforcement; Q3.3 and K10
+  (returns must stay with whoever paid); D004.
+- Our reading: a designed-agent, heredity-assumed precedent for a
+  self-reinforcing loop between holding information and the conditions
+  that make holding it worthwhile. It should be cited where the programme
+  states self-reinforcement as open. It is not growth of reach: the
+  environment is first-order Markov (K02), the gain is a lower error on
+  one fixed bit (refinement within fixed capacity, K06), and the ratchet's
+  end point is not analysed.
+
+**C8. In a thermodynamically consistent model the Gray-Scott feed is a
+reservoir, and classical patterns are long transients of a closed
+system.** Hao et al. 2025 (https://doi.org/10.1016/j.mbs.2025.109453 , read
+in part) and Laurençot and Walker 2025 (preprint, arXiv:2512.03595,
+introduction read), on the closed four-species model of Liang et al. 2022
+(not opened); Mahara et al. 2004 (https://doi.org/10.1063/1.1803531 , read
+through a tool's account); Falasco, Rao and Esposito 2018
+(https://doi.org/10.1103/PhysRevLett.121.108301 , read in full). Notes:
+`hao2025-variational-gray-scott`, `mahara2004-reversible-gray-scott`,
+`falasco2018-turing-information`.
+
+- Source reports: with all reverse reactions and an explicit reservoir
+  species, the closed model has a free energy that only decreases and no
+  lasting pattern; classical patterns persist for a time inversely
+  proportional to the small reverse rate while the reservoir is converted
+  to product. Making only the reactions reversible, with the flow feed
+  kept, preserves self-replicating pulses for reverse rates near 10^-3
+  and gives an entropy production, but no account of the feed. The general
+  open-system framework defines chemical work by chemostats, including
+  time-dependent ones.
+- Bears on: I001 and the function step ("capture of free energy" has no
+  definition in the classical working model); Q1.3; `models/`.
+- Our reading: any claim about free energy captured by a spot needs at
+  least reversible reactions and a chemostatted supply with a chemical
+  potential. Entropy production alone (the Mahara route) is not enough.
+
+**C9. An external record is not always a store of information about the
+resource, and can bind as well as help.** Czaczkes et al. 2011
+(https://doi.org/10.1098/rsbl.2011.0067 , read through a tool's account):
+ants with route memory walk faster and straighter when a trail is also
+present, with neither alone giving the effect; accuracy and food intake
+were not measured. Martin et al. 2026 (preprint, arXiv:2604.08756, main
+text read): learning agents need fewer parameters when a path is visible,
+clearly for paths placed by the experimenter and at one capacity for
+self-laid fading paths. Govern and ten Wolde 2014
+(https://doi.org/10.1073/pnas.1411524111 , read in part from the preprint):
+readings of a source taken faster than it renews are redundant but each
+still costs fuel and a storage molecule.
+
+- Bears on: D004 and any iteration that treats the depletion left by spots
+  as memory.
+- Our reading: substitution of external for internal memory has direct
+  support only for placed records; for self-laid records the evidence
+  read here is thin; one clear case of complementarity exists in which the
+  external record adds confidence and not content. An iteration on
+  environmental records should measure which of these it has.
+
 ## From L001 (2026-12-17)
 
 ### Summary
@@ -26,7 +213,8 @@ Rivoire O., Bunin G., "Learning to outgrow the competition:
 reaction-diffusion systems that adapt to time-dependent environments",
 arXiv:2512.01007 (preprint; v1 November 2025, v2 August 2026).
 https://arxiv.org/abs/2512.01007 . Read in full. Note:
-`notes/rivoire2025-rd-adaptation.md`.
+`notes/rivoire2025-rd-adaptation.md`. [Updated in L002, above: now
+published in PNAS; geometry and our reading corrected.]
 
 - Source reports: a multistable chemical network on a chain of diffusively
   coupled reactors, driven by a repeating sequence of reactant influxes,
@@ -52,7 +240,7 @@ environment.** Bartlett S., Louapre D., "Provenance of life: Chemical
 autonomous agents surviving through associative learning", Phys. Rev. E
 106, 034401 (2022). https://doi.org/10.1103/PhysRevE.106.034401 . Read in
 full through a tool's account of the arXiv version. Note:
-`notes/bartlett2022-associative-spots.md`.
+`notes/bartlett2022-associative-spots.md`. [Updated in L002, above.]
 
 - Source reports: spots given a hand-designed chemistry with short- and
   long-term memory species survive a recurring toxin by producing antidote
@@ -143,7 +331,8 @@ work") and Q1.4. Our reading: a self-organised subsystem is a free-running
 device, so these limits apply to it; the positive results found are all of
 the "information points to fuel" kind.
 
-**C3. Measured viability curves are threshold-shaped.** Sowinski et al.
+**C3. Measured viability curves are threshold-shaped.** [Narrowed in
+L002, above.] Sowinski et al.
 2023 (https://doi.org/10.1103/PRXLife.1.023003 , read through a tool's
 account) and Brand et al. 2024 (preprint, https://arxiv.org/abs/2402.18465
 , read in part) report a plateau of viability with a sharp fall below a
@@ -155,7 +344,7 @@ strategies and these are single intervention families, but the difference
 should be resolved before Q3.1 is used in a derivation.
 
 **C4. A formal treatment of open-ended evolution questions Shannon
-information as the quantity that grows.** Corominas-Murtra, Seoane and Solé
+information as the quantity that grows.** [Narrowed in L002, above.] Corominas-Murtra, Seoane and Solé
 2018 (https://doi.org/10.1098/rsif.2018.0395 , abstract read) conclude that
 statistical information is not conserved through an open-ended process and
 that standard information theory may be unsuitable for tracking its growth.
