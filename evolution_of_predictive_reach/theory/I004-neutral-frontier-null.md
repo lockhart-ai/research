@@ -521,9 +521,9 @@ it wrong for the mean. Compared with the same simulated null, or ranked
 against its own shadows (7.3), the mean has the same power as the
 frontier under uniform drive: 0.20, 0.26, 0.59 (N s = 1) and 0.90, 0.99,
 1.00 (N s = 5) at N mu = 0.1, against 0.11, 0.18, 0.55 and 0.79, 0.98,
-1.00 for F (reviewer's check E); in check 9 the mean ranked against
-shadows rejects in 0.17, 0.56, 0.82, 0.98 of runs and F in 0.03, 0.43,
-0.74, 0.97.
+1.00 for F (reviewer's check E); in check 9 (N s = 5, N mu = 0.1, t = N,
+5 N, 10 N, 20 N) the mean ranked against its shadows rejects in 0.20,
+0.57, 0.82, 0.98 of runs and F in 0.07, 0.44, 0.76, 0.97.
 
 Why the frontier is still the quantity of interest: it is the object of
 leaf 4.1, and it responds when only a minority climbs. Under minority
