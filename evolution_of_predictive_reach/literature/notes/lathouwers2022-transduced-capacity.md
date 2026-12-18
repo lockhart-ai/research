@@ -29,10 +29,11 @@ Source reports:
   is at least the output power (in units of kT). They name the middle
   quantity the transduced capacity and note the same bound was found
   earlier for bipartite Markov processes.
-- **Numerics.** Output power, transduced capacity and information flow all
-  peak at intermediate coupling strength, where the two subsystems'
-  entropy productions are equal. Without energy barriers the information
-  flow is zero. At very weak coupling the parts are independent; at very
+- **Numerics.** With energy barriers, output power, transduced capacity
+  and information flow peak near the same intermediate coupling strength,
+  where the two subsystems' entropy productions are equal. Without energy
+  barriers the information flow is zero and output power is greatest at
+  tight coupling. At very weak coupling the parts are independent; at very
   strong coupling they are so correlated that little new information is
   generated.
 
