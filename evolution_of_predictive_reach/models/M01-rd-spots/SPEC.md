@@ -62,9 +62,11 @@ change).
 - The pattern. g has nreg/2 high and nreg/2 low regions. A uniformly random
   arrangement is redrawn from the drive stream until the number of unequal
   cyclic pairs, #{j : g[j] != g[j + d]}, equals nreg/2 at every separation
-  d = |s m| mod nreg (the shorter way round) for s in {1, 3, 5} and
-  m = 1, ..., `jump_lags` (default 3; for 32 regions the separations are 1,
-  2, 3, 5, 6, 9, 10 and 15). nreg must be a multiple of 4.
+  d = |s m| mod nreg (the shorter way round) for s in the set `jump_set`
+  (default 1,3,5; up to four jumps) and m = 1, ..., `jump_lags` (default 3;
+  for 32 regions and the default set the separations are 1, 2, 3, 5, 6, 9,
+  10 and 15; for the set 1,3,7 they are 1, 2, 3, 6, 7, 9, 11 and 14). nreg
+  must be a multiple of 4.
 - What that gives. With m = 1: for a jump of 1, 3 or 5 regions in either
   direction, exactly half of the regions change level at every switch, so a
   region's next level is unrelated to its present one, as under D3. With
@@ -94,14 +96,24 @@ change).
   state: the levels in force are kept and are rotated by the new value from
   the next switch on. This is how the arms of I008 are made. A restart with
   the same value is bit-identical to the uninterrupted run. The state file
-  holds the levels in force, as for drive 1; `jump_s` and `jump_lags` are
-  not stored in it and must be given again. `reseed_drive` has no effect
+  holds the levels in force, as for drive 1; `jump_s`, `jump_lags` and `jump_set` are not
+  stored in it and must be given again (the last two matter only when the
+  pattern is drawn, at the start of a run). `reseed_drive` has no effect
   under this drive, because the stream is not used after the pattern is
   drawn.
 - Log: `.drive` holds the level of every region in every interval, as for
   drive 1, and `m01io.Feed` reads it the same way. The meta file adds
   `jump_s`, `jump_lags` and `jump_draws` (the number of arrangements drawn
   before one was accepted).
+
+A second limit, found in I008: arms that differ in the sign of the jump are
+mirror images in the feed they receive after a fork and not in the fields
+they start from. In a history under a jump of s, the levels a region held
+before lie s, 2s, ... regions to one side, and a restart with the jump -s
+hands them back in reverse order while the pulse numbers still reflect
+them. A restart with a reversed jump of another size (for example -1 or
+-3 from a history under +7) reaches the first such level only after 7
+switches.
 
 A known limit, stated by the reviewer who designed it: a neighbouring
 region that holds a region's next level also supplies substrate across the
@@ -197,6 +209,7 @@ information.
 | n_init | initial pulses | 16 | Arbitrary; the burn-in removes the dependence. |
 | seed, seed_drive | noise and drive random streams | per run | Separate streams, so the same drive can be replayed with different noise or without V. |
 | jump_s | drive 3: regions the pattern moves at each switch (negative: towards low x) | 1 | Set by the experiment: 1 puts a region's next level in its neighbour, 3 and 5 put it 75 and 125 length units away, 7 to 28 substrate diffusion lengths. |
+| jump_set | drive 3: the jumps for which the pattern's pair counts are balanced | 1,3,5 | Set by the experiment: the jumps its arms and base histories use. I008's second stage uses 1,3,7. |
 | jump_lags | drive 3: number of switch lags over which the pattern's pair counts are balanced | 3 | Set by hand: the adjustment of pulse numbers takes a few switch intervals, so the levels at a point are matched between jumps over three. 1 gives the reviewer's condition as written. |
 
 ## How to run
@@ -285,6 +298,7 @@ dynamics will then diverge in detail while the statistics should not.
 - restart options: substituting a state's own fields is the identity; whole-ring and masked substitution put exactly the donor's values on exactly the masked cells; a donor state written from Python is read; a fresh noise stream changes the continuation reproducibly and leaves the drive unchanged; a fresh drive stream keeps the levels in force and changes later ones with the same persistence; a changed physical parameter is refused;
 - travelling drive on restart, on passive medium where the decay rate of 1 - u measures the feed cell by cell: plain restart beyond the first run's T; a fresh stream keeps what is inside the domain; the comb option changes the feed only on its cells, to an independent sequence, and the Python reader rebuilds it;
 - jump rotation (I008): a binary built from the source before the option (commit 7789632) gives the same frames, time series, drive log, state files and checksum as the present one for D0, D1, D3 and D2, including across a restart with a fresh noise stream and a substituted field, and with the comb; the pattern has nreg/2 high regions and exactly nreg/2 unequal pairs at every required separation, for 32, 28 and 16 regions and for `jump_lags` 1 and 3; the logged level of region j in interval k is g[(j - s k) mod nreg] for s = +1, -1, +3, -3, +5 over more than a full turn, half of the regions change at every switch for every s, and the same holds at lags 2 and 3; on passive medium the feed that acts equals the logged one cell by cell at every step; the log is unchanged by autocatalyst, noise, other feed levels and another noise seed; a restart with the same jump is bit-identical, at a switch instant and inside an interval; restarts with other jumps start from identical fields, keep the levels in force, rotate them by the new jump, and hold a rotation of the same pattern at every instant.
+- `jump_set` (I008, second stage): with the default set the run, its state file and a restarted arm are bit-identical to those of the source at commit 837c654, which had no such key; with the set 1,3,7 the pattern has 16 of 32 regions high and exactly 16 unequal pairs at separations 1, 2, 3, 6, 7, 9, 11 and 14, and under a jump of 7 half of the regions differ from their level one, two and three switches earlier.
 
 ## Change log
 
@@ -294,3 +308,4 @@ dynamics will then diverge in detail while the statistics should not.
 | 2026-12-18 | I002 | Restart facility: state files, restart, fresh noise or drive stream, field substitution over a mask, initial frame, comb option for the travelling drive, `T_drive`. The equations and every existing code path are unchanged: runs without the new keys give the same checksums as before (I001's stored checksum for a production run is reproduced, see I002 report). |
 | 2026-12-18 | I002, after review | No code change. Text added: the comb option also creates stationary boundaries; the ring's seam under D2 and the difference in spatial structure between D2 and D3; two cautions on using a same-drive run and a masked substitution as controls. |
 | 2026-12-18 | I008 | Drive 3, the jump rotation: a feed pattern on fixed regions that is rotated by `jump_s` regions at every switch. Keys `jump_s`, `jump_lags`. The equations, the update loop and every existing drive and option are unchanged (tested bit for bit against the source at commit 7789632). `m01io.Feed` reads the new log. |
+| 2026-12-18 | I008, second stage | Key `jump_set`: the set of jumps for which the pattern of drive 3 is balanced (default 1,3,5, bit-identical to the first version of the drive). Nothing else changed. |

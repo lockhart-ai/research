@@ -482,10 +482,69 @@ def test_jump_restart():
     assert np.array_equal(log[0], full[8]) and np.array_equal(log[1], full[8][(j + 1) % nreg])
 
 
+def test_jump_set():
+    """The set of jumps for which the pattern is balanced can be named
+    (jump_set). The default, 1,3,5, gives the same run bit for bit as the
+    source before the key existed (commit 837c654, with which I008's first
+    campaign was run); another set gives a pattern with nreg/2 unequal pairs
+    at the separations that those jumps reach in 1 to jump_lags switches."""
+    repo = subprocess.run(["git", "-C", HERE, "rev-parse", "--show-toplevel"], capture_output=True, text=True)
+    src = None
+    if repo.returncode == 0:
+        rel = os.path.relpath(os.path.join(HERE, "rd1d.c"), repo.stdout.strip())
+        src = subprocess.run(["git", "-C", HERE, "show", f"837c654:{rel}"], capture_output=True)
+    if src is None or src.returncode != 0:
+        print("  (reference comparison skipped: commit 837c654 not available)")
+    else:
+        ref_c, ref_bin = os.path.join(TMP, "rd1d_837.c"), os.path.join(TMP, "rd1d_837")
+        with open(ref_c, "wb") as f:
+            f.write(src.stdout)
+        subprocess.run(["gcc", "-O3", "-march=native", "-o", ref_bin, ref_c, "-lm"], check=True)
+        kw = dict(N=1600, dx=0.2, dt=0.1, kappa=0.09, F_lo=0.01, F_hi=0.05, drive=3, Lr=50, t_switch=20, sigma_u=0.002,
+                  sigma_v=0.02, T=300, t_burn=0, t_out=10, n_init=4, seed=2, seed_drive=3, jump_s=3, save_times="200")
+        out = []
+        for name, exe, extra in (("new", BIN, {}), ("newset", BIN, dict(jump_set="1,3,5")), ("ref", ref_bin, {})):
+            prefix = os.path.join(TMP, f"jset_{name}")
+            subprocess.run([exe] + [f"{k}={v}" for k, v in dict(kw, **extra).items()] + [f"out={prefix}"], check=True)
+            out.append(prefix)
+        for e in (".fields", ".ts", ".drive", ".s2000.state"):
+            a = open(out[0] + e, "rb").read()
+            assert a == open(out[1] + e, "rb").read() == open(out[2] + e, "rb").read(), e
+        # an arm with another jump, restarted by both binaries from the reference binary's state
+        arm = []
+        for name, exe in (("new", BIN), ("ref", ref_bin)):
+            prefix = os.path.join(TMP, f"jset_arm_{name}")
+            ka = dict(kw, T=500, jump_s=-1, restart=out[2] + ".s2000.state", init_frame=1); ka.pop("save_times")
+            subprocess.run([exe] + [f"{k}={v}" for k, v in ka.items()] + [f"out={prefix}"], check=True)
+            arm.append(prefix)
+        for e in (".fields", ".ts", ".drive"):
+            assert open(arm[0] + e, "rb").read() == open(arm[1] + e, "rb").read(), e
+    nreg = 32
+    pats = set()
+    for sd in range(1, 7):
+        p, m = run(f"jset7_{sd}", N=nreg * 5, dx=0.2, dt=0.1, drive=3, Lr=5, t_switch=1, T=1, t_out=1, noV=1, n_init=0,
+                   seed_drive=sd, jump_set="1,3,7", dump=0)
+        g = np.fromfile(p + ".drive", dtype=np.int8).reshape(-1, nreg)[0]
+        assert g.sum() == nreg // 2 and m["jump_set"] == "1,3,7"
+        for d in (1, 2, 3, 6, 9, 7, 14, 11):
+            assert _unequal_pairs(g, d) == nreg // 2, (sd, d)
+        pats.add(g.tobytes())
+    assert len(pats) == 6
+    # under a jump of 7 half the regions change at every switch, and half differ from two and three switches before
+    p, m = run("jset7_rot", N=nreg * 5, dx=0.2, dt=0.1, drive=3, Lr=5, t_switch=1, T=40, t_out=40, noV=1, n_init=0,
+               seed_drive=3, jump_set="1,3,7", jump_s=7, dump=0)
+    st = np.fromfile(p + ".drive", dtype=np.int8).reshape(-1, nreg)
+    j = np.arange(nreg)
+    for k in range(st.shape[0]):
+        assert np.array_equal(st[k], st[0][(j - 7 * k) % nreg])
+    for lag in (1, 2, 3):
+        assert ((st[lag:] != st[:-lag]).sum(axis=1) == nreg // 2).all()
+
+
 if __name__ == "__main__":
     test_diffusion_solver(); test_reaction_conserves_mass(); test_passive_relaxation_follows_feed()
     test_switching_statistics(); test_reproducible_and_observer_free()
     test_restart_bit_for_bit(); test_restart_options(); test_travelling_restart_options()
     test_existing_drives_unchanged_by_jump_option(); test_jump_pattern_pair_counts()
-    test_jump_rotation_is_the_specified_map(); test_jump_restart()
+    test_jump_rotation_is_the_specified_map(); test_jump_restart(); test_jump_set()
     print("rd1d: all tests passed")

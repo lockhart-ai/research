@@ -46,7 +46,7 @@ import extract  # noqa: E402
 import m01io  # noqa: E402
 
 MODEL_KEYS = ("N", "dx", "dt", "Du", "Dv", "kappa", "F_lo", "F_hi", "Lr", "t_switch", "sigma_u", "sigma_v", "n_init",
-              "drive", "p_stay", "jump_lags")
+              "drive", "p_stay", "jump_lags", "jump_set")
 
 
 def sim(params, prefix, **extra):
@@ -62,6 +62,7 @@ def job(args):
         return cname, h, 0.0, "kept"
     t_start = time.time()
     p = dict(common); p["drive"] = 3
+    p.update({k: v for k, v in cond.items() if k in MODEL_KEYS})      # a condition may name its own pattern law (jump_set)
     dt, Lr = p["dt"], p["Lr"]
     scratch = os.path.join(scratch_root, f"{cname}_h{h}")
     shutil.rmtree(scratch, ignore_errors=True); os.makedirs(scratch)

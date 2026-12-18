@@ -105,6 +105,7 @@ static double T_drive = 0.0; /* drive 2: draw the sequence for times up to max(T
 /* jump rotation (I008): regions moved per switch, and the number of switch lags over which the pattern's
    pair counts are balanced (see draw_jump_pattern) */
 static int jump_s = 1, jump_lags = 3;
+static char jump_set[64] = "1,3,5"; /* the jumps for which the pattern's pair counts are balanced */
 
 #define STATE_VERSION 1
 typedef struct {
@@ -145,7 +146,7 @@ static void usage(void) {
       " save_times=t1,t2,... (write <out>.s<step>.state after the step ending at each time)\n"
       " restart=<state file> [reseed_noise=1] [reseed_drive=1] [sub_u=<state>] [sub_v=<state>] [sub_mask=<N bytes>]\n"
       " init_frame(0|1) T_drive; drive 2 only: alt_seed alt_W(cells) alt_class alt_nclass\n"
-      " drive 3 only: jump_s (regions per switch, may be negative, may differ on restart) jump_lags\n");
+      " drive 3 only: jump_s (regions per switch, may be negative, may differ on restart) jump_lags jump_set(e.g. 1,3,5)\n");
 }
 static int parse(int argc, char **argv) {
     for (int i = 1; i < argc; i++) {
@@ -161,6 +162,7 @@ static int parse(int argc, char **argv) {
         else if (!strcmp(k, "sub_mask")) { strncpy(sub_mask, v, sizeof(sub_mask) - 1); }
         else if (!strcmp(k, "save_times")) { strncpy(save_times, v, sizeof(save_times) - 1); }
         else if (!strcmp(k, "alt_seed")) alt_seed = strtoull(v, 0, 10);
+        else if (!strcmp(k, "jump_set")) { strncpy(jump_set, v, sizeof(jump_set) - 1); }
         I(reseed_noise); I(reseed_drive); I(init_frame); I(alt_W); I(alt_class); I(alt_nclass); D(T_drive); I(jump_s); I(jump_lags);
         else if (!strcmp(k, "seed")) seed = strtoull(v, 0, 10);
         else if (!strcmp(k, "seed_drive")) seed_drive = strtoull(v, 0, 10);
@@ -176,18 +178,25 @@ static int parse(int argc, char **argv) {
 /* Jump rotation (drive 3): draw the pattern. A uniformly random arrangement
    of nreg/2 high and nreg/2 low regions is redrawn until the number of
    unequal cyclic pairs (g[j] != g[j+d]) equals nreg/2 at every separation
-   d = |s m| mod nreg (taken as the shorter way round), s in {1, 3, 5},
-   m = 1..lags. With m = 1 this is "equal numbers of unequal pairs at
+   d = |s m| mod nreg (taken as the shorter way round), s in the set given by
+   jump_set (default {1, 3, 5}; up to 4 jumps), m = 1..lags. With m = 1 this is "equal numbers of unequal pairs at
    separations 1, 3 and 5": the number of regions that change level at a
    switch is nreg/2 for every jump of 1, 3 or 5 regions. With m up to lags
    the same holds for the number of regions whose level differs from the one
    they had m switches earlier, so that the sequence of levels at a point has
    the pair statistics of independent fair draws up to that lag, whatever the
    jump. Uses only the drive stream. Returns the number of draws, 0 on failure. */
-static long draw_jump_pattern(rng_t *r, signed char *g, int nreg, int lags) {
-    static const int base[3] = {1, 3, 5};
+static long draw_jump_pattern(rng_t *r, signed char *g, int nreg, int lags, const char *set) {
+    int base[4], nbase = 0;
+    for (const char *p = set; *p && nbase < 4; ) {
+        char *e; long q = strtol(p, &e, 10);
+        if (e == p) break;
+        base[nbase++] = (int)(q < 0 ? -q : q);
+        p = *e == ',' ? e + 1 : e;
+    }
+    if (nbase == 0) return 0;
     int sep[64], nsep = 0;
-    for (int m = 1; m <= lags; m++) for (int b = 0; b < 3; b++) {
+    for (int m = 1; m <= lags; m++) for (int b = 0; b < nbase; b++) {
         int d = (base[b] * m) % nreg; if (d > nreg - d) d = nreg - d;
         int seen = d == 0;
         for (int q = 0; q < nsep; q++) seen |= sep[q] == d;
@@ -286,7 +295,7 @@ int main(int argc, char **argv) {
         fwrite(g, 1, g_len, fdrv);
     } else if (drive == 3) {
         if (nreg % 4 || nreg < 12 || jump_lags < 1) { fprintf(stderr, "drive 3 needs a number of regions that is a multiple of 4 and at least 12, and jump_lags >= 1\n"); return 1; }
-        jump_draws = draw_jump_pattern(&rd, state, nreg, jump_lags);
+        jump_draws = draw_jump_pattern(&rd, state, nreg, jump_lags, jump_set);
         if (!jump_draws) { fprintf(stderr, "drive 3: no pattern with the required pair counts found\n"); return 1; }
     } else {
         for (int r = 0; r < nreg; r++) state[r] = rng_unif(&rd) < 0.5 ? 0 : 1;
@@ -478,7 +487,7 @@ int main(int argc, char **argv) {
     fprintf(fm, " \"restart\": \"%s\", \"restart_step\": %ld, \"first_interval\": %ld, \"reseed_noise\": %d, \"reseed_drive\": %d, \"init_frame\": %d,\n", restart, step0, (drive == 1 || drive == 3) ? interval + 1 - n_log : 0, reseed_noise, reseed_drive, dump ? init_frame : 0);
     fprintf(fm, " \"sub_u\": \"%s\", \"sub_v\": \"%s\", \"sub_mask\": \"%s\", \"n_sub\": %ld, \"save_times\": \"%s\", \"T_drive\": %.17g,\n", sub_u, sub_v, sub_mask, n_sub, save_times, T_drive);
     fprintf(fm, " \"alt_seed\": %llu, \"alt_W\": %d, \"alt_class\": %d, \"alt_nclass\": %d,\n", (unsigned long long)alt_seed, alt_on ? alt_W : 0, alt_class, alt_nclass);
-    if (drive == 3) fprintf(fm, " \"jump_s\": %d, \"jump_lags\": %d, \"jump_draws\": %ld,\n", jump_s, jump_lags, jump_draws);
+    if (drive == 3) fprintf(fm, " \"jump_s\": %d, \"jump_lags\": %d, \"jump_draws\": %ld, \"jump_set\": \"%s\",\n", jump_s, jump_lags, jump_draws, jump_set);
     fprintf(fm, " \"final_checksum\": \"%016llx\"\n}\n", (unsigned long long)h);
     fclose(fm);
     (void)n_int;
