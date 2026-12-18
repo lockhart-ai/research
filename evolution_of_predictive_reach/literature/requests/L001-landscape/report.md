@@ -128,6 +128,10 @@ were read only as preprints.
   itself was searched only for known titles, so preprints from the last few
   weeks may be missing.
 - Conference abstracts were not searched separately.
+- Several works are cited as preprints because the preprint is what was
+  read (for example Bergstrom and Lachmann, Govern and ten Wolde, Tjalma et
+  al., Lee et al., Yang et al.). Journal versions may exist and were not
+  looked up, except where `leads.md` says so.
 - Works listed in `leads.md` as metadata-only or title-only.
 
 ## Questions the literature raises for the programme
