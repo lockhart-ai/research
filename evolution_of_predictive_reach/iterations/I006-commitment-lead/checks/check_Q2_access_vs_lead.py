@@ -34,6 +34,13 @@ What would contradict them.
     than 1e-10 for any k, or the linear window predictor beating the exact
     conditional mean.
 
+Amended after the independent review: parts B, C and E, like A and D, are
+enumerated identities of linear prediction and of a two-state chain (in E
+the scaling a^(2(L-1)) holds for every window because the chain's forecast at
+lead L is a^(L-1) times its forecast at lead 1). They test the code. Only
+part F compares with something computed elsewhere (I005). No nonlinear case
+is run here: the brief's constraint 5 is not met for Result 2.
+
 Run: python3 check_Q2_access_vs_lead.py > out_Q2_access_vs_lead.txt
 """
 import itertools

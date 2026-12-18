@@ -31,10 +31,10 @@ failures: 0
 failures: 0
 
 == E. greatest viable pure lead (lam = 1, lead L = D + 1) at a return number below one ==
-p=0.95 (tau_c=9.5) eps=0.3 R0=0.9: expected-return bound (4.4) L_max = 9.43; almost-sure criterion (4.5) L_max = 6.72; simulated greatest viable lead 6 (viable leads contiguous from 1: True); always-building growth rate at L=1: -0.0747  ok
-p=0.95 (tau_c=9.5) eps=0.3 R0=0.8: expected-return bound (4.4) L_max = 1.73; almost-sure criterion (4.5) L_max = 1.29; simulated greatest viable lead 1 (viable leads contiguous from 1: True); always-building growth rate at L=1: -0.1342  ok
-p=0.98 (tau_c=24.5) eps=0.2 R0=0.9: expected-return bound (4.4) L_max = 14.40; almost-sure criterion (4.5) L_max = 11.70; simulated greatest viable lead 11 (viable leads contiguous from 1: True); always-building growth rate at L=1: -0.0640  ok
-p=0.8 (tau_c=2.0) eps=0.3 R0=0.85: expected-return bound (4.4) L_max = 1.04; almost-sure criterion (4.5) L_max = 0.76; simulated greatest viable lead 0 (viable leads contiguous from 1: True); always-building growth rate at L=1: -0.1045  ok
+p=0.95 (tau_c=9.5) eps=0.3 R0=0.9: (4.4), best rule, reached by fractional commitment: L_max = 9.43; (4.5), whole store committed (the rule simulated): L_max = 6.72; simulated greatest viable lead 6 (viable leads contiguous from 1: True); always-building growth rate at L=1: -0.0747  ok
+p=0.95 (tau_c=9.5) eps=0.3 R0=0.8: (4.4), best rule, reached by fractional commitment: L_max = 1.73; (4.5), whole store committed (the rule simulated): L_max = 1.29; simulated greatest viable lead 1 (viable leads contiguous from 1: True); always-building growth rate at L=1: -0.1342  ok
+p=0.98 (tau_c=24.5) eps=0.2 R0=0.9: (4.4), best rule, reached by fractional commitment: L_max = 14.40; (4.5), whole store committed (the rule simulated): L_max = 11.70; simulated greatest viable lead 11 (viable leads contiguous from 1: True); always-building growth rate at L=1: -0.0640  ok
+p=0.8 (tau_c=2.0) eps=0.3 R0=0.85: (4.4), best rule, reached by fractional commitment: L_max = 1.04; (4.5), whole store committed (the rule simulated): L_max = 0.76; simulated greatest viable lead 0 (viable leads contiguous from 1: True); always-building growth rate at L=1: -0.1045  ok
 failures: 0
 
 == F. beyond the linear regime: saturating uptake H = U (1 - exp(-phi K)), mass conserved ==

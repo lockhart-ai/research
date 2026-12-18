@@ -39,9 +39,9 @@ a=0.5 b=0.9  tau_c=   1.4 tau_r=  9.5  Corr^2 theory 0.0596 sim 0.0596  continuo
 a=0.998 b=0.913  tau_c= 499.5 tau_r= 11.0  Corr^2 theory 0.9765 sim 0.9767  continuous limit 0.9785 | commitment-cost fraction (1.4) 0.9555 sim 0.9580  ok
 failures: 0
 
-== D. nonlinear: mass-action uptake, matched removal, supply fluctuation 25 per cent ==
-L= 1  valued part: reactive 1.042e-03  full state 1.179e-03 (first-order formula 1.412e-03)  ratio 0.884 +- 0.034  theory 0.884  ok
-L= 2  valued part: reactive 8.420e-04  full state 1.094e-03 (first-order formula 1.315e-03)  ratio 0.769 +- 0.036  theory 0.771  ok
-L= 5  valued part: reactive 7.053e-04  full state 9.960e-04 (first-order formula 1.195e-03)  ratio 0.708 +- 0.036  theory 0.709  ok
-L=10  valued part: reactive 6.029e-04  full state 8.520e-04 (first-order formula 1.026e-03)  ratio 0.708 +- 0.043  theory 0.707  ok
-failures: 0
+== D. ILLUSTRATION, NOT A CHECK (an identity by Stein's lemma; see the header): mass-action uptake, matched removal, supply fluctuation 25 per cent ==
+L= 1  valued part: reactive 1.042e-03  full state 1.179e-03 (first-order formula 1.412e-03)  ratio 0.884 +- 0.034  identity 0.884
+L= 2  valued part: reactive 8.420e-04  full state 1.094e-03 (first-order formula 1.315e-03)  ratio 0.769 +- 0.036  identity 0.771
+L= 5  valued part: reactive 7.053e-04  full state 9.960e-04 (first-order formula 1.195e-03)  ratio 0.708 +- 0.036  identity 0.709
+L=10  valued part: reactive 6.029e-04  full state 8.520e-04 (first-order formula 1.026e-03)  ratio 0.708 +- 0.043  identity 0.707
+(not counted: the ratio is an identity; the factor 0.83 to 0.84 against the first-order formula is the mean slope of the clipped modulation)

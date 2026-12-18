@@ -26,6 +26,24 @@ What would contradict it.
 The tables that follow are consequences of (6.1) and of numbers measured in
 I002 (under review); they are predictions, not checks.
 
+Amended after the independent review (review.md, Result 6).
+ - Direction. The pattern of D2 moves toward larger x. The arm in which the
+   arrangement LEADS the feed is the one in which each point receives the
+   fields that stood a distance d toward smaller x: new(x) = old(x - d).
+   The fields are carried WITH the pattern. The first version of part F
+   called this "upstream", which by the natural reading (moving the fields
+   toward smaller x) is the other arm. Part F now prints the index map.
+ - Both fields are displaced, so the amplitude (tau = 11) is displaced too;
+   it is now included in part F. For it the leading arm gains only at small
+   d and loses at d of about 18 or more, so the test should be run at d of 6
+   to 10 (reviewer's R5).
+ - The figures in per cent are conversions by analogy (assumptions 16, 17)
+   from I002's -5.3 per cent, whose interval is -9.1 to -1.5 and which is
+   under review. They are not predictions of a number.
+ - M01's D1 and D3 switch on a fixed clock, so the time since the last
+   switch is information the present level does not hold (reviewer's R1 part
+   C). Nothing here uses it.
+
 Run: python3 check_Q6_m01_numbers.py > out_Q6_m01_numbers.txt
 """
 import numpy as np
@@ -124,12 +142,14 @@ for tau in (200.0, 300.0, 450.0):
         f"preview {D:.0f} (= {0.25 * D:.0f} length units upstream): {C_f(tau, T0, D):.3f}" for D in (40.0, 100.0, 200.0, 300.0, 400.0)))
 
 print("\n== F. a test that the restart facility allows: fields displaced along the travelling pattern at a fork ==")
-# Lag model of the pulse number (tau = 300, and 200, 450), feed redrawn every T = 100. At a fork the capacity
-# is replaced by its own value Delta later (fields displaced upstream by c Delta: the arrangement then leads
-# the feed by Delta), by its value Delta earlier (displaced downstream), or by that of an independent history
-# (I002's independent arm). Afterwards the lag dynamics run on under the actual feed. Reported: the change in
-# the mean of capacity x feed over (0, 200] after the fork, as a fraction of the change in the independent arm,
-# and that fraction times I002's measured -5.3 per cent of the pulse count (D3; under review).
+# Lag model (tau = 300, 200, 450 for the pulse number; tau = 11 for the amplitude), feed redrawn every T = 100.
+# The pattern moves toward larger x at c = 0.25. LEADING arm: new(x) = old(x - d), each point receives the fields
+# that stood d toward smaller x, so the arrangement is where the feed will be d/c later; in the lag model the
+# capacity is replaced by its own value d/c later. LAGGING arm: new(x) = old(x + d), capacity replaced by its
+# value d/c earlier. Independent arm: capacity from an independent history (I002's independent arm). Afterwards
+# the lag dynamics run on under the actual feed. Reported: the change in the mean of capacity x feed over
+# (0, 200] after the fork, as a fraction of the size of the change in the independent arm; and, for the pulse
+# number only, that fraction times I002's -5.3 per cent (a conversion by analogy; interval of the 5.3: 1.5 to 9.1).
 rng = np.random.default_rng(66)
 h = 1.0
 n = 3_000_000
@@ -139,7 +159,7 @@ u = np.repeat(lev, nT)[:n]
 lev2 = rng.choice([-1.0, 1.0], size=n // nT + 2)
 u2 = np.repeat(lev2, nT)[:n]
 W = int(200 / h)
-for tau in (200.0, 300.0, 450.0):
+for tau in (200.0, 300.0, 450.0, 11.0):
     k = h / tau
     def lag(drive):
         e = np.empty(n); x = 0.0
@@ -147,21 +167,19 @@ for tau in (200.0, 300.0, 450.0):
             x += k * (drive[t] - x); e[t] = x
         return e
     e, e2 = lag(u), lag(u2)
-    forks = np.arange(int(20 * tau), n - W - 500, 137)      # fork times at every phase of the interval
+    forks = np.arange(int(20 * max(tau, 300.0)), n - W - 500, 137)      # fork times at every phase of the interval
     decay = (1 - k) ** np.arange(W)                          # a displaced start decays as (1 - k)^j
     idx = forks[:, None] + np.arange(W)[None, :]
     Uw = u[idx]
     def window_change(e_start):
-        # capacity after the fork = unperturbed + (start difference) x decay
         diff = (e_start - e[forks])[:, None] * decay[None, :]
         return float(np.mean(diff * Uw))
     indep = window_change(e2[forks])
-    row = []
-    for D in (23, 40, 70, 100, 200):
-        up = window_change(e[forks + int(D / h)])
-        down = window_change(e[forks - int(D / h)])
-        row.append(f"shift {0.25 * D:5.1f} length units (lead {D:3d}): upstream {up / abs(indep):+.3f} -> {5.3 * up / abs(indep):+.2f}%,"
-                   f" downstream {down / abs(indep):+.3f} -> {5.3 * down / abs(indep):+.2f}%")
-    print(f"tau={tau:.0f}: independent arm changes the window mean by {indep:+.4f} (reference, = -5.3% of the count)")
-    for r_ in row:
-        print("     " + r_)
+    print(f"tau={tau:.0f}: independent arm changes the window mean by {indep:+.4f} (the unit below)")
+    for D in (23, 40, 70, 100):
+        lead = window_change(e[forks + int(D / h)])
+        lagg = window_change(e[forks - int(D / h)])
+        conv = (f" -> {5.3 * lead / abs(indep):+.1f}% and {5.3 * lagg / abs(indep):+.1f}% of the pulse number by analogy"
+                f" (lagging arm, interval {1.5 * lagg / abs(indep):+.1f} to {9.1 * lagg / abs(indep):+.1f})") if tau > 50 else ""
+        print(f"     d = {0.25 * D:5.1f} length units ({D:3d} time units): leading arm new(x)=old(x-d) {lead / abs(indep):+.3f},"
+              f" lagging arm new(x)=old(x+d) {lagg / abs(indep):+.3f}" + conv)

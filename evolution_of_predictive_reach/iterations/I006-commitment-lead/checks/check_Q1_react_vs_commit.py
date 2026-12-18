@@ -29,6 +29,20 @@ What would contradict them.
     divided by that of the full-state consumer (equal modulation depth),
     differing from rho(L)/sqrt(P_state(L)) by more than 4 standard errors.
 
+Amended after the independent review (review.md, "Measurement").
+ Parts A to C are sampled identities of linear Gaussian prediction: they test
+ the code and the algebra, not a claim that could be false of a physical
+ system. Part D is NOT a check: the test consumer is negligible and there is
+ no carry-over, so for jointly Gaussian signal and supply the covariance of
+ any function of the signal with the supply is the covariance of the signal
+ with the supply times the mean slope of the function (Stein's lemma), and
+ the ratio of the two valued parts equals rho/sqrt(P_F) exactly whatever the
+ clipping or the uptake curve. It is kept as an illustration and its FAIL
+ flag is no longer counted. The brief's constraint 5 (a nonlinear case with
+ a check that can fail) is therefore NOT met for Result 1 by this script.
+ The reviewer's R1 part B (a supply that is a nonlinear function of a
+ first-order process) is a nonlinear case that could have failed.
+
 Run: python3 check_Q1_react_vs_commit.py > out_Q1_react_vs_commit.txt
 """
 import numpy as np
@@ -110,7 +124,7 @@ for a, b in ((0.99, 0.9), (0.9, 0.9), (0.9, 0.5), (0.5, 0.9), (0.998, 0.913)):
           f"  {'FAIL' if flag else 'ok'}")
 print("failures:", bad)
 
-print("\n== D. nonlinear: mass-action uptake, matched removal, supply fluctuation 25 per cent ==")
+print("\n== D. ILLUSTRATION, NOT A CHECK (an identity by Stein's lemma; see the header): mass-action uptake, matched removal, supply fluctuation 25 per cent ==")
 # A lone forecaster among constant-effort consumers on a stock with no carry-over.
 # Its effort is ebar (1 + m z_t), clipped at zero; z_t is a unit-variance signal committed at t - L.
 # Matched removal: the same signal displaced in time by more than 3e5 steps (four displacements averaged).
@@ -147,5 +161,5 @@ for L in (1, 2, 5, 10):
     flag = abs(ratio - th) > 4 * se
     bad += flag
     print(f"L={L:2d}  valued part: reactive {out['reactive'][0]:.3e}  full state {out['full state'][0]:.3e}"
-          f" (first-order formula {lin:.3e})  ratio {ratio:.3f} +- {se:.3f}  theory {th:.3f}  {'FAIL' if flag else 'ok'}")
-print("failures:", bad)
+          f" (first-order formula {lin:.3e})  ratio {ratio:.3f} +- {se:.3f}  identity {th:.3f}")
+print("(not counted: the ratio is an identity; the factor 0.83 to 0.84 against the first-order formula is the mean slope of the clipped modulation)")

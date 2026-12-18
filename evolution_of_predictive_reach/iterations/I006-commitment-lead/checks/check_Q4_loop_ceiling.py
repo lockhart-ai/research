@@ -52,6 +52,25 @@ Amended after the first run (kept as out_Q4_loop_ceiling_first_run.txt).
     E now tests the simulation against (4.5) (within one step) and requires
     it not to exceed (4.4), which stands as an upper bound.
 
+Amended after the independent review (review.md, "The three rewritten
+checks" and Result 4).
+ - The labels of (4.4) and (4.5) are exchanged. (4.4) is the condition for
+   the BEST rule under a lossless store: a consumer that commits a small
+   fraction of its store each time reaches it (reviewer's R3 part A: greatest
+   viable lead 6, 7, 7, 8, 9 as the committed fraction falls from 1 to 0.01,
+   against 6.7 from (4.5) and 9.4 from (4.4)). (4.5) is exact for the one
+   rule simulated here, the whole store committed each time. It was derived
+   after the first run failed and is tested on the same four cases that
+   prompted it, so part E is a fit confirmed on its own data.
+ - (4.4) and (4.5) are defined only for 1/(1 + eps) < R0 < 1: consumers that
+   could not persist without the forecast.
+ - Parts D and E run in the regime where uptake is linear in capacity, so
+   uptake there is not bounded by the supply; this is harmless for a
+   threshold. Part F has the saturating uptake and the fixed supply.
+ - The store here loses nothing. With a store that loses 2 per cent per step
+   the forecaster's threshold rises from 0.850 to 0.923, and at 10 per cent
+   it is above the always-builder's (reviewer's R3 part B).
+
 Run: python3 check_Q4_loop_ceiling.py > out_Q4_loop_ceiling.txt
 """
 import numpy as np
@@ -212,8 +231,8 @@ for p, eps, R0 in ((0.95, 0.3, 0.9), (0.95, 0.3, 0.8), (0.98, 0.2, 0.9), (0.8, 0
     contiguous = viable == list(range(1, Lsim + 1))
     flag = Lsim > np.floor(Lth) or abs(Lsim - np.floor(Las)) > 1 or not contiguous
     bad += flag
-    print(f"p={p} (tau_c={-1 / np.log(a):.1f}) eps={eps} R0={R0}: expected-return bound (4.4) L_max = {Lth:.2f};"
-          f" almost-sure criterion (4.5) L_max = {Las:.2f}; simulated greatest viable lead {Lsim}"
+    print(f"p={p} (tau_c={-1 / np.log(a):.1f}) eps={eps} R0={R0}: (4.4), best rule, reached by fractional commitment: L_max = {Lth:.2f};"
+          f" (4.5), whole store committed (the rule simulated): L_max = {Las:.2f}; simulated greatest viable lead {Lsim}"
           f" (viable leads contiguous from 1: {contiguous}); always-building growth rate at L=1:"
           f" {growth_rate(R0, s, eps, 1.0, 0, False, T):+.4f}" + ("  FAIL" if flag else "  ok"))
 print("failures:", bad)

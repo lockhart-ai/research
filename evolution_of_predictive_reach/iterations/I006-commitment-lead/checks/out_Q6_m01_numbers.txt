@@ -50,21 +50,23 @@ failures: 0
    tau=450: no preview 0.103; preview 40 (= 10 length units upstream): 0.162; preview 100 (= 25 length units upstream): 0.179; preview 200 (= 50 length units upstream): 0.143; preview 300 (= 75 length units upstream): 0.115; preview 400 (= 100 length units upstream): 0.092
 
 == F. a test that the restart facility allows: fields displaced along the travelling pattern at a fork ==
-tau=200: independent arm changes the window mean by -0.0326 (reference, = -5.3% of the count)
-     shift   5.8 length units (lead  23): upstream +0.739 -> +3.92%, downstream -0.533 -> -2.82%
-     shift  10.0 length units (lead  40): upstream +1.353 -> +7.17%, downstream -0.785 -> -4.16%
-     shift  17.5 length units (lead  70): upstream +2.428 -> +12.87%, downstream -0.990 -> -5.24%
-     shift  25.0 length units (lead 100): upstream +3.322 -> +17.61%, downstream -0.999 -> -5.30%
-     shift  50.0 length units (lead 200): upstream +4.047 -> +21.45%, downstream -0.974 -> -5.16%
-tau=300: independent arm changes the window mean by -0.0237 (reference, = -5.3% of the count)
-     shift   5.8 length units (lead  23): upstream +0.762 -> +4.04%, downstream -0.515 -> -2.73%
-     shift  10.0 length units (lead  40): upstream +1.427 -> +7.56%, downstream -0.744 -> -3.95%
-     shift  17.5 length units (lead  70): upstream +2.659 -> +14.09%, downstream -0.919 -> -4.87%
-     shift  25.0 length units (lead 100): upstream +3.791 -> +20.09%, downstream -0.944 -> -5.00%
-     shift  50.0 length units (lead 200): upstream +5.497 -> +29.13%, downstream -0.929 -> -4.92%
-tau=450: independent arm changes the window mean by -0.0177 (reference, = -5.3% of the count)
-     shift   5.8 length units (lead  23): upstream +0.731 -> +3.88%, downstream -0.483 -> -2.56%
-     shift  10.0 length units (lead  40): upstream +1.387 -> +7.35%, downstream -0.697 -> -3.69%
-     shift  17.5 length units (lead  70): upstream +2.652 -> +14.06%, downstream -0.866 -> -4.59%
-     shift  25.0 length units (lead 100): upstream +3.892 -> +20.63%, downstream -0.892 -> -4.73%
-     shift  50.0 length units (lead 200): upstream +6.293 -> +33.35%, downstream -0.865 -> -4.58%
+tau=200: independent arm changes the window mean by -0.0323 (the unit below)
+     d =   5.8 length units ( 23 time units): leading arm new(x)=old(x-d) +0.746, lagging arm new(x)=old(x+d) -0.520 -> +4.0% and -2.8% of the pulse number by analogy (lagging arm, interval -0.8 to -4.7)
+     d =  10.0 length units ( 40 time units): leading arm new(x)=old(x-d) +1.374, lagging arm new(x)=old(x+d) -0.758 -> +7.3% and -4.0% of the pulse number by analogy (lagging arm, interval -1.1 to -6.9)
+     d =  17.5 length units ( 70 time units): leading arm new(x)=old(x-d) +2.472, lagging arm new(x)=old(x+d) -0.946 -> +13.1% and -5.0% of the pulse number by analogy (lagging arm, interval -1.4 to -8.6)
+     d =  25.0 length units (100 time units): leading arm new(x)=old(x-d) +3.384, lagging arm new(x)=old(x+d) -0.976 -> +17.9% and -5.2% of the pulse number by analogy (lagging arm, interval -1.5 to -8.9)
+tau=300: independent arm changes the window mean by -0.0237 (the unit below)
+     d =   5.8 length units ( 23 time units): leading arm new(x)=old(x-d) +0.762, lagging arm new(x)=old(x+d) -0.515 -> +4.0% and -2.7% of the pulse number by analogy (lagging arm, interval -0.8 to -4.7)
+     d =  10.0 length units ( 40 time units): leading arm new(x)=old(x-d) +1.427, lagging arm new(x)=old(x+d) -0.744 -> +7.6% and -3.9% of the pulse number by analogy (lagging arm, interval -1.1 to -6.8)
+     d =  17.5 length units ( 70 time units): leading arm new(x)=old(x-d) +2.659, lagging arm new(x)=old(x+d) -0.919 -> +14.1% and -4.9% of the pulse number by analogy (lagging arm, interval -1.4 to -8.4)
+     d =  25.0 length units (100 time units): leading arm new(x)=old(x-d) +3.791, lagging arm new(x)=old(x+d) -0.944 -> +20.1% and -5.0% of the pulse number by analogy (lagging arm, interval -1.4 to -8.6)
+tau=450: independent arm changes the window mean by -0.0177 (the unit below)
+     d =   5.8 length units ( 23 time units): leading arm new(x)=old(x-d) +0.731, lagging arm new(x)=old(x+d) -0.483 -> +3.9% and -2.6% of the pulse number by analogy (lagging arm, interval -0.7 to -4.4)
+     d =  10.0 length units ( 40 time units): leading arm new(x)=old(x-d) +1.387, lagging arm new(x)=old(x+d) -0.697 -> +7.4% and -3.7% of the pulse number by analogy (lagging arm, interval -1.0 to -6.3)
+     d =  17.5 length units ( 70 time units): leading arm new(x)=old(x-d) +2.652, lagging arm new(x)=old(x+d) -0.866 -> +14.1% and -4.6% of the pulse number by analogy (lagging arm, interval -1.3 to -7.9)
+     d =  25.0 length units (100 time units): leading arm new(x)=old(x-d) +3.892, lagging arm new(x)=old(x+d) -0.892 -> +20.6% and -4.7% of the pulse number by analogy (lagging arm, interval -1.3 to -8.1)
+tau=11: independent arm changes the window mean by -0.0439 (the unit below)
+     d =   5.8 length units ( 23 time units): leading arm new(x)=old(x-d) +0.101, lagging arm new(x)=old(x+d) -0.289
+     d =  10.0 length units ( 40 time units): leading arm new(x)=old(x-d) -0.034, lagging arm new(x)=old(x+d) -0.498
+     d =  17.5 length units ( 70 time units): leading arm new(x)=old(x-d) -0.384, lagging arm new(x)=old(x+d) -0.840
+     d =  25.0 length units (100 time units): leading arm new(x)=old(x-d) -0.757, lagging arm new(x)=old(x+d) -0.998

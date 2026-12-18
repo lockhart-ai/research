@@ -44,6 +44,17 @@ fast root is not far away. A is now tested with a step of 0.01 per cent
 tolerance. The 1 per cent column is still printed. B was not changed and
 did not fail.
 
+Amended after the independent review (review.md, Result 3(b)): part B could
+NOT have supported the conjecture. Both models here have a loss proportional
+to capacity at a rate that does not depend on size and an uptake whose
+returns to scale fall with size; within that class beta falls monotonically
+as the return number rises, so the sign is algebra and no parameter value
+could have produced a rise. What B does test is that the sign survives large
+steps. The test of the conjecture is the choice of loss law: the reviewer's
+R2 (loss through a surface) reverses the sign. General form (reviewer's
+R2.1): with loss ell(K), c = d ln ell / d ln K and turnover time
+T = K/ell(K), the response time is T/(c - beta); here c = 1, T = 1/lam.
+
 Also tabulated, not checks (they are identities or definitions): the build
 time of a unit of size S, and scale against loss rate across designs.
 

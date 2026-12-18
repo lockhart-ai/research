@@ -48,6 +48,29 @@ What would contradict them (small fluctuations, cv = 0.02).
  The runs at cv = 0.10 and 0.25 are reported, not tested (X19: the linear
  formulas are not expected to hold there).
 
+Amended after the independent review (review.md, "Measurement" and Result 5).
+ - Parts B and C at cv = 0.02 CANNOT FAIL. The "theory" figure for the lead-1
+   consumer is 1 - theta g cov/var with cov and var the sample moments of the
+   same run, and the measured value is that expression plus terms of second
+   order in a 2 per cent fluctuation. Without carry-over the stock is
+   exogenous and the crowd does not act on it. They are sampled identities.
+   The white-feed control cannot fail either (every forecast is identically
+   zero), nor the L = 1 control (one series compared with itself). Part A
+   without carry-over is an identity of a first-order autoregression; its two
+   cases with carry-over do test the closed-loop forecast, at 2 per cent.
+ - The informative runs are those at cv = 0.10 and 0.25, compared with the
+   closed forms 0 and 1 - a^(2(L-1)) = 0.469, which do not use the run's
+   moments. There the first-order formulas miss in the direction X19 warns of.
+ - Two normalisations are now printed for the lead-1 consumer: per unit of
+   its forecast variance in the same run (as before), and as a fraction of
+   its own value with no crowd forecasting (g = 0). With carry-over the
+   crowd's activity shrinks the stock's variance and every forecast of it, so
+   the two differ; "keeps more with carry-over" was true only of the first
+   (reviewer's R4b: 0.702 and 0.423).
+ - Everything here is for ONE late committer of negligible size. With a
+   second crowd at lead 1 the late consumer's value goes and the early
+   crowd's forecast becomes a loss (reviewer's R4).
+
 Added after the report's first draft (part D below): a crowd with LIMITED
 information. Feed with two timescales, no carry-over; the crowd is reactive
 (its forecast at lead L is rho(L) times the value it saw at t - L). From
@@ -156,7 +179,7 @@ for a, L, r0 in ((0.9, 1, 0.0), (0.9, 4, 0.0), (0.9, 8, 0.0), (0.9, 4, 0.6), (0.
     print(f"a={a} L={L} r0={r0}: lag: simulated (theory)  " + "  ".join(row) + ("  FAIL" if flag_any else "  ok"))
 print("failures:", bad)
 
-print("\n== B, C. valued parts against the crowd's activity ==")
+print("\n== B, C. valued parts against the crowd's activity (cv = 0.02: sampled identities; cv = 0.10, 0.25: the informative runs) ==")
 bad = 0
 for cv in (0.02, 0.10, 0.25):
     for a, L, r0 in ((0.9, 4, 0.0), (0.9, 1, 0.0), (0.9, 4, 0.6), (0.0, 4, 0.0)):
@@ -178,6 +201,8 @@ for cv in (0.02, 0.10, 0.25):
                 print(f"   g={g:.2f}: white feed: valued parts {vL:.2e} +- {sL:.1e}, {v1:.2e} +- {s1:.1e} (must be zero)"
                       + ("  FAIL" if flag else "  ok"))
                 continue
+            if g == 0.0:
+                base = {"v1": v1, "vL": vL, "var1": var1, "varL": varL}
             nL, n1 = vL / (scale * varL), v1 / (scale * var1)
             thL, th1 = 1 - theta * g, 1 - theta * g * cov / var1
             eL, e1 = sL / (scale * varL), s1 / (scale * var1)
@@ -192,6 +217,8 @@ for cv in (0.02, 0.10, 0.25):
             clipped = np.mean(E <= 0)
             print(f"   g={g:.2f}: same lead {nL:+.3f} +- {eL:.3f} (theory {thL:+.3f}) | lead 1 {n1:+.3f} +- {e1:.3f} (theory {th1:+.3f};"
                   f" no carry-over form {1 - theta * g * a ** (2 * (L - 1)):+.3f}) | Var(uhat_L)/Var(uhat_1) {varL / var1:.3f}"
+                  f" | of its value at g = 0: same lead {vL / base['vL']:+.3f}, lead 1 {v1 / base['v1']:+.3f}"
+                  f" (forecast variance against g = 0: {varL / base['varL']:.3f}, {var1 / base['var1']:.3f})"
                   f" | uptake/feed {total:.4f}, of which covariance with forecasts {total - mean_only:+.5f}; effort at zero {clipped:.3f}"
                   + ("  FAIL" if flag else ""))
 print("failures:", bad)
