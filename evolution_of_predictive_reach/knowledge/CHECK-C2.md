@@ -30,7 +30,7 @@ drafted page that carry an ID or a citation.
 | Q3.1 | 48 | 14 | 0 |
 | Q3.2 | 40 | 14 | 0 |
 | Q3.3 | 53 | 13 | 0 |
-| Q4.1 | 41 | 15 | 1 |
+| Q4.1 | 41 | 15 | 0 |
 | Q4.2 | 28 | 10 | 1 |
 | Q5 | 40 | 12 | 1 |
 | Q6.2 | 36 | 7 | 1 |
@@ -284,7 +284,8 @@ Corrections:
 15. "Counting capacity as predictive information failed in three models
     (AX8)." X17: three cases, the third from an unreviewed model (P12).
 
-Removed: the suggestion to read McShea (1994). It is in no source here.
+Removed, then restored at the level of its abstract after L005: the
+suggestion to read McShea (1994). It was in no source on this branch.
 
 **P03.** The page reported that P03 fails in the partner model. Confirmed
 with a narrower wording. Inventory M5.12 and the archive writeup
@@ -479,10 +480,34 @@ Two small disagreements now on the pages and not resolved by any source:
 Not checked for this addition: L004's notes other than the one on Cremer et
 al.; the papers themselves.
 
+## After the check: literature request L005 folded in
+
+L005 finished after L004 and is on `main` (commit 069cf56). Read there,
+read-only: alerts C20 to C26, the L005 report, and its notes on the leaf 4.1,
+4.2 and 6.2 works. The report calls the alerts C15 to C21; the pages use the
+numbers in `alerts.md`. Reading levels without an alert are cited as "L005
+report, statement N". Nothing was copied.
+
+| Page | What changed |
+| --- | --- |
+| Q6.2 | The sentence that none of the seven citations had been read in full is replaced: five have full main-text reads (Mattingly et al. 2021 and 2026, Ni et al. 2020, López García de Lomana et al. 2017, Mahilkar et al. 2022); Woelfle et al. 2004 and Mitchell et al. 2009 are abstract only and marked provisional. Each row now carries L005's statement and reading level. The square root moved from "unverified" to "right in form" with C23's conditions: a derived bound; speed measured linear in steepness over 0.1 to 0.4 per mm; information rate computed, not measured per gradient; cells at 65 ± 5% of the bound; not a measured shape for an access curve; speed, not power. C26 added: laboratory-evolved anticipation was often transient. The guide's "check" lines are replaced by L005's stated limits. |
+| Q6.2, section 6 | The drafted question (is the Mattingly relation a square root, at a fixed environment?) is answered by L005 and was no longer open. Replaced by the reading question that remains: whether Mitchell et al. 2009 or Tagkopoulos et al. 2008, in full text, test the effect of one learned regularity on a second. Neither text was reached by L004 or L005. |
+| Q4.1 | Roberts 2013 is no longer "indexed, not read": introduction and theorems through a tool's account, with the condition that its model has unlimited growth and no cost of position, so it is a warning and not the matched null. Knoll and Bambach 2000: abstract only, stated as such. C26 added to the open item on reversal. Section 6 no longer proposes reading Roberts first. |
+| Q4.1, McShea 1994 | The removal recorded above is reversed. L005 read the abstract: three tests separating driven from passive trends, none of them on a maximum. Cited at that level in section 6. The page's count is now 15 corrected, none removed. |
+| Q4.2 | Shalizi and Crutchfield 2001 (main text through a tool's account), Still, Crutchfield and Ellison 2010 (first part through a tool's account) and Bialek et al. 2001 (about one third through a tool's account) are now rows with what each supports. None supports reach: L005's reading is that none of the papers sharing the bottleneck objective says how many futures one record serves. Creutzig et al. 2009 was sought and not reached; the earlier removal stands, with that noted. Tishby et al. 1999 and Kawan 2018 were not opened. |
+| Q5 | C24 added beside X06 (holding costs exist for stated implementations; none universal). Tzelios and Bishop 2021 changed from "abstract only ... bounded by" to L005's partial read: a numerical trend, not a proved bound. |
+
+Reading levels through "a tool's account" mean a fetch tool's answer about
+the page, not the page: L005 says equations and numbers from those reads
+should be checked before reuse. The pages carry that label on each row.
+
+Not checked for this addition: the papers themselves; L005's notes on works
+outside leaves 4.1, 4.2 and 6.2.
+
 ## Length
 
-All seven pages are over the 1,000-word aim: about 1,200 to 1,580 words of
-text after L004, against 1,030 to 1,130 as drafted. The corrections added
+All seven pages are over the 1,000-word aim: about 1,400 to 1,600 words of
+text after L004 and L005, against 1,030 to 1,130 as drafted. The corrections added
 conditions, strengths and a second measure where one stood before, L004
 added five known results, and sourced content was not dropped. The three
 section 3 pages are the longest. They could be shortened by moving the model
@@ -491,6 +516,9 @@ tables to one shared page.
 ## Not changed, for the next assessment
 
 - `knowledge/README.md` still lists these seven leaves as "not yet checked".
+- Alert IDs A8 to A10 and C15 to C26, and KL07 to KL11, resolve only on
+  `main`. This branch should be merged with `main` before the pages are
+  read against the ledgers.
 - P02 and X04 carry the two verification findings above only on the pages;
   the ledgers are unchanged.
 - K01's ledger conditions name shared noise; the pages that quote K01 as
