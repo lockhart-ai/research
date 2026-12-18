@@ -39,7 +39,7 @@ every leaf file has been reviewed.
 | Legacy models of 16 and 17 December | `legacy/` | P01 to P04, X01 to X06 | Extracted |
 | Iteration I001 | `iterations/I001-acquisition-baseline/` | Leaves 2.1, 1.3, 3.2 | Reviewed. Assessment pending. |
 | Archive: models, assignments, exploratory work | `legacy/archive-2026-12-17/` | To be proposed in `PROPOSED-LEDGER.md` | Inventory A001 running |
-| Archive: superseded programme, differences only | `legacy/archive-2026-12-17/` | `log/proposals.md` | Comparison A002 running |
+| Archive: superseded programme, differences only | `legacy/archive-2026-12-17/PROGRAMME-DIFFERENCES.md` | `log/proposals.md` | Compared: 71 differences, 6 conflicts, none adopted. Seven results without ledger entries passed to inventory A001. |
 | Literature landscape | `literature/map.md`, `literature/alerts.md` | All leaves | First pass done, mostly from abstracts |
 | Closest prior art, full reads | `literature/requests/L002-closest-prior-art/` | Leaves 1.2, 1.4, 2.2, 3.2 | L002 running |
 | Still's results | `literature/requests/L003-still-results/` | Leaves 1.3, 4.2 | L003 running |
