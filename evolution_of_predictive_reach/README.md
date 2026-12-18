@@ -33,6 +33,7 @@ evolution_of_predictive_reach/
   models/           one folder per independent implementation, each with SPEC.md
   lib/              shared measurement code, with tests
   theory/           derivations, tied to principle IDs
+  literature/       what is already known: map, prior-art alerts, notes, requests
   templates/        blank versions of every record
   legacy/           models built before the programme was fixed
 ```
@@ -46,6 +47,7 @@ evolution_of_predictive_reach/
 | Model | `M01`, `M02`, ... | `models/M01-short-name/` |
 | Dead end | `X01`, `X02`, ... | `log/dead-ends.md` |
 | Decision | `D001`, `D002`, ... | `log/decisions.md` |
+| Literature request | `L001`, `L002`, ... | `literature/requests/L001-short-name/` |
 | Question | `Q1.3` and so on | the programme's question tree |
 
 Records refer to each other by ID.
