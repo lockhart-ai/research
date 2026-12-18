@@ -48,3 +48,11 @@ The 27-page research plan that the current programme replaced is in
 Not in this repository: the earlier drafts of the July manuscript and its code
 archive (guide IDs p03 and p11 to p17), and the documents the guide lists as
 p08 to p10.
+
+## The archive of the earlier workstream
+
+`archive-2026-12-17/` holds a separate, earlier line of work on the same
+question: its programme editions, seven model packages, six assignments with
+reviews, and exploratory variants. Read `archive-2026-12-17/QUARANTINE.md`
+first. Several of the notes above also appear there, sometimes in a later
+version.

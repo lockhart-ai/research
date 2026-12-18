@@ -1,0 +1,265 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[left=0.78in,right=0.78in,top=0.86in,bottom=0.82in,headheight=17pt,headsep=17pt,footskip=26pt]{geometry}
+\usepackage{amsmath,fontspec,unicode-math,booktabs,xcolor,graphicx,fancyhdr,hyperref}
+\IfFontExistsTF{IBM Plex Sans}{\setmainfont{IBM Plex Sans}}{\setmainfont{Latin Modern Sans}}
+\IfFontExistsTF{Lora}{\newfontfamily\display{Lora}}{\newfontfamily\display{Latin Modern Roman}}
+\IfFontExistsTF{DM Mono}{\setmonofont{DM Mono}}{\setmonofont{Latin Modern Mono}}
+\setmathfont{Latin Modern Math}
+\definecolor{ink}{HTML}{162F42}
+\definecolor{jade}{HTML}{006A62}
+\definecolor{dust}{HTML}{4D6573}
+\definecolor{wash}{HTML}{EDF5F3}
+\definecolor{copper}{HTML}{A74225}
+\hypersetup{pdftitle={When prediction pays for more prediction},pdfauthor={Research notes for Jared Lockhart},colorlinks=true,urlcolor=jade,linkcolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\newcommand{\topic}{overview}
+\fancyhead[L]{\small\bfseries\color{jade}predictive information\quad /\quad research notes for jared lockhart}
+\fancyhead[R]{\footnotesize\ttfamily\color{dust}\topic}
+\fancyfoot[L]{\footnotesize\color{dust}working model\quad /\quad 17 december 2026}
+\fancyfoot[R]{\footnotesize\ttfamily\color{jade}\thepage\quad /\quad 9}
+\renewcommand{\headrulewidth}{.7pt}\renewcommand{\footrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\newcommand{\titleline}[1]{{\display\fontsize{23}{28}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\bfseries\fontsize{13}{16}\selectfont\color{jade}#1\par}\vspace{-3pt}}
+\newcommand{\captext}[1]{{\fontsize{9.5}{12}\selectfont\color{dust}#1\par}}
+\newcommand{\panel}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\colorbox{wash}{\parbox{\dimexpr\linewidth-20pt\relax}{#1}}\par\endgroup}
+\newcommand{\nxt}[2]{\clearpage\renewcommand{\topic}{#1}\titleline{#2}}
+\newcommand{\graphic}[1]{\par\noindent\includegraphics[width=\linewidth]{figures/#1.pdf}\par}
+\newcommand{\tab}[2]{{\small\renewcommand{\arraystretch}{1.16}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}#1@{}}#2\end{tabular*}}\par}
+\newcommand{\pos}{_{+}}
+\newcommand{\dd}{\mathrm{d}}
+\raggedbottom
+\begin{document}\color{ink}\raggedright
+\titleline{when prediction pays for more prediction}
+\textbf{a partner can use a public cue to coordinate a future action. a competitor can use that same cue to intercept it.} when the competitor catches up, the pair can benefit from coordinating on a more detailed action. each extra detail has to repay the cost of building and keeping the machinery that distinguishes it.
+
+\graphic{climb}
+\captext{the deepest active class is the highest bit count with density at least 0.5. the main experiment starts with one-bit and zero-bit pairs. lines show medians across 16 runs, with 10th to 90th percentile bands. the lower panel uses ten-unit intervals and eight additional runs with reinvestment disabled. shading at right marks the measurement window.}
+
+\sub{what survived the tests}
+every run reached 12 predictive bits. a stricter test asks whether a class reached density 0.5 or more for at least 90\% of the final 600 observations. by that measure 15 runs sustained 11 bits and one sustained 12. pairs with no predictive information cleared the density cutoff in 99.6\% of late observations.
+
+with the same external supply and evolving competitors, useful power rose from 19.90 with upgrades disabled to 53.34 with upgrades enabled. deeper signalling and longer receiver memory had to be purchased separately, using only the extra work attributable to prediction.
+
+in the simplified system, a coexistence proof explains why the zero-bit class persists once the community has assembled. the simulations separately test whether a community can get there from the simplest starting classes.
+
+\panel{\textbf{the scope of the claim.} the model gives a conditional route to a rising ceiling. remove the competitors and zero-bit cooperation earns 77.17 units, more than the arms race earns. the feedback can improve output in a given ecology even when a different ecology rewards simplicity.}
+
+\nxt{mechanism}{what does a bit actually buy?}
+imagine a pair that can bring two contacts together to engage a source of work. one member chooses the setting for the next encounter. its partner sees the choice briefly, then must retain enough information to meet it. other consumers can observe the choice too. they benefit by arriving at the same setting.
+
+\sub{a prediction problem with a checkable answer}
+let the public cue specify an independent, uniform $n$-bit word $Z$ that the emitter will execute one step later. the receiver has $j$ bits of state. the cue disappears before the decision. all retained copies and preset actions count toward memory. there is no other view of the word or privately shared cue.
+
+a receiver with $2^j$ internal states can name at most $2^j$ words correctly. keeping the first $\min(j,n)$ bits and filling in the rest achieves the bound. for this strategy,
+\[
+ q_{nj}=I(M_t;Z_{t+1}\mid n,j)=\min(n,j)\ \text{bits},\qquad
+ a_{nj}=2^{-(n-j)_+}.
+\]
+the notation $v_+=\max(v,0)$ gives exact-match probability $a_{nj}$. an observer with $k$ bits succeeds with probability $K_{kn}=2^{-(n-k)_+}$ by the same argument. randomizing the receiver cannot improve the counting bound.
+
+\tab{lrrr}{\toprule
+\textbf{six-bit action}&\textbf{retained bits}&\textbf{possible guesses}&\textbf{success}\\\midrule
+blind receiver&0&1&1/64\\
+short by two&4&16&1/4\\
+short by one&5&32&1/2\\
+matched receiver&6&64&1\\\bottomrule}
+
+\sub{where the opportunity comes from}
+a zero-bit pair always meets at the same setting. it earns the entire coordination bonus and is easy to intercept. a solitary unit stays outside that interaction. it avoids interception and earns only a fraction $s$ of what a successful pair can obtain. a new pair can capture more of the available work if it coordinates reliably while avoiding some interception.
+
+a type with dimensions $(n,j)$ costs $m_{nj}=2+(n+j)/2$ structural units. a matched pair costs $m_n=2+n$, an observer costs $2+k$, and a solitary costs two. the offset pays for a basic machine. the two halves of an extra unit pay for a signal setting and its receiver. these prices are assumptions. the model supplies the ability to double the number of settings. it lets competition determine whether the added detail is worth keeping.
+
+\panel{\textbf{what grows.} the measured information concerns a partner's future action, conditional on the type. the emitter helps create that prediction problem. no increase in the predictability of the abiotic input is required. independent new words prevent credit for simply remembering a fixed label.}
+
+\nxt{work account}{a finite supply and a paid upgrade}
+let $z$ be solitary density, $x_{nj}$ pair density, $y_k$ observer density, and $X=z+\sum x_{nj}$. all hosts draw from a common flow $F$. use $S=0.8F$, $P=S/(1+X)$, and $B=2/s$. the denominator describes competition with a background outflow of one. the 80\% share is available for construction. the rest goes equally to a useful load and operating loss.
+
+\sub{the role of prediction}
+for reliable partner access the construction power of a pair and the part specifically due to prediction are
+\[
+ G_{nj}=P[s+(1-s)a_{nj}],\qquad
+ \Delta_{nj}=P(1-s)(a_{nj}-2^{-n}).
+\]
+the comparison uses the same apparatus and word with its retained information removed. a blind receiver guesses correctly with probability $2^{-n}$. for a matched pair the dividend is $P(1-s)(1-2^{-n})$. it is zero for a fixed setting.
+
+in the main runs a fraction $\eta$ of this dividend enters a fund for additions. half goes to each side in expectation. each half-unit buys one new component on a living pair of that type. the rest finances ordinary births. copies inherit the current configuration. each nonempty side risks losing its last component at rate $\lambda$. no paired upgrade occurs in a single step.
+
+at the reference equilibrium, even a perfectly matched pair has an addition rate per side below $\eta(1-s)P=0.0081$. the loss rate on each nonempty side is 0.009. the model therefore offers a useful separation between changes within a pair and the spread of heritable types.
+
+\sub{where the feedback saturates}
+a matched pair's dividend, measured against blind guessing, approaches $P(1-s)$ as depth rises. its direct increment from $n$ to $n+1$ is only $P(1-s)2^{-n-1}$. both matched pairs already coordinate perfectly. the marginal fitness benefit of going deeper must therefore come from a change in interception.
+
+\sub{avoiding a second claim on the same work}
+a successful observer removes stored host structure, receiving half and losing half to dissipation. write $L_n=\sum_k K_{kn}y_k$ and $T=\sum_{nj}x_{nj}L_n$. the corresponding hazard of losing a pair is $L_n/m_{nj}$. natural turnover has rate one. let $E$ include all standing structure and unspent balances. if $J=ps z+\sum x_{nj}G_{nj}$ and $D$ is work lost in turnover and component removal, then
+\[
+ \dot E=J-D-T/2,\qquad P_{\rm useful}=J/8,\qquad
+ P_{\rm gross}=J/0.8\le F.
+\]
+here $P_{\rm gross}$ is external power captured before allocation. the observer's intake is an internal transfer. uncaptured supply bypasses the system.
+
+\panel{\textbf{physical boundary.} this is the harvest branch of the earlier reinvestment framework. a correct setting gates an externally powered event. there is no second credit for avoided dissipation. the simulation accounts for work in discrete units. it assumes the gate and its operating budget, and supplies no microscopic heat-engine protocol.}
+
+\nxt{invasion threshold}{why the climb has an endpoint}
+to isolate selection, first suppress mutation, switching, upgrades and component loss. consider matched residents. their net growth and that of rare observers are
+\[
+ g_n=\frac{P-(2+n)-L_n}{2+n},\qquad
+ g^o_k=\frac{\tfrac12\sum_n K_{kn}x_{nn}-(2+k)}{2+k}.
+\]
+the solitary's growth is $P/B-1$. suppose $h$ is the deepest established pair, at break-even, with no observer above $h$. a new word bit halves every incumbent observer's success. the new pair saves $L_h/2$ and pays one extra unit per lifetime.
+\[
+ \boxed{\ (h+3)g_{h+1}=\tfrac12(P-2-h)-1\ }\qquad
+ \text{advance if } P>h+4.
+\]
+\graphic{advantage}
+\captext{surplus before the next invasion. each bar uses a separate resident equilibrium provisionally capped at the indicated depth. here $S=620$ and $B=15.5$, so $P=15.5$ along the sequence.}
+
+\sub{the resource test and the solitary alternative}
+when observers through $h$ coexist, the deepest observer fixes total pair density at $2(h+2)$. solitaries enter if $P>B$. on that branch $P=\min\{B,S/(2h+5)\}$. thus the largest matched depth is the largest integer $n\ge1$ satisfying both inequalities, or zero if none qualify.
+\[
+ \boxed{\ S>(n+3)(2n+3)\quad\text{and}\quad B>n+3.\ }
+\]
+equality is neutral at entry. with $S=620$, depth 12 clears both tests ($620>405$ and $15.5>15$). depth 13 fails the second. the large-supply approximation $\sqrt{S/2}$ applies only before the coordination limit binds. it is a scaling across supply levels. the time trace bends toward a ceiling.
+
+\panel{\textbf{two different thresholds.} the original paper asks if investment can replace loss inside a system. here the invasion test asks if a rare, fully matched pair can spread. it does not give the chance of building that pair through two individually costly changes.}
+
+\nxt{population}{a higher ceiling with a lower mean}
+the clearest comparison changes just the supply. at the same payoff for coordination, increasing $S$ from 120 to 2,480 took the persistent frontier from 5 to 12 bits. the average over all hosts fell from 2.67 to 1.05. the extra supply supported a large population of solitary hosts.
+
+\graphic{depth}
+\captext{left, late pair density at the reference supply, grouped by actual information retained. whiskers span the means of the 16 runs. the dashed line is the interior prediction. right, the analytical ceiling at two values of $B$, on a logarithmic supply axis.}
+
+\tab{lrrrrrr}{\toprule
+\textbf{environment}&$S$&$B$&\textbf{runs}&\textbf{ceiling $h$}&\textbf{observed $H_{90}$}&\textbf{mean bits}\\\midrule
+low supply&120&15.5&6&5&5&2.67\\
+reference&620&15.5&16&12&11&4.01\\
+high supply&2,480&15.5&6&12&12&1.05\\
+high supply, larger bonus&3,120&19.5&6&16&16&1.79\\\bottomrule}
+\captext{$H_{90}$ is the median persistent depth across runs. the first and third rows use the same time step, depth cap and partner rule. each starts from its own supply-dependent founder densities.}
+
+\sub{why the two statistics separate}
+where both lifestyles and the top observer coexist, the total host density is $X=S/B-1$. there are two units of pair density at each depth below $h$ and four at $h$. this gives $\bar q=h(h+3)/X$. once $B$ limits the frontier, added supply can grow the denominator while the numerator stays fixed. in the actual high-supply runs the mean among pairs alone was 6.17 bits.
+
+\sub{what a new class contributes}
+at the reference supply, impose successive maximum depths from zero through twelve and let the ideal community equilibrate each time. each step replaces two units of solitary density with pairs. useful power increases by $(B-2)/4=3.375$ per step, from 16.5 to 57. simple pairs still capture work and replace their losses. their net population growth at equilibrium is zero.
+
+\nxt{dependence}{how hard is it to step back?}
+take a matched six-bit pair in the reference equilibrium. it receives 15.5 units, needs eight for replacement and loses 7.5 to observers. a smaller matched pair can also break even. the cost of moving between them depends on which part changes first.
+
+\graphic{retention}
+\captext{left, net construction power in the same resident environment. rows give receiver memory, columns give signal length. right, the share of expected surviving pair descendants whose ancestry has visited a lower matched state. each line starts with the same six-bit pair.}
+
+\sub{the penalty for changing one part}
+shorten the signal first and the receiver still succeeds, but observers catch the pair more often. saving half a unit leaves a deficit of 0.5. shorten the receiver first and the success probability falls to one half. the deficit is 6.25. shorten both at once and the five-bit pair breaks even. the same mismatches impede ascent, so this penalty alone gives no direction to evolution.
+
+\sub{a separate test of return paths}
+hold the resident field fixed and follow the expected number of descendants of a rare marked pair. run the calculation again, removing the mark at the first visit to a matched state below six. one minus the ratio of marked counts gives the fraction plotted above. solitary descendants leave the calculation.
+
+\tab{lrrr}{\toprule
+\textbf{rule at time 100}&\textbf{ever lower and matched}&\textbf{fewer bits now}&\textbf{count per founder}\\\midrule
+separate changes&8.95\%&19.69\%&0.049\\
+same moves, neutral growth&17.58\%&63.61\%&1.000\\
+joint changes&45.69\%&35.06\%&0.742\\\bottomrule}
+
+\panel{\textbf{a conditional barrier.} the separate rule leaves very few descendants. the fractions therefore reflect strong filtering. they describe expected counts in a fixed community. the probability that a real lineage reverts in a changing population remains open.}
+
+\nxt{controls}{what actually drives the climb?}
+in the main model, upgrades draw exclusively on the work gained by using a prediction. this gives a direct test of sufficiency. two more controls let any pair spend a fixed fraction of its total construction income instead, calibrated to spend the same amount as a matched six-bit pair.
+
+\tab{lrrrr}{\toprule
+\textbf{change from the main model}&\textbf{runs}&\textbf{median $H_{90}$}&\textbf{range}&\textbf{useful power}\\\midrule
+\textbf{main model}&16&11&11--12&53.34\\
+disable purchases&8&1&1&19.90\\
+cap both parts at one bit&6&1&1&19.88\\
+remove receiver information&8&0&0&16.51\\
+let observers always succeed&8&0&0&16.51\\
+remove observers&8&0&0&77.17\\
+freeze observer memory at zero&8&5&5&75.14\\
+mix half the encounters at random&6&0&0--4&16.57\\\midrule
+use all earnings as the funding base&8&11&11&53.29\\
+same rule, start at zero bits&8&11&11--12&53.32\\\midrule
+halve the time step&6&11&11--12&53.43\\
+halve the population scale&6&11&11--12&53.55\\
+raise the allowed depth from 20 to 32&6&11&11&53.33\\
+slow both purchases and losses&6&11&11--12&53.73\\\bottomrule}
+
+\captext{useful power is the mean realized output over the final 600 time units, averaged over runs. all rows use $S=620$ and $B=15.5$. $H_{90}$ requires density at least 0.5 at the same information depth in at least 540 of the observations at times 601 through 1,200.}
+
+\sub{funding and selection do different jobs}
+when purchases stop, the main model has no route to a new depth. this explains the one-bit outcome by construction. in the general funding controls, the spending fraction is $\eta(13.5/15.5)(63/64)$. every run reached twelve even from a zero-bit start. in contrast, the prediction-only rule needs a seed because $\Delta_{00}=0$.
+
+the counterintuitive result is that every main run recorded more component losses than additions on living pairs. the averages were 470,610 lost and 402,336 added. these counts exclude inherited components in new copies. selection and copying can spread a successful configuration even when existing pairs lose more parts than they gain.
+
+\sub{what fails when partners mix}
+for the mixed control, multiply $a_{nj}$ by $r+(1-r)\sum_j x_{nj}/X$, with $r=0.5$. half the time, agreement requires drawing a partner from the same signalling class. rare new classes then struggle to find partners. four runs stayed at a persistent depth of zero and two reached four.
+
+\panel{\textbf{what gives the process direction?} extra signal detail helps a pair escape observers. memory lets its partner still collect the reward. observers then gain by catching up, which can make another bit worth its cost. the source of work stays external throughout.}
+
+\nxt{coexistence}{why the simplest types persist}
+\panel{\textbf{claim for the matched system.} use the reference supply and payoffs, any finite cap of at least twelve, and no conversions, losses of components, switching or mutation. if solitaries and all pair and observer classes from zero through twelve begin at positive density, each stays bounded away from zero. their time averages converge to the resident values.}
+
+\sub{a quantity that can only decrease}
+write $x_n=x_{nn}$ for matched pairs. stars denote the equilibrium given on page 9. the pair densities are two below depth twelve and four at twelve. observer densities are two at zero, one at depths one through eleven, and one half at twelve. solitary density is eleven. higher densities vanish at this reference equilibrium.
+
+let $m_i=2+i$ and define the pair and observer surpluses
+\[
+ A_n=P-m_n-\sum_k K_{kn}y_k,\qquad
+ D_k=\tfrac12\sum_n K_{kn}x_n-m_k .
+\]
+their equations are $\dot x_n=x_n A_n/m_n$, $\dot y_k=y_k D_k/m_k$ and $\dot z=z(sP-2)/2$. write $\phi(u,v)=u-v-v\log(u/v)$ for $v>0$, with $\phi(u,0)=u$. each term below is nonnegative.
+\[
+ V=\tfrac{2}{s}\phi(z,z^*)+\sum_n m_n\phi(x_n,x_n^*)+
+ 2\sum_k m_k\phi(y_k,y_k^*).
+\]
+differentiation gives $(1-v/u)\dot u$ for each unweighted term. the factor of two on observers cancels the pair--observer interaction because an observer recovers half of a pair. the solitary weight makes its response to $P$ the same as a pair's. using $sP^*=2$,
+\[
+ \boxed{\displaystyle
+ \dot V=-\frac{S(X-X^*)^2}{(1+X)(1+X^*)}
+         +\sum_{n>12}x_n A_n^*+2\sum_{k>12}y_k D_k^*\ \le 0.}
+\]
+all resident surpluses vanish. higher observers receive 14 and cost at least 15. higher pairs cannot recover their extra cost because even the first extra bit saves only 0.75.
+
+\sub{what follows from the inequality}
+each term is bounded by the initial value of $V$. a term with a positive reference density diverges if its class approaches zero. this proves persistence, with a bound depending on the initial state. all densities are bounded above as well.
+
+integrating the inequality makes the mean squared deviation of $X$ and the mean densities of higher classes tend to zero. thus mean $P$ tends to $P^*$. divide the changes of the resident log densities by elapsed time. these ratios vanish, so the time-averaged resident equations reduce to the same linear break-even conditions as at equilibrium.
+
+the resident matrix $K$ has determinant $2^{-12}$. subtract each preceding row from its successor, working from the bottom up, to obtain an upper triangular matrix. this fixes the mean pair and observer densities uniquely. subtracting the pairs from total host density fixes mean $z$.
+
+\captext{the proof allows fluctuations. it establishes persistence after assembly. arrival from a one-bit population is a separate numerical result.}
+
+\nxt{methods and scope}{how to check the result}
+\sub{a resident equilibrium without conversions}
+write $C=\sum_n x_{nn}$ and $x_n=x_{nn}$. use the depth $h$ from page 4, truncated if an external cap is imposed. for $h\ge1$, one solution to the zero-growth equations is
+\[
+ C=\min\{2(h+2),S/(h+3)-1\},\quad
+ z=(S/B-1-C)_+,\quad P=S/(1+C+z),
+\]
+\[
+ x_{i<h-1}=2,\quad x_{h-1}=4-x_h/2,\quad x_h=2[C-2(h+1)],
+\quad y_0=2,\quad y_{0<i<h}=1,\quad y_h=P-h-3.
+\]
+at $h=0$ use $C=x_0=\min(4,S/2-1)$, $y_0=P-2$ with the same $z,P$ rules. take $S,B>2$. missing types have zero density. the top observer can be absent. the formulas come from subtracting successive break-even equations with the factor of one half in $K$. substituting them at the reference point gives $z=11$, $x_{12}=4$ and $y_{12}=0.5$.
+
+a jump of $d$ levels saves $(1-2^{-d})L_h\le dL_h/2$. a failed first step therefore cannot be bypassed by a larger matched jump. the supplied script checks 960 parameter combinations, including unmatched invaders and equality cases. this construction gives a resident solution and an entry test. global convergence of the evolving model remains unproved.
+
+\sub{finite population and marked descendants}
+the baseline uses 1,000 individuals per density unit, a time step of 0.025, a depth limit of 20, $\eta=0.0006$ and $\lambda=0.009$. start with $z=35$, $x_{00}=1$, $x_{11}=2$, $y_0=13.5$. classes pool quarter-unit tickets. a share 0.001 of birth work switches between pair and solitary modes, with solitaries founding fixed pairs. observer offspring work shifts up or down with probability 0.002 each. the audit covers 356 runs across model versions and 427,556 recorded states.
+
+for page 6 the rare lineage adds each part at rate $\eta\Delta$ and loses each at rate $\lambda$. joint moves change both at those rates. subtract purchase costs from $G$ before copying. local growth is $0.999(G-\text{spending})/m-1-L_n/m$. the neutral control sets it to zero. the calculation exponentiates the resulting linear operator with and without removal of the mark.
+
+\sub{connection to the earlier work}
+the july draft used the dissipation saving at fixed memory with no independent harvest. here the gain comes from access to external work. a physical realization would have to price the signal, timing, retention and actuator and demonstrate that the margin survives. there is no conclusion here about an unlimited travelling wave, or about the historical trend in life.
+
+the original coordination sweep reproduced its two proposed limits to within about 2\% at full assortment in its two supply and payoff sweeps. the new model adds a cost for both sides, an explicit memory task and a conserved work account. the numerical depths use a different price scale.
+
+\sub{what would distinguish the mechanism}
+hold coordination success and available supply fixed. increase the interception probability of an observer short by one bit. the invasion condition predicts that reducing the escape benefit below the cost of one component pair stops the advance. the test should measure intercepted work directly, since frontier speed alone cannot identify the funding route.
+
+\captext{related work, with links\quad
+\href{https://doi.org/10.1103/PhysRevLett.109.120604}{still et al. (2012), thermodynamics of prediction}\quad
+\href{https://doi.org/10.1016/j.jtbi.2010.01.010}{komarova and levin (2010), eavesdropping and language dynamics}\quad
+\href{https://doi.org/10.1103/PhysRevE.108.044407}{seoane and solé (2023), how turing parasites expand the computational landscape of digital life}.}
+\end{document}

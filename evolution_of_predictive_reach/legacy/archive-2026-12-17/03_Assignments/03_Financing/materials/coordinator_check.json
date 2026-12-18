@@ -1,0 +1,51 @@
+{
+  "first": {
+    "retain": {
+      "proposal": 0.4166666666666667,
+      "write_if_proposed": 0.6088609496226074,
+      "success_if_proposed": 0.5001241003992546,
+      "overall": 0.20838504183302275
+    },
+    "shunt": {
+      "proposal": 0.4166666666666667,
+      "write_if_proposed": 0.3221477602372964,
+      "success_if_proposed": 0.20242367333803962,
+      "overall": 0.08434319722418317
+    }
+  },
+  "second_eligible": 0.20064115581831063,
+  "second_original": {
+    "retain": {
+      "three": 0.3278276635752807,
+      "rollback": 0.0461801661680066,
+      "above_one": 0.3740078297432873,
+      "alive": 0.5533992145643076
+    },
+    "shunt": {
+      "three": 0.31937393404702896,
+      "rollback": 0.09508099131048603,
+      "above_one": 0.414454925357515,
+      "alive": 0.5820630941252091
+    }
+  },
+  "second_nonnegative_trial_income": {
+    "retain": {
+      "three": 0.3130097615618237,
+      "rollback": 0.41966609779879754,
+      "above_one": 0.7326758593606213,
+      "alive": 0.8793841455852559
+    },
+    "shunt": {
+      "three": 0.30565980201880827,
+      "rollback": 0.4332241440860931,
+      "above_one": 0.7388839461049014,
+      "alive": 0.8788650401904456
+    }
+  },
+  "payback": {
+    "expected_extra_per_packet": 0.02992592069966675,
+    "ideal_gain_over_212": 6.344295188329351,
+    "setup_and_write": 19.8,
+    "ideal_break_even_packets": 662
+  }
+}

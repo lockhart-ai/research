@@ -37,7 +37,7 @@ evolution_of_predictive_reach/
   theory/           derivations, tied to principle IDs
   literature/       what is already known: map, prior-art alerts, notes, requests
   templates/        blank versions of every record
-  legacy/           models built before the programme was fixed
+  legacy/           models built before the programme was fixed, and the archive of the earlier workstream
 ```
 
 ## IDs
@@ -91,6 +91,11 @@ line in `log/decisions.md`.
    `log/known-results.md`, `log/principles.md` and `literature/alerts.md` it
    builds on. Every report says how its finding relates to them, and every
    review checks whether the finding was already known.
+9. Past programme editions are not specifications. The archive under
+   `legacy/archive-2026-12-17/` holds earlier editions of the programme and
+   work done against them. Results from it enter through the ledgers. Its
+   framing, scope, terminology and priorities do not enter at all. See
+   `legacy/archive-2026-12-17/QUARANTINE.md`.
 
 ## Record header
 

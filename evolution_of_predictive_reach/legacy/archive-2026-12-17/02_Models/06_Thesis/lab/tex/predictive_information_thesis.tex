@@ -1,0 +1,149 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[left=0.78in,right=0.78in,top=0.86in,bottom=0.82in,headheight=17pt,headsep=17pt,footskip=26pt]{geometry}
+\usepackage{amsmath,fontspec,unicode-math,booktabs,xcolor,graphicx,fancyhdr,hyperref}
+\IfFontExistsTF{IBM Plex Sans}{\setmainfont{IBM Plex Sans}}{\setmainfont{Latin Modern Sans}}
+\IfFontExistsTF{Lora}{\newfontfamily\display{Lora}}{\newfontfamily\display{Latin Modern Roman}}
+\IfFontExistsTF{DM Mono}{\setmonofont{DM Mono}}{\setmonofont{Latin Modern Mono}}
+\setmathfont{Latin Modern Math}
+\definecolor{ink}{HTML}{162F42}
+\definecolor{jade}{HTML}{006A62}
+\definecolor{dust}{HTML}{4D6573}
+\definecolor{wash}{HTML}{EDF5F3}
+\definecolor{copper}{HTML}{A74225}
+\hypersetup{pdftitle={The evolution of predictive information},pdfauthor={Research notes for Jared Lockhart},colorlinks=true,urlcolor=jade,linkcolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\newcommand{\topic}{core thesis}
+\fancyhead[L]{\small\bfseries\color{jade}predictive information\quad /\quad research notes for jared lockhart}
+\fancyhead[R]{\footnotesize\ttfamily\color{dust}\topic}
+\fancyfoot[L]{\footnotesize\color{dust}working hypothesis\quad /\quad 17 december 2026}
+\fancyfoot[R]{\footnotesize\ttfamily\color{jade}\thepage\quad /\quad 4}
+\renewcommand{\headrulewidth}{.7pt}\renewcommand{\footrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\newcommand{\titleline}[1]{{\display\fontsize{23}{28}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\bfseries\fontsize{13}{16}\selectfont\color{jade}#1\par}\vspace{-3pt}}
+\newcommand{\captext}[1]{{\fontsize{9.5}{12}\selectfont\color{dust}#1\par}}
+\newcommand{\panel}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\colorbox{wash}{\parbox{\dimexpr\linewidth-20pt\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\nxt}[2]{\clearpage\renewcommand{\topic}{#1}\titleline{#2}}
+\newcommand{\graphic}[1]{\par\noindent\includegraphics[width=\linewidth]{figures/#1.pdf}\par}
+\newcommand{\tab}[2]{{\small\renewcommand{\arraystretch}{1.16}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}#1@{}}#2\end{tabular*}}\par}
+\newcommand{\pos}{_{+}}
+\newcommand{\dd}{\mathrm{d}}
+\raggedbottom
+\begin{document}\color{ink}\raggedright
+\titleline{the evolution of predictive information}
+\panel{\textbf{the central hypothesis}\par\smallskip
+we hypothesize that competition tends to raise the maximum amount of predictive information sustained by any lineage when unclaimed free energy can be profitably exploited only by predicting more about the environment.\par\smallskip
+the additional work can finance the capacity to predict more. the ecological conjecture is that, as organisms exploit the opportunities already available to them, their activity repeatedly creates conditions in which further prediction pays. this feedback can continue only while the external supply covers its costs.}
+
+\sub{1\quad some returns require prediction}
+a device reading one input at a time needs predictive information to extract work from temporal correlations. when a cue points to a separate fuel supply, the task itself sets the information requirement. any expected return above the best uninformed strategy demands some information about the relevant state. both bounds are derived on page 2.
+
+\sub{2\quad the return can finance the next step}
+compare a new predictor with the best simpler strategy at the same supply. to pay for itself, the upgrade must capture enough extra work to cover sensing, construction, operation and replacement. a lineage that retains enough of the return can finance further prediction or produce descendants that inherit the capability.
+
+\sub{3\quad the ecological loop has a budget}
+organisms leave some gradients unexploited, spend work creating structure and produce cues that reveal other opportunities. they can change how much of the available free energy is accessible, who captures it and what they must predict to do so. all continuing expenditure ultimately draws on the abiotic supply.
+
+\sub{4\quad three advantages play different roles}
+\textbf{first, access.} the core ladder asks when a deeper predictor can reach a previously inaccessible return. we propose this as the primary driver of a rising frontier.
+
+\textbf{second, loss avoidance.} in the arms race and coordination models, greater predictive capacity protects an existing return. a matched pair earns the same gross payoff at every depth. an extra matched bit halves the interception loss from incumbent observers at or below its old depth.
+
+\textbf{third, efficiency.} the original self-financing model shows how reducing dissipation at fixed memory can fund predictive refinement. efficiency favours economical representations of a given task. it supplies no general pressure for larger memories.
+
+\sub{5\quad the frontier is conditional}
+the frontier is the highest predictive information a persistent lineage maintains at a specified forecast horizon. \textbf{it can rise while the typical individual stays simple.} measure the median, mean and persistent frontier separately. a finite supply sets a finite ceiling if the minimum ongoing power needed to sustain a lineage grows without bound with its predictive information.
+
+\nxt{physical basis}{two ways prediction becomes necessary}
+\sub{work stored in correlations}
+let $M$ be a device's state before it encounters the next input $X$. include all stored cues and timing information. assume a single bath at temperature $T$, cyclic control, no interaction energy at the endpoints and no other work source during extraction. use bits throughout.
+\[
+ \mathcal F(M,X)=\mathcal F(M)+\mathcal F(X)+k_{\rm B}T\ln 2\, I(M;X).
+\]
+the identity follows by expanding joint entropy. if the input marginal is at equilibrium and the device returns to the same marginal state and energy function, the only available decrease in free energy comes from consuming correlations. thus
+\[
+ \boxed{\ \langle W_{\rm out}\rangle\le k_{\rm B}T\ln 2\,I(M;X)\ }.
+\]
+this bounds average work per extraction. preparation and memory costs enter the full cycle.
+
+\sub{a cue that points to fuel}
+suppose an action $A$ earns $u(X,A)$ units of work from a separate source. fix a finite state distribution, the actions and their payoffs. the minimum information required for expected payoff $g$ is the rate--distortion function with loss $u_{\max}-u$ and distortion limit $u_{\max}-g$.
+\[
+ R_X(g)=\min_{q(a\mid x)\,:\ \mathbb E_q[u(X,A)]\ge g} I_q(X;A).
+\]
+if a controller uses only its retained state $M$ and independent randomness to choose the action, the data processing inequality gives a lower bound on its predictive information.
+\[
+ \boxed{\ I(X;M)\ \ge\ I(X;A)\ \ge\ R_X(g)\ }.
+\]
+the best uninformed payoff is $g_0=\max_a \mathbb E[u(X,a)]$. above it, $R_X(g)>0$. more generally, \textbf{if $R_X(g)>r_0$, no predictor limited to $r_0$ bits can reach $g$.} the fuel sets the energy scale. a noisy cue may prevent attainment of the bound. if only cue $S$ is observable, optimizing over $q(a\mid s)$ with payoff $\mathbb E[u(X,a)\mid S=s]$ gives the corresponding minimum in \emph{cue} bits $I(S;A)$.
+
+\sub{the growth version}
+in kelly's ideal horse race, a bettor can allocate across all mutually exclusive outcomes in proportion to their conditional probabilities. using cue $S$ improves optimal expected log growth per round by $\mathbb E[\log_2(p(X\mid S)/p(X))]=I(X;S)$. this is a linear special case. constrained phenotype choices can yield a smaller gain. a general fitness task needs its own payoff and constraints.
+
+\sub{one ecological budget}
+with all external inputs counted relative to a common reference environment at $T_0$,
+\[
+ P_{\rm abiotic}=P_{\rm exported}+T_0\dot S_{\rm generated}+\dd\mathcal B_{\rm stored}/\dd t.
+\]
+exports include unused free energy. entropy production destroys available work. internal transfers cancel, and drawing down stored reserves can temporarily supplement the input.
+
+\captext{physical basis\quad \href{https://doi.org/10.1103/PhysRevLett.109.120604}{still et al. (2012)}\quad
+\href{https://doi.org/10.1103/PhysRevE.95.012152}{boyd et al. (2017)}\quad
+\href{https://doi.org/10.1103/PhysRevLett.124.050601}{still (2020)}\qquad
+growth\quad \href{https://doi.org/10.1002/j.1538-7305.1956.tb03809.x}{kelly (1956)}\quad
+\href{https://pmc.ncbi.nlm.nih.gov/articles/PMC4384894/}{donaldson-matasci et al. (2010)}\quad
+\href{https://doi.org/10.1103/PhysRevE.105.014403}{moffett and eckford (2022)}.}
+
+\nxt{fixed tasks}{when does the next bit stop paying?}
+fix the distribution of states, the payoff and the feasible set of decision rules. allow random mixtures of those rules. for a budget of $r$ bits per decision, define the best expected return
+\[
+ V(r)=\max_{q\,:\ I_q(X;A)\le r}\mathbb E_q[u(X,A)] .
+\]
+\textbf{the marginal return cannot increase.} mix two optimal rules using a coin $Z$ independent of $X$. payoff averages exactly. since $I(X;A)\le I(X;A,Z)=I(X;A\mid Z)$, information use cannot exceed the weighted average of the budgets. for $0\le t\le 1$,
+\[
+ V(tr_1+(1-t)r_2)\ \ge\ tV(r_1)+(1-t)V(r_2).
+\]
+the curve can have straight sections. the conclusion concerns optimal expected payoffs. a particular sequence of physical designs can have jumps or increasing returns.
+
+\sub{the same source can still reward more prediction}
+each round, one of two equally likely locations contains 100 units of usable work. choose correctly with probability $p\ge 1/2$. a symmetric cue with error $1-p$ achieves the binary rate--distortion bound $r=1-h_2(p)$, where $h_2$ is binary entropy. assume for illustration a price of 25 units per predictive bit per round.
+
+\includegraphics[width=\linewidth]{cue_returns.pdf}\par
+\captext{the two dark points compare 75\% with 90\% accuracy. information rises from 0.189 to 0.531 bits. net work rises from 70.28 to 76.72, beating every strategy within the old information budget. the optimum of $100p-25[1-h_2(p)]$ occurs at $\log_2[p/(1-p)]=4$, or $p=16/17$.}
+
+\sub{what has to change after the optimum}
+with convex cost $C(r)$, net payoff $N(r)=V(r)-C(r)$ is concave. for $r_1<r_2<r_3$,
+\[
+ \frac{N(r_3)-N(r_2)}{r_3-r_2}\le\frac{N(r_2)-N(r_1)}{r_2-r_1}.
+\]
+\panel{\textbf{the useful restriction.} if $N(r_2)\le N(r_1)$, every higher budget gives $N(r_3)\le N(r_2)$. a new opportunity, greater supply, lower costs or new actions can shift the optimum. the ecological hypothesis predicts that organisms themselves repeatedly cause such shifts.}
+\captext{further reading\quad
+\href{https://web.stanford.edu/class/ee376a/files/scribes/lecture_notes.pdf}{stanford ee376a, rate--distortion theory}\quad
+\href{https://arxiv.org/abs/0712.4382}{taylor, tishby and bialek, information and fitness}.}
+
+\nxt{the priced ladder}{what the stretched string proves}
+let $W_k$ be the reversible harvest bound for a controller that stores the last $k$ symbols. on the unbiased binary signals in the priced ladder, $W_k=1-H(X_t\mid X_{t-k:t-1})$ in units of $k_{\rm B}T\ln 2$ per symbol. here $k$ counts memory slots and $W_k$ measures next-symbol predictive information.
+
+\sub{an exact result for an average depth budget}
+mix whole controllers in proportions $\lambda_k$ independent of the input. assume the payoffs average linearly, with no setup costs. for a mean budget $b$, the best mixture of the given bounds is
+\[
+ \widehat W(b)=\max_{\lambda_k\ge 0}
+ \left\{\sum_k\lambda_k W_k\ \middle|\ \sum_k\lambda_k=1,\quad\sum_k k\lambda_k\le b\right\}.
+\]
+\textbf{proof.} any nondecreasing concave curve above the points bounds every mixture by jensen's inequality. conversely, between consecutive corners of the least concave majorant, mixing the two endpoint depths in proportion to the distances from the opposite endpoints attains the chord. since $W_k$ is nondecreasing, this proves equality throughout the plotted range.
+
+\includegraphics[width=\linewidth]{window_mix.pdf}\par
+\captext{dots show fixed depths. green lines give the best mixture at each mean depth. across four supplied signal laws and 81 budgets each, independent linear programs agreed with the stretched string to within $10^{-12}$ in harvest.}
+
+\sub{why the information budget matters}
+in the lag-four example, $X_t$ agrees with $X_{t-4}$ with probability 0.9. the three most recent symbols reveal nothing. $W_4=1-h_2(0.1)=0.531$. a quarter of the trials at depth four and the rest at zero yield 0.133 at mean depth one. a fixed depth-one window yields zero.
+
+if an encoder can read the whole history $\mathcal P$ at decision time, it can instead retain just $M=X_{t-4}$. this uses $I(\mathcal P;M)=1$ bit and captures the full 0.531. that encoder presumes access to the old observation. a streaming device would have to provide or pay for the delay.
+
+\panel{\textbf{the connection.} the string is exactly the optimum over mixtures of fixed windows. rate--distortion theory uses the same mixing argument, but a larger family of encoders and a different information budget can change the answer. the ecological interpretation also requires specifying how consumers share and deplete the source.}
+
+\captext{checks\quad \texttt{harvest\_checks.py}.\qquad predictive rate--distortion\quad
+\href{https://csc.ucdavis.edu/~cmg/compmech/pubs/cn.htm}{marzen and crutchfield (2016)}.}
+\end{document}

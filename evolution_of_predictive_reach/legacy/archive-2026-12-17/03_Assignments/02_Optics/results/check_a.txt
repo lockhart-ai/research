@@ -1,0 +1,18 @@
+blind interval bounds [0.14267518, 0.54446153, 0.73570306, 0.96445329, 0.99633169]
+blind first -0.360000, low [2.040000000, 2.040372192], high 2.050000
+  gap [0.009627808, 0.010000000]
+informed interval bounds [0.28535036, 0.99238443, 0.92836092, 0.9928559, 0.99266337]
+informed first 2.040000, low [1.320000000, 1.320744385], high 1.340000
+  gap [0.019255615, 0.020000000]
+idle first 0.000000, low [2.040000000, 2.040000000], high 2.040000
+  gap [0.000000000, 0.000000000]
+increase at least 0.009255615
+reversal, blind gap > 0.045 while informed gap is zero
+finite perturbation before rare errors 0.000614240
+finite increase at least 0.006455615
+blind sign finite coherent work 2.03976640
+blind full finite coherent work 2.04977378
+informed sign finite coherent work 1.31979568
+informed full finite coherent work 1.33981037
+idle sign finite coherent work 2.03977120
+idle full finite coherent work 2.03977120

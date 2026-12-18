@@ -1,0 +1,45 @@
+source = 4.938271605, after first tap = 4.444444444
+sham early work -0.222222222 variances [0.9166666666666665, 0.24999999999999994]
+forecast early work 0.222222222 variances [0.6944444444444444, 0.36111111111111116]
+idle early work 0.0 variances [0.8888888888888888, 0.22222222222222227]
+one output, in phase
+history           low           high          extra
+sham         1.238315603   1.669157802   0.430842198
+forecast     0.998612181   1.449306091   0.450693909
+idle         1.200000000   1.600000000   0.400000000
+attenuation alone (1.05, 1.475, 0.42500000000000004)
+adding a fixed phase of pi/4 gives the same one-port returns
+second output, accessible power fraction 0.1
+history           low           high          extra
+sham         1.276555825   1.772528489   0.495972664
+forecast     1.072144330   1.571735946   0.499591616
+idle         1.241668116   1.720834058   0.479165942
+second output, accessible power fraction 0.125
+history           low           high          extra
+sham         1.288435268   1.800676052   0.512240784
+forecast     1.091231167   1.603011205   0.511780038
+idle         1.255012563   1.752506281   0.497493719
+second output, accessible power fraction 0.25
+history           low           high          extra
+sham         1.359693772   1.951499667   0.591805895
+forecast     1.190122493   1.762517862   0.572395369
+idle         1.333809621   1.916904811   0.583095189
+second output, accessible power fraction 1.0
+history           low           high          extra
+sham         2.010468636   3.015702953   1.005234318
+forecast     1.851387819   2.777081728   0.925693909
+idle         2.000000000   3.000000000   1.000000000
+crossing vs sham (0.1221569697090672, 0.12215696970929457)
+crossing vs idle (0.1912961488558267, 0.19129614885605406)
+phase crossing in degrees 30.608897659709317
+one output, phase offset pi/2
+history           low           high          extra
+sham         1.050000000   1.575000000   0.525000000
+forecast     0.950000000   1.425000000   0.475000000
+idle         1.000000000   1.500000000   0.500000000
+one output, balanced arms, same external supply
+history           low           high          extra
+sham         1.687500000   2.125000000   0.437500000
+forecast     0.937500000   1.220491503   0.282991503
+idle         1.500000000   1.875000000   0.375000000
+all checks passed

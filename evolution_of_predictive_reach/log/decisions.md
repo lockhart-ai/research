@@ -4,6 +4,7 @@ Changes to the programme or to the method, newest first, each with what prompted
 
 | ID | Date | Decision | Prompted by |
 | --- | --- | --- | --- |
+| D011 | 2026-12-17 | The archive of the earlier workstream is kept under `legacy/archive-2026-12-17/` in quarantine. Its results enter only through the ledgers after an inventory. Its programme editions are superseded and are not to be used for framing (rule 9). | The programme owner supplied the archive and asked that past versions of the programme not affect the current one |
 | D010 | 2026-12-17 | Ideas that arrive between assessments are logged in `log/proposals.md` and resolved at the next assessment or synthesis. | Proposals N001 to N004 arrived from a separate pass while an iteration was under review |
 | D009 | 2026-12-17 | The reference guide of 17 December (101 works) is the bibliography of record, kept in `literature/sources/`. The first literature pass is merged. | The guide already pairs each work with a use and a check |
 | D008 | 2026-12-17 | Results established before these iterations are listed in `log/known-results.md`, starting with the July 2026 manuscript (K01 to K13). Briefs, reports and reviews must state how new work relates to them (rule 8). | The first iteration was briefed without the July manuscript and re-derived two of its propositions |

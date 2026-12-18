@@ -1,0 +1,479 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[left=0.78in,right=0.78in,top=0.86in,bottom=0.82in,headheight=17pt,headsep=17pt,footskip=26pt]{geometry}
+\usepackage{amsmath,fontspec,unicode-math,booktabs,xcolor,graphicx,fancyhdr,hyperref}
+\IfFontExistsTF{IBM Plex Sans}{\setmainfont{IBM Plex Sans}}{\setmainfont{Latin Modern Sans}}
+\IfFontExistsTF{Lora}{\newfontfamily\display{Lora}}{\newfontfamily\display{Latin Modern Roman}}
+\IfFontExistsTF{DM Mono}{\setmonofont{DM Mono}}{\setmonofont{Latin Modern Mono}}
+\setmathfont{Latin Modern Math}
+\definecolor{ink}{HTML}{162F42}
+\definecolor{jade}{HTML}{006A62}
+\definecolor{dust}{HTML}{4D6573}
+\definecolor{wash}{HTML}{EDF5F3}
+\definecolor{copper}{HTML}{A74225}
+\hypersetup{pdftitle={The reach of predictive information},pdfauthor={Research notes for Jared Lockhart},colorlinks=true,urlcolor=jade,linkcolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\newcommand{\topic}{overview}
+\fancyhead[L]{\small\bfseries\color{jade}predictive information\quad /\quad research notes for jared lockhart}
+\fancyhead[R]{\footnotesize\ttfamily\color{dust}\topic}
+\fancyfoot[L]{\footnotesize\color{dust}research note\quad /\quad 17 december 2026}
+\fancyfoot[R]{\footnotesize\ttfamily\color{jade}\thepage\quad /\quad 16}
+\renewcommand{\headrulewidth}{.7pt}\renewcommand{\footrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\newcommand{\titleline}[1]{{\display\fontsize{23}{28}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\bfseries\fontsize{13}{16}\selectfont\color{jade}#1\par}\vspace{-3pt}}
+\newcommand{\captext}[1]{{\fontsize{9.5}{12}\selectfont\color{dust}#1\par}}
+\newcommand{\panel}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\colorbox{wash}{\parbox{\dimexpr\linewidth-20pt\relax}{\raggedright #1}}\par\endgroup}
+\newcommand{\nxt}[2]{\clearpage\renewcommand{\topic}{#1}\titleline{#2}}
+\newcommand{\graphic}[1]{\par\noindent\includegraphics[width=\linewidth]{#1.pdf}\par}
+\newcommand{\tab}[2]{{\small\renewcommand{\arraystretch}{1.16}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}#1@{}}#2\end{tabular*}}\par}
+\newcommand{\pos}{_{+}}
+\newcommand{\dd}{\mathrm{d}}
+\raggedbottom
+\begin{document}\color{ink}\raggedright
+\titleline{the reach of predictive information}
+
+\panel{\textbf{working thesis}\quad when one observation can guide many future decisions, the same bit can earn a return across many situations. we propose that competition can raise the greatest predictive reach sustained by a lineage when shared regularities make longer forecasts cheap enough and the remaining energy rewards them.}
+
+\sub{where does a ladder come from?}
+imagine trying to catch a moving object. a rough estimate of speed suffices when the catch is imminent. a later catch requires greater precision. every extra bit of speed resolution halves the uncertainty and roughly doubles the time over which the same estimate works. no one has assigned a different skill to each rung.
+
+\graphic{reach}
+\captext{left, two exactly solvable motion laws. a forecast counts if it is guaranteed to land within a fixed window. right, numerical equilibria with constant velocity, identical costs and a fivefold change in total supply. these are hypothetical systems. the supply comparison is separate from the change of motion law.}
+
+\sub{three results worth separating}
+\textbf{capacity.} a six-bit record covers 63 possible catch times when they share one speed. with independent speeds it covers only three. all the individual forecast problems are identical across worlds. page 6 proves the difference can decide whether any predictor can invade.
+
+\textbf{selection.} in the two communities above, the largest persistent record grows from three to six bits. its reach rises from 2.33 to 10.5 reliable times per bit. the median stays at two bits. when the rewards are distributed differently, the simpler types can disappear.
+
+\textbf{entry.} in a separate test, replacing one cue in ten by an unrelated value prevents a one-bit variant from invading. a six-bit type can still persist with other types if introduced directly. showing that a capability can last leaves its origin unexplained.
+
+\captext{reading guide\quad pages 2--6 derive and test reach. pages 7--11 examine entry and work. pages 12--14 cover gravity, memory and compression. pages 15--16 separate the results from open questions. all data are synthetic. calculations and checks are in \texttt{prediction\_limits.py}.}
+
+\nxt{measurement}{what does one bit predict?}
+\sub{measure extent and reach separately}
+fix the targets in advance. they might be times along a trajectory, sites in a habitat or distinct physical decisions. specify their resolution, the forecast deadline, the allowable error and what the observer knows for free. require a real improvement over the best observer with no record. use the same tests for every candidate.
+\[
+ L(M)=\sum_i w_i\,\mathbf{1}\{\text{forecast }i\text{ meets the standard using record }M\},
+ \qquad \mathcal R(M)=\frac{L(M)}{B(M)}.
+\]
+$L$ is the extent covered. $w_i$ measures physical extent or counts prespecified tasks. $B>0$ counts bits of retained capacity, $\log_2$ of the number of distinguishable record states. in the examples these states are equiprobable. score a blind observer separately. report the largest $\mathcal R$ among persistent lineages at a given time, together with the median and the largest $L$.
+
+\textbf{what counts as a bit?} here the forecast rule and a clock are common equipment. a different decoder, a learned law, a genome, an extra observation or a public archive can hide information. charge those resources or report the result conditional on access to them. give shared equipment an explicit amortization period. dividing by dynamic memory alone measures the reuse of that memory.
+
+\sub{a profitable innovation can lower reach}
+a single fair weather bit determines whether eight distinct sites will freeze. a second, independent bit determines whether a ninth site will freeze. recording both can pay when the ninth site is valuable. joint predictive information rises from one to two bits. reliable coverage rises from eight sites to nine. reach falls from eight sites per bit to 4.5. if the new type displaces the old one, the current frontier falls too.
+
+\panel{\textbf{exact test.}\quad for an upgrade of $\Delta B>0$ bits, reach increases precisely when
+\[
+ \frac{\Delta L}{\Delta B}>\frac{L}{B}.
+\]
+invasion tests the extra work against the extra costs. it does not test this inequality. a theory of rising reach has to explain why the two tests tend to agree.}
+
+\sub{a useful check for repeated information}
+for discrete targets $Y=(Y_1,\dots,Y_n)$, let $C(Y)=\sum_i H(Y_i)-H(Y)$ be total correlation. expand entropies to obtain
+\[
+ \sum_i I(M;Y_i)=I(M;Y)+C(Y)-C(Y\mid M)\le B+C(Y).
+\]
+if each counted target requires at least $\delta$ bits of information, then $L\delta\le B+C(Y)$ for unit weights. independent targets limit this form of reuse. shared structure can lift the bound. measuring the same target twice would also inflate the score, hence the need to fix a physical resolution.
+
+\captext{the summed information is a diagnostic. it deliberately counts reuse across targets and cannot be substituted for joint information in a work bound. all entropy and information units in this note are bits unless indicated.}
+
+\nxt{reach model}{a ladder from one law of motion}
+\sub{the prediction problem}
+a particle starts at zero one time unit before observation. its constant velocity $U$ is uniform on $[0,1]$. at observation it is at $U$. the observer can retain one of $2^b$ states about that observation. no further measurement is allowed. after encoding, the observer learns which future time $t=1,\ldots,N$ matters. a catch succeeds if the forecast is within half a length unit of $Y_t=(t+1)U$.
+
+\sub{exact optimum at every horizon}
+write $Y_t=d_t U$. for one message the predicted position covers an interval of initial values of length at most $1/d_t$. the union of the intervals for all messages has length at most $2^b/d_t$. randomization cannot improve this bound, since it averages deterministic rules.
+
+partition the initial interval into $2^b$ equal bins. send the bin index and predict its midpoint multiplied by $d_t$. each bin contributes the smaller of its own width and $1/d_t$ to the success probability. this single encoder attains the bound for every $t$ simultaneously.
+\[
+ \boxed{\ p_{bt}=\min(1,2^b/d_t)\ }\qquad
+ L_b=\#\{t:d_t\le 2^b\}.
+\]
+for $d_t=t+1$, the reliable extent is $L_b=\min(N,2^b-1)$. guaranteeing all times through $L$ takes exactly $\lceil\log_2(L+1)\rceil$ bits. before saturation, the next bit adds $2^b$ reliable times. this exceeds current average coverage for every $b\ge1$. a finite success criterion $p_{bt}\ge q>1/2$ gives $L_b=\min(N,\lfloor 2^b/q\rfloor-1)$.
+
+\sub{change only how uncertainty grows}
+if position instead doubles each step, $d_t=2^t$. the very same proof gives $L_b=\min(N,b)$ at certainty. each bit adds one more forecast. both worlds have one continuous hidden variable and extremely short rules.
+
+more generally, if $d_t$ grows like $t^\nu$ with $\nu>0$, the cost to reach time $L$ grows as $\nu\log_2 L$ up to a bounded offset. exponential growth of $d_t$ requires bits linear in $L$. with unpredictable fresh disturbances, some horizons may be impossible even with perfect initial data.
+
+\sub{why knowing can outrun doing}
+a single record can answer questions about all 255 times even if only one catch is offered. predicting additional times then costs no extra observation, but the total return is limited to that one catch. a power law for payoff would require a separate assumption about how many opportunities are supplied and how often they can be used.
+
+\panel{\textbf{what supplies the compression?}\quad the same observation constrains many later outcomes, and forecast error grows slowly enough that additional precision can be reused. this result assumes a sufficiently precise sensor, a known rule, a clock and a fixed tolerance. sensing cost or process noise can end the gain.}
+
+\captext{related literature\quad \href{https://arxiv.org/abs/physics/0007070}{bialek, nemenman and tishby} derive logarithmic growth of past--future information in regular finite-parameter learning problems. their independent variable is sample length. our calculation concerns a guaranteed forecast horizon. \href{https://arxiv.org/abs/1605.03210}{estimation entropy and lyapunov exponents} address a related dynamical question.}
+
+\nxt{competition}{when a longer forecast pays}
+\sub{let the forecast determine the harvest}
+use the constant-velocity world with $N=255$. each class $t$ supplies $s_t$ work units per unit time. encounters arrive in random order. the observer makes a fresh record before learning the class of each encounter. a correct forecast grants access to the associated fuel. the cost $m_b=m_0+cb$ includes maintaining type $b$ and operating its record. take one opportunity per channel per normalized time, with a common cost for the clock and readout. the assumed throughput omits any extra expense of longer delays.
+
+\[
+ F_t=\frac{s_t}{1+\sum_b n_b p_{bt}},\qquad
+ g_b=\sum_t p_{bt} F_t-m_b,\qquad
+ \dot n_b=n_b g_b .
+\]
+$n_b$ is abundance. $F_t$ is the available return at unit search effort. the one in the denominator represents leakage. growth is proportional to surplus with the conversion factor scaled to one. this is a fast resource approximation with heritable record capacities.
+
+\textbf{energy accounting.} the total captured flow is $\sum_b n_b(g_b+m_b)=\sum_t(s_t-F_t)\le S=\sum_t s_t$. every resident at equilibrium has $g_b=0$, so its gross return divided by its cost is one. a rare upgrade from a resident $b$ invades exactly when
+\[
+ \boxed{\quad\sum_t F_t\,\big(p_{b+1,t}-p_{bt}\big)>c.\quad}
+\]
+short horizons already caught reliably contribute nothing. the same refinement improves some long shots before it turns them into reliable catches. the work comes from the catch.
+
+\sub{the first step has a simple threshold}
+replace the velocity by an independent uniform draw after encoding with probability $1-f$, without telling the observer. this keeps every target marginal and every supply unchanged. on a replacement the best success probability is $1/d_t$. the midpoint rule is still optimal.
+\[
+ p_{bt}(f)=f p_{bt}+(1-f)/d_t,\quad
+ p_{1t}(f)=(1+f)p_{0t},\quad
+ g_1=fm_0-c .
+\]
+the last equality holds at any positive blind equilibrium. it follows because $d_t\ge2$ at every time. the first useful bit must improve capture enough to fund itself. at $m_0=1.1$ and $c=1$, its threshold is $f>10/11$, regardless of the distribution of supply that supports the blind resident.
+
+\panel{\textbf{what is assumed.}\quad this is a model of cues that gate fuel. the forecast formula is derived. the ecological sharing rule, ability to intercept the object and linear costs are assumptions. a smooth probability of capture replaces a separate hard access rule for each rung.}
+
+\captext{thresholds here are local invasion tests. the full community may have multiple surviving types. with replacement, use $p_{bt}(f)$ for actual performance. even rare replacements remove a guarantee of success, so page 5 uses a fixed reliability standard for the noise test.}
+
+\nxt{numerical checks}{which forecasts survive competition?}
+\sub{vary supply at fixed rules}
+take $m_0=1.1$, $c=1$, $f=1$ and $s_t\propto(t+1)^{-3/2}$, normalized to total $S$. start with the blind type at equilibrium. introduce the next bit only if its rare growth rate is positive. re-equilibrate after each step. capacities above eight bits give identical capture to eight at greater cost.
+
+\graphic{invasion}
+\captext{left, the exact catch probability. right, the new variant's net return at each preceding equilibrium. below zero, the sequence stops. the last positive gains are 0.0427 and 0.0211. a separate numerical calculation allowed all types at once and found the same two endpoints.}
+
+\tab{lrrrrr}{\toprule
+total supply & surviving bits & median bits & extent & reach & flow captured\\ \midrule
+20 & 1--3 & 2 & 7 & 2.33 & 12.75\\
+100 & 1--6 & 2 & 63 & 10.50 & 91.64\\ \bottomrule}
+
+\sub{change how rewards are distributed}
+at $S=100$, set $s_t\propto(t+1)^{-\alpha}$. for $\alpha=0,1,1.5,2$ the largest surviving records are respectively $8,7,6,2$ bits. with equal supply at all horizons only the eight-bit type survives. weighting nearer opportunities more heavily allows simpler types to compete. the results depend on the supply profile.
+
+\sub{change the cue while keeping the supply fixed}
+at $S=100$, $\alpha=1.5$ and $f=0.95$, the first gain is $+0.045$ and the sequence reaches six bits. at $f=0.90$ it is $-0.01$, blocking entry. introducing all types then yields 0 and 2 through 6. with a 90\% reliability standard, six bits cover 66 and 63 times respectively. at $f=0$ only the blind type survives.
+
+\sub{how the equilibria were checked}
+maximize $\Phi(n)=\sum_t s_t\ln(1+\sum_b n_b p_{bt})-\sum_b m_b n_b$ over nonnegative abundances. this concave function has gradient $g$, so $\dot\Phi=\sum_b n_b g_b^2\ge0$. its optimality conditions are zero growth for residents and nonpositive growth for excluded candidates. the script checks both, verifies the energy balance and samples the forecast law over 100,000 inputs.
+
+\captext{introduction order is imposed. these equilibria give no waiting time for a new variant to appear.}
+
+\nxt{matched comparison}{does reuse change who can invade?}
+\panel{\textbf{the controlled change.}\quad give both observers the entire vector $(U_1,\ldots,U_{255})$ before they encode it. later, a query asks for $Y_t=(t+1)U_t$. in one world every $U_t$ equals the same uniform speed. in the other, they are independent uniform speeds. the observer learns which query matters only after writing. every single forecast has the same distribution, cost and reward in both worlds.}
+
+\sub{six bits cover 63 times or just three}
+in the independent world a single message identifies one prediction per possible query. to guarantee the first $L$ catches, the successful initial vectors for that message lie in a box of volume at most $\prod_{t=1}^L 1/(t+1)$. covering the unit cube requires at least $(L+1)!$ messages. partitioning each coordinate into $t+1$ bins attains this bound. the first $L$ queries are also the easiest $L$.
+\[
+ \begin{array}{lcc}
+  &\text{messages for }L\text{ times}&\text{times guaranteed with 64 messages}\\
+ \text{shared speed}& L+1 &63\\
+ \text{independent speeds}&(L+1)!&3
+ \end{array}
+\]
+the independent observer can use any joint encoding. for six bits it needs $4!=24$ messages for three times and $5!=120$ for four. the ratio of reliable coverage per bit between the two worlds is 21.
+
+\sub{can a clever, occasionally wrong predictor still win?}
+at the blind equilibrium, put $p_t=1/(t+1)$ and use the returns $F_t$ from page 4. for any fixed message $j$, let $Z_j$ be the sum of the returns $F_t$ for the queries its forecasts would catch. this is a weighted score over alternative questions. in the independent world its success indicators are independent across $t$, each with probability at most $p_t$.
+
+even if the encoder selects the best of all $2^b$ messages for each vector, its gross return $G_b$ obeys, for any $\lambda>0$,
+\[
+ G_b\le \mathbb E\max_j Z_j
+ \le \frac1\lambda\ln\sum_j\mathbb E e^{\lambda Z_j}
+ \le\frac{b\ln 2+\sum_t \ln[1+p_t(e^{\lambda F_t}-1)]}{\lambda}.
+\]
+the middle step follows from bounding the largest exponential by their sum and applying jensen's inequality. the last step uses independence within a fixed table of forecasts. the tables can be arbitrarily related. randomization averages deterministic strategies and cannot beat the bound.
+
+\textbf{numerical evaluation of the bound.} at $S=100$, $\alpha=1.5$ and $\lambda=2$ in inverse return units, $G_b-m_0\le0.290+0.347b<b$ for every integer $b\ge1$. no record of any size can invade at cost one per bit. with shared speed a single bit has positive net growth of 0.100. the signs also hold for the other four supply choices on page 5.
+
+\panel{\textbf{timing control.}\quad if the query is announced before encoding, the independent observer can encode just $U_t$. both worlds then attain the same catch probabilities. the advantage of sharing appears when one record must serve several possible future uses.}
+
+\nxt{first principles}{which returns require information?}
+\sub{two routes from prediction to work}
+\textbf{1\quad consuming a correlation.} for an additive endpoint energy, the nonequilibrium free energy of a record $M$ and input $Y$ satisfies
+\[
+ {\cal F}(M,Y)={\cal F}(M)+{\cal F}(Y)+k_{\rm B}T\ln 2\, I(M;Y).
+\]
+this follows by expanding joint entropy. use one bath, an initially equilibrated input marginal and a cyclic device with unchanged marginal free energy. without another fuel, work output cannot exceed the fall in joint free energy. the most the correlation can supply is
+\[
+ \langle W_{\rm out}\rangle\le k_{\rm B}T\ln2\,I(M;Y).
+\]
+this is a limit on average work per extraction. summing it over 63 alternative queries of one record would count the same resource repeatedly.
+
+\textbf{2\quad a cue that locates a separate fuel.} let an action $A$ earn $u(Y,A)$ in an exogenous state $Y$. prescribe a finite task, a minimum expected return $g$ and a record through which all observations must pass. the rate--distortion bound is
+\[
+ R_Y(g)=\min_{q(a|y):\,\mathbb E_q u\ge g} I_q(Y;A)
+ \ \le\ I(Y;A)\ \le\ I(Y;M).
+\]
+above the best blind return $\max_a\mathbb E u(Y,a)$, this minimum is positive. the fuel sets the work per success. if every viable design must earn more than the blind return, then \emph{every viable design needs some predictive information}. this is a necessity statement conditional on survival. it supplies no guarantee that a viable design exists.
+
+\sub{two qualifications about returns}
+in kelly's ideal horse race, betting in proportion to conditional probabilities raises expected log growth by exactly $I(Y;M)$ bits per round. restricted phenotypes and arbitrary payoff matrices need their own growth calculation.
+
+for a fixed task, mixing two decision rules averages the payoffs. mutual information of the resulting rule is at most the corresponding average by convexity. the optimal expected payoff is therefore concave in an allowed mutual information budget when mixing is feasible. the slope can be constant. a hard limit on the number of physical record states, as on page 3, imposes a different constraint. a mixture may require more states than either design alone.
+
+\panel{\textbf{where necessity ends.}\quad a steady temperature difference can drive a heat engine with no record of a fluctuating external variable. convection and living cells can both respond to their surroundings. even simple systems can capture work. the relevant comparison is the extra return over the best strategy available without the proposed record.}
+
+\captext{sources\quad \href{https://arxiv.org/abs/1609.05353}{boyd, mandal and crutchfield, environmental correlations}\quad
+\href{https://doi.org/10.1103/PhysRevLett.124.050601}{still, cost and benefit of memory}\quad
+\href{https://doi.org/10.1002/j.1538-7305.1956.tb03809.x}{kelly, information rate}\quad
+\href{https://pubmed.ncbi.nlm.nih.gov/35193272/}{moffett and eckford, fitness requirements}\quad
+\href{https://web.stanford.edu/class/ee376a/files/scribes/lecture19.pdf}{stanford, rate--distortion theory}.}
+\nxt{lower limit}{does entropy require intelligence?}
+\sub{a counterexample at any size}
+let each of $n$ initially fixed, energetically degenerate bits flip independently at rate $\lambda$. after time $t$ the probability that a bit differs from its initial value is $p=(1-e^{-2\lambda t})/2$. the entropy of this open subsystem is $n h_2(p)$ bits. it approaches its maximum $n$ by ordinary thermal mixing. no prediction or internal model is required. start in the uniform distribution and the maximum already holds.
+
+an arbitrarily large collection of such bits can also be independent of a chosen external process. size alone cannot force a system to model its environment. entropy of a state, entropy produced per second and usable work per second answer different questions. the second law constrains total entropy production to be nonnegative. it supplies no general rule for maximizing its rate.
+
+\sub{the closer relationship runs the other way}
+let $M$ be a finite record, $E$ the present external state and $Y$ a future target. suppose $E$ screens off $M$ from $Y$, so the record has no effect on the target. if all pairs of states are allowed and the separate alphabet sizes are $d_M,d_E$, then
+\[
+ \underbrace{\log_2(d_Md_E)-H(M,E)}_{\text{deficit from the uniform joint maximum}}
+ =[\log_2d_M-H(M)]+[\log_2d_E-H(E)]+I(M;E)
+ \ \ge\ I(M;Y).
+\]
+a usable prediction requires at least that much joint structure. either part can still have maximum marginal entropy. for additive energies at common temperature $T$, the analogous free-energy statement follows by comparing with the product equilibrium law $\pi_M\pi_E$,
+\[
+ \mathcal F[p]-\mathcal F_{\rm eq}
+ =k_{\rm B}T\ln 2\,[D_2(p_M\Vert\pi_M)+D_2(p_E\Vert\pi_E)+I(M;E)].
+\]
+$D_2$ is relative entropy in bits. this is a stock of free energy relative to that reference. an interacting equilibrium can already contain correlations. no universal maintenance cost per stored bit follows.
+
+\sub{a first record without a designer specifying a sequence}
+a fair external switch $X=\pm1$ flips at rate $r$. a thermal switch $M=\pm1$ has energy $-JXM$ and flips at rate $\gamma[1-XM\tanh(J/k_{\rm B}T)]/2$. these rates obey detailed balance for fixed $X$. the drive is external. setting the time derivative of $\langle XM\rangle$ to zero gives
+\[
+ C=\frac{\gamma\tanh(J/k_{\rm B}T)}{\gamma+2r},\qquad
+ I(M_t;X_{t+\tau})=1-h_2\!\left(\frac{1-Ce^{-2r\tau}}2\right).
+\]
+any finite positive coupling and finite delay give some prediction. a drive flip costs $2JXM$, averaging $2rJC$ in power. the switch has a record before we give it a use.
+
+\sub{give the switch a task}
+take $J=k_{\rm B}T$, $r=1$ and $\gamma=4$ per second, $\tau=0.25$ seconds. the switch predicts correctly with probability 0.654, carrying 0.0695 bits about the future. suppose it chooses one of two ports once per second. the correct port supplies $20k_{\rm B}T$ from external fuel. charge 10.5 for maintenance, 1 for operation and 1.0155 for driving the switch, all in $k_{\rm B}T$ per second. the surplus is 0.564. a blind choice earns only 10. the port and costs are illustrative assumptions.
+
+\captext{background\quad \href{https://doi.org/10.1103/PhysRevE.87.042104}{barato, hartich and seifert, sensory networks}\quad
+\href{https://doi.org/10.1103/PhysRevLett.109.120604}{still et al., thermodynamics of prediction}\quad
+\href{https://doi.org/10.1103/PhysRevE.93.042135}{friis et al., energetics of correlations}.}
+
+\nxt{physical model}{how a prediction can pay for itself}
+\sub{start with identical interactions}
+take $n$ overdamped coordinates $u_i$ with fixed ends $u_0=u_{n+1}=0$, stiffness $\kappa$, friction $\zeta$ and independent thermal noise at $T_h$. their energy is $\frac{\kappa}{2}\sum_{i=0}^n(u_{i+1}-u_i)^2$. in time units $\zeta/\kappa$, the drift matrix $-L$ has diagonal $-2$ and nearest off-diagonals $+1$. its sine modes relax at rates
+\[
+ \lambda_j=4\sin^2\!\frac{\pi j}{2(n+1)},\quad
+ Y_j=\rho_j X_j+\sqrt{1-\rho_j^2}\,Z_j,\qquad \rho_j=e^{-\lambda_j\tau}.
+\]
+$X$ and $Y$ are the present and delayed mode amplitudes in units of their equilibrium standard deviations. $X$ and the fresh noise $Z$ are independent standard normal vectors. their distribution follows from the linear thermal dynamics. the different persistence times come from the geometry.
+
+\sub{one continuous meter and two heat baths}
+the working assumption is controlled access to the coordinates. write at $T_c$, act at $T_h$, and set $\theta=T_c/T_h$. scale work by $k_{\rm B}T_h$. begin with a standard normal meter $M$ independent of $X$. choose any sensing weights $a$ with $\|a\|<1$. put $D=1-\|a\|^2$.
+
+\textbf{1\quad write.} hold $X$ fixed. slowly change the meter potential, in units of $k_{\rm B}T_c$, from $m^2/2$ to $(m-a^\top X)^2/(2D)$. then rapidly restore the old potential. the equilibrium partition function shrinks by $\sqrt D$. the final switch has zero mean cost because both mean quadratic energies are $1/2$. hence
+\[
+ M=a^\top X+\sqrt{D}\,\xi,\quad I(X;M)=-\tfrac12\log_2 D,\quad
+ W_{\rm write}=-\tfrac{\theta}{2}\ln D,
+\]
+where $\xi$ is independent standard normal noise. the meter's marginal distribution is unchanged.
+
+\textbf{2\quad wait.} freeze the meter and release the unperturbed chain for delay $\tau$. only the remaining correlations are available when the device can act.
+
+\textbf{3\quad extract.} with the meter fixed, switch the hot quadratic potential from $\|Y\|^2/2$ to $\|Y-bM\|^2/2$. let the chain relax, then bring its centre back slowly. translation leaves the partition function unchanged, so the slow return costs zero mean work. the chain and meter end independent with their starting marginals. writing $R=\mathrm{diag}(\rho_j)$ gives
+\[
+ \boxed{\ f(a,b)=b^\top Ra-\tfrac12\|b\|^2+\tfrac{\theta}{2}\ln(1-\|a\|^2)\ }.
+\]
+\sub{local access}
+let $v_i$ be the unit vector for the standardized displacement of site $i$ in the normalized mode basis. sense that displacement and apply a local force there, with $a=b=\epsilon v_i$. the formula becomes
+\[
+ f_i=\epsilon^2\left(\frac{(e^{-L\tau} L^{-1})_{ii}}{(L^{-1})_{ii}}-\frac12\right)
+     +\frac{\theta}{2}\ln(1-\epsilon^2).
+\]
+the ratio is the normalized autocorrelation of the site. the sensor needs no prior identification of a collective motion. page 10 compares the 32 possible placements.
+
+\captext{the heat baths supply the thermodynamic gradient. the ideal cycle assumes selective freezing, reversible ramps and accessible controls. clock, barrier and construction costs are outside $f$. this is work per cycle. the quasistatic limit does not establish positive power. related work\quad
+\href{https://doi.org/10.1103/PhysRevLett.124.050601}{still (2020)}\quad
+\href{https://doi.org/10.1088/1367-2630/ac6b30}{still and daimer (2022)}.}
+
+\nxt{entry}{when is the first record worth its cost?}
+\sub{an exact threshold for the spring device}
+write $q_j=\rho_j^2$ and order the modes from slowest to fastest. completing the square gives
+\[
+ f=\tfrac12\sum_j q_j a_j^2-\tfrac12\|b-Ra\|^2+\tfrac{\theta}{2}\ln(1-\|a\|^2).
+\]
+since $\ln(1-z)\le -z$, positive work is impossible if $q_1\le\theta$. if $q_1>\theta$, a weak measurement of the slowest motion with $b=Ra$ earns positive work. the leading gain is $(q_1-\theta)\|a\|^2/2$. this is a threshold for a useful correlation in this engine, with no universal minimum number of bits.
+
+\graphic{local}
+\captext{a constrained device senses and acts at the same site with $\epsilon=0.1$. temperatures satisfy $T_c/T_h=1/2$, and delay is four relaxation units. work is in $10^{-3} k_{\rm B}T_h$ per cycle. the ideal optimum over placements at this coupling is only $0.00114 k_{\rm B}T_h$. a small construction overhead could erase the entire local gain.}
+
+\sub{replace the slow ramps with discrete changes}
+take $m$ equally spaced control steps $s_\ell=\ell/m$, with full equilibration after each. during writing use mean $s_\ell a^\top X$ and variance $1-s_\ell^2\|a\|^2$. averaging each potential change over the previous equilibrium gives the following write cost and additional cost of returning the hot trap.
+\[
+ W_{\rm write}^{(m)}=\theta\sum_{\ell=1}^m
+ \frac{s_\ell\|a\|^2}{m(1-s_\ell^2\|a\|^2)},\qquad
+ W_{\rm return}^{(m)}=\frac{\|b\|^2}{2m}.
+\]
+at four steps no placement pays. eight steps leave 12 profitable sites and 64 steps restore all 22. these are exact mean costs for the staircase protocol. assuming complete relaxation between changes still leaves finite-time power open.
+
+\captext{the steps concern physical control within a cycle. the gradient adjustment on page 11 is a separate model of how design parameters could change between cycles.}
+
+\nxt{adaptation}{can a device find the useful motion?}
+\sub{allow sensing and action to change together}
+add a rule favouring higher net work. let both sets of coefficients follow the gradient of $f$ in equal units of adjustment time.
+\[
+ \dot a=Rb-\theta a/(1-\|a\|^2),\qquad \dot b=Ra-b.
+\]
+at zero, each mode has a linear block with diagonal $(-\theta,-1)$ and off-diagonals $\rho_j$. it has a growing direction precisely when $q_j>\theta$. exact zero stays fixed. changing only the sensor or only the actuator from zero loses work. a joint change can grow.
+
+\graphic{adapt}
+\captext{64 independent starts with coefficients drawn from $N(0,0.005^2)$. bands show the range. right, $a_1^2/\|a\|^2$. all starts lost work. by time 240 all were within $10^{-7}$ of the single-meter optimum $0.059882\,k_{\rm B}T_h$. equal bath temperatures gave zero limiting work.}
+
+\sub{why the slowest motion wins}
+at a nonzero stationary point $b=Ra$ and every active $j$ must satisfy $q_j=\theta/(1-\|a\|^2)$. for distinct rates, only one mode survives, with $a_j^2=1-\theta/q_j$. moving weight to a slower mode increases $f$. every faster stationary solution is a saddle. since $\dot f=\|\nabla f\|^2$, superlevel sets are compact and critical points isolated, trajectories converge to a stationary point. away from equality at a threshold, the unstable points have stable sets of measure zero. almost every continuous random start converges to a slowest-mode optimum if $q_1>\theta$.
+
+\sub{with more than one meter}
+with independent Gaussian meters, a mode assigned $r_j$ bits of mutual information has net work $q_j(1-2^{-2r_j})/2-\theta\ln 2\,r_j$. differentiating gives
+\[
+ r_j^*=\tfrac12[\log_2(q_j/\theta)]_+,\qquad
+ 2\lambda_j\tau<\ln(T_h/T_c)\quad\text{for each profitable mode}.
+\]
+initial losses need a reserve. a local coupling can start positive. assembly of the apparatus remains open.
+
+\captext{related mode selection\quad \href{https://www.jmlr.org/papers/v6/chechik05a.html}{chechik et al., gaussian information bottleneck}. here the objective is work under changes to the trap centre. a mode is a continuous coordinate. its information content can be a fraction of a bit.}
+
+\nxt{gravitational limits}{what does a black hole maximize?}
+\sub{the area scale}
+for a stationary, nonrotating, uncharged black hole in four spacetime dimensions, the semiclassical entropy in bits is
+\[
+ \frac{S_{\rm BH}}{k_{\rm B}\ln 2}=\frac{A}{4\ell_{\rm P}^2\ln 2}
+ =\frac{\pi R_s^2}{\ell_{\rm P}^2\ln 2},\qquad
+ R_s=\frac{2GM}{c^2},\qquad \ell_{\rm P}^2=\frac{\hbar G}{c^3}.
+\]
+a horizon of radius one metre corresponds to about $6.73\times10^{26}$ kg and $1.74\times10^{70}$ entropy bits. gravitational collapse can approach an extreme entropy scale without a lineage acquiring a single new forecast.
+
+this scale depends on the area and the physical restrictions. a larger black hole has greater entropy. cosmological horizons require their own treatment. dividing by a euclidean sphere volume would give a ratio proportional to $1/R_s$, and the actual interior volume depends on the spacetime slice. there is no unique universal maximum in bits per cubic metre here.
+
+\sub{how close can ordinary matter get?}
+a commonly used bekenstein bound for a complete, weakly gravitating isolated system of energy $E$ and radius $R$ is $S/(k_{\rm B}\ln 2)\le 2\pi ER/(\hbar c\ln 2)$. formally inserting $R=2GE/c^4$ reproduces the black hole scale. that substitution reaches the edge of collapse, outside the stated weak-gravity setting. gravitational entropy bounds require care about the surfaces and regions being compared.
+
+a useful comparison is an ideal photon gas in a large cavity. eliminating temperature between $E\propto VT^4$ and $S=4E/(3T)$ gives
+\[
+ \frac{S_\gamma}{k_{\rm B}\ln2}
+ \simeq\frac4{3\ln2}\left(\frac{\pi^2 V}{15(\hbar c)^3}\right)^{1/4} E^{3/4}.
+\]
+at one joule of mean field energy and radius one metre this is about $3.31\times10^{19}$ bits, excluding the walls. the two numerical examples share a radius and have vastly different energies. at fixed small compactness $2GE/(Rc^4)$, the radiation estimate scales as $A^{3/4}$. this is a benchmark for this field.
+
+\sub{can information escape?}
+a classical horizon blocks an outward signal. the exterior still reveals macroscopic properties such as mass and spin. quantum calculations of the entropy of radiation in controlled gravitational models support unitary evaporation. correlations in radiation may in principle carry a message. the time, access to early radiation and resources needed to decode it matter. no general conclusion of zero usable information or of practical recovery follows from the area formula.
+
+\panel{\textbf{why the extremes can separate.}\quad a larger space of physical states can hold a larger codebook. reach also depends on which messages have actually been encoded and on the exterior events they predict. the horizon area alone gives no ordering of systems by predictive reach.}
+
+\captext{sources\quad \href{https://arxiv.org/abs/hep-th/0203101}{bousso, the holographic principle}\quad
+\href{https://arxiv.org/abs/quant-ph/0404042}{bekenstein, entropy bound}\quad
+\href{https://arxiv.org/abs/1003.3012}{limits of the three-quarter scaling}\quad
+\href{https://arxiv.org/abs/2006.06872}{almheiri et al., radiation entropy}\quad
+\href{https://arxiv.org/abs/0708.4025}{hayden and preskill, recovery assumptions}.}
+
+\nxt{readable storage}{maximum entropy with a readable message}
+\sub{one physical state, two communication experiments}
+write one of $d$ equiprobable messages into $d$ distinct orthogonal quantum states. reading in that basis recovers the message perfectly. now give every message the same maximally mixed state. the second reader learns nothing. the average density operator in both experiments is $\mathbf{1}/d$, with maximum entropy $\log_2 d$.
+\[
+ I_{\rm accessible}\le S_2(\bar\rho)-\sum_\ell p_\ell S_2(\rho_\ell)\le\log_2 d .
+\]
+here $S_2$ denotes von neumann entropy in bits. the holevo bound, with no additional side information, gives the two extremes exactly. likewise one can label orthogonal energy states with thermal probabilities and read them ideally in their energy basis. this reaches the thermal entropy under a mean energy constraint for that system. neither construction establishes a practical readable device at the gravitational area bound.
+
+\graphic{record}
+\captext{classical version. write a uniform $n$-bit message $X$, then flip each cell independently at rate $\lambda$. the register stays uniform. $I(X;M_t)/n=1-h_2((1-e^{-2\lambda t})/2)$ falls to 0.100 after one correlation time $1/(2\lambda)$. the cell entropy stays at one throughout.}
+
+\sub{how long must a record last?}
+in a simple thermal escape model, failures occur at rate $\nu e^{-\Delta E/(k_{\rm B}T)}$. demanding probability at most $\varepsilon$ of any escape during time $t$ requires
+\[
+ \Delta E\ \ge\ k_{\rm B}T\ln\!\frac{\nu t}{-\ln(1-\varepsilon)} .
+\]
+for $\nu=10^9$ per second, one year and $\varepsilon=10^{-6}$, this is $51.8\,k_{\rm B}T$. this is a barrier height. the energy spent on writing, erasing or repairing can be different. it gives no universal maintenance price or bit per atom rule. a four-letter dna sequence carries at most two raw bits per nucleotide, with many atoms in each nucleotide.
+
+\captext{a hot radiation computer illustrates limits under chosen energy and volume constraints. density, access time, lifetime and repair must be specified separately. see \href{https://www.preskill.caltech.edu/ph219/chap10_6A_2022.pdf}{preskill, accessible information}, \href{https://www.nature.com/articles/s41565-024-01827-7}{magnetic thermal stability} and \href{https://arxiv.org/abs/quant-ph/9908043}{lloyd, ultimate physical limits to computation}.}
+
+\nxt{compression}{why a part can represent its world}
+\sub{the smallest exact prediction}
+let $P$ be the observed past, $Y$ the future we care about and $M$ a possibly noisy encoding of $P$. assume $M$ adds no new information once $P$ is given. expanding conditional mutual information gives
+\[
+ I(P;Y)-I(M;Y)=
+ \mathbb E_{P,M}D_2\big[p(Y\mid P)\Vert p(Y\mid M)\big].
+\]
+histories with identical distributions of the relevant future can be given the same label at no predictive loss. merging histories with different future laws loses something. the equivalence classes give the coarsest deterministic sufficient predictor, up to zero-probability events. this is the basis of causal states in computational mechanics.
+
+a photograph preserves the outline of a mountain while losing most mineral detail. whether it is adequate depends on whether one wants to recognize a skyline or predict a landslide. the observer's actions determine which distinctions are valuable. a finite bit cost can favour discarding other distinctions. neither the compression nor the choice of task requires a global drive to describe the world.
+
+\sub{a literal sense in which a boundary can suffice}
+consider a classical equilibrium lattice with finite-range interactions. separate a core $C$ from the exterior $E$ by a boundary layer $D$ at least as thick as the interactions. with no additional global constraint joining the two sides, the gibbs distribution factors conditionally across this layer. if each site has $d$ states, then
+\[
+ I(C,D;E)=I(D;E)+I(C;E\mid D)=I(D;E)\le |D|\log_2d .
+\]
+the boundary can carry all the instantaneous predictive dependence between inside and outside. in a nearest-neighbour zero-field ising chain at equilibrium, one spin at the cut suffices for the entire other side. with $r=\tanh(J/k_{\rm B}T)$, the information across a cut in the infinite chain is $1-h_2((1-r)/2)$ bits.
+
+\sub{what survives a change of scale?}
+in that chain, doubling the separation changes $r$ to $r^2$. a boundary law alone does not guarantee self-similarity. in the spring chain long wavelengths relax diffusively. the largest profitable mode index is approximately $(n+1)\sqrt{\ln(1/\theta)/(2\tau)}/\pi$ in the long-wavelength regime. quadrupling the delay roughly doubles the shortest useful wavelength. for 32 sites and $\theta=1/2$, delays 1, 4, 16 and 64 give exactly 6, 3, 1 and 0 profitable modes.
+
+\panel{\textbf{the useful analogy.}\quad a small interface can preserve what matters at larger scales. a holographic code can preserve an entire logical state in a different representation. a predictor may discard almost everything except what changes a future decision. the static boundary result places no such cap on the cumulative information sent over time.}
+
+\captext{sources\quad \href{https://arxiv.org/abs/cond-mat/9907176}{shalizi and crutchfield, causal states}\quad
+\href{https://arxiv.org/abs/0704.3906}{wolf et al., area laws}\quad
+\href{https://arxiv.org/abs/1704.06279}{koch-janusz and ringel, coarse-graining}\quad
+\href{https://arxiv.org/abs/1503.06237}{pastawski et al., holographic codes}.}
+
+\nxt{the two feedbacks}{what would make the process likely?}
+\sub{three separate requirements for the proposed route}
+\textbf{persistence.} a catalytic network that can sustain its own production in a supplied environment is one candidate starting point. the existence of a closed reaction set leaves rates, losses and available energy to be checked.
+
+\textbf{heritable differences.} descendants must reliably differ in a way correlated with their parents' ability to earn a surplus. a single stable composition restored after every perturbation can sustain itself with little scope for cumulative change. heredity and self-maintenance require separate tests.
+
+\textbf{a paying record.} the spring cycle gives a threshold for work and the moving target gives a threshold for invasion. either can be crossed in a system that lacks heredity. the ordering of these three requirements is an empirical question.
+
+a genome, a nervous system and an external archive can each retain information for a different interval. compare their update times, costs and error rates on the same task. the switch on page 8 gives a concrete reason faster updating can help when the target changes rapidly. a universal historical sequence does not follow.
+
+\sub{one conditional probability of establishment}
+suppose candidate variants arrive independently at rate $\mu$. while rare, a variant has constant per capita birth rate $\beta$ and death rate $\delta$. in the simple birth--death approximation its extinction probability is the smaller solution of $q=(\delta+\beta q^2)/(\beta+\delta)$. thinning a poisson process yields
+\[
+ \Pr(\text{at least one ultimately surviving founder arrives by }T)
+ =1-\exp\!\left[-\mu T(1-\delta/\beta)_+\right].
+\]
+this distinguishes a possible innovation from a probable one. it is a branching approximation for independent attempts in a fixed background. it does not derive $\mu$ or the likelihood of catalytic closure from physics, or guarantee survival in a finite changing population.
+
+\sub{financing an upgrade and creating the next opportunity}
+\textbf{internal feedback.} the original self-financing model asks whether retaining part of an efficiency gain can fund further prediction at fixed memory. in the competition model the surplus from a newly accessible return can fund construction only while available. at equilibrium ongoing costs absorb the return.
+
+\textbf{ecological feedback.} organisms can spend work creating a signal, transform a resource into another usable form or leave structured waste. at steady state, all ongoing consumption and losses must fit inside external supply. an ecological loop can change the fraction captured, the distribution of opportunities or the information required to use them.
+
+\panel{\textbf{the missing experiment.}\quad let the first population modify the predictability of a later resource. replay its output with the timing randomized while preserving the input power, marginal resource amounts and operating costs. measure both the best simpler competitor's return and the reach of successful new types. an effect on reach at matched energy would support this route.}
+
+\captext{entry and selection\quad \href{https://pubmed.ncbi.nlm.nih.gov/3713221/}{kauffman}\quad
+\href{https://pubmed.ncbi.nlm.nih.gov/4942363/}{eigen}\quad
+\href{https://pmc.ncbi.nlm.nih.gov/articles/PMC2824406/}{evolvability counterexample}\quad
+\href{https://arxiv.org/abs/1209.1179}{england, replication costs}\quad
+\href{https://arxiv.org/abs/1806.08053}{kolchinsky and wolpert, viability under scrambling}.}
+
+\nxt{research programme}{what the larger theory must explain}
+\sub{the proposed direction of change}
+the strongest candidate is a joint effect of a shared environmental regularity and competition. when forecast errors grow slowly, a refinement can cover many more situations. when accessible returns are depleted, some of the remaining opportunities reward that refinement. the important empirical quantity is how often the two conditions coincide among available heritable changes.
+
+\textbf{access} is the leading hypothesis for expanding what a system can exploit. \textbf{loss avoidance} can drive an arms race over a fixed return. \textbf{efficiency} can finance better prediction or favour smaller records for the same task. this ranking organizes the previous models. its prevalence in nature remains open.
+
+\sub{tests for the larger claim}
+\textbf{directionality.} compare the highest reach maintained over a fixed duration against neutral variation with the same population size, mutation proposals and observation period. a record high over all past time rises mechanically.
+
+\textbf{coexistence.} compare the frontier, abundance-weighted median and mean. measure how the supply profile changes returns to simpler competitors. page 5 has both coexistence and displacement.
+
+\textbf{ratcheting.} withdraw the new opportunity, reintroduce simpler variants and measure their invasion rates. dependency, costly switching and genuinely irreversible loss are different explanations. the resource equations alone do not guarantee lock-in.
+
+\textbf{ceilings.} vary signal fidelity, forecast delay and available power independently. a fixed source bounds prediction by $I(P;Y)$ for a given target and observation history. it does not bound required memory depth in general. a power ceiling requires a lower bound on ongoing costs that grows with the capacity in question.
+
+\textbf{cooperation and opacity.} a pair's advantage depends on what each partner can predict alone and what they can exchange. an observer's disadvantage depends on the residual payoff accessible to a simpler strategy. ratios with either quantity in the denominator need a positive baseline. remeasure both against the best allowed independent reader.
+
+\textbf{punctuated advances.} allow rare joint changes as well as single-bit variants. measure waiting times at the entry barrier on page 5. a jump in optimal capacity and a jump in population history are different observations.
+
+\textbf{open-endedness.} require repeated creation of genuinely new profitable tasks while measuring all inputs, transfers and losses. page 4 has a fixed set of tasks. nothing here proves indefinite expansion, a universal speed or a square-root law in power.
+
+\textbf{compression.} test forecasts on previously unrewarded targets governed by the same rule. those forecasts can succeed even where no action is possible. measure what transfers across targets and what fails when their shared regularity is broken.
+
+\panel{\textbf{a prediction that could fail.}\quad repeat the shared-speed comparison with imperfect sensors, charged computation and heritable variation in the encoding rule. the advantage of shared structure should shrink if the task is revealed before the record is written. a persistent advantage after early disclosure would point to another mechanism.}
+
+\captext{neighbouring hypotheses\quad \href{https://arxiv.org/abs/1910.14339}{seoane and solé, digital parasites}\quad
+\href{https://pubmed.ncbi.nlm.nih.gov/37844243/}{wong, hazen and colleagues, functional information}. the results here address specified predictive tasks. functional complexity and the historical prevalence of these mechanisms need separate evidence.}
+\end{document}

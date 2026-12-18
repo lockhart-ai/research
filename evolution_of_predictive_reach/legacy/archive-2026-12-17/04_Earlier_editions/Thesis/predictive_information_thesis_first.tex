@@ -1,0 +1,95 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[left=0.78in,right=0.78in,top=0.86in,bottom=0.82in,headheight=17pt,headsep=17pt,footskip=26pt]{geometry}
+\usepackage{amsmath,fontspec,unicode-math,booktabs,xcolor,graphicx,fancyhdr,hyperref}
+\IfFontExistsTF{IBM Plex Sans}{\setmainfont{IBM Plex Sans}}{\setmainfont{Latin Modern Sans}}
+\IfFontExistsTF{Lora}{\newfontfamily\display{Lora}}{\newfontfamily\display{Latin Modern Roman}}
+\IfFontExistsTF{DM Mono}{\setmonofont{DM Mono}}{\setmonofont{Latin Modern Mono}}
+\setmathfont{Latin Modern Math}
+\definecolor{ink}{HTML}{162F42}
+\definecolor{jade}{HTML}{006A62}
+\definecolor{dust}{HTML}{4D6573}
+\definecolor{wash}{HTML}{EDF5F3}
+\definecolor{copper}{HTML}{A74225}
+\hypersetup{pdftitle={The evolution of predictive information},pdfauthor={Research notes for Jared Lockhart},colorlinks=true,urlcolor=jade,linkcolor=jade}
+\pagestyle{fancy}\fancyhf{}
+\newcommand{\topic}{core thesis}
+\fancyhead[L]{\small\bfseries\color{jade}predictive information\quad /\quad research notes for jared lockhart}
+\fancyhead[R]{\footnotesize\ttfamily\color{dust}\topic}
+\fancyfoot[L]{\footnotesize\color{dust}working hypothesis\quad /\quad 17 december 2026}
+\fancyfoot[R]{\footnotesize\ttfamily\color{jade}\thepage\quad /\quad 2}
+\renewcommand{\headrulewidth}{.7pt}\renewcommand{\footrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\newcommand{\titleline}[1]{{\display\fontsize{23}{28}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\bfseries\fontsize{13}{16}\selectfont\color{jade}#1\par}\vspace{-3pt}}
+\newcommand{\captext}[1]{{\fontsize{9.5}{12}\selectfont\color{dust}#1\par}}
+\newcommand{\panel}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\colorbox{wash}{\parbox{\dimexpr\linewidth-20pt\relax}{#1}}\par\endgroup}
+\newcommand{\nxt}[2]{\clearpage\renewcommand{\topic}{#1}\titleline{#2}}
+\newcommand{\graphic}[1]{\par\noindent\includegraphics[width=\linewidth]{figures/#1.pdf}\par}
+\newcommand{\tab}[2]{{\small\renewcommand{\arraystretch}{1.16}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}#1@{}}#2\end{tabular*}}\par}
+\newcommand{\pos}{_{+}}
+\newcommand{\dd}{\mathrm{d}}
+\raggedbottom
+\begin{document}\color{ink}\raggedright
+\titleline{the evolution of predictive information}
+\panel{\textbf{the central hypothesis}\par\smallskip
+we hypothesize that competition tends to raise the maximum amount of predictive information sustained by any lineage when unclaimed free energy can be profitably exploited only by predicting more about the environment.\par\smallskip
+when the additional work pays for the machinery that makes it accessible, prediction can finance its own expansion. as organisms act on their predictions, they can also reshape the environment in ways that make further prediction necessary. this feedback can continue only while the abiotic supply supports the rising costs and further opportunities remain.}
+
+\sub{1\quad some work requires prediction}
+consider a device that encounters one input at a time. if all the available free energy resides in correlations across time, the device must carry information about the next input to extract work from those correlations. the more work it extracts per encounter, the higher the minimum predictive information it must carry. page 2 gives the conditions and the bound.
+
+\sub{2\quad the return can finance the next step}
+compare a new predictor with the best available simpler strategy under the same conditions. to pay for itself, the new capacity must earn enough additional usable work to cover sensing, construction, operation, and replacement. a lineage that retains the surplus can invest it in further prediction or in copies that inherit the capability.
+
+\sub{3\quad the ecological loop has a budget}
+organisms leave gradients partly unexploited, spend work creating structure, and produce cues that reveal where other sources can be found. those changes can make new predictions profitable for other organisms. internal transfers redistribute the available free energy. all ongoing expenditure ultimately draws on the external supply.
+
+\sub{4\quad three advantages play different roles}
+\textbf{first, access.} a previously inaccessible return can reward a greater capacity to predict. this is the proposed primary driver of an advancing frontier.
+
+\textbf{second, loss avoidance.} prediction can protect an existing return from interception or damage. escalating threats can themselves reward more prediction.
+
+\textbf{third, efficiency.} for a fixed predictive task, reducing needless storage and dissipation favours leaner representations. this pressure alone gives no general reason for memory to grow.
+
+\sub{5\quad the frontier is conditional}
+the frontier is the highest predictive information a lineage sustains at a specified timescale. it can rise while simple lineages persist and the population mean falls. a finite supply sets a finite ceiling whenever the minimum ongoing power needed to support a lineage grows without bound with its predictive information.
+
+\nxt{physical basis}{what the information bound establishes}
+\sub{the part of the free energy stored in correlations}
+let $M$ be the device's physical state before it encounters $X$, the next input. include any stored cues or timing information in $M$. assume cyclic control, a single bath at temperature $T$, no interaction energy at the endpoints, and no other source of work during extraction. using natural logarithms, the joint nonequilibrium free energy is
+\[
+ \mathcal F(M,X)=\mathcal F(M)+\mathcal F(X)+k_{\mathrm B}T\,I(M;X).
+\]
+this follows by substituting $H(M,X)=H(M)+H(X)-I(M;X)$ into $\mathcal F=\langle E\rangle-k_{\mathrm B}T H$. suppose the input by itself is at thermal equilibrium and the device returns to the same marginal state and energy function. the only available decrease in joint free energy comes from consuming the correlations. the second law then gives
+\[
+ \boxed{\displaystyle \langle W_{\rm out}\rangle\le k_{\mathrm B}T\,I(M;X)}
+ \qquad\Longrightarrow\qquad
+ I(M;X)\ge\frac{\langle W_{\rm out}\rangle}{k_{\mathrm B}T}.
+\]
+the work is an average per extraction. the information is in nats. for bits multiply the right side of the work bound by $\ln 2$. a device carrying zero predictive information can extract no positive average work in this setting. preparing the inputs and operating the memory belong in the full budget.
+
+\sub{a test for genuinely new access}
+let $I_0$ be the most information any incumbent device can carry about each input. fix the encounter rate $\nu$, the input distribution and the allowed interactions. even a reversible incumbent cannot obtain more than $\nu k_{\mathrm B}T I_0$ of average power from the correlations.
+
+\panel{\textbf{a sufficient demonstration.} show that a new device can exceed that old upper bound even after paying the additional costs of its predictive capacity. then the extra return requires more predictive information. a less stringent test compares both devices with the true optimum under their physical constraints.}
+
+\sub{where this argument stops}
+a cue can also guide a device to a separate fuel supply. the fuel provides its own free energy, so the bound above applies only to the correlations themselves. proving necessity for that case requires showing what the best controller with less information can do.
+
+in the coordination model, each perfectly matched pair already receives the same gross reward $P$. the next matched bit saves half the incumbent interception loss. that result demonstrates protection of a return. a direct test of the primary hypothesis must also measure the additional work made accessible at the source.
+
+\sub{the whole ecosystem shares one budget}
+relative to a common environment at temperature $T_0$, the balance of available work is
+\[
+ P_{\rm abiotic}=P_{\rm exported}+T_0\dot S_{\rm generated}+\dd\mathcal B_{\rm stored}/\dd t.
+\]
+exports include unused free energy leaving the system. the second term measures destruction of available work. spending stored reserves can support a temporary excess over current supply. exchanges between organisms cancel across the ecosystem boundary.
+
+\captext{physical foundations\quad
+\href{https://doi.org/10.1103/PhysRevLett.109.120604}{still et al. (2012), thermodynamics of prediction}\quad
+\href{https://doi.org/10.1103/PhysRevE.95.012152}{boyd, mandal and crutchfield (2017), correlation-powered information engines}\quad
+\href{https://doi.org/10.1088/1367-2630/ab2484}{brittain et al. (2019), biochemical szilard engines for memory-limited inference}\quad
+\href{https://doi.org/10.1103/PhysRevLett.124.050601}{still (2020), thermodynamic cost and benefit of memory}.}
+\end{document}

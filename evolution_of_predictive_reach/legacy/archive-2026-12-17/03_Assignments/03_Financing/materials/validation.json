@@ -1,0 +1,102 @@
+{
+  "seed": 13032026,
+  "proposal": {
+    "trials": 400000,
+    "observed": 0.4177325,
+    "expectation": 0.4166666666666667,
+    "mc_se": 0.0007795119555779044
+  },
+  "first_hit": 0.7500191666666667,
+  "second_hit": 0.829881662706796,
+  "diverted": 1.3977085,
+  "first_written": {
+    "trials": 167093,
+    "observed": 0.6072785813888074,
+    "expectation": 0.6088609496226074,
+    "mc_se": 0.0011938383359793936
+  },
+  "first_sustained": {
+    "trials": 167093,
+    "observed": 0.4982494778356963,
+    "expectation": 0.5001241003992546,
+    "mc_se": 0.0012231813838648328
+  },
+  "first_sustained_cut": {
+    "trials": 167093,
+    "observed": 0.20196537257694816,
+    "expectation": 0.20242367333803965,
+    "mc_se": 0.0009829640849059339
+  },
+  "first_sustained_all": {
+    "trials": 400000,
+    "observed": 0.208135,
+    "expectation": 0.20838504183302267,
+    "mc_se": 0.0006421851683379025
+  },
+  "first_sustained_cut_all": {
+    "trials": 400000,
+    "observed": 0.0843675,
+    "expectation": 0.08434319722418321,
+    "mc_se": 0.00043940136067775705
+  },
+  "funded_write": {
+    "trials": 167093,
+    "observed": 0.2149461677030157,
+    "expectation": 0.21661469152813068,
+    "mc_se": 0.0010077493747146146
+  },
+  "funded_service": {
+    "trials": 167093,
+    "observed": 0.08133793755573243,
+    "expectation": 0.08108573553308422,
+    "mc_se": 0.0006677756806330147
+  },
+  "restored_reserve": {
+    "trials": 167093,
+    "observed": 0.4893382726984374,
+    "expectation": 0.49086025434144626,
+    "mc_se": 0.0012229770476677587
+  },
+  "first_contrast": {
+    "paired_difference": 0.2962841052587481,
+    "paired_se": 0.001117056212803959
+  },
+  "admitted_all": {
+    "trials": 400000,
+    "observed": 0.20042,
+    "expectation": 0.20064115581831063,
+    "mc_se": 0.0006332145813430923
+  },
+  "second_three": {
+    "trials": 80168,
+    "observed": 0.3275621195489472,
+    "expectation": 0.3278276635752807,
+    "mc_se": 0.0016579162647160335
+  },
+  "second_three_cut": {
+    "trials": 80168,
+    "observed": 0.31912982736253864,
+    "expectation": 0.31937393404702885,
+    "mc_se": 0.0016466583397853497
+  },
+  "second_more_than_one": {
+    "trials": 80168,
+    "observed": 0.37388983135415627,
+    "expectation": 0.3740078297432873,
+    "mc_se": 0.0017089299971856525
+  },
+  "second_more_than_one_cut": {
+    "trials": 80168,
+    "observed": 0.41502844027542163,
+    "expectation": 0.4144549253575149,
+    "mc_se": 0.00173987598661877
+  },
+  "third_contrast": {
+    "paired_difference": 0.008432292186408542,
+    "paired_se": 0.00032295067372785705
+  },
+  "above_one_contrast": {
+    "paired_difference": -0.04113860892126534,
+    "paired_se": 0.0007239501215401137
+  }
+}
