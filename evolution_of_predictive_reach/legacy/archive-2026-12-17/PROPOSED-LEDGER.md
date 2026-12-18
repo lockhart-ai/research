@@ -16,9 +16,14 @@ something the archive says, it is marked **my reading**.
 
 One fact applies to every proposal below and is not repeated each time:
 **no archive model meets the self-organisation standard.** Every one
-supplies its agents or its device, and all but A03 and the derivations
-reward the quantity an observer would measure. The entries are known
-results about hand-built systems. Their use to the current programme is as
+supplies its agents or its device. The priced ladder, relay and trace
+models pay an income equal to an information score. The partner model's
+success and reinvestment rules are written in terms of predictive bits. The
+nested ladder and the host–parasite model assign returns by capacity and
+compute no prediction at all. Only the A03 receiver, the A01a and A02
+devices and the M7 constructions keep the observer's measure out of the
+dynamics, and those are designed devices. The entries are known results
+about hand-built systems. Their use to the current programme is as
 baselines, controls, test cases and warnings.
 
 ## 1. Proposed known results
