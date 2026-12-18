@@ -1,7 +1,7 @@
 """I001: every table and number of report.md, from the outputs of
 analyse_mi.py and analyse_records.py and the run tables in runs/out.
 
-Usage: make_tables.py <runs/out> <runs/conditions.json> <mi.json> <records.json> <outdir>
+Usage: make_tables.py <runs/out> <runs/conditions.json> <mi.json> <records.json> <outdir> [<mi_far.json>]
 
 Writes <outdir>/tables.md (the tables, in the order the report uses them) and
 <outdir>/checks.json (the numbers behind each pre-registered expectation).
@@ -179,11 +179,15 @@ def fractions(m, systems=("sub", "gap", "patch")):
         c0, c1 = m.cell(s, 0), m.cell(s, 1)
         H0 = h2(c0["p1"])
         f0 = c0["est"] / H0
-        f1 = c1["est"] / np.where(c1["bound"] > 0.02, c1["bound"], np.nan)
-        out[s] = dict(f0=float(f0.mean()), f0_se=sem(f0), f1=float(np.nanmean(f1)), f1_se=sem(f1), H0=float(H0.mean()), I0=c0["mean"],
+        if c1["bound"].min() > 0.05:
+            f1 = c1["est"] / c1["bound"]
+            f1m, f1s = float(f1.mean()), sem(f1)
+        else:                                  # the present level holds (almost) nothing about Y_1: ratio undefined
+            f1m, f1s = float("nan"), float("nan")
+        out[s] = dict(f0=float(f0.mean()), f0_se=sem(f0), f1=f1m, f1_se=f1s, H0=float(H0.mean()), I0=c0["mean"],
                       I1=c1["mean"], B1=float(c1["bound"].mean()))
         lines.append(f"| {s} | {H0.mean():.3f} | {c0['mean']:.3f} | {f0.mean():.3f} ({fmt(sem(f0))}) | {c1['bound'].mean():.3f} | {c1['mean']:.3f} | "
-                     f"{fmt(float(np.nanmean(f1)))} ({fmt(sem(f1))}) |")
+                     f"{fmt(f1m)} ({fmt(f1s)}) |")
     return lines, out
 
 
@@ -306,6 +310,38 @@ def main():
         checks["robust"]["D1_s1-2"] = [x["mean"] for x in cs]
         L.append(f"| D1, seeds 1001-1002 only | 2 | {cs[0]['n']} | " + " | ".join(f"{x['mean']:.3f} ({fmt(x['se'])})" for x in cs) +
                  f" | {float(np.mean(h2(cs[1]['p1']))):.3f} | {cs[2]['bound'].mean():.3f} |")
+
+    if len(sys.argv) > 6:
+        far = json.load(open(sys.argv[6]))
+        L += ["", "## T8. Post hoc control (not pre-registered): leads at which no information can physically be present", "",
+              "Same estimator, surrogates and decision rule, at leads of 6 and 8 switch intervals in both directions. "
+              "Any 'yes' here is a false positive of the rule and shows its resolution.", ""]
+        checks["far"] = {}
+        for c, v in far["conditions"].items():
+            if v["runs"]:
+                m = MI(v)
+                L += [f"**{c}**", ""] + mi_table(m, ("sub", "patch", "gap")) + [""]
+                for s_ in ("sub", "patch", "gap"):
+                    for l in m.leads:
+                        x = m.cell(s_, l)
+                        checks["far"][f"{c}/{s_}/{l:+g}"] = dict(mean=x["mean"], excess=x["excess"], excess_se=x["excess_se"], above=x["above"])
+
+    # the travelling drive at whole leads: excess over the cross floor, D2h against D2
+    if "D2" in M and "D2h" in M:
+        L += ["", "## T9. Travelling drive: excess over the cross-realisation floor at leads of one switch interval and more", "",
+              "| system | D2, l = 1 | D2h, l = 1 | ratio D2h / D2 | D2h, l = 1.5 | D2h, l = 2 | D2h: l = 1.5 over l = 1 | D2h: l = 2 over l = 1 |", "| --- | --- | --- | --- | --- | --- | --- | --- |"]
+        checks["travel"] = {}
+        for s_ in ("sub", "patch", "gap"):
+            a1, b1, b15, b2 = M["D2"].cell(s_, 1), M["D2h"].cell(s_, 1), M["D2h"].cell(s_, 1.5), M["D2h"].cell(s_, 2)
+            r = b1["excess"] / a1["excess"]
+            r_se = r * np.sqrt((a1["excess_se"] / a1["excess"]) ** 2 + (b1["excess_se"] / b1["excess"]) ** 2)
+            checks["travel"][s_] = dict(D2_1=a1["excess"], D2h_1=b1["excess"], ratio=float(r), ratio_se=float(r_se),
+                                        D2h_15=b15["excess"], D2h_2=b2["excess"])
+            L.append(f"| {s_} | {a1['excess']:.3f} ({a1['excess_se']:.3f}) | {b1['excess']:.3f} ({b1['excess_se']:.3f}) | {r:.1f} ({r_se:.1f}) | "
+                     f"{b15['excess']:.3f} ({b15['excess_se']:.3f}) | {b2['excess']:.3f} ({b2['excess_se']:.3f}) | {b15['excess'] / b1['excess']:.2f} | {b2['excess'] / b1['excess']:.2f} |")
+        L += ["", "Standard errors in brackets (over runs; ratio by propagation). Theory note, section 2, predicted before these results: "
+              "ratio D2h / D2 about 2.4 for equal amplitude; l = 2 over l = 1 about 0.03 under D2h. The same form gives 0.18 for l = 1.5 over l = 1 "
+              "(computed after the results were seen)."]
 
     # numbers behind the expectations
     ck = checks

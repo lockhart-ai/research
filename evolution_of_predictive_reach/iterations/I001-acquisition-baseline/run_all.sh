@@ -10,4 +10,6 @@ python3 runs/run.py runs/configs.json all --outdir runs/out            # simulat
 mkdir -p analysis/out
 python3 analysis/analyse_mi.py runs/out runs/conditions.json analysis/out/mi.json --perm 3
 python3 analysis/analyse_records.py runs/out runs/conditions.json analysis/out/records.json --perm 3
-python3 analysis/make_tables.py runs/out runs/conditions.json analysis/out/mi.json analysis/out/records.json analysis/out
+# post hoc control, added after the pre-registered analysis was seen
+python3 analysis/analyse_mi.py runs/out runs/conditions_far.json analysis/out/mi_far.json --perm 3 --leads=-8,-6,6,8 --systems sub,patch,gap
+python3 analysis/make_tables.py runs/out runs/conditions.json analysis/out/mi.json analysis/out/records.json analysis/out analysis/out/mi_far.json

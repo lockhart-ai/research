@@ -131,6 +131,7 @@ def main():
     ap.add_argument("--perm", type=int, default=3)
     ap.add_argument("--jobs", type=int, default=2)
     ap.add_argument("--systems", default="sub,patch,gap,passive,occ,sub_mass,sub_width,sub_vel,sub_skew")
+    ap.add_argument("--leads", default=None, help="comma-separated leads overriding the condition's set (post hoc controls)")
     a = ap.parse_args()
     conds = json.load(open(a.conditions))
     systems = a.systems.split(",")
@@ -138,6 +139,8 @@ def main():
     for cname, c in conds.items():
         runs = c["runs"]
         leads = LEADS_ALL if c.get("leads", "all") == "all" else LEADS_INT
+        if a.leads:
+            leads = tuple(float(v) for v in a.leads.split(","))
         for i, name in enumerate(runs):
             other = runs[(i + 1) % len(runs)] if len(runs) > 1 else None
             tasks.append((a.dir, name, other, leads, a.perm, systems))
