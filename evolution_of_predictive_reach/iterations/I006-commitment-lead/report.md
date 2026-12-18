@@ -47,7 +47,7 @@ or persistence.
 | 2 | Access curve at lead L | Value against information held keeps I003's form; the cap falls with the lead as K01 evaluated at the lead. One timescale: one symbol at every lead. Separated timescales: the one-symbol share falls monotonically toward the slow component's share (0.50, or 0.66 against the own record); the window needed rises with the lead and saturates (4 symbols at L = 1, 93 at L = 100 with three components). Long memory: the share falls as L^(2d-1) without limit and the window needed is proportional to the lead. I005's one-symbol sufficiency is the short-lead end and breaks where L^2 Var(1/tau) is not small. At long lead information and value are proportional | Proved for the full state; computed for the own record; exact enumeration for a two-state hidden signal | One timescale (memory must add nothing); a hidden state with a single decay rate (memory has value but the lead does not change how much: exact, 48 cases); I005's own figures reproduced to three places | `check_Q2_access_vs_lead.py` |
 | 3 | Where the lead comes from | The lead is the turnover time of what is built, 1/lambda, plus any maturation delay; under self-financing it carries no scale. In the simplest account the response time is 1/(lambda (1 - beta)), beta the returns to scale of uptake, and it **falls** as more is secured (563, 119, 44, 19, 12, 11 at R0 = 1.02 to 10 with 1/lambda = 11). A build time independent of amount gives no relation. Lead grows with scale only at fixed supply (build time proportional to unit size) or across designs of different durability, a parameter set by hand | Derived by linearisation in two kinetic forms; confirmed from simulation with steps up to 50 per cent | The check would have supported the brief's conjecture if any relaxation time rose with the return number; none did. Build time independent of amount is the scale-free control | `check_Q3_building.py` |
 | 4 | Loop and ceiling | Total valued information is non-increasing in the lead. The part needing memory rises to a maximum at L* = tau_f ln(tau_s/tau_f)/(1 - tau_f/tau_s) and falls. A forecast lowers the persistence threshold from R0 = 1 to 1/(1 + eps rhobar), rhobar the supply's correlation averaged over the commitment kernel, and has no effect above 1/(1 - eps rhobar). Greatest viable lead for R0 < 1: L_max = tau_c ln(eps R0/(1 - R0)) as an upper bound; exactly, a^L > (1 - R0)/eps + eps/2 for a consumer that commits its whole store. **No loop**: both pre-registered exclusion outcomes occurred | Monotonicity proved; L* proved for two components; threshold derived for expected repayment, almost-sure thresholds from simulation (0.2 to 2.8 per cent higher); exact lead condition proved and simulated | A periodic supply, where a fixed window's value does rise with the lead (30 of 60 steps); a white supply (threshold stays at 1.007); the consumer that always builds (threshold 1.002 to 1.035); uptake over supply in every run | `check_Q4_loop_ceiling.py` |
-| 5 | Competitors | For consumers sharing a lead the factor 1 - theta g and the open-access factor are unchanged (0.540 +- 0.005 and 0.004 +- 0.003 measured against 0.541 and 0). What changes is what exploitation leaves: the residue keeps the undisturbed stock's structure at lags below L (a moving average of order L - 1 at g = 1), which no reader at lead L can take, and a consumer with a shorter lead keeps its value for that part at open access (0.467 +- 0.002 against 0.467; 0.704 with carry-over) | Residue structure proved for any crowd; value factors derived to first order; all from nonlinear simulation as well | L = 1, where the short-lead consumer is the crowd and loses everything (-0.000 +- 0.001); a white feed (all values zero); fixed supply: uptake over feed 0.3934 to 0.3936 at every g | `check_Q5_competitors.py` |
+| 5 | Competitors | For consumers sharing a lead the factor 1 - theta g and the open-access factor are unchanged (0.540 +- 0.005 and 0.004 +- 0.003 measured against 0.541 and 0). What changes is what exploitation leaves: the residue keeps the undisturbed stock's structure at lags below L (a moving average of order L - 1 at g = 1), which no reader at lead L can take, and a consumer with a shorter lead keeps its value for that part at open access (0.467 +- 0.002 against 0.467; 0.704 with carry-over). A crowd that only tracks leaves a full-state reader at the same lead exactly the loss of Result 1 (0.180 +- 0.002 against 0.181) | Residue structure proved for any crowd; value factors derived to first order; all from nonlinear simulation as well | L = 1, where the short-lead consumer is the crowd and loses everything (-0.000 +- 0.001); a white feed (all values zero); fixed supply: uptake over feed 0.3934 to 0.3936 at every g | `check_Q5_competitors.py` |
 | 6 | M01 | See its own section below | Proved for D1, D3; argued for D2 | | `check_Q6_m01_numbers.py` |
 
 Against the pre-registered expectations (E1 to E6 in `prereg.md`).
@@ -68,7 +68,8 @@ Against the pre-registered expectations (E1 to E6 in `prereg.md`).
   1.3, 11.7, 0.8). Not anticipated: the forecast matters for persistence only
   in a window of return numbers and is worse than always building above it
   (uptake over supply 0.766 against 0.973 at R0 = 4 for the simple rule).
-- **E5** held.
+- **E5** held. Added after the first draft and not pre-registered: the
+  reactive crowd on a two-timescale feed (`check_Q5` part D).
 - **E6** held for D1 and D3. For D2 the numbers differ from the expectation:
   the fraction that a preview could add is +3.8 per cent for the amplitude,
   not "about a tenth", and for pulse number a time shift is worth most at a
@@ -158,7 +159,9 @@ predictors except the second.
 3. **Value available falls with the lead; the demand for memory peaks at a
    lead set by the supply.** No loop through scale and lead.
 4. **Consumers bound to a lead cannot erase structure shorter than it, and
-   that structure stays private to whoever commits later.**
+   that structure stays private to whoever commits later.** Consumers that
+   only track leave, for one that forecasts at the same lead, exactly what
+   tracking loses.
 5. **A forecast lowers the threshold of persistence by the supply's
    forecastable relative amplitude at the commitment, and matters only near
    that threshold.**
@@ -191,8 +194,9 @@ How each entry named in the brief constrained the work.
   figures and the review's lead-12 figure from one formula, and says where
   one-symbol sufficiency ends. The review's objection that a result obtained
   at g = 1 with full information can be a knife-edge is why 5a is proved for
-  any crowd and why 5b and 5c are listed as unchecked for limited-memory
-  crowds.
+  any crowd, and why a reactive crowd on a two-timescale feed was added
+  (part D of `check_Q5`); limited-memory crowds on a stock with carry-over
+  remain unchecked.
 - **I002 (under review).** Its finding that persistence in M01 depends on
   tracking the present is what Result 1 predicts for a feed that is Markov
   at a point. Its numbers are used in the M01 section and marked as under
@@ -317,8 +321,9 @@ consequences).
 - The exclusion of the loop is for this setting. It rests on the simplest
   account of building and on two variants. An account in which something
   moves durability with what is secured was not found and not excluded.
-- Result 5b and 5c: full-information crowd, one-timescale feed. Not shown
-  for crowds reading a window of their own stock.
+- Result 5b and 5c: full-information crowd, one-timescale feed; the
+  limited-information case only for a reactive crowd without carry-over.
+  Not shown for crowds reading a window of a stock with carry-over.
 - Set by hand: the supply families and their parameters; the convex cost of
   modulation; the lossless store; mean effort 0.5; the loss rate.
 - Things I am unsure about: whether treating pulse number as a first-order
@@ -331,8 +336,9 @@ consequences).
 
 1. The test of item 5 above in M01. It is cheap, uses the existing restart
    facility, and decides whether lead has any value for pulse number.
-2. In this framework: a crowd at a lead with limited memory, to see whether
-   Result 5c survives the case I005's review found to matter.
+2. In this framework: a crowd at a lead with limited memory on a stock with
+   carry-over, the case I005's review found to matter and the one part D of
+   `check_Q5` does not reach.
 3. The transport derivation already proposed after I003, now with a
    question sharpened by Result 5: in space, is a consumer's position a
    source of a shorter lead (it meets the pattern later and can commit

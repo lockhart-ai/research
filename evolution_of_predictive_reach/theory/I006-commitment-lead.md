@@ -497,6 +497,22 @@ open question of what keeps information private: **information that
 arrives after the crowd has committed is private to whoever can commit
 later**. It is privacy by timing and needs no space.
 
+**5c'. A crowd that only tracks leaves a forecaster exactly the loss of
+Result 1 (derived from I003's (4.3'); from simulation).** Let the crowd be
+reactive at lead L on a supply with several timescales, no carry-over. As
+fractions of (own modulation x phi(Ebar) x Var(u)):
+
+    sharing the crowd's forecast:        rho(L)^2 (1 - theta g),                           (5.5)
+    full-state reader at the same lead:  P_F(L) - theta g rho(L)^2,                        (5.6)
+    full-state reader at lead 1:         P_F(1) - theta g rho(L)^2.                        (5.7)
+
+At open access among the crowd the full-state reader at the same lead keeps
+P_F(L) - rho(L)^2, the variance of a_i^L over the components (1.2). So the
+quantity that measures what reacting loses against committing is also what
+a crowd of reactive consumers leaves, with its value intact, for a consumer
+that forecasts. This is the limited-information case that I005's review
+found to matter, here for one stock without carry-over.
+
 **5d. The grading it gives is by lead, and runs one way (argued; heredity
 assumed where designs are compared).** A consumer with a shorter lead holds
 everything a longer-lead consumer can use and more, so in information the
@@ -531,7 +547,13 @@ I003's review found: at g = 1/theta the same-lead consumer keeps 0.110 and
 the lead-1 consumer 0.520 against 0 and 0.468 (reported, not tested; X19).
 Fixed supply, without carry-over: uptake over feed is 0.3934 to 0.3936 at
 every g at 2 per cent fluctuation; the part due to forecasts is at most
-0.0004 there and 0.033 at 25 per cent.
+0.0004 there and 0.033 at 25 per cent. Part D (added after the report's
+first draft; a reactive crowd on a two-timescale feed) could have failed if
+a full-state reader at the same lead were left with nothing at g = 1/theta:
+it keeps 0.1800 +- 0.0017 and 0.1828 +- 0.0017 at L = 2 and 5 against 0.1810
+and 0.1833 from (5.6); all eighteen figures at 2 per cent fluctuation are
+within 0.002 of (5.5) to (5.7), and at 25 per cent the largest departure is
+0.014.
 
 ## 6. Result 6: M01 (question 6)
 
@@ -667,7 +689,10 @@ consequences of (6.1) and of I002's numbers.
    lossy store the forecaster's advantage shrinks; not derived.
 4. **Crowds with limited information at a lead.** 5a holds for any crowd.
    5b and 5c were checked for a full-information crowd on a one-timescale
-   feed only. I005's review shows that full information can be a knife-edge.
+   feed, and 5c' for a reactive crowd on a two-timescale feed without
+   carry-over. A limited-memory crowd on a stock with carry-over needs
+   I003's self-consistent equilibrium at a lead; not derived. I005's review
+   shows that full information can be a knife-edge.
 5. **Coexistence of long-lead and short-lead designs** (5d) is argued.
 6. **(4.6) for a general supply** is argued; long memory was not simulated
    in the building model.
