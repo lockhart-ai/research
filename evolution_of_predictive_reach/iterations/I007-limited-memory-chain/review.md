@@ -84,7 +84,9 @@ the committed ones):
 | Script | Result |
 | --- | --- |
 | `check_07_lag_and_order.py` | Identical output |
-| `check_00a`, `check_01` (reference set, cap 12), `check_05` | PENDING_RERUNS |
+| `check_00a_reproduce_linear.py` | Identical output |
+| `check_01_chosen_memory.py` (reference set, cap 12) | Identical output |
+| `check_05_recursive_exploiters.py` | Identical output; 19 of the 21 recursive-writer cases carry "NOT CONVERGED" at one stage or more |
 | `check_02`, `check_04`, `sim_03`, `sim_06`, `check_00b` | Not rerun (14 to 26 minutes each on a shared machine). Their main numbers are reproduced by my own code instead, below |
 
 Independent reproduction with my own code:
