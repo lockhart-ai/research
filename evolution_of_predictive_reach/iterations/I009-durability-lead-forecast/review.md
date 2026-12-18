@@ -48,7 +48,8 @@ Fourteen loop scenarios were run (A to N), not seventeen.
 **The measure.** Neither matched removal nor advantage over no forecast is
 the right quantity. Both overstate; the programme should use the value of
 information with both sides optimised (section "The measure"). The ledger
-results that used matched removal (I003, I005) are not changed in sign.
+results that used matched removal (I003, I005) are not changed in sign;
+their positive values are gross of the cost of modulation.
 
 ## Reproduction
 
@@ -439,23 +440,32 @@ rules; R1 uses 17.
 uninformed rule set stated. Keep matched removal as a diagnostic of whether
 a rule's gain comes from the signal's relation to the world.
 
-**Does the problem touch I003, I005 and I007?** The two measures part
-company only when the action enters the return nonlinearly or the rule
-changes the mean action: here, a build fraction that saturates, is clipped
-at zero and withholds from a leaking reserve. In I003 and I005 the action
-is an effort that multiplies the stock, with a zero-mean modulation. For
-a rare consumer a decoupled modulation then earns exactly the no-signal
-return, so matched removal *is* the advantage; R4 part 3 puts a number on
-it (difference -0.004 per turnover on average, against a value of 0.18).
-Two further points protect the ledger: matched removal is an upper bound
-on a rule's net value, so every statement that value is zero or vanishes
-(P21, P22, P23) is safe; and the positive statements (P25, the ratios of
-what readers with more memory secure) were made at a coefficient of
-variation of 0.035, where clipping does not bind. The reviewer did not
-rerun those iterations tonight and has not seen I007's work (only its
-brief is on this branch). I007 should report both measures, and any later
-iteration in which a rule can withhold, saturate or change the mean
-action must use the value of information.
+**Does the problem touch I003, I005 and I007?** Not in sign, and it adds
+one qualification. The two measures part company when the action enters
+the return nonlinearly or the rule changes the mean action: here, a build
+fraction that saturates, is clipped at zero and withholds from a leaking
+reserve. In I003 and I005 the action is an effort that multiplies the
+stock, with a zero-mean modulation (I003 theory note, assumptions 3 and
+6). For a rare consumer a decoupled modulation then earns exactly the
+no-signal uptake, so matched removal equals the gain from the correlation
+and pitfalls (a) and (b) cannot arise; R4 part 3 puts a number on it
+(difference -0.004 per turnover on average, against a value of 0.18). The
+qualification: I003 also charges a convex cost for modulating (assumption
+7), which both arms of a matched removal pay. Matched removal there is the
+value *gross* of that cost, and a rule beats no rule only if the gross
+value exceeds the cost. That holds wherever the strength was chosen to
+maximise the net, and is not guaranteed at an imposed strength.
+
+What this means for the ledger. Matched removal is an upper bound on a
+rule's net value, so every statement that value is zero or vanishes (P21,
+P22, P23) is safe. The positive statements (P25: the ratios of what
+readers with more memory secure) are gross values, measured at a
+coefficient of variation of 0.035 where clipping does not bind; they
+should be labelled gross. The reviewer did not rerun those iterations
+tonight and has not seen I007's work (only its brief is on this branch).
+I007 should report both measures and the cost, and any later iteration in
+which a rule can withhold, saturate or change the mean action must use the
+value of information.
 
 ## Built-in answers
 
