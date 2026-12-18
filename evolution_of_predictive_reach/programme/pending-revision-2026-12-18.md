@@ -1,4 +1,6 @@
-# Pending revision of the programme, 18 December 2026
+# Revision of the programme, 18 December 2026
+
+Status: parts A to D were applied to the programme document on 18 December (document revision 41) and are in the snapshot `2026-12-18-programme.md`. Part E is still open.
 
 Edits to apply to the programme document in one revision, with the decision
 behind each. Nothing here changes the root question or the four parts. All
