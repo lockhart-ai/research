@@ -1,0 +1,6 @@
+window | H1: arm +1 minus mean of arms +3, +5 | H7: arms +1, -1 minus arms +3, -3 | H1 minus H7 (Welch se)
+(0, 100]    | +1.62 [+0.89, +2.35] | +1.17 [+0.63, +1.71] | +0.45 (0.41)
+(0, 200]    | +1.96 [+1.09, +2.84] | +1.13 [+0.34, +1.92] | +0.83 (0.54)
+(100, 800]  | +1.42 [-0.48, +3.32] | +2.67 [+0.81, +4.54] | -1.26 (1.21)
+
+Scale: fields displaced by one whole region (matched to the levels that come into force), (0, 200], H1: +11.04 [+10.05, +12.03] per cent of the untouched arm

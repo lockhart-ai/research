@@ -56,7 +56,7 @@ d = -10 length units (lagging)                               -0.16 t95 [ -1.38, 
   gain at d = 6 and 10 as a fraction of the gain at d = 25: 0.34, 0.54 (d / 25 = 0.24, 0.40)
 
 === power of the whole-ring contrast (second stage, 12 per-history values) ===
-per-history values: [-0.47999998927116394, 1.4600000381469727, 3.440000057220459, -4.409999847412109, 3.3499999046325684, 11.350000381469727, -2.509999990463257, 1.1399999856948853, 2.549999952316284, 4.75, 0.36000001430511475, 1.5]
+per-history values: [-0.48, 1.46, 3.44, -4.41, 3.35, 11.35, -2.51, 1.14, 2.55, 4.75, 0.36, 1.5]
 standard deviation over histories 3.94%; standard error 1.14%
 95%: half-width 2.50%; power against a true effect of 1% 0.13, 2% 0.36, 3.7% 0.84, 5% 0.98; effect detected with 80% power 3.50%
    histories needed (same design, same scatter) for a half-width of 1.0%: 62; for 80% power against a true effect of 1.0%: 124

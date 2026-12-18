@@ -1,0 +1,4 @@
+16 histories under the unstructured switching drive (drive 1, p_stay 0.5), production parameters; bins 40 of 100 time units from t = 500
+ring count 41.01; low-x edges 16.61, middles 7.65, high-x edges 16.76
+low-x edges minus high-x edges, per cent of the mean edge count: -0.98 [-7.64, +5.67]; per history [2.0, -3.5, 13.4, -10.2, -3.3, 2.9, -9.0, -23.2, -20.9, 19.3, 14.3, 1.7, 7.4, -9.7, -9.6, 12.6]; positive in 8 of 16
+zone counts sum to the ring count in every bin: True

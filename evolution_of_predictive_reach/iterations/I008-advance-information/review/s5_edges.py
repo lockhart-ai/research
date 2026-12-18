@@ -177,5 +177,5 @@ for cname in ("H7", "H3"):
         zz.append(100 * 0.5 * (v[3] - v[-3]) / ref_)
     zz = np.array(zz); d4 = np.array([(H["pattern"] != np.roll(H["pattern"], 4)).sum() for H in hs])
     sl = stats.linregress(d4 - 16, zz)
-    print(f"{cname}: zone zero per history {np.round(zz, 1).tolist()}; unequal pairs at separation 4: {d4.tolist()}; mean zone zero {rv.fmt(zz, nd=1)}; "
+    print(f"{cname}: zone zero per history {[round(float(v), 1) for v in zz]}; unequal pairs at separation 4: {d4.tolist()}; mean zone zero {rv.fmt(zz, nd=1)}; "
           f"regression on (pairs - 16): intercept {sl.intercept:+.1f} (se {sl.intercept_stderr:.1f}), slope {sl.slope:+.2f} per pair (se {sl.stderr:.2f}), r = {sl.rvalue:+.2f}")

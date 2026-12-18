@@ -93,7 +93,7 @@ print(f"  gain at d = 6 and 10 as a fraction of the gain at d = 25: {res[30].mea
 
 print("\n=== power of the whole-ring contrast (second stage, 12 per-history values) ===")
 sd = k1.std(ddof=1); n = 12
-print(f"per-history values: {np.round(k1, 2).tolist()}")
+print(f"per-history values: {[round(float(v), 2) for v in k1]}")
 print(f"standard deviation over histories {sd:.2f}%; standard error {sd / np.sqrt(n):.2f}%")
 for lab, alpha in (("95%", 0.05), ("Bonferroni 98.33%", 0.05 / 3)):
     tc = stats.t.ppf(1 - alpha / 2, n - 1)
