@@ -5,6 +5,190 @@ programme plans. Newest request first. Each entry separates what the source
 reports from our reading and names what it bears on. Nothing here changes
 the programme; that happens only through `log/decisions.md`.
 
+## From L004 (2026-12-18)
+
+Request L004 read works bearing on self-reinforcement and on what a
+chemically driven subsystem can gain from information. What was read for
+each work is stated in its note and in
+`requests/L004-self-reinforcement-reads/report.md`. Numbering continues
+from L003: A8 to A10 and C15 to C19.
+
+### Summary
+
+- One planned derivation is pre-empted: the bound for an isothermal pair
+  driven by chemical reservoirs exists (A8). It was the "smallest next
+  question" of `knowledge/Q1.2.md`.
+- One statement in `knowledge/Q3.3.md` needs a qualification: a
+  designed-agent model reports escalation of predictive memory with no
+  saturation short of the model's limit (A9).
+- Self-generated gradients are measured cases in which depletion writes a
+  cue that its writer uses (A10).
+- Five points constrain wording or method: how KL01 reads at one
+  temperature (C15); what the available chemical information measure does
+  and does not cover (C16); by-product niches as a baseline that needs no
+  information (C17); optima that jump, regress or may not be concave
+  (C18); and what "no cost of memory" means in KL03 (C19).
+- Nothing found generates, from supply, transport and depletion alone, a
+  sequence of opportunities that each demand a finer forecast. C7 stands.
+
+### Works that pre-empt part of the plan or touch the framing
+
+**A8. The bound for an isothermal pair driven by two chemical reservoirs
+is known, and so are worked chemical information engines.** Ehrich and
+Sivak 2023 (https://doi.org/10.3389/fphy.2023.1108357 , preprint;
+Sections II to IV, VI and VII now read); Lathouwers and Sivak 2022
+(preprint arXiv:2111.08781, read through the derivation of the bound);
+Penocchio, Avanzini and Esposito 2022
+(https://doi.org/10.1063/5.0094849 , preprint, main text read); Leighton,
+Ehrich and Sivak 2024 (https://doi.org/10.1103/PhysRevX.14.041038 ,
+preprint, now read in full). Notes: `ehrich2023-autonomous-flows`,
+`lathouwers2022-transduced-capacity`, `penocchio2022-chemical-information`,
+`leighton2024-information-arbitrage`.
+
+- Sources report: for two coupled subsystems at one temperature, each
+  driven by its own chemical reservoir, the power drawn by the upstream
+  subsystem is at least the power it transduces to the downstream one plus
+  kT times the information flow, and that sum is at least the downstream
+  output (Ehrich and Sivak, Eq. 46; the same in Lathouwers and Sivak, who
+  compute it for a model of two coupled rotary motors). For deterministic,
+  nonlinear, well-mixed reaction networks with chemostats, a fuelled
+  self-assembly model is split into a fuelling and an assembly
+  subnetwork; the chemostats' work enters only the first, and the second
+  is held away from equilibrium by an energy flow and an information flow,
+  in one parameter set by the information flow alone (Penocchio et al.).
+  A measuring subsystem with only one reservoir cannot power a pump at the
+  same temperature (Leighton et al., double quantum dot).
+- Bears on: `knowledge/Q1.2.md`, sections 5 and 6 (the derivation proposed
+  there, and the item "KL01 has no proof in the sources for an isothermal,
+  chemically driven system"); KL01; Q1.4; P05.
+- Our reading: the derivation does not need doing. What remains open is
+  narrower: a spatially extended system, a subsystem that is a pattern and
+  not a component with labelled states, and information about the future
+  of a supply. None of the four works covers those.
+
+**A9. Escalation of predictive memory without saturation has been reported
+for designed agents with heredity.** Seoane and Solé 2023 (Phys. Rev. E
+108, 044407; preprint arXiv:1910.14339 v4 read in full from the supplied
+copy). Note: `seoane2023-turing-parasites`. The earlier model it builds
+on: Seoane and Solé 2018 (https://doi.org/10.1098/rsos.172221 , read in
+full), note `seoane2018-predictability`.
+
+- Source reports: hosts earn by predicting a random tape; parasites earn
+  by predicting their hosts, at the hosts' expense. With mutation of
+  memory size in steps of one, both climb from parameter settings at which
+  hosts alone stay at the smallest size, through plateaus and collapses,
+  until the model's limit (memory cannot exceed the environment's length)
+  stops the run. The authors suggest the process is open-ended.
+- Bears on: Q3.3 and the sentence in `knowledge/Q3.3.md` that no model
+  shows the quantity rising without preset bound; P04; K20 and AP1
+  (archive, proposed); alert C7.
+- Our reading: C7 is about physics-alone models and stands. For
+  heredity-assumed models the sentence should be qualified: memory size
+  rises without observed saturation in one designed model, driven by an
+  arms race and with unlimited external supply; predictive information is
+  not reported along the runs; the thing predicted is another predictor.
+  It is the published counterpart of the legacy arms-race models and
+  should be cited where they are discussed.
+
+**A10. Depletion that writes a cue which its writer then uses is measured
+biology.** Tweedy et al. 2016
+(https://doi.org/10.1371/journal.pbio.1002404 , main text read in full);
+Cremer et al. 2019 (https://doi.org/10.1038/s41586-019-1733-y , main text
+read in full). Notes: `tweedy2016-self-generated-gradients`,
+`cremer2019-navigated-expansion`.
+
+- Sources report: cells that degrade or consume an attractant make a steep
+  local gradient where none was supplied and follow it. Only cells at the
+  front are guided; behind the front the attractant is gone (measured
+  directly by mass spectrometry in Tweedy et al.). Tweedy et al. report
+  guidance over about 5 mm and 7 hours against roughly 1 mm for imposed
+  gradients. Cremer et al. report expansion at about 3.2 mm per hour with
+  a low-dose attractant against 0.62 without, faster growth of the total
+  population, and no gain for a mutant that cannot sense the attractant.
+- Bears on: Q3.2; D004 and N001 (the depletion left by consumers as a
+  record); P08; Q3.3 (what could make a return private); AX6 (archive,
+  proposed).
+- Our reading: the record is used at once by its writers, the usable part
+  is at the moving edge only, and the depleted interior carries no cue.
+  The advantage is earlier access to supply that was already present.
+  Neither paper measures information or energy. Cremer et al. contains a
+  sensing ablation (the receptor mutant) that the archive's review of an
+  earlier reading did not credit; see the note.
+
+### Points that constrain an assumption or a method
+
+**C15. At one temperature there is no net gain to be had; KL01's "two
+sources" becomes a fuel and a load.** Leighton et al. 2024, Eqs. 17 and
+18; Ehrich and Sivak 2023, Eq. 46 (as in A8). Bears on: KL01, Q1.2, Q1.4,
+P05, K11, the function step. Our reading: with chemical work counted as
+work, an isothermal subsystem pair returns to its reservoirs at most what
+it draws. "A subsystem gains by predicting" can then only mean one of two
+things: free energy passed from a driving reservoir to a driven one, or
+free energy held in a structure kept away from its own equilibrium. Any
+claim of gain in the working model has to name the driving reaction and
+say which of the two it means. A model with a single driving reaction and
+nothing driven uphill has only the second available.
+
+**C16. The available chemical information measure is between two labelled
+features of the same molecules in a well-mixed solution, and its sign is
+not a benefit.** Penocchio et al. 2022 (as in A8). Bears on: `models/`,
+`lib/`, alert C8, alert C12, Q1.3. Our reading: (i) the framework gives a
+ready definition of free energy delivered to a maintained structure and an
+efficiency for it, which alert C8 found missing; (ii) it applies only to
+networks whose species carry a double state with every reaction changing
+one of the two, which Gray-Scott does not have, and the spatial extension
+is cited, not done; (iii) in one regime of the worked example the
+information flow is a cost to the driven side, and the authors say it
+corresponds to the kinetic idea of an information ratchet only when no
+energy flow is involved.
+
+**C17. By-products of consumption open further niches without any
+information, and the niches are a cascade of the one supply.** Goldford et
+al. 2018 (https://doi.org/10.1126/science.aat1168 , main text read);
+Marsland et al. 2019 (https://doi.org/10.1371/journal.pcbi.1006793 , main
+text read). Notes: `goldford2018-emergent-simplicity`,
+`marsland2019-energy-fluxes`. Both citations, which entered
+`knowledge/Q3.1.md` from an agent's memory, are confirmed. Bears on: Q3.1,
+Q3.2, AP1 (archive, proposed), alert C7. Our reading: that exploitation
+can generate further resources, in an order nobody wrote down, is
+established ground and should be cited as such. The by-product matrix and
+the list of resource types are prescribed; each conversion passes on only
+part of the energy; consumers are fixed strategies at steady state. It is
+a baseline in which a sequence of opportunities exists and none of them
+demands a forecast.
+
+**C18. The optimal amount of memory can jump and can fall as resources
+improve; one source reports a non-convex trade-off between information and
+growth.** Tottori and Kobayashi 2025 (https://doi.org/10.1103/nz4j-tyv1 ,
+preprint v1 read); Moffett and Eckford 2022
+(https://doi.org/10.1103/PhysRevE.105.014403 , through a tool's account of
+the preprint). Notes: `tottori2025-resource-transitions`,
+`moffett2022-minimal-information`. Bears on: Q3.1 (the concavity premise
+and the open item on routes between optima), K09 and P05 (a smooth law),
+X02, alert C3, alert C13. Our reading: in a linear-quadratic estimation
+problem the memoryless strategy remains a local optimum after a
+memory-using one has become better, and a better sensor can switch memory
+off. Accumulation by small steps is therefore not implied by a higher
+optimum. The reported non-convex rate-distortion functions would, if
+confirmed by a direct read, mean that concavity of the best return in the
+information budget needs its mixing condition stated; I could not confirm
+them.
+
+**C19. In Lee, Flack and Krakauer the only cost of memory inside the
+feedback falls as memory lengthens.** Preprint arXiv:2209.00476 v2,
+Results 3 and 4 and SI Appendix C read. Note:
+`lee2024-constructing-stability`, section added in L004. Bears on: KL03,
+alert A6, Q3.3. Our reading: KL03's "no cost of memory" should say "no
+cost that rises with memory duration". The source does not test whether
+such a cost would stop the ratchet. The published supplement was not
+reached.
+
+### What was searched
+
+No new landscape search was made. Searches were for the named works, plus
+two for chemically driven information engines following the reference
+list of Ehrich and Sivak 2023. Works not reached are in `leads.md`.
+
 ## From L003 (2026-12-17)
 
 Request L003 read Still's papers on the thermodynamics of prediction and

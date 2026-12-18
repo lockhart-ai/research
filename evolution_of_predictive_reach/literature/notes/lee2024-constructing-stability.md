@@ -120,8 +120,11 @@ Source reports (preprint v2):
   perturbative assumptions (mutations of small effect, one type dominant,
   population always at its optimal memory) the gradient drives a passive
   population toward stronger stabilisation and lower sensory precision.
-  A larger complexity weight favours stabilisers over destabilisers; a
-  larger stabilisation weight does the opposite.
+  On which way the complexity weight tips the contest between stabilisers
+  and destabilisers the preprint is not consistent: the text says a large
+  weight leaves stabilisers safe from invasion by destabilisers, and the
+  caption of the corresponding figure says a high value favours
+  destabilisers. I did not resolve this.
 
 Our reading:
 
