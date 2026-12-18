@@ -1,0 +1,24 @@
+D3, gap window, 8 runs; mean (s.e.), bits
+| H(Y_0) | all four statistics | F_hat alone (1-d) | F_hat, cross floor | mean, slope, curvature (no dudt) | mean alone | dudt alone | rows where F_hat > (F_lo+F_hi)/2 names the level |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.984 (0.001) | 0.866 (0.003) | 0.754 (0.003) | -0.001 (0.003) | 0.868 (0.002) | 0.179 (0.004) | 0.143 (0.003) | 0.938 (0.001) |
+D3, patch window, 8 runs; mean (s.e.), bits
+| H(Y_0) | all four statistics | F_hat alone (1-d) | F_hat, cross floor | mean, slope, curvature (no dudt) | mean alone | dudt alone | rows where F_hat > (F_lo+F_hi)/2 names the level |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.996 (0.000) | 0.954 (0.003) | 0.939 (0.003) | -0.001 (0.004) | 0.958 (0.002) | 0.185 (0.006) | 0.320 (0.004) | 0.984 (0.001) |
+D1, gap window, 8 runs; mean (s.e.), bits
+| H(Y_0) | all four statistics | F_hat alone (1-d) | F_hat, cross floor | mean, slope, curvature (no dudt) | mean alone | dudt alone | rows where F_hat > (F_lo+F_hi)/2 names the level |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.799 (0.009) | 0.720 (0.009) | 0.687 (0.009) | 0.005 (0.003) | 0.721 (0.009) | 0.456 (0.005) | 0.054 (0.001) | 0.974 (0.001) |
+D1, patch window, 8 runs; mean (s.e.), bits
+| H(Y_0) | all four statistics | F_hat alone (1-d) | F_hat, cross floor | mean, slope, curvature (no dudt) | mean alone | dudt alone | rows where F_hat > (F_lo+F_hi)/2 names the level |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.873 (0.008) | 0.828 (0.008) | 0.821 (0.006) | 0.000 (0.003) | 0.840 (0.007) | 0.144 (0.006) | 0.346 (0.006) | 0.986 (0.001) |
+D2, gap window, 8 runs; mean (s.e.), bits
+| H(Y_0) | all four statistics | F_hat alone (1-d) | F_hat, cross floor | mean, slope, curvature (no dudt) | mean alone | dudt alone | rows where F_hat > (F_lo+F_hi)/2 names the level |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.992 (0.003) | 0.839 (0.017) | 0.699 (0.009) | 0.010 (0.009) | 0.818 (0.015) | 0.205 (0.024) | 0.169 (0.008) | 0.911 (0.004) |
+D2, patch window, 8 runs; mean (s.e.), bits
+| H(Y_0) | all four statistics | F_hat alone (1-d) | F_hat, cross floor | mean, slope, curvature (no dudt) | mean alone | dudt alone | rows where F_hat > (F_lo+F_hi)/2 names the level |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.996 (0.002) | 0.897 (0.018) | 0.864 (0.021) | 0.015 (0.010) | 0.896 (0.018) | 0.255 (0.027) | 0.151 (0.012) | 0.951 (0.009) |

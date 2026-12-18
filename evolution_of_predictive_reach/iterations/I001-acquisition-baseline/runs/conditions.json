@@ -1,0 +1,71 @@
+{
+ "D0": {
+  "runs": [
+   "D0_s1",
+   "D0_s2"
+  ],
+  "leads": "integer"
+ },
+ "D1": {
+  "runs": [
+   "D1_s1",
+   "D1_s2",
+   "D1_s3",
+   "D1_s4",
+   "D1_s5",
+   "D1_s6",
+   "D1_s7",
+   "D1_s8"
+  ],
+  "leads": "integer"
+ },
+ "D3": {
+  "runs": [
+   "D3_s1",
+   "D3_s2",
+   "D3_s3",
+   "D3_s4",
+   "D3_s5",
+   "D3_s6",
+   "D3_s7",
+   "D3_s8"
+  ],
+  "leads": "integer"
+ },
+ "D2": {
+  "runs": [
+   "D2_s1",
+   "D2_s2",
+   "D2_s3",
+   "D2_s4",
+   "D2_s5",
+   "D2_s6",
+   "D2_s7",
+   "D2_s8"
+  ],
+  "leads": "all"
+ },
+ "D2h": {
+  "runs": [
+   "D2h_s1",
+   "D2h_s2",
+   "D2h_s3",
+   "D2h_s4"
+  ],
+  "leads": "all"
+ },
+ "D1theta": {
+  "runs": [
+   "D1theta_s1",
+   "D1theta_s2"
+  ],
+  "leads": "integer"
+ },
+ "D1fine": {
+  "runs": [
+   "D1fine_s1",
+   "D1fine_s2"
+  ],
+  "leads": "integer"
+ }
+}

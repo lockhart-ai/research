@@ -1,0 +1,115 @@
+{
+ "note": "Reviewer's robustness variations for I001 (not production). One hand-set choice changed per condition; everything else as runs/configs.json.",
+ "common": {
+  "N": 4000,
+  "dx": 0.2,
+  "dt": 0.1,
+  "Du": 1.0,
+  "Dv": 0.01,
+  "kappa": 0.09,
+  "F_lo": 0.01,
+  "F_hi": 0.05,
+  "Lr": 125,
+  "t_switch": 100,
+  "sigma_u": 0.002,
+  "sigma_v": 0.02,
+  "T": 24000,
+  "t_burn": 2000,
+  "t_out": 10,
+  "n_init": 16
+ },
+ "runs": {
+  "D3n_s1": {
+   "drive": 1,
+   "p_stay": 0.5,
+   "seed": 7001,
+   "seed_drive": 7001,
+   "sigma_u": 0.01,
+   "sigma_v": 0.1
+  },
+  "D3n_s2": {
+   "drive": 1,
+   "p_stay": 0.5,
+   "seed": 7002,
+   "seed_drive": 7002,
+   "sigma_u": 0.01,
+   "sigma_v": 0.1
+  },
+  "D3f_s1": {
+   "drive": 1,
+   "p_stay": 0.5,
+   "seed": 7003,
+   "seed_drive": 7003,
+   "F_lo": 0.02,
+   "F_hi": 0.04
+  },
+  "D3f_s2": {
+   "drive": 1,
+   "p_stay": 0.5,
+   "seed": 7004,
+   "seed_drive": 7004,
+   "F_lo": 0.02,
+   "F_hi": 0.04
+  },
+  "D3t_s1": {
+   "drive": 1,
+   "p_stay": 0.5,
+   "seed": 7005,
+   "seed_drive": 7005,
+   "t_switch": 30
+  },
+  "D3t_s2": {
+   "drive": 1,
+   "p_stay": 0.5,
+   "seed": 7006,
+   "seed_drive": 7006,
+   "t_switch": 30
+  },
+  "D1n_s1": {
+   "drive": 1,
+   "p_stay": 0.9,
+   "seed": 7007,
+   "seed_drive": 7007,
+   "sigma_u": 0.01,
+   "sigma_v": 0.1
+  },
+  "D1n_s2": {
+   "drive": 1,
+   "p_stay": 0.9,
+   "seed": 7008,
+   "seed_drive": 7008,
+   "sigma_u": 0.01,
+   "sigma_v": 0.1
+  },
+  "D1f_s1": {
+   "drive": 1,
+   "p_stay": 0.9,
+   "seed": 7009,
+   "seed_drive": 7009,
+   "F_lo": 0.02,
+   "F_hi": 0.04
+  },
+  "D1f_s2": {
+   "drive": 1,
+   "p_stay": 0.9,
+   "seed": 7010,
+   "seed_drive": 7010,
+   "F_lo": 0.02,
+   "F_hi": 0.04
+  },
+  "D1t_s1": {
+   "drive": 1,
+   "p_stay": 0.9,
+   "seed": 7011,
+   "seed_drive": 7011,
+   "t_switch": 30
+  },
+  "D1t_s2": {
+   "drive": 1,
+   "p_stay": 0.9,
+   "seed": 7012,
+   "seed_drive": 7012,
+   "t_switch": 30
+  }
+ }
+}

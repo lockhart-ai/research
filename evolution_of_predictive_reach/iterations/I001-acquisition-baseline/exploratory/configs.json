@@ -1,0 +1,115 @@
+{
+ "note": "EXPLORATORY runs, made before prereg.md was written. Seeds 901+ are never used in production.",
+ "common": {
+  "N": 4000,
+  "dx": 0.2,
+  "dt": 0.1,
+  "Du": 1.0,
+  "Dv": 0.01,
+  "kappa": 0.09,
+  "F_lo": 0.01,
+  "F_hi": 0.05,
+  "Lr": 125,
+  "t_switch": 100,
+  "sigma_u": 0.002,
+  "sigma_v": 0.02,
+  "T": 14000,
+  "t_burn": 2000,
+  "t_out": 10,
+  "n_init": 16
+ },
+ "runs": {
+  "x_D0_s901": {
+   "drive": 0,
+   "seed": 901,
+   "seed_drive": 901
+  },
+  "x_D1_s901": {
+   "drive": 1,
+   "p_stay": 0.9,
+   "seed": 901,
+   "seed_drive": 901,
+   "passive": 1
+  },
+  "x_D3_s901": {
+   "drive": 1,
+   "p_stay": 0.5,
+   "seed": 901,
+   "seed_drive": 901,
+   "passive": 1
+  },
+  "x_D2_s901": {
+   "drive": 2,
+   "seed": 901,
+   "seed_drive": 901,
+   "passive": 1
+  },
+  "x_D1_s902": {
+   "drive": 1,
+   "p_stay": 0.9,
+   "seed": 902,
+   "seed_drive": 902,
+   "passive": 1
+  },
+  "x_D3_s902": {
+   "drive": 1,
+   "p_stay": 0.5,
+   "seed": 902,
+   "seed_drive": 902,
+   "passive": 1
+  },
+  "x_D2_s902": {
+   "drive": 2,
+   "seed": 902,
+   "seed_drive": 902,
+   "passive": 1
+  },
+  "x_D1_s901_noise2": {
+   "drive": 1,
+   "p_stay": 0.9,
+   "seed": 903,
+   "seed_drive": 901
+  },
+  "x_D2_long_s904": {
+   "drive": 2,
+   "seed": 904,
+   "seed_drive": 904,
+   "T": 34000
+  },
+  "x_D2_long_s905": {
+   "drive": 2,
+   "seed": 905,
+   "seed_drive": 905,
+   "T": 34000
+  },
+  "x_D3_long_s904": {
+   "drive": 1,
+   "p_stay": 0.5,
+   "seed": 904,
+   "seed_drive": 904,
+   "T": 34000
+  },
+  "x_D1_long_s904": {
+   "drive": 1,
+   "p_stay": 0.9,
+   "seed": 904,
+   "seed_drive": 904,
+   "T": 34000
+  },
+  "x_D1_s906": {
+   "drive": 1,
+   "p_stay": 0.9,
+   "seed": 906,
+   "seed_drive": 906,
+   "passive": 1,
+   "T": 24000
+  },
+  "x_D2_s906": {
+   "drive": 2,
+   "seed": 906,
+   "seed_drive": 906,
+   "passive": 1,
+   "T": 24000
+  }
+ }
+}
