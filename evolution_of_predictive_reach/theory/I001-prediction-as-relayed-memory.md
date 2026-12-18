@@ -26,7 +26,8 @@ Proved, given the assumption: Y_{t+l} - Y_t - X_t is a Markov chain. Hence
    than the drive's present does (data-processing inequality).
 2. I(X_t; Y_{t+l}) <= eta_l I(X_t; Y_t), where eta_l < 1 is the contraction
    coefficient of the l-step transition kernel (strong data-processing
-   inequality, Ahlswede and Gacs 1976; see Polyanskiy and Wu 2017). For a
+   inequality, Ahlswede and Gacs 1976, as given by Polyanskiy and Wu,
+   arXiv:1508.06025). For a
    symmetric two-state chain with correlation lambda per step,
    eta_l = lambda^(2l).
 3. For a binary chain, with e_l = (1 - lambda^l)/2 and h the binary entropy,
@@ -130,7 +131,7 @@ with that of the arrangement alone. This is a suggested measurement.
   Y. Wu, "Strong data-processing inequalities for channels and Bayesian
   networks", arXiv:1508.06025.
 - A. D. Wyner and J. Ziv (1973), "A theorem on the entropy of certain binary
-  sequences and applications: Part I", IEEE Trans. Inf. Theory 19, 769 (Mrs
-  Gerber's lemma).
+  sequences and applications (Part I)", IEEE Trans. Inform. Theory 19(6),
+  769-772 (Mrs Gerber's lemma), as cited and restated in arXiv:1409.1668.
 - S. Still, D. A. Sivak, A. J. Bell and G. E. Crooks (2012), "Thermodynamics
   of prediction", Phys. Rev. Lett. 109, 120604.

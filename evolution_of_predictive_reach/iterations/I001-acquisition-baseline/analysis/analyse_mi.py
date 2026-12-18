@@ -95,6 +95,8 @@ def rows(z, meta, feed, system):
 def one_run(args):
     dirname, name, other, leads, n_perm, systems = args
     z, meta, feed = load(dirname, name)
+    if meta["drive"] == 0:
+        return name, {}                      # constant feed: every target has zero entropy
     _, _, feed_other = load(dirname, other) if other else (None, None, None)
     ts = meta["sw_steps"] * meta["dt"]
     rng = np.random.default_rng(meta["seed"] + 777)

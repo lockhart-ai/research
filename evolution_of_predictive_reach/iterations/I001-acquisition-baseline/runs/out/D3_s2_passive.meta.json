@@ -1,0 +1,9 @@
+{
+ "model": "M01-rd-spots", "N": 4000, "dx": 0.20000000000000001, "dt": 0.10000000000000001, "Du": 1, "Dv": 0.01, "kappa": 0.089999999999999997,
+ "F_lo": 0.01, "F_hi": 0.050000000000000003, "drive": 1, "Lr": 125, "t_switch": 100, "p_stay": 0.5,
+ "sigma_u": 0.002, "sigma_v": 0.02, "T": 24000, "t_burn": 2000, "t_out": 10,
+ "seed": 13002, "seed_drive": 3002, "n_init": 0, "noV": 1, "dump": 1, "u0": 1, "v_amp": 0.5, "u_dip": 0.5,
+ "nreg": 32, "nsteps": 240000, "sw_steps": 1000, "out_steps": 100, "burn_steps": 20000, "nframes": 2200,
+ "n_intervals_written": 240, "g_min": 0, "g_len": 0, "c": 0,
+ "final_checksum": "7fd8dfcba85131f1"
+}
