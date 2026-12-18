@@ -1,0 +1,47 @@
+== A. one timescale: loss must be zero at every lead ==
+a=0.50 L= 1  theory 0.2500  one symbol 0.2491  two symbols 0.2491  se 0.0017  ok
+a=0.50 L= 3  theory 0.0156  one symbol 0.0154  two symbols 0.0154  se 0.0006  ok
+a=0.50 L=10  theory 0.0000  one symbol 0.0000  two symbols 0.0000  se 0.0000  ok
+a=0.90 L= 1  theory 0.8100  one symbol 0.8119  two symbols 0.8119  se 0.0017  ok
+a=0.90 L= 3  theory 0.5314  one symbol 0.5348  two symbols 0.5348  se 0.0034  ok
+a=0.90 L=10  theory 0.1216  one symbol 0.1234  two symbols 0.1234  se 0.0031  ok
+a=0.98 L= 1  theory 0.9604  one symbol 0.9600  two symbols 0.9600  se 0.0009  ok
+a=0.98 L= 3  theory 0.8858  one symbol 0.8848  two symbols 0.8848  se 0.0024  ok
+a=0.98 L=10  theory 0.6676  one symbol 0.6651  two symbols 0.6651  se 0.0061  ok
+failures: 0
+
+== B. two timescales, pure lead ==
+shares [0.5 0.5] a=[0.3, 0.97] L= 0  reactive 1.0000 (sim 1.0000)  full state 1.0000 (sim 1.0000)  loss 0.0000  own record, 40 symbols 1.0000  ok
+shares [0.5 0.5] a=[0.3, 0.97] L= 1  reactive 0.4032 (sim 0.4061)  full state 0.5154 (sim 0.5188)  loss 0.1122  own record, 40 symbols 0.4601  ok
+shares [0.5 0.5] a=[0.3, 0.97] L= 2  reactive 0.2657 (sim 0.2700)  full state 0.4467 (sim 0.4502)  loss 0.1810  own record, 40 symbols 0.3575  ok
+shares [0.5 0.5] a=[0.3, 0.97] L= 5  reactive 0.1854 (sim 0.1884)  full state 0.3687 (sim 0.3702)  loss 0.1833  own record, 40 symbols 0.2784  ok
+shares [0.5 0.5] a=[0.3, 0.97] L=10  reactive 0.1360 (sim 0.1370)  full state 0.2719 (sim 0.2731)  loss 0.1359  own record, 40 symbols 0.2049  ok
+shares [0.5 0.5] a=[0.3, 0.97] L=30  reactive 0.0402 (sim 0.0410)  full state 0.0804 (sim 0.0816)  loss 0.0402  own record, 40 symbols 0.0606  ok
+shares [0.8 0.2] a=[0.5, 0.99] L= 0  reactive 1.0000 (sim 1.0000)  full state 1.0000 (sim 1.0000)  loss 0.0000  own record, 40 symbols 1.0000  ok
+shares [0.8 0.2] a=[0.5, 0.99] L= 1  reactive 0.3576 (sim 0.3557)  full state 0.3960 (sim 0.3936)  loss 0.0384  own record, 40 symbols 0.3778  ok
+shares [0.8 0.2] a=[0.5, 0.99] L= 2  reactive 0.1568 (sim 0.1550)  full state 0.2421 (sim 0.2393)  loss 0.0853  own record, 40 symbols 0.2018  ok
+shares [0.8 0.2] a=[0.5, 0.99] L= 5  reactive 0.0463 (sim 0.0446)  full state 0.1817 (sim 0.1780)  loss 0.1353  own record, 40 symbols 0.1176  ok
+shares [0.8 0.2] a=[0.5, 0.99] L=10  reactive 0.0330 (sim 0.0318)  full state 0.1636 (sim 0.1599)  loss 0.1306  own record, 40 symbols 0.1018  ok
+shares [0.8 0.2] a=[0.5, 0.99] L=30  reactive 0.0219 (sim 0.0200)  full state 0.1094 (sim 0.1050)  loss 0.0875  own record, 40 symbols 0.0680  ok
+shares [0.3 0.7] a=[0.6, 0.9] L= 0  reactive 1.0000 (sim 1.0000)  full state 1.0000 (sim 1.0000)  loss 0.0000  own record, 40 symbols 1.0000  ok
+shares [0.3 0.7] a=[0.6, 0.9] L= 1  reactive 0.6561 (sim 0.6579)  full state 0.6750 (sim 0.6771)  loss 0.0189  own record, 40 symbols 0.6584  ok
+shares [0.3 0.7] a=[0.6, 0.9] L= 2  reactive 0.4556 (sim 0.4591)  full state 0.4981 (sim 0.5015)  loss 0.0425  own record, 40 symbols 0.4607  ok
+shares [0.3 0.7] a=[0.6, 0.9] L= 5  reactive 0.1907 (sim 0.1934)  full state 0.2459 (sim 0.2477)  loss 0.0552  own record, 40 symbols 0.1973  ok
+shares [0.3 0.7] a=[0.6, 0.9] L=10  reactive 0.0605 (sim 0.0609)  full state 0.0851 (sim 0.0855)  loss 0.0247  own record, 40 symbols 0.0634  ok
+shares [0.3 0.7] a=[0.6, 0.9] L=30  reactive 0.0009 (sim 0.0011)  full state 0.0013 (sim 0.0015)  loss 0.0004  own record, 40 symbols 0.0009  ok
+failures: 0
+
+== C. capacity as a first-order lag of the present supply ==
+a=0.99 b=0.9  tau_c=  99.5 tau_r=  9.5  Corr^2 theory 0.9035 sim 0.9029  continuous limit 0.9129 | commitment-cost fraction (1.4) 0.8249 sim 0.8250  ok
+a=0.9 b=0.9  tau_c=   9.5 tau_r=  9.5  Corr^2 theory 0.4475 sim 0.4482  continuous limit 0.5000 | commitment-cost fraction (1.4) 0.2244 sim 0.2252  ok
+a=0.9 b=0.5  tau_c=   9.5 tau_r=  1.4  Corr^2 theory 0.7618 sim 0.7632  continuous limit 0.8681 | commitment-cost fraction (1.4) 0.6694 sim 0.6712  ok
+a=0.5 b=0.9  tau_c=   1.4 tau_r=  9.5  Corr^2 theory 0.0596 sim 0.0596  continuous limit 0.1319 | commitment-cost fraction (1.4) 0.0083 sim 0.0083  ok
+a=0.998 b=0.913  tau_c= 499.5 tau_r= 11.0  Corr^2 theory 0.9765 sim 0.9767  continuous limit 0.9785 | commitment-cost fraction (1.4) 0.9555 sim 0.9580  ok
+failures: 0
+
+== D. nonlinear: mass-action uptake, matched removal, supply fluctuation 25 per cent ==
+L= 1  valued part: reactive 1.042e-03  full state 1.179e-03 (first-order formula 1.412e-03)  ratio 0.884 +- 0.034  theory 0.884  ok
+L= 2  valued part: reactive 8.420e-04  full state 1.094e-03 (first-order formula 1.315e-03)  ratio 0.769 +- 0.036  theory 0.771  ok
+L= 5  valued part: reactive 7.053e-04  full state 9.960e-04 (first-order formula 1.195e-03)  ratio 0.708 +- 0.036  theory 0.709  ok
+L=10  valued part: reactive 6.029e-04  full state 8.520e-04 (first-order formula 1.026e-03)  ratio 0.708 +- 0.043  theory 0.707  ok
+failures: 0
