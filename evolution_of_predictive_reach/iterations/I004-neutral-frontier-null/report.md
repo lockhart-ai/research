@@ -276,9 +276,9 @@ floor, the greatest sustained capacity rises with no advantage at all.
 Early it grows as the square root of variation times time times the
 logarithm of population size; late, as the square root of variation
 times time, with an added term in the square root of population size
-that is negligible only after about a hundred coalescence times. For
-about one coalescence time the simplest forms are still present while
-it rises. With a cost and no return it stands still, at a level set by
+that is negligible only after about a hundred coalescence times. For one
+to several coalescence times the simplest forms are usually still
+present while it rises. With a cost and no return it stands still, at a level set by
 the cube root of variation over cost when selection dominates and
 variation is at least about twice the cost, and by the inverse of
 population size times cost when drift dominates. A rising frontier,
@@ -320,9 +320,9 @@ How each entry the brief listed constrained the work.
   of births is not known to me, and route B needs it (below). The
   reservations recorded against P15 stand. Its classes run from 0 to 12
   bits, so the ceiling matters there.
-- P03: concerns which types persist. Under null (a) the simplest persist
-  for about one coalescence time and are then lost; under (b) and (c)
-  they persist.
+- P03: concerns which types persist. Under null (a) the simplest are
+  still present at time t with probability about erf(1.34 sqrt(N / t));
+  under (b) and (c) they persist.
 - Leaf 6.4: route B is its decisive test but does not hold population
   history fixed when capacity changes the environment; route A does.
 - N002 and D017: the procedure is run separately on each of the three
@@ -414,7 +414,9 @@ Code: `lib/frontier_null.py` (imported below as `fn`).
    generations** (10 if individuals are replaced one at a time). Cap w
    at t / 10. The checks here used w = 10.
 4. **The occupancy k.** At least 2, so that one variant cannot set the
-   frontier; default **k = 5**. Keep k below N / 20.
+   frontier; default **k = 5**. Routes A and B are valid for any k; the
+   constants quoted for route C were measured for k of 1 to 5 and for
+   k = N / 10.
 5. **The read time t,** or a short list of times.
 6. **The level and the multiplicity.** Overall level 5%, one-sided. If m
    comparisons are made (quantities times read times), each is tested at
