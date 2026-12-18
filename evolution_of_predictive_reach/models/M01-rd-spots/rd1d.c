@@ -20,6 +20,14 @@
  *   2  travelling pattern: F(x,t) = g(floor((x - c t)/(Lr dx))), g an i.i.d.
  *      fair binary sequence, c = Lr dx / t_switch, so that the feed seen at a
  *      fixed point has the same statistics as the unstructured drive.
+ *   3  jump rotation (added in I008; see SPEC.md): regions of Lr cells with
+ *      fixed boundaries; a binary pattern g on the nreg regions, half of them
+ *      high, drawn once from the drive stream; at every switch the whole
+ *      pattern is rotated by jump_s regions, so the level of region j in
+ *      interval k is g[(j - jump_s k) mod nreg]. The feed at a step is a
+ *      function of the pattern, jump_s and the step count only. jump_s may
+ *      be changed on restart (the levels in force are kept and rotated by
+ *      the new jump_s from the next switch on).
  *
  * Time stepping: reaction, feed, noise and V diffusion explicit Euler
  * (Euler-Maruyama); U diffusion backward Euler (periodic tridiagonal solve).
@@ -94,6 +102,9 @@ static int reseed_noise = 0, reseed_drive = 0, init_frame = 0;
 static int alt_W = 0, alt_class = 0, alt_nclass = 4;
 static uint64_t alt_seed = 0;
 static double T_drive = 0.0; /* drive 2: draw the sequence for times up to max(T, T_drive) */
+/* jump rotation (I008): regions moved per switch, and the number of switch lags over which the pattern's
+   pair counts are balanced (see draw_jump_pattern) */
+static int jump_s = 1, jump_lags = 3;
 
 #define STATE_VERSION 1
 typedef struct {
@@ -128,12 +139,13 @@ static int read_field(const char *name, int which, int n, double *dst) {
 static void usage(void) {
     fprintf(stderr,
       "rd1d key=value ...\n"
-      " N dx dt Du Dv kappa F_lo F_hi drive(0|1|2) Lr(cells) t_switch p_stay\n"
+      " N dx dt Du Dv kappa F_lo F_hi drive(0|1|2|3) Lr(cells) t_switch p_stay\n"
       " sigma_u sigma_v T t_burn t_out seed seed_drive n_init noV(0|1) dump(0|1) out\n"
       " u0 v_amp u_dip (initial condition, for tests)\n"
       " save_times=t1,t2,... (write <out>.s<step>.state after the step ending at each time)\n"
       " restart=<state file> [reseed_noise=1] [reseed_drive=1] [sub_u=<state>] [sub_v=<state>] [sub_mask=<N bytes>]\n"
-      " init_frame(0|1) T_drive; drive 2 only: alt_seed alt_W(cells) alt_class alt_nclass\n");
+      " init_frame(0|1) T_drive; drive 2 only: alt_seed alt_W(cells) alt_class alt_nclass\n"
+      " drive 3 only: jump_s (regions per switch, may be negative, may differ on restart) jump_lags\n");
 }
 static int parse(int argc, char **argv) {
     for (int i = 1; i < argc; i++) {
@@ -149,7 +161,7 @@ static int parse(int argc, char **argv) {
         else if (!strcmp(k, "sub_mask")) { strncpy(sub_mask, v, sizeof(sub_mask) - 1); }
         else if (!strcmp(k, "save_times")) { strncpy(save_times, v, sizeof(save_times) - 1); }
         else if (!strcmp(k, "alt_seed")) alt_seed = strtoull(v, 0, 10);
-        I(reseed_noise); I(reseed_drive); I(init_frame); I(alt_W); I(alt_class); I(alt_nclass); D(T_drive);
+        I(reseed_noise); I(reseed_drive); I(init_frame); I(alt_W); I(alt_class); I(alt_nclass); D(T_drive); I(jump_s); I(jump_lags);
         else if (!strcmp(k, "seed")) seed = strtoull(v, 0, 10);
         else if (!strcmp(k, "seed_drive")) seed_drive = strtoull(v, 0, 10);
         I(N); I(drive); I(Lr); I(n_init); I(noV); I(dump);
@@ -157,6 +169,43 @@ static int parse(int argc, char **argv) {
         D(sigma_u); D(sigma_v); D(T); D(t_burn); D(t_out); D(u0); D(v_amp); D(u_dip);
         else { fprintf(stderr, "unknown key %s\n", k); usage(); return 1; }
         *eq = '=';
+    }
+    return 0;
+}
+
+/* Jump rotation (drive 3): draw the pattern. A uniformly random arrangement
+   of nreg/2 high and nreg/2 low regions is redrawn until the number of
+   unequal cyclic pairs (g[j] != g[j+d]) equals nreg/2 at every separation
+   d = |s m| mod nreg (taken as the shorter way round), s in {1, 3, 5},
+   m = 1..lags. With m = 1 this is "equal numbers of unequal pairs at
+   separations 1, 3 and 5": the number of regions that change level at a
+   switch is nreg/2 for every jump of 1, 3 or 5 regions. With m up to lags
+   the same holds for the number of regions whose level differs from the one
+   they had m switches earlier, so that the sequence of levels at a point has
+   the pair statistics of independent fair draws up to that lag, whatever the
+   jump. Uses only the drive stream. Returns the number of draws, 0 on failure. */
+static long draw_jump_pattern(rng_t *r, signed char *g, int nreg, int lags) {
+    static const int base[3] = {1, 3, 5};
+    int sep[64], nsep = 0;
+    for (int m = 1; m <= lags; m++) for (int b = 0; b < 3; b++) {
+        int d = (base[b] * m) % nreg; if (d > nreg - d) d = nreg - d;
+        int seen = d == 0;
+        for (int q = 0; q < nsep; q++) seen |= sep[q] == d;
+        if (!seen && nsep < 64) sep[nsep++] = d;
+    }
+    for (long tries = 1; tries <= 200000000L; tries++) {
+        for (int j = 0; j < nreg; j++) g[j] = j < nreg / 2;
+        for (int j = nreg - 1; j > 0; j--) { /* Fisher-Yates */
+            int q = (int)(rng_unif(r) * (j + 1)); if (q > j) q = j;
+            signed char t = g[j]; g[j] = g[q]; g[q] = t;
+        }
+        int ok = 1;
+        for (int q = 0; q < nsep && ok; q++) {
+            int n = 0;
+            for (int j = 0; j < nreg; j++) n += g[j] != g[(j + sep[q]) % nreg];
+            ok = n == nreg / 2;
+        }
+        if (ok) return tries;
     }
     return 0;
 }
@@ -181,7 +230,7 @@ int main(int argc, char **argv) {
     double *vn = malloc(sizeof(double) * N), *F = malloc(sizeof(double) * N);
     double *cp = malloc(sizeof(double) * N), *zz = malloc(sizeof(double) * N), *yy = malloc(sizeof(double) * N);
     float *buf = malloc(sizeof(float) * 2 * N);
-    signed char *state = malloc(nreg);
+    signed char *state = malloc(nreg), *jump_tmp = malloc(nreg);
 
     /* drive bookkeeping */
     const long n_int = nsteps / sw_steps + 2;
@@ -192,7 +241,7 @@ int main(int argc, char **argv) {
     fdrv = fopen(fn, "wb");
     if (!fdrv) { perror(fn); return 1; }
     const double Tg = T_drive > T ? T_drive : T;
-    long step0 = 0, interval = -1;
+    long step0 = 0, interval = -1, jump_draws = 0;
     double acc_cons = 0.0, acc_feed = 0.0; long acc_n = 0;
     const int restarted = restart[0] != 0;
     if (restarted) {
@@ -209,7 +258,7 @@ int main(int argc, char **argv) {
         memcpy(rn.s, h.rn_s, sizeof rn.s); rn.have = h.rn_have; rn.spare = h.rn_spare;
         memcpy(rd.s, h.rd_s, sizeof rd.s); rd.have = h.rd_have; rd.spare = h.rd_spare;
         if (fread(u, sizeof(double), N, fs) != (size_t)N || fread(v, sizeof(double), N, fs) != (size_t)N) { fprintf(stderr, "%s: short read\n", restart); return 1; }
-        if (drive == 1) {
+        if (drive == 1 || drive == 3) {
             if (fread(state, 1, nreg, fs) != (size_t)nreg) { fprintf(stderr, "%s: short read\n", restart); return 1; }
         } else if (drive == 2) {
             g_min = h.g_min; g_len = h.g_len;
@@ -235,6 +284,10 @@ int main(int argc, char **argv) {
         g = malloc(g_len);
         for (long i = 0; i < g_len; i++) g[i] = rng_unif(&rd) < 0.5 ? 0 : 1;
         fwrite(g, 1, g_len, fdrv);
+    } else if (drive == 3) {
+        if (nreg % 4 || nreg < 12 || jump_lags < 1) { fprintf(stderr, "drive 3 needs a number of regions that is a multiple of 4 and at least 12, and jump_lags >= 1\n"); return 1; }
+        jump_draws = draw_jump_pattern(&rd, state, nreg, jump_lags);
+        if (!jump_draws) { fprintf(stderr, "drive 3: no pattern with the required pair counts found\n"); return 1; }
     } else {
         for (int r = 0; r < nreg; r++) state[r] = rng_unif(&rd) < 0.5 ? 0 : 1;
     }
@@ -334,6 +387,20 @@ int main(int argc, char **argv) {
                 fwrite(state, 1, nreg, fdrv); n_log++;
                 for (int i = 0; i < N; i++) F[i] = state[i / Lr] ? F_hi : F_lo;
             }
+        } else if (drive == 3) {
+            /* jump rotation: at a switch the levels move jump_s regions; nothing else is consulted */
+            if (step % sw_steps == 0) {
+                interval++;
+                if (interval > 0) {
+                    for (int r = 0; r < nreg; r++) jump_tmp[r] = state[(((r - jump_s) % nreg) + nreg) % nreg];
+                    memcpy(state, jump_tmp, nreg);
+                }
+                fwrite(state, 1, nreg, fdrv); n_log++;
+                for (int i = 0; i < N; i++) F[i] = state[i / Lr] ? F_hi : F_lo;
+            } else if (step == step0) { /* restart inside an interval: the stored levels are in force */
+                fwrite(state, 1, nreg, fdrv); n_log++;
+                for (int i = 0; i < N; i++) F[i] = state[i / Lr] ? F_hi : F_lo;
+            }
         } else {
             for (int i = 0; i < N; i++) {
                 long n = (long)floor(((i + 0.5) * dx - c * t) / Lr_len);
@@ -385,7 +452,7 @@ int main(int argc, char **argv) {
             FILE *fs = fopen(fn, "wb");
             if (!fs) { perror(fn); return 1; }
             fwrite(&h, sizeof h, 1, fs); fwrite(u, sizeof(double), N, fs); fwrite(v, sizeof(double), N, fs);
-            if (drive == 1) fwrite(state, 1, nreg, fs);
+            if (drive == 1 || drive == 3) fwrite(state, 1, nreg, fs);
             if (drive == 2) fwrite(g, 1, g_len, fs);
             fclose(fs);
             break;
@@ -407,10 +474,11 @@ int main(int argc, char **argv) {
     fprintf(fm, " \"sigma_u\": %.17g, \"sigma_v\": %.17g, \"T\": %.17g, \"t_burn\": %.17g, \"t_out\": %.17g,\n", sigma_u, sigma_v, T, t_burn, t_out);
     fprintf(fm, " \"seed\": %llu, \"seed_drive\": %llu, \"n_init\": %d, \"noV\": %d, \"dump\": %d, \"u0\": %.17g, \"v_amp\": %.17g, \"u_dip\": %.17g,\n", (unsigned long long)seed, (unsigned long long)seed_drive, n_init, noV, dump, u0, v_amp, u_dip);
     fprintf(fm, " \"nreg\": %d, \"nsteps\": %ld, \"sw_steps\": %ld, \"out_steps\": %ld, \"burn_steps\": %ld, \"nframes\": %ld,\n", nreg, nsteps, sw_steps, out_steps, eff_burn, nframes);
-    fprintf(fm, " \"n_intervals_written\": %ld, \"g_min\": %ld, \"g_len\": %ld, \"c\": %.17g,\n", drive == 1 ? n_log : 0, g_min, g_len, drive == 2 ? c : 0.0);
-    fprintf(fm, " \"restart\": \"%s\", \"restart_step\": %ld, \"first_interval\": %ld, \"reseed_noise\": %d, \"reseed_drive\": %d, \"init_frame\": %d,\n", restart, step0, drive == 1 ? interval + 1 - n_log : 0, reseed_noise, reseed_drive, dump ? init_frame : 0);
+    fprintf(fm, " \"n_intervals_written\": %ld, \"g_min\": %ld, \"g_len\": %ld, \"c\": %.17g,\n", (drive == 1 || drive == 3) ? n_log : 0, g_min, g_len, drive == 2 ? c : 0.0);
+    fprintf(fm, " \"restart\": \"%s\", \"restart_step\": %ld, \"first_interval\": %ld, \"reseed_noise\": %d, \"reseed_drive\": %d, \"init_frame\": %d,\n", restart, step0, (drive == 1 || drive == 3) ? interval + 1 - n_log : 0, reseed_noise, reseed_drive, dump ? init_frame : 0);
     fprintf(fm, " \"sub_u\": \"%s\", \"sub_v\": \"%s\", \"sub_mask\": \"%s\", \"n_sub\": %ld, \"save_times\": \"%s\", \"T_drive\": %.17g,\n", sub_u, sub_v, sub_mask, n_sub, save_times, T_drive);
     fprintf(fm, " \"alt_seed\": %llu, \"alt_W\": %d, \"alt_class\": %d, \"alt_nclass\": %d,\n", (unsigned long long)alt_seed, alt_on ? alt_W : 0, alt_class, alt_nclass);
+    if (drive == 3) fprintf(fm, " \"jump_s\": %d, \"jump_lags\": %d, \"jump_draws\": %ld,\n", jump_s, jump_lags, jump_draws);
     fprintf(fm, " \"final_checksum\": \"%016llx\"\n}\n", (unsigned long long)h);
     fclose(fm);
     (void)n_int;

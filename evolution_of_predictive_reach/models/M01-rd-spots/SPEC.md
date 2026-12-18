@@ -48,6 +48,67 @@ the model names them: the program integrates two fields and writes them out.
 | D3 unstructured | 1, p_stay = 0.5 | as D1, but the level is redrawn independently at each switch |
 | D2 travelling | 2 | F(x, t) = g(floor((x - c t)/(Lr dx))), g an i.i.d. fair binary sequence, c = Lr dx / t_switch. At a fixed point the feed is redrawn independently every t_switch, exactly as in D3; the difference is that the level that will arrive is already present upstream. The pattern is not periodic: new random regions enter at x = 0, so F(x, t + tau) = F(x - c tau, t) holds only for x >= c tau. The ring therefore has a seam at x = 0 across which the feed is unrelated, a stationary boundary that the rest of the pattern lacks; pulse numbers next to it are higher than elsewhere (I002). D2 and D3 are also not matched in spatial structure: D3 has a stationary boundary at every region edge and holds about a quarter more pulses than D2 (I001 and I002 base counts). |
 
+| D4 jump rotation (I008) | 3, `jump_s` = s | Regions of Lr cells with fixed boundaries, as in D1 and D3. A binary pattern g on the nreg regions, drawn once at the start. At every switch the whole pattern is rotated by s regions: the level of region j in interval k is g[(j - s k) mod nreg]. An intervention on the environment, built to pose one question (below). |
+
+#### The jump rotation (drive 3), an intervention on the environment
+
+Added in I008 to the design of I002's reviewer (I002 `review.md`, "A clean
+test of advance information"). It is a property of the environment chosen by
+hand to pose a question. It is not a rule acting on subsystems, and it adds
+nothing to the dynamics: the equations, the update loop and every other
+drive are unchanged (tested bit for bit against the source before the
+change).
+
+- The pattern. g has nreg/2 high and nreg/2 low regions. A uniformly random
+  arrangement is redrawn from the drive stream until the number of unequal
+  cyclic pairs, #{j : g[j] != g[j + d]}, equals nreg/2 at every separation
+  d = |s m| mod nreg (the shorter way round) for s in {1, 3, 5} and
+  m = 1, ..., `jump_lags` (default 3; for 32 regions the separations are 1,
+  2, 3, 5, 6, 9, 10 and 15). nreg must be a multiple of 4.
+- What that gives. With m = 1: for a jump of 1, 3 or 5 regions in either
+  direction, exactly half of the regions change level at every switch, so a
+  region's next level is unrelated to its present one, as under D3. With
+  m = 2 and 3 the same holds between a region's level and the one it had two
+  and three switches earlier, whatever the jump. `jump_lags=1` gives the
+  condition as the reviewer wrote it (separations 1, 3 and 5 only); under
+  that condition the number of unequal pairs at separations 2, 6 and 10 is
+  free and differs between them by 4 regions (standard deviation over
+  patterns), so arms with different jumps would differ in how often a region
+  keeps the level it had two switches before. Beyond `jump_lags` switches
+  the levels at a point are not matched between jumps, and the pattern
+  returns to its starting arrangement after nreg/gcd(nreg, s) switches.
+- What is the same for every s, at every instant: the levels on the ring and
+  their cyclic order (the ring holds a rotation of g), the positions of all
+  boundaries (fixed), the number of regions that change at a switch, and the
+  switch instants. What differs: where on the ring the level that a region
+  will have next is found now. For s = +1 it is in the neighbouring region
+  on the low-x side, for s = -1 on the high-x side, for s = +3, -3 or +5 it
+  is 3 or 5 regions away.
+- The feed at a step is a function of g, s and the number of steps taken,
+  and of nothing else. The drive stream is used once, to draw g; the fields
+  and the noise stream are never consulted (tested: the logged levels equal
+  g[(j - s k) mod nreg]; the same log results whatever the fields, the noise
+  and the reaction parameters; on passive medium the feed that acts, measured
+  cell by cell at every step, is the logged one).
+- On restart `jump_s` may differ from the value of the run that wrote the
+  state: the levels in force are kept and are rotated by the new value from
+  the next switch on. This is how the arms of I008 are made. A restart with
+  the same value is bit-identical to the uninterrupted run. The state file
+  holds the levels in force, as for drive 1; `jump_s` and `jump_lags` are
+  not stored in it and must be given again. `reseed_drive` has no effect
+  under this drive, because the stream is not used after the pattern is
+  drawn.
+- Log: `.drive` holds the level of every region in every interval, as for
+  drive 1, and `m01io.Feed` reads it the same way. The meta file adds
+  `jump_s`, `jump_lags` and `jump_draws` (the number of arrangements drawn
+  before one was accepted).
+
+A known limit, stated by the reviewer who designed it: a neighbouring
+region that holds a region's next level also supplies substrate across the
+boundary before that level arrives. In this model the cue is the supply, so
+a difference between jumps cannot separate "information about the next
+level" from "an ordering of supply in time".
+
 ### Thermodynamic status (known limitation)
 
 Both reactions are irreversible and the feed is a relaxation to an ideal
@@ -89,10 +150,14 @@ objective. Subsystems are identified afterwards, from written frames, by
 `lib/subsystems.py`; the integrator does not know they exist. A test confirms
 that turning frame output off leaves the final state bit-identical.
 
-What comes closest: the travelling drive D2 is constructed so that information
-about a point's future feed exists upstream. That is a property of the
-environment chosen by hand to pose the question, not a rule acting on
-subsystems.
+What comes closest: the travelling drive D2 and the jump rotation (drive 3)
+are constructed so that information about a point's future feed exists
+elsewhere on the ring. That is a property of the environment chosen by hand
+to pose the question, not a rule acting on subsystems. Under the jump
+rotation the whole future of the feed is fixed by the pattern and the jump,
+as under D2 it is fixed by the sequence; the feed applied at a step is
+computed from the pattern and the step count alone, and nothing that acts on
+the fields reads any later level.
 
 The restart facility (below) is an experimenter's intervention on a forked
 copy of a run. It sets the initial condition of a continuation, or the
@@ -131,6 +196,8 @@ information.
 | T, t_burn, t_out | run length, discarded start, frame interval | 24000, 2000, 10 | Budget. |
 | n_init | initial pulses | 16 | Arbitrary; the burn-in removes the dependence. |
 | seed, seed_drive | noise and drive random streams | per run | Separate streams, so the same drive can be replayed with different noise or without V. |
+| jump_s | drive 3: regions the pattern moves at each switch (negative: towards low x) | 1 | Set by the experiment: 1 puts a region's next level in its neighbour, 3 and 5 put it 75 and 125 length units away, 7 to 28 substrate diffusion lengths. |
+| jump_lags | drive 3: number of switch lags over which the pattern's pair counts are balanced | 3 | Set by hand: the adjustment of pulse numbers takes a few switch intervals, so the levels at a point are matched between jumps over three. 1 gives the reviewer's condition as written. |
 
 ## How to run
 
@@ -145,7 +212,7 @@ Inputs: `key=value` arguments only (see `usage()` in `rd1d.c`). Passive runs
 Outputs, all with prefix `out`:
 
 - `.fields`: float32 frames, u then v, every t_out after t_burn (large; never committed)
-- `.drive`: the drive log (int8). D1/D3: the level of every region in every interval. D2: the sequence g.
+- `.drive`: the drive log (int8). D1/D3 and the jump rotation: the level of every region in every interval. D2: the sequence g.
 - `.ts`: per frame interval, mean u, mean v, total consumption rate, total feed inflow
 - `.meta.json`: every parameter and a checksum of the final state
 
@@ -159,8 +226,8 @@ completed). The file holds everything the next step depends on: a header with
 the grid and physical parameters, the step counter, the index of the current
 switch interval, the state of both random streams (including the cached
 second Gaussian deviate) and the running sums of the time series; then u and
-v as float64; then the drive's state (drive 1: the level of every region;
-drive 2: the whole sequence g with its index range). Layout: `state_hdr_t` in
+v as float64; then the drive's state (drives 1 and 3: the level of every
+region; drive 2: the whole sequence g with its index range). Layout: `state_hdr_t` in
 `rd1d.c`, mirrored by `STATE_HDR` in `m01io.py` (`read_state`,
 `write_state`). Saving does not change the run that saves.
 
@@ -216,7 +283,8 @@ dynamics will then diverge in detail while the statistics should not.
 - same seeds give a bit-identical final state, a different noise seed does not, and switching frame output off changes nothing;
 - restart: for D0, D1, D3 and D2, a state written at a switch instant, inside an interval, and at a step that is not a frame time, then restarted, gives the same final-state checksum, the same later frames, the same time series and the same drive log as the uninterrupted run, bit for bit; so does a restart of a restart; saving states does not change the saving run;
 - restart options: substituting a state's own fields is the identity; whole-ring and masked substitution put exactly the donor's values on exactly the masked cells; a donor state written from Python is read; a fresh noise stream changes the continuation reproducibly and leaves the drive unchanged; a fresh drive stream keeps the levels in force and changes later ones with the same persistence; a changed physical parameter is refused;
-- travelling drive on restart, on passive medium where the decay rate of 1 - u measures the feed cell by cell: plain restart beyond the first run's T; a fresh stream keeps what is inside the domain; the comb option changes the feed only on its cells, to an independent sequence, and the Python reader rebuilds it.
+- travelling drive on restart, on passive medium where the decay rate of 1 - u measures the feed cell by cell: plain restart beyond the first run's T; a fresh stream keeps what is inside the domain; the comb option changes the feed only on its cells, to an independent sequence, and the Python reader rebuilds it;
+- jump rotation (I008): a binary built from the source before the option (commit 7789632) gives the same frames, time series, drive log, state files and checksum as the present one for D0, D1, D3 and D2, including across a restart with a fresh noise stream and a substituted field, and with the comb; the pattern has nreg/2 high regions and exactly nreg/2 unequal pairs at every required separation, for 32, 28 and 16 regions and for `jump_lags` 1 and 3; the logged level of region j in interval k is g[(j - s k) mod nreg] for s = +1, -1, +3, -3, +5 over more than a full turn, half of the regions change at every switch for every s, and the same holds at lags 2 and 3; on passive medium the feed that acts equals the logged one cell by cell at every step; the log is unchanged by autocatalyst, noise, other feed levels and another noise seed; a restart with the same jump is bit-identical, at a switch instant and inside an interval; restarts with other jumps start from identical fields, keep the levels in force, rotate them by the new jump, and hold a rotation of the same pattern at every instant.
 
 ## Change log
 
@@ -224,4 +292,5 @@ dynamics will then diverge in detail while the statistics should not.
 | --- | --- | --- |
 | 2026-12-17 | I001 | Created. |
 | 2026-12-18 | I002 | Restart facility: state files, restart, fresh noise or drive stream, field substitution over a mask, initial frame, comb option for the travelling drive, `T_drive`. The equations and every existing code path are unchanged: runs without the new keys give the same checksums as before (I001's stored checksum for a production run is reproduced, see I002 report). |
+| 2026-12-18 | I008 | Drive 3, the jump rotation: a feed pattern on fixed regions that is rotated by `jump_s` regions at every switch. Keys `jump_s`, `jump_lags`. The equations, the update loop and every existing drive and option are unchanged (tested bit for bit against the source at commit 7789632). `m01io.Feed` reads the new log. |
 | 2026-12-18 | I002, after review | No code change. Text added: the comb option also creates stationary boundaries; the ring's seam under D2 and the difference in spatial structure between D2 and D3; two cautions on using a same-drive run and a masked substitution as controls. |
