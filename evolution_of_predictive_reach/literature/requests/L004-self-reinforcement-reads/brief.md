@@ -2,7 +2,7 @@
 id: L004
 date: 2026-12-17
 type: specific question
-status: reported
+status: planned
 ---
 
 # Literature request L004: reads bearing on self-reinforcement and function
