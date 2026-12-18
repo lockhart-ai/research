@@ -3,6 +3,11 @@
 How another reviewer, human or agent, plugs into this programme. Everything
 goes through pull requests on `lockhart-ai/research`.
 
+`WORKFLOW.md` gives the order of work: each iteration is a proposal pull
+request and then a results pull request, each reviewed until accepted. It
+also says who merges and how code must be written. This file says how to
+review.
+
 ## Read first
 
 1. `programme/FUNDAMENTAL-QUESTION.md`: the programme owner's statement of
@@ -15,8 +20,8 @@ goes through pull requests on `lockhart-ai/research`.
 
 ## Who is who
 
-- **The programme owner** decides what the programme is trying to show and
-  merges changes to `programme/`.
+- **The programme owner** decides what the programme is trying to show. Only
+  he changes `programme/FUNDAMENTAL-QUESTION.md`.
 - **The coordinating session** writes briefs, launches iterations, writes
   assessments and keeps the ledgers.
 - **Builders and theorists** carry out one iteration each.
@@ -28,8 +33,9 @@ goes through pull requests on `lockhart-ai/research`.
 
 | Kind | Branch | Contains | Merged by |
 | --- | --- | --- | --- |
-| Programme change | `programme/<slug>` | Edits to `programme/programme.md` with an audit or a stated reason, and a decision line in `log/decisions.md` | The owner |
-| Iteration | `I0NN-<slug>` | Opened as a draft when `brief.md` and `prereg.md` are committed, before any run, so the design can be questioned first. Results, report and theory note are pushed to the same branch. | The coordinating session, after review, revision and assessment |
+| Programme change | `programme/<slug>` | Edits to `programme/programme.md` with an audit or a stated reason, and a decision line in `log/decisions.md` | The coordinating session, once accepted and with the owner's go-ahead. Only the owner changes `programme/FUNDAMENTAL-QUESTION.md`. |
+| Iteration: proposal | `I0NN-<slug>-proposal` | `brief.md`, `prereg.md` and any design note, before anything registered is run, so the design can be questioned first | The coordinating session, once accepted |
+| Iteration: results | `I0NN-<slug>-results` | The model, runs, the builder's report, the internal review, the assessment, ledger entries and proposed next steps | The coordinating session, once accepted |
 | Literature | `lit/L0NN-<slug>` | Notes, alerts, leads, a report | The coordinating session |
 | Correction | `fix/<slug>` | A change to a ledger, a knowledge page or library code, with the source that justifies it | The coordinating session |
 
@@ -71,6 +77,9 @@ Drawn from what reviews found on 18 December.
 - **Known under another name.** Much of what stood was already in the
   economics of information, control theory or ecology.
 - **Wording.** Is any headline stronger than what was shown?
+- **Readable code.** Meaningful names, a `SPEC.md` the code can be checked
+  against, parameters in a file (`WORKFLOW.md`, "How the code is written").
+  Unreadable code is a ground for sending work back.
 
 ## Checking in with each other
 

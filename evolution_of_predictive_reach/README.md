@@ -1,6 +1,6 @@
 # The evolution of predictive reach
 
-**Start here: `programme/FUNDAMENTAL-QUESTION.md`.** It is the programme owner's own statement of what is to be shown and it governs every other file. Rule 10 below. Reviewers and contributors: see `REVIEWING.md`.
+**Start here: `programme/FUNDAMENTAL-QUESTION.md`.** It is the programme owner's own statement of what is to be shown and it governs every other file. Rule 10 below. How the work runs, who merges and how code is written: `WORKFLOW.md`. How to review: `REVIEWING.md`.
 
 A research programme on one question, in the programme owner's words:
 
@@ -19,6 +19,8 @@ record of working on it.
 
 ```
 evolution_of_predictive_reach/
+  WORKFLOW.md       the working agreement: two pull requests per iteration, roles, code standards
+  REVIEWING.md      how to review
   programme/        where the research programme lives, and dated snapshots of it
   knowledge/        what is already known for each question, one file per leaf
   log/
