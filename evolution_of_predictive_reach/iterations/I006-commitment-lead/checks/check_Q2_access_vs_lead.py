@@ -160,3 +160,30 @@ for p, nu in ((0.95, 0.2), (0.8, 0.1), (0.98, 0.35)):
             row.append(f"L={L}: valued {valued:.5f} (linear {lin:.5f}) info {info:.5f}" + (" FAIL" if flag else ""))
         print(f"  k={k}: " + " | ".join(row))
 print("failures:", bad)
+
+print("\n== F. consistency with I005 (read-only; its review confirms these figures) ==")
+# I005 Result 2d: baseline chain, a = 0.5, c0 = 0.63; at a six-step lead one symbol captures 0.862, 0.654,
+# 0.494, 0.514 of the own record's forecast variance at positions 1, 2, 4, 6; the review adds 0.20 at a
+# twelve-step lead, position 6. Stock j has moving-average weights of 1/((1 - c0 B)^j (1 - a B)).
+# What would contradict: any of the five shares differing from I005's by more than 0.002 (0.005 for the
+# review's two-figure number). This tests that S1 = rho(L)^2 / P_inf(L) here is the quantity I005 computed.
+bad = 0
+a_, c0 = 0.5, 0.63
+n = 4000
+for j, L, ref, tol in ((1, 6, 0.862, 0.002), (2, 6, 0.654, 0.002), (4, 6, 0.494, 0.002), (6, 6, 0.514, 0.002), (6, 12, 0.20, 0.005)):
+    psi = a_ ** np.arange(n)
+    for _ in range(j):
+        out = np.empty(n)
+        acc = 0.0
+        for k in range(n):
+            acc = c0 * acc + psi[k]
+            out[k] = acc
+        psi = out
+    C = np.array([np.dot(psi[:n - s], psi[s:]) for s in range(L + 1)])
+    Pinf = np.sum(psi[L:] ** 2) / np.sum(psi ** 2)
+    S1 = (C[L] / C[0]) ** 2 / Pinf
+    flag = abs(S1 - ref) > tol
+    bad += flag
+    print(f"position {j} lead {L}: one-symbol share {S1:.4f} (I005: {ref}); predictable fraction at that lead {Pinf:.4f}"
+          + ("  FAIL" if flag else "  ok"))
+print("failures:", bad)

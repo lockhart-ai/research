@@ -111,3 +111,11 @@ p_stay=0.98 noise=0.35: correlation of the hidden signal per step 0.96
   k=4: L=1: valued 0.02150 (linear 0.02120) info 0.01082 | L=2: valued 0.01982 (linear 0.01954) info 0.00997 | L=5: valued 0.01551 (linear 0.01529) info 0.00779 | L=10: valued 0.01031 (linear 0.01017) info 0.00517
   k=8: L=1: valued 0.03074 (linear 0.02947) info 0.01550 | L=2: valued 0.02833 (linear 0.02716) info 0.01427 | L=5: valued 0.02218 (linear 0.02126) info 0.01115 | L=10: valued 0.01474 (linear 0.01413) info 0.00740
 failures: 0
+
+== F. consistency with I005 (read-only; its review confirms these figures) ==
+position 1 lead 6: one-symbol share 0.8620 (I005: 0.862); predictable fraction at that lead 0.0245  ok
+position 2 lead 6: one-symbol share 0.6540 (I005: 0.654); predictable fraction at that lead 0.1502  ok
+position 4 lead 6: one-symbol share 0.4941 (I005: 0.494); predictable fraction at that lead 0.6231  ok
+position 6 lead 6: one-symbol share 0.5137 (I005: 0.514); predictable fraction at that lead 0.9120  ok
+position 6 lead 12: one-symbol share 0.1955 (I005: 0.2); predictable fraction at that lead 0.3250  ok
+failures: 0
