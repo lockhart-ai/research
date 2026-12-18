@@ -1,0 +1,44 @@
+{
+ "D3n": {
+  "runs": [
+   "D3n_s1",
+   "D3n_s2"
+  ],
+  "leads": "integer"
+ },
+ "D3f": {
+  "runs": [
+   "D3f_s1",
+   "D3f_s2"
+  ],
+  "leads": "integer"
+ },
+ "D3t": {
+  "runs": [
+   "D3t_s1",
+   "D3t_s2"
+  ],
+  "leads": "integer"
+ },
+ "D1n": {
+  "runs": [
+   "D1n_s1",
+   "D1n_s2"
+  ],
+  "leads": "integer"
+ },
+ "D1f": {
+  "runs": [
+   "D1f_s1",
+   "D1f_s2"
+  ],
+  "leads": "integer"
+ },
+ "D1t": {
+  "runs": [
+   "D1t_s1",
+   "D1t_s2"
+  ],
+  "leads": "integer"
+ }
+}

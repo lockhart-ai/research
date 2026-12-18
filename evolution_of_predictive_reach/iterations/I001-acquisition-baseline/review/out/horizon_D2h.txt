@@ -1,0 +1,30 @@
+D2h: rows pooled over 4 runs; information (bits) about the level of the region immediately upstream, by distance d to its edge
+| system | d | rows | estimate | shift-null mean (s.d.) | excess |
+| --- | --- | --- | --- | --- | --- |
+| sub | 0 to 1 | 3537 | 0.912 | 0.026 (0.010) | 0.886 |
+| sub | 1 to 2 | 3530 | 0.717 | 0.021 (0.010) | 0.696 |
+| sub | 2 to 3 | 3427 | 0.530 | 0.027 (0.015) | 0.503 |
+| sub | 3 to 4 | 3433 | 0.380 | 0.027 (0.010) | 0.353 |
+| sub | 4 to 5 | 3479 | 0.259 | 0.025 (0.010) | 0.234 |
+| sub | 5 to 6 | 3543 | 0.184 | 0.020 (0.013) | 0.164 |
+| sub | 6 to 8 | 7218 | 0.107 | 0.022 (0.010) | 0.086 |
+| sub | 8 to 10 | 7084 | 0.070 | 0.025 (0.011) | 0.045 |
+| sub | fit over 8 bins with excess > 2 s.d. of null | | | | I = 1.18 exp(-d / 2.8); in the note's form exp(-2d/l_s): l_s = 5.5 |
+| patch | 0 to 1 | 3279 | 0.962 | 0.030 (0.007) | 0.932 |
+| patch | 1 to 2 | 2707 | 0.936 | 0.023 (0.011) | 0.913 |
+| patch | 2 to 3 | 2833 | 0.864 | 0.031 (0.015) | 0.832 |
+| patch | 3 to 4 | 2645 | 0.705 | 0.024 (0.011) | 0.681 |
+| patch | 4 to 5 | 2856 | 0.600 | 0.025 (0.015) | 0.576 |
+| patch | 5 to 6 | 3181 | 0.481 | 0.030 (0.009) | 0.451 |
+| patch | 6 to 8 | 5558 | 0.291 | 0.024 (0.011) | 0.268 |
+| patch | 8 to 10 | 4949 | 0.164 | 0.027 (0.014) | 0.137 |
+| patch | fit over 8 bins with excess > 2 s.d. of null | | | | I = 1.35 exp(-d / 4.4); in the note's form exp(-2d/l_s): l_s = 8.7 |
+| gap | 0 to 1 | 4084 | 0.908 | 0.022 (0.010) | 0.886 |
+| gap | 1 to 2 | 3319 | 0.765 | 0.022 (0.009) | 0.742 |
+| gap | 2 to 3 | 3509 | 0.663 | 0.019 (0.011) | 0.644 |
+| gap | 3 to 4 | 3179 | 0.566 | 0.018 (0.017) | 0.548 |
+| gap | 4 to 5 | 3389 | 0.488 | 0.028 (0.011) | 0.459 |
+| gap | 5 to 6 | 3770 | 0.351 | 0.018 (0.011) | 0.333 |
+| gap | 6 to 8 | 7077 | 0.174 | 0.019 (0.008) | 0.155 |
+| gap | 8 to 10 | 6363 | 0.088 | 0.017 (0.008) | 0.071 |
+| gap | fit over 8 bins with excess > 2 s.d. of null | | | | I = 1.31 exp(-d / 3.4); in the note's form exp(-2d/l_s): l_s = 6.8 |
