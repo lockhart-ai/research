@@ -1,0 +1,3 @@
+{"x_D1": {"runs": ["x_D1_s901", "x_D1_s902"], "leads": "integer"},
+ "x_D3": {"runs": ["x_D3_s901", "x_D3_s902"], "leads": "integer"},
+ "x_D2": {"runs": ["x_D2_s901", "x_D2_s902"], "leads": "all"}}

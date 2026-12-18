@@ -33,14 +33,18 @@ class Feed:
     level(x, t) returns 0 or 1 (F_lo or F_hi); for the constant drive it
     returns 0 everywhere and value() returns the mid level."""
 
-    def __init__(self, prefix, meta=None):
+    def __init__(self, prefix=None, meta=None, raw=None):
+        """Either a run prefix (reads <prefix>.meta.json and <prefix>.drive),
+        or meta (dict) and raw (the bytes of the drive log as an int8 array)."""
         m = self.meta = meta or load_meta(prefix)
         self.drive = m["drive"]
         self.dx, self.N, self.Lr = m["dx"], m["N"], m["Lr"]
         self.Lr_len = self.Lr * self.dx
         self.L = self.N * self.dx
         self.t_switch = m["sw_steps"] * m["dt"]
-        raw = np.fromfile(prefix + ".drive", dtype=np.int8)
+        if raw is None:
+            raw = np.fromfile(prefix + ".drive", dtype=np.int8)
+        raw = np.asarray(raw, dtype=np.int8)
         if self.drive == 1:
             self.states = raw.reshape(-1, m["nreg"])      # (interval, region)
         elif self.drive == 2:
