@@ -39,3 +39,18 @@ failures: 0
 a=0.9 L=4: about the feed at the time of use: lead 1 0.8304, lead L 0.2815; one-step predictable fraction of the g = 1 residue (no carry-over) 0.6664 = 0.5489 nats
 a=0.9 L=8: about the feed at the time of use: lead 1 0.8304, lead L 0.1025; one-step predictable fraction of the g = 1 residue (no carry-over) 0.7668 = 0.7279 nats
 a=0.6 L=3: about the feed at the time of use: lead 1 0.2231, lead L 0.0239; one-step predictable fraction of the g = 1 residue (no carry-over) 0.3287 = 0.1993 nats
+
+== D. a crowd with limited information: reactive at lead L, two-timescale feed, no carry-over ==
+cv=0.02 L=2 g=0.00: shares the crowd's +0.2641 +- 0.0019 (+0.2657) | full state, same lead +0.4450 +- 0.0034 (+0.4467) | full state, lead 1 +0.5136 +- 0.0036 (+0.5154) | Result 1 loss 0.1810; effort at zero 0.000
+cv=0.02 L=2 g=1.00: shares the crowd's +0.1426 +- 0.0015 (+0.1439) | full state, same lead +0.3235 +- 0.0026 (+0.3249) | full state, lead 1 +0.3922 +- 0.0027 (+0.3936) | Result 1 loss 0.1810; effort at zero 0.000
+cv=0.02 L=2 g=2.18: shares the crowd's -0.0009 +- 0.0010 (+0.0000) | full state, same lead +0.1800 +- 0.0017 (+0.1810) | full state, lead 1 +0.2489 +- 0.0017 (+0.2498) | Result 1 loss 0.1810; effort at zero 0.000
+cv=0.02 L=5 g=0.00: shares the crowd's +0.1853 +- 0.0016 (+0.1854) | full state, same lead +0.3673 +- 0.0031 (+0.3687) | full state, lead 1 +0.5136 +- 0.0035 (+0.5154) | Result 1 loss 0.1833; effort at zero 0.000
+cv=0.02 L=5 g=1.00: shares the crowd's +0.1004 +- 0.0013 (+0.1004) | full state, same lead +0.2827 +- 0.0025 (+0.2837) | full state, lead 1 +0.4290 +- 0.0028 (+0.4304) | Result 1 loss 0.1833; effort at zero 0.000
+cv=0.02 L=5 g=2.18: shares the crowd's +0.0001 +- 0.0009 (+0.0000) | full state, same lead +0.1828 +- 0.0017 (+0.1833) | full state, lead 1 +0.3291 +- 0.0020 (+0.3300) | Result 1 loss 0.1833; effort at zero 0.000
+cv=0.25 L=2 g=0.00: shares the crowd's +0.2643 +- 0.0020 (+0.2657) | full state, same lead +0.4446 +- 0.0035 (+0.4467) | full state, lead 1 +0.5124 +- 0.0036 (+0.5154) | Result 1 loss 0.1810; effort at zero 0.000
+cv=0.25 L=2 g=1.00: shares the crowd's +0.1439 +- 0.0015 (+0.1439) | full state, same lead +0.3247 +- 0.0027 (+0.3249) | full state, lead 1 +0.3928 +- 0.0027 (+0.3936) | Result 1 loss 0.1810; effort at zero 0.000
+cv=0.25 L=2 g=2.18: shares the crowd's +0.0129 +- 0.0012 (+0.0000) | full state, same lead +0.1949 +- 0.0019 (+0.1810) | full state, lead 1 +0.2635 +- 0.0020 (+0.2498) | Result 1 loss 0.1810; effort at zero 0.037
+cv=0.25 L=5 g=0.00: shares the crowd's +0.1845 +- 0.0017 (+0.1854) | full state, same lead +0.3664 +- 0.0032 (+0.3687) | full state, lead 1 +0.5121 +- 0.0036 (+0.5154) | Result 1 loss 0.1833; effort at zero 0.000
+cv=0.25 L=5 g=1.00: shares the crowd's +0.1003 +- 0.0014 (+0.1004) | full state, same lead +0.2825 +- 0.0026 (+0.2837) | full state, lead 1 +0.4285 +- 0.0030 (+0.4304) | Result 1 loss 0.1833; effort at zero 0.000
+cv=0.25 L=5 g=2.18: shares the crowd's +0.0045 +- 0.0011 (+0.0000) | full state, same lead +0.1878 +- 0.0020 (+0.1833) | full state, lead 1 +0.3345 +- 0.0023 (+0.3300) | Result 1 loss 0.1833; effort at zero 0.016
+failures (cv = 0.02 only is tested): 0

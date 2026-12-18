@@ -48,6 +48,20 @@ What would contradict them (small fluctuations, cv = 0.02).
  The runs at cv = 0.10 and 0.25 are reported, not tested (X19: the linear
  formulas are not expected to hold there).
 
+Added after the report's first draft (part D below): a crowd with LIMITED
+information. Feed with two timescales, no carry-over; the crowd is reactive
+(its forecast at lead L is rho(L) times the value it saw at t - L). From
+I003's (4.3'), as fractions of (own modulation x phi x Var(u)):
+ (5.5) a consumer sharing the crowd's forecast:       rho(L)^2 (1 - theta g)
+ (5.6) a full-state reader at the SAME lead:          P_F(L) - theta g rho(L)^2
+ (5.7) a full-state reader at lead 1:                 P_F(1) - theta g rho(L)^2
+so at open access among the reactive crowd (g = 1/theta) the full-state
+reader at the same lead keeps P_F(L) - rho(L)^2, which is exactly the loss
+of Result 1 (the variance of a_i^L over the components).
+What would contradict (cv = 0.02): any of the three differing from its
+formula by more than 0.01 + 4 standard errors; in particular a full-state
+reader at the same lead left with nothing at g = 1/theta.
+
 Run: python3 check_Q5_competitors.py > out_Q5_competitors.txt
 """
 import numpy as np
@@ -188,3 +202,35 @@ for a, L in ((0.9, 4), (0.9, 8), (0.6, 3)):
     left = (a * a - PL) / (1 - PL)
     print(f"a={a} L={L}: about the feed at the time of use: lead 1 {-0.5 * np.log(1 - P1):.4f}, lead L {-0.5 * np.log(1 - PL):.4f};"
           f" one-step predictable fraction of the g = 1 residue (no carry-over) {left:.4f} = {-0.5 * np.log(1 - left):.4f} nats")
+
+
+print("\n== D. a crowd with limited information: reactive at lead L, two-timescale feed, no carry-over ==")
+from lead_common import sim_components, acov_components, rho2, P_state
+bad = 0
+v, av = [0.5, 0.5], [0.3, 0.97]
+C = acov_components(v, av, 50)
+n = 1_500_000
+for cv in (0.02, 0.25):
+    for L in (2, 5):
+        comp = sim_components(v, av, n, rng)
+        u = comp.sum(1)
+        U = np.clip(1 + cv * u, 0.01, None)[L:]
+        rho = C[L] / C[0]
+        z_crowd = cv * rho * u[:n - L]
+        z_full = cv * (comp[:n - L] * np.array(av) ** L).sum(1)
+        z_one = cv * (comp[L - 1:n - 1] * np.array(av)).sum(1)      # state at t - 1 for use at t
+        for g in (0.0, 1.0, 1 / theta):
+            E = np.clip(Ebar + g * z_crowd, 0, None)
+            scale = ebar * gamma * phiE * cv * cv * C[0]
+            res = [valued(U, E, z) for z in (z_crowd, z_full, z_one)]
+            th = [rho ** 2 * (1 - theta * g), P_state(v, av, L) - theta * g * rho ** 2, P_state(v, av, 1) - theta * g * rho ** 2]
+            flag = cv == 0.02 and any(abs(r[0] / scale - t) > 0.01 + 4 * r[1] / scale for r, t in zip(res, th))
+            if cv == 0.02 and abs(g - 1 / theta) < 1e-9:
+                flag = flag or res[1][0] / scale < 4 * res[1][1] / scale
+            bad += flag
+            print(f"cv={cv} L={L} g={g:.2f}: shares the crowd's {res[0][0] / scale:+.4f} +- {res[0][1] / scale:.4f} ({th[0]:+.4f})"
+                  f" | full state, same lead {res[1][0] / scale:+.4f} +- {res[1][1] / scale:.4f} ({th[1]:+.4f})"
+                  f" | full state, lead 1 {res[2][0] / scale:+.4f} +- {res[2][1] / scale:.4f} ({th[2]:+.4f})"
+                  f" | Result 1 loss {P_state(v, av, L) - rho ** 2:.4f}; effort at zero {np.mean(E <= 0):.3f}"
+                  + ("  FAIL" if flag else ""))
+print("failures (cv = 0.02 only is tested):", bad)
