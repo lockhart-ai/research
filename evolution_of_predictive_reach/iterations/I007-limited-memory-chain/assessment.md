@@ -57,6 +57,10 @@ path; shares of a fixed supply. Chosen memory assumes heredity.
    I005 was inflated by a near-zero denominator. Like for like it is 2 to
    3.4.
 
+After the review the theorist applied all required changes (commit 1899669),
+disputed nothing, and recomputed three of the reviewer's results with
+independent code; all three agree.
+
 ## What was wrong with the process
 
 - The theorist's headline drew a line (window memory against memory as such)
