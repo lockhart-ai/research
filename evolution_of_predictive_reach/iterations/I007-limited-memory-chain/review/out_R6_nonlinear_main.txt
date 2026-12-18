@@ -1,0 +1,1 @@
+== estimator tests: mutual information of a bivariate Gaussian with correlation 0.8: 0.499 (exact 0.511); entropy of a unit Gaussian: 1.4168 (exact 1.4189)
