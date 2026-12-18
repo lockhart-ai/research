@@ -8,6 +8,17 @@ holds the next assessment or synthesis. Finding numbers such as `M5.7` or
 was set by hand, the numbers and the checks. Paths are relative to
 `legacy/archive-2026-12-17/`.
 
+**Base and numbering.** This branch was cut from `main` at commit 1b0f26c,
+when the ledgers held K01 to K13, P01 to P06 and X01 to X07. While the
+inventory was being written `main` moved on (to 37ae111): it now also holds
+P07 and P08 (from I001), X08 and X09 (from I001's review), KL01 to KL06
+(from the literature) and revised conditions on K04, K11 and K12. To avoid
+collisions, proposed known results keep the numbers K14 to K34 (the K
+series on `main` still ends at K13), and proposed candidate principles and
+dead ends carry provisional labels AP1 to AP6 and AX1 to AX9, to be
+renumbered by whoever adopts them. Section 4 was checked against the
+entries on `main` as of 37ae111.
+
 Strength of evidence uses the inventory's five words: derived; simulated;
 independently audited; reviewed; exploratory and unreviewed. "Run here"
 means the archive's own check script passed in a scratch copy for this
@@ -433,41 +444,40 @@ is the nested-ladder form of K06.
 
 ## 2. Candidate principles
 
-Numbers are provisional (P07 onward) and may collide with proposals from
-other tasks. "Implementations" counts independently constructed models in
+Labels AP1 to AP6 are provisional (see "Base and numbering"). "Implementations" counts independently constructed models in
 the archive, not models under the current programme. None is derived in
 `theory/`. None meets the self-organisation standard, so under rule 6 none
 can be called a principle.
 
 | ID | Statement | Source findings | Implementations | Derived | Open issue |
 | --- | --- | --- | --- | --- | --- |
-| P07 | Where one predictor's activity raises the return to further prediction, it does so by lowering what simpler predictors can get. The better predictor's own return, and the community's capture, do not rise above what the undisturbed environment offered. | A02.2, A02.3, A02.6 (two optical calculations); A04.6, A04.8 (relay); A05.5 (trace); M4.4, M5.3, M5.11 (two arms races) | 6 models in 4 separately built families (optics; priced relay and trace; host–parasite; partners) | Partly (ceiling A04.8; M5.3) | Every case is loss avoidance over a fixed supply. Whether any physical setting gives the opposite sign is leaf 3.2's open question. This is a pattern across hand-built models from one workstream, not a result about physical systems. |
-| P08 | What a surplus can establish depends on the reserve held at the moment of commitment, not on how the surplus was earned. | A03.3, A03.12, A03.14 (matched donor; timing); M5.6 (funding from all earnings reaches the same frontier) | 2 | A03.14 is an exact expression | Both models supply the variation. Says nothing about where a reserve first comes from. |
-| P09 | Means that make a new capability affordable make the loss of a working one affordable too, unless acceptance is tied to the trial's own return. | A03.9, A03.10 | 1 | No | The acceptance rule was supplied and assumed free. The archive's review left open "what would let a system keep earlier gains". |
-| P10 | A subsystem holds a record internally only where an independent reading of the environmental record costs more than holding it. Cheap readings select for less internal memory and less held information. | A05.7, A05.8, A05.9 | 1 | Sufficiency of the record (A05.8) is derived | Readings were independent draws. Proposal N003 asks what happens when they are correlated. |
-| P11 | A record that serves many forecasts pays over separate records only when it must be made before its use is known and the forecasts share a regularity. | M7.7, M7.8, M7.9 | 1 | Yes, in that model | Perfect free sensor and known law. The note's own test: the advantage "should shrink if the task is revealed before the record is written". |
-| P12 | From no capability, a first paying step requires a matched change in two parts (sensing and acting, or signalling and receiving). Either part alone loses. | M7.15 (derived); M5.13 (deficits of 0.5 and 6.25 for one-sided changes) | 2 | Yes in M7c | In M5 the same mismatches impede descent equally, so this gives a barrier and not a direction. |
+| AP1 | Where one predictor's activity raises the return to further prediction, it does so by lowering what simpler predictors can get. The better predictor's own return, and the community's capture, do not rise above what the undisturbed environment offered. | A02.2, A02.3, A02.6 (two optical calculations); A04.6, A04.8 (relay); A05.5 (trace); M4.4, M5.3, M5.11 (two arms races) | 6 models in 4 separately built families (optics; priced relay and trace; host–parasite; partners) | Partly (ceiling A04.8; M5.3) | Every case is loss avoidance over a fixed supply. Whether any physical setting gives the opposite sign is leaf 3.2's open question. This is a pattern across hand-built models from one workstream, not a result about physical systems. |
+| AP2 | What a surplus can establish depends on the reserve held at the moment of commitment, not on how the surplus was earned. | A03.3, A03.12, A03.14 (matched donor; timing); M5.6 (funding from all earnings reaches the same frontier) | 2 | A03.14 is an exact expression | Both models supply the variation. Says nothing about where a reserve first comes from. |
+| AP3 | Means that make a new capability affordable make the loss of a working one affordable too, unless acceptance is tied to the trial's own return. | A03.9, A03.10 | 1 | No | The acceptance rule was supplied and assumed free. The archive's review left open "what would let a system keep earlier gains". |
+| AP4 | A subsystem holds a record internally only where an independent reading of the environmental record costs more than holding it. Cheap readings select for less internal memory and less held information. | A05.7, A05.8, A05.9 | 1 | Sufficiency of the record (A05.8) is derived | Readings were independent draws. Proposal N003 asks what happens when they are correlated. |
+| AP5 | A record that serves many forecasts pays over separate records only when it must be made before its use is known and the forecasts share a regularity. | M7.7, M7.8, M7.9 | 1 | Yes, in that model | Perfect free sensor and known law. The note's own test: the advantage "should shrink if the task is revealed before the record is written". |
+| AP6 | From no capability, a first paying step requires a matched change in two parts (sensing and acting, or signalling and receiving). Either part alone loses. | M7.15 (derived); M5.13 (deficits of 0.5 and 6.25 for one-sided changes) | 2 | Yes in M7c | In M5 the same mismatches impede descent equally, so this gives a barrier and not a direction. |
 
-Also relevant to an existing entry: K16 to K18 and P08, P09 together say
+Also relevant to an existing entry: K16 to K18 and AP2, AP3 together say
 that P05 (lifetime return exceeds renewal cost) is neither necessary nor
 sufficient for a capability to be established and kept over a finite
 window. See corrections.
 
 ## 3. Proposed dead ends
 
-Numbered from X08. Each was tried in the archive and failed there.
+Labels AX1 to AX9 are provisional. Each was tried in the archive and failed there.
 
 | ID | What was tried | Why it failed | Source |
 | --- | --- | --- | --- |
-| X08 | Reading the rise of the best resident's score in the relay as accumulation of predictive information about the environment. | Scored on a common task, the environment's predictability falls at every stage and a frozen, simpler community holds more bits and more power. | A04.4 to A04.6; `03_Assignments/04_Ladder_audit/ladder_audit_04.pdf`, pp. 1, 5, 6 |
-| X09 | An assigned delay (each record length writes the lag one beyond itself) as the explanation of why a further forecast keeps becoming valuable. | The rule placed each opportunity by hand. Replaced by a record whose ages follow from transport, a second step occurred in 5 of 400 settings and was caused by the first in 1, where it was dispensable. | A04.3; A05.3, A05.4 |
-| X10 | Assuming that a useful environmental record selects for a longer internal record. | With cheap readings a reader with one stored symbol and eight samples displaced deeper memories while holding less information. | A05.7; `marks_and_memory_05.pdf`, p. 6 |
-| X11 | Inferring durable accumulation from changes becoming more affordable. | The same reserve that buys an improvement buys the overwriting of a working setting: a net loss of 4.04 points in holding any gain. | A03.9; `assignment_03_memo.md`, "the second intervention" |
-| X12 | Disabling purchases as the test of whether reinvested prediction earnings drive the climb. | In that variant purchase is the only upward variation, so the control removes variation too ("by construction"). With variation at birth the same ceiling is reached with no purchases. | M5.5, M5.7; `predictive_frontier.pdf`, p. 7; `all_cases.csv` |
-| X13 | Using front speed or population at an observer-chosen time as evidence that prediction is necessary for capturing work. | The review found no zero-information baseline, no bound over partially informed rivals, and no measurement of work; with unlimited time waiting equalises the total. | A01.8; research log, "01b" |
-| X14 | Inferring that an upstream device used a forecast from a downstream rise in the value of information. | A passive attenuator with a fixed phase delay produces the same downstream distribution. | A02.5; `assignment_02b.md`, "what survives a challenge" |
-| X15 | Counting capacity (window length, stored states, number of sensors) as predictive information. | One bit chosen from the whole history earns what a four-symbol window earns (M6.7); two sensors with identical noise are saved more often yet add zero information (A03.13); a shorter record with more samples wins while holding less (A05.7). | M6.7, A03.13, A05.7 |
-| X16 | Summing a record's information over many targets as if it were a work budget. | The sum counts reuse and can exceed the joint information by the targets' total correlation; summing the correlation bound over queries "would count the same resource repeatedly". | M7.2; `prediction_limits.pdf`, pp. 2, 7 |
+| AX1 | Reading the rise of the best resident's score in the relay as accumulation of predictive information about the environment. | Scored on a common task, the environment's predictability falls at every stage and a frozen, simpler community holds more bits and more power. | A04.4 to A04.6; `03_Assignments/04_Ladder_audit/ladder_audit_04.pdf`, pp. 1, 5, 6 |
+| AX2 | An assigned delay (each record length writes the lag one beyond itself) as the explanation of why a further forecast keeps becoming valuable. | The rule placed each opportunity by hand. Replaced by a record whose ages follow from transport, a second step occurred in 5 of 400 settings and was caused by the first in 1, where it was dispensable. | A04.3; A05.3, A05.4 |
+| AX3 | Assuming that a useful environmental record selects for a longer internal record. | With cheap readings a reader with one stored symbol and eight samples displaced deeper memories while holding less information. | A05.7; `marks_and_memory_05.pdf`, p. 6 |
+| AX4 | Inferring durable accumulation from changes becoming more affordable. | The same reserve that buys an improvement buys the overwriting of a working setting: a net loss of 4.04 points in holding any gain. | A03.9; `assignment_03_memo.md`, "the second intervention" |
+| AX5 | Disabling purchases as the test of whether reinvested prediction earnings drive the climb. | In that variant purchase is the only upward variation, so the control removes variation too ("by construction"). With variation at birth the same ceiling is reached with no purchases. | M5.5, M5.7; `predictive_frontier.pdf`, p. 7; `all_cases.csv` |
+| AX6 | Using front speed or population at an observer-chosen time as evidence that prediction is necessary for capturing work. | The review found no zero-information baseline, no bound over partially informed rivals, and no measurement of work; with unlimited time waiting equalises the total. | A01.8; research log, "01b" |
+| AX7 | Inferring that an upstream device used a forecast from a downstream rise in the value of information. | A passive attenuator with a fixed phase delay produces the same downstream distribution. | A02.5; `assignment_02b.md`, "what survives a challenge" |
+| AX8 | Counting capacity (window length, stored states, number of sensors) as predictive information. | One bit chosen from the whole history earns what a four-symbol window earns (M6.7); two sensors with identical noise are saved more often yet add zero information (A03.13); a shorter record with more samples wins while holding less (A05.7). | M6.7, A03.13, A05.7 |
+| AX9 | Summing a record's information over many targets as if it were a work budget. | The sum counts reuse and can exceed the joint information by the targets' total correlation; summing the correlation bound over queries "would count the same resource repeatedly". | M7.2; `prediction_limits.pdf`, pp. 2, 7 |
 
 ## 4. Corrections to existing entries
 
@@ -487,12 +497,13 @@ source.
   reinvestment." Source M1.2. Narrows. Also: the finite optimum at return
   number 4 is 0.50409, and moving from 0.5 to it gains 0.014%.
 - **K11** (a physical realisation exists; "all energy and current balances
-  close"). Add: "an independent review reproduced the reference case and
-  accepts the construction at mean power. It records three open points:
-  the first cycle after a slot is switched is not accounted for (mismatch
-  0.5 against 0.095); the source rate is imposed and no finite account is
-  tracked; the order of limits in appendix H is unstated." Source M1.1,
-  M1.5. Narrows the word "all".
+  close"). The entry on `main` already says the result is at mean power
+  with a fixed external work account per slot. Add: "an independent review
+  reproduced the reference case and accepts the construction at mean
+  power. It records two further open points: the first cycle after a slot
+  is switched is not accounted for (mismatch 0.5 against 0.095), and the
+  order of limits in appendix H is unstated. It also notes that no finite
+  account is tracked." Source M1.1, M1.5. Narrows the word "all".
 - **K13** (what the manuscript does not show: spontaneous seeding). Add the
   number: from empty, the first predictive slot is funded from the output
   reservoir with probability 0.999679 after a mean wait near 51,526 time
@@ -508,8 +519,9 @@ source.
   greatest capacity rises to 11 or 12 while living pairs lose more
   components than they gain (M5.9), so the within-lineage term is negative
   and the rise is all selection and copying.
-- **K12** (a matched intervention tests function). Add two further
-  templates from independent models: disconnecting an installed input from
+- **K12** (a matched intervention tests function; revised on `main` to
+  state the role of the recovery protocol). Add two further templates from
+  independent models: disconnecting an installed input from
   action at full cost (A03.5: 50.01% to 20.85%), and replacing an
   environmental record by an independent one of the same mass, ages, timing
   and cost (A05.6).
@@ -547,6 +559,35 @@ source.
   and sustained without being repaid over the interval (A03.7), a repaying
   change can be unaffordable at the moment of commitment (A03.1, A03.12),
   and near threshold the finite machine is mostly empty (M1.3).
+
+### Entries added on `main` while this inventory was written
+
+- **KL01** (at a single temperature information cannot return more than it
+  costs; net gain needs a second source). The archive agrees and adds
+  cases. The spring chain (K30) has two baths and pays only when the
+  slowest mode's correlation exceeds their temperature ratio, with zero
+  work at equal temperatures (M7.15). The thermal switch (K29) pays only
+  through an assumed external port. The manuscript's machine has its
+  optimum only under an externally provided supply (K14).
+- **KL03** (Lee, Flack and Krakauer 2024). A06 section 06 reports the same
+  paper in the same sense. No correction.
+- **KL05** (a derived curve of return against bits for replicators). K33
+  would be a second derived curve, for a different physical setting, with
+  work as the return.
+- **P07, P08** (from I001: information about a location's future is held
+  elsewhere in a moving medium; consumption leaves a record specific to
+  past presence for a finite time). A05 is a hand-built counterpart to
+  P08: a record of use with a transport-set lifetime (mean age 1/(1 − s)
+  ticks), in which the record's present balance makes older observations
+  redundant (A05.8). It was built independently of M01 and could serve as
+  the second model rule 6 asks for, for the narrow statement that a record
+  of finite lifetime carries what a reader would otherwise have to
+  remember. It cannot support a physics-alone claim.
+- **X08** (comparing subsystems and medium at the ceiling set by the
+  drive). The archive's common-task tables have the same feature in their
+  first row: before consumers every record length sits at the ceiling of
+  0.531 bits (A04.4, A05.5), and the informative comparisons are the later
+  rows, off the ceiling.
 
 ### Dead ends
 
@@ -632,7 +673,7 @@ intervention, in different models.
 
 This supports writing the three-way split into section 3. It also gives a
 warning: in every archive case the ecological consequence was loss
-avoidance (P07).
+avoidance (AP1).
 
 **N002 (three frontiers: predictive capability, internal complexity,
 distributed complexity).** Three archive results show them moving apart.
@@ -682,7 +723,7 @@ These are not results. They are offered for `templates/` or `lib/`.
    amount from elsewhere. The gain is Pr(B0 < W + D ≤ B) (A03.14).
 5. **The fixed-supply control for any reinvestment optimum** (M1.2).
 6. **Removing forecasting with variation preserved** (M5.8), as against
-   removing reinvestment and variation together (X12).
+   removing reinvestment and variation together (AX5).
 7. **The archive's test of necessity**: "one feasible rival that reaches
    the target can defeat the claim. Necessity requires an informed strategy
    that succeeds and a bound that rules out every simpler rival under the
@@ -708,9 +749,9 @@ the label suggests, that is said.
 
 | Flagged result | Where inventoried | Proposed entries | What the files support |
 | --- | --- | --- | --- |
-| Memory against a trace (A05) | A05.7 to A05.9 | K25, P10, X10 | Supported. The winner depends on the cost of a reading; samples were independent draws; income equals the score. Not reviewed. |
+| Memory against a trace (A05) | A05.7 to A05.9 | K25, AP4, AX3 | Supported. The winner depends on the cost of a reading; samples were independent draws; income equals the score. Not reviewed. |
 | Crossed interventions separating opportunity from evidence (A05, A04) | A05.6; A04.6, A04.7 | K24, K22 | Supported. The report describes the arms separately; setting them side by side is my reading of the stored results. |
-| Common-task scoring (A04, A05) | A04.4, A04.5; A05.5 | K22, K23, X08; method 1 | Supported, and it reverses the relay's headline. |
-| Matched investment and opportunity (A03) | A03.3, A03.6, A03.9 | K16 to K18, P08, P09, X11 | Supported and reviewed. The opportunity is matched by being left unchanged, so feedback from exploitation to opportunity is untested there. |
-| A reinvestment-removal test (M5) | M5.4 to M5.8 | K19, X12 | The test exists and gives depth 1. It is confounded with removing variation, as the writeup says. Other conditions in the same package reach the ceiling with no reinvestment. Unreviewed. |
-| A ladder generated from one law of motion, with a measured reach (M7) | M7a | K26 to K28, P11 | The grading of the ladder is derived from the law of motion. The reward at each horizon, the finite set of horizons, the types and their order of introduction are prescribed. Reach is computed from derived guarantees under a definition given in the same note. Unreviewed. |
+| Common-task scoring (A04, A05) | A04.4, A04.5; A05.5 | K22, K23, AX1; method 1 | Supported, and it reverses the relay's headline. |
+| Matched investment and opportunity (A03) | A03.3, A03.6, A03.9 | K16 to K18, AP2, AP3, AX4 | Supported and reviewed. The opportunity is matched by being left unchanged, so feedback from exploitation to opportunity is untested there. |
+| A reinvestment-removal test (M5) | M5.4 to M5.8 | K19, AX5 | The test exists and gives depth 1. It is confounded with removing variation, as the writeup says. Other conditions in the same package reach the ceiling with no reinvestment. Unreviewed. |
+| A ladder generated from one law of motion, with a measured reach (M7) | M7a | K26 to K28, AP5 | The grading of the ladder is derived from the law of motion. The reward at each horizon, the finite set of horizons, the types and their order of introduction are prescribed. Reach is computed from derived guarantees under a definition given in the same note. Unreviewed. |

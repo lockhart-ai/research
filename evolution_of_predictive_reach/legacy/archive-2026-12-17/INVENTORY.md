@@ -38,6 +38,11 @@ SciPy 1.17.0). A pass means the script's own assertions held and its printed
 numbers matched the stored outputs or the writeup. It does not mean the
 research was repeated.
 
+"Overlap" is stated against the ledgers as they stood when this branch was
+cut (K01 to K13, P01 to P06, X01 to X07, at commit 1b0f26c). Entries added
+to `main` since then (P07, P08, X08, X09, KL01 to KL06) are cross-referenced
+in `PROPOSED-LEDGER.md`, section 4.
+
 Two things are marked throughout: **recorded** (the archive says it) and
 **my reading** (an inference made for this inventory from the files).
 
