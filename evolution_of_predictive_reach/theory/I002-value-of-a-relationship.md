@@ -242,3 +242,112 @@ neighbouring feed; it cannot keep the neighbouring feed's realisation.
 | D1 record, dependence on r | magnitude falls with a length scale of 5 to 10 |
 | D2 advance information, U minus D | zero, below 2% |
 | Any arm better than untouched | none (P09: loss avoidance only) |
+
+## 6. Comparison with the results (added after the runs)
+
+Numbers from `iterations/I002-function-in-m01/analysis/out/summary.md` and
+`fit.md`. Brackets are 95% intervals over histories.
+
+**Section 1 (exact).** Both zeros held. D3 at a switch instant: +0.4%
+[-4.3, +5.1] in pulse count over (0, 200]. D0: +1.4% [+0.2, +2.6] with the
+six pre-registered histories, +0.6% [-0.8, +2.0] with 24 further ones; the
+two arms are exchangeable there, so the first was a chance exclusion (report,
+"Calibration"). The consequence drawn for constraint 6 was also borne out:
+matching each region's fields to its present level removed the whole D1
+effect on pulse number (share explained 1.08 [0.85, 1.45]).
+
+**Section 2 (drive effect under D1).**
+
+| Quantity | Predicted | Measured |
+| --- | --- | --- |
+| Size of the mismatch (prefactor D/(4 nbar)) | 0.36 (0.26 to 0.40) | 0.31 to 0.33: 18.1 pulses missing from high regions and 19.0 in excess in low ones, of 57.8 |
+| Pulse count over (0, 200] | -13% (-8 to -18) | -20.1% [-26.2, -14.0] |
+| Largest deficit, and when | -16% (-10 to -22) at t = 90 (60 to 150) | -28% at t = 100 |
+| Pulse count over (400, 600] | -3% (-1 to -6) | -7.8% [-12.5, -3.2] |
+| Consumption over (0, 200] | -8% (-4 to -13) | -20.0% [-24.4, -15.6] |
+| Lineage survival to 200 | -0.25 (-0.15 to -0.35) | -0.230 [-0.286, -0.175] |
+| Level-matched minus twin | within 3% | +1.5% [-4.1, +7.1] |
+| Independent minus shuffled | within 3% | -0.9% [-3.3, +1.5] |
+| D3 inside an interval | -6% (-3 to -10) | -5.3% [-9.1, -1.5] |
+| D2 whole pattern | -3% to -10% | -0.4% [-15.3, +14.5]: not resolved |
+
+What was right: the amount of mismatch, the sign, the time of the largest
+deficit, the loss of lineages, the D3 value, and that the whole effect is
+coarse tracking.
+
+What was wrong, and why. The form -A (exp(-t/tau_g) - exp(-t/tau_d)) assumes
+that both the loss of excess pulses and the replacement of missing ones begin
+at the fork and proceed exponentially. Neither does (`fit.md`):
+
+- The excess in currently-low regions stays constant for 30 time units and is
+  then lost within about 20: half gone by t = 46. I read that as the stock of
+  substrate running out, followed by decay at about kappa. The estimate of
+  the stock time (10) was three times too short, and the loss that follows is
+  a collapse, not an exponential with a time constant of 50.
+- The deficit in currently-high regions does not begin to close for about 100
+  time units and is half closed at t = 326. A sparse region under high feed
+  must refill, and its pulses grow, before the first division; the estimate
+  gave a generation time of 70 to 100 but applied it as a rate from t = 0.
+  With a dead time of about 100 the deficit over (0, 200] is the full
+  mismatch for half the window, which is what is measured.
+- Consumption was predicted to fall less than the count, on the argument that
+  surviving pulses under high feed consume more each. It fell by the same
+  amount. In the first 50 time units it had already fallen by 25% while the
+  count had fallen by 4%: the excess pulses in low regions were consuming
+  little before they died.
+
+A fit of the pre-registered form to the measured course returns A = 1.06,
+which is not a mismatch fraction; the form is wrong, not only its parameters.
+A lag before regrowth improves the fit a little (r.m.s. residual 3.0 points
+against 3.5) but its parameters are no better determined. The corrected
+picture is piecewise: a dead time of about 35 for losses and about 100 for
+regrowth, then recovery over several hundred.
+
+**Section 3 (record).** The pre-registered range (-1% to -5% at r up to 2
+under D1) contains the result (-1.0% to -1.5%), at its low end. The timescale
+estimate of -5% was three to five times too large, as the pilot at other
+parameters had suggested. The predicted length scale (5 to 10, the transport
+length at low feed) was too long: the count effect falls as about
+exp(-r/3.8). Twin minus untouched was within 0.2%, as predicted.
+
+The mechanism was only partly right. For r of 2 and more, consumption falls
+at once and stays lower, as the starvation argument says. But the estimate
+ignored what happens near the pulses: an unrelated history's substrate is
+richer there, because a run's own pulses and its twin's sit where the
+depletion is. Under D1 that gives a burst of autocatalyst (+5.7% in the first
+50 time units for the whole ring) followed by fewer pulses. Under D3, which
+the note did not consider, it gives more pulses (+1.9% at r = 0), the
+opposite sign. The section's reasoning about marginal pulses at low feed is
+not supported as the main effect: lineage survival changes by 0.025 at most.
+
+**Section 4 (advance information).** The prediction U minus D = 0 failed:
+-2.3% [-3.1, -1.5]. So did "within 3%" for D minus S (+3.4% [+2.9, +3.9]).
+U minus S was within the tolerance (+1.1% [+0.4, +1.9]).
+
+The part of the argument that survives: a pulse cannot use the lead. In the
+first 100 time units, when every point of a window meets its first
+unannounced arrival, U minus S is +0.2% [-0.1, +0.5]; no loss is seen.
+
+The parts that fail: (i) "the mean lateral supply is the same in every arm".
+The mean level of a neighbour is the same, but a seam holds a boundary
+between high and low feed still, where the unbroken pattern sweeps it past,
+and the pulse population responds to that over hundreds of time units by
+growing. The argument considered only what a single pulse can do within the
+lead and missed the slow response of the population to a changed spatial
+structure. This reading is itself untested. (ii) "By reflection the two seams
+are equivalent." Reflection maps the upstream seam onto the downstream one
+only together with a reversal of the pattern's motion. The argument treated
+the remaining difference as second order. It is a factor of three in the
+measured effects (+1.1% against +3.4%). I do not have a derivation of either
+number.
+
+**P09.** "No arm better than untouched" held under D1 and failed in two
+places, both where the intervention hands pulses a richer or steadier
+surrounding: independent substrate under D3 (+2%) and a scrambled downstream
+neighbour under D2 (+3.4%).
+
+**What would repair the note.** For section 2, a model with explicit dead
+times. For section 3, an account of the substrate within one pulse spacing,
+where the sign is decided. For section 4, a treatment of a stationary against
+a moving boundary between feed levels, with the direction of motion kept.
+None of these was attempted here.
