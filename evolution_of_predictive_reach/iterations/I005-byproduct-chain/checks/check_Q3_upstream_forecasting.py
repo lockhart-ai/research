@@ -3,6 +3,9 @@ to know, and what it is worth, downstream?  Compared against the constant-fracti
 
 Upstream consumers are full-information forecasters with activity g (I003 class F).
 What could have contradicted the theory note:
+ NOTE after review: part (a) is the model's update rule with p = u, so it tests the code and is
+ not evidence; and below position 1 (nu = 0) the "forecast" IS the stock, so nothing in (a),
+ (b) depends on forecasting as such (see the refuge rule in sim_chain_nonlinear.py).
  (a) Result 3a says stock j+1 obeys  u^{j+1}_{t+1} = c0(1-g) u^{j+1}_t + kappa[e+(1-e)g] u^j_t
      exactly for j >= 2 (nu = 0).  A non-zero residual variance would contradict it.  At g = 1
      this is a pure delay.
@@ -47,19 +50,23 @@ for g in (0.0, 0.5, 1.0):
     ch = Chain(7, a=a, e=e, r0=r0, kappa=kap, g=g, s2=0.01); F, U = ch.means()
     cv2 = np.array([ch.acov(ch.cvec('u', j), 0)[0] / U[j-1] ** 2 for j in range(1, 8)])
     pred = (e + (1 - e) * g) * (1 - c0) / (e * (1 - c0 * (1 - g)))
-    print(f"  g={g}: |pacf|>1e-4 up to lag {[order(ch, j) for j in range(1, 6)]} at j=1..5"
+    od = [order(ch, j) for j in range(1, 6)]
+    print(f"  g={g}: |pacf|>1e-4 up to lag {[('14+' if o >= 14 else o) for o in od]} at j=1..5 ('14+' is the cap of the routine: no cut-off found); stage pole c0(1-g) = {c0*(1-g):.3f}"
           f"\n        cv_j^2 x1e4, j=1..7: {cv2*1e4}"
           f"\n        ratio cv_(j+1)^2/cv_j^2: {cv2[1:]/cv2[:-1]}   (zero-frequency gain ratio squared: {pred**2:.4f})")
 print(f"  1/e_eff^2 = {1/e_eff**2:.4f}")
 
 print("\n== (c) position 2 below forecasters at position 1 (g=1): error of readers of stock 2, relative to the innovation (kappa e)^2 sigma^2")
-print("    e     own record, all memory   own record k=1   k=2    k=3   | upstream reader (stocks 1,2 and feed now)")
+print("    e     own record, all memory   own record k=1   k=2    k=3   | upstream reader (stocks 1,2, feed AND the forecasters' forecast p^1)")
 for ee in (0.1, 0.2, 0.3, 0.5, 0.7, 0.9):
     ch = Chain(2, a=a, e=ee, r0=r0, kappa=kap, g=[1.0, 0.0])
     c = ch.cvec('u', 2); mse, pac, _ = levinson(ch.acov(c, 600))
     inn = (kap * ee) ** 2
     up = ch.var_given_present(c, [ch.cvec('u', 2), ch.cvec('u', 1), ch.cvec('f1'), ch.cvec('p', 1)])
-    print(f"   {ee:.1f}   {mse[-1]/inn:12.4f}            {mse[1]/inn:9.3f} {mse[2]/inn:8.3f} {mse[3]/inn:7.3f}  | {up/inn:.2e}")
+    up2 = ch.var_given_present(c, [ch.cvec('u', 2), ch.cvec('u', 1), ch.cvec('f1')])
+    up3 = ch.var_given_present(c, [ch.cvec('u', 2), ch.cvec('u', 1)])
+    print(f"   {ee:.1f}   {mse[-1]/inn:12.4f}            {mse[1]/inn:9.3f} {mse[2]/inn:8.3f} {mse[3]/inn:7.3f}  | {up/inn:.2e}"
+          f"   without the forecasters' forecast: stocks and feed {up2/inn:.3f}, the two stocks only {up3/inn:.3f}")
 print("   (same table for the baseline g=0 at position 1: own record with all memory must give 1.0000)")
 for ee in (0.1, 0.5):
     ch = Chain(2, a=a, e=ee, r0=r0, kappa=kap)

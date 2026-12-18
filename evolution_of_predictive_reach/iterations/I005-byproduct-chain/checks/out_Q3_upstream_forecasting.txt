@@ -4,25 +4,25 @@ parameters a=0.5 e=0.3 r0=0.9 kappa=0.5: c0=0.630, e_eff=0.8108, mean flux passe
   largest residual variance / variance over 100 random parameter sets, j = 2..4: 3.29e-11
 
 == (b) order and relative variance along the chain: g = 0 against g = 1 at every position
-  g=0.0: |pacf|>1e-4 up to lag [2, 3, 4, 5, 6] at j=1..5
+  g=0.0: |pacf|>1e-4 up to lag [2, 3, 4, 5, 6] at j=1..5 ('14+' is the cap of the routine: no cut-off found); stage pole c0(1-g) = 0.630
         cv_j^2 x1e4, j=1..7: [58.10159 39.77182 31.87873 27.31874 24.26909 22.0495  20.34242]
         ratio cv_(j+1)^2/cv_j^2: [0.68452 0.80154 0.85696 0.88837 0.90854 0.92258]   (zero-frequency gain ratio squared: 1.0000)
-  g=0.5: |pacf|>1e-4 up to lag [14, 14, 14, 14, 14] at j=1..5
+  g=0.5: |pacf|>1e-4 up to lag ['14+', '14+', '14+', '14+', '14+'] at j=1..5 ('14+' is the cap of the routine: no cut-off found); stage pole c0(1-g) = 0.315
         cv_j^2 x1e4, j=1..7: [38.04691 30.26412 35.57376 43.3349  54.01768 68.39411 87.56971]
         ratio cv_(j+1)^2/cv_j^2: [0.79544 1.17544 1.21817 1.24652 1.26614 1.28037]   (zero-frequency gain ratio squared: 1.3696)
-  g=1.0: |pacf|>1e-4 up to lag [14, 7, 7, 7, 7] at j=1..5
+  g=1.0: |pacf|>1e-4 up to lag ['14+', 7, 7, 7, 7] at j=1..5 ('14+' is the cap of the routine: no cut-off found); stage pole c0(1-g) = 0.000
         cv_j^2 x1e4, j=1..7: [ 32.31159  30.19968  45.93706  69.87537 106.28821 161.67617 245.92743]
         ratio cv_(j+1)^2/cv_j^2: [0.93464 1.52111 1.52111 1.52111 1.52111 1.52111]   (zero-frequency gain ratio squared: 1.5211)
   1/e_eff^2 = 1.5211
 
 == (c) position 2 below forecasters at position 1 (g=1): error of readers of stock 2, relative to the innovation (kappa e)^2 sigma^2
-    e     own record, all memory   own record k=1   k=2    k=3   | upstream reader (stocks 1,2 and feed now)
-   0.1       166.7616              174.059  166.906 166.785  | 3.55e-13
-   0.2        34.8671               37.271   34.874  34.872  | -4.44e-14
-   0.3        12.6842               14.081   12.735  12.692  | 1.97e-14
-   0.5         2.7874                3.663    3.008   2.863  | -8.88e-15
-   0.7         1.0000                1.514    1.233   1.131  | -9.06e-16
-   0.9         1.0000                1.032    1.003   1.000  | -1.10e-15
+    e     own record, all memory   own record k=1   k=2    k=3   | upstream reader (stocks 1,2, feed AND the forecasters' forecast p^1)
+   0.1       166.7616              174.059  166.906 166.785  | 3.55e-13   without the forecasters' forecast: stocks and feed 2.776, the two stocks only 51.336
+   0.2        34.8671               37.271   34.874  34.872  | -4.44e-14   without the forecasters' forecast: stocks and feed 0.344, the two stocks only 9.472
+   0.3        12.6842               14.081   12.735  12.692  | 1.97e-14   without the forecasters' forecast: stocks and feed 0.068, the two stocks only 2.944
+   0.5         2.7874                3.663    3.008   2.863  | -8.88e-15   without the forecasters' forecast: stocks and feed 0.003, the two stocks only 0.400
+   0.7         1.0000                1.514    1.233   1.131  | -9.06e-16   without the forecasters' forecast: stocks and feed 0.000, the two stocks only 0.037
+   0.9         1.0000                1.032    1.003   1.000  | -1.10e-15   without the forecasters' forecast: stocks and feed 0.000, the two stocks only 0.000
    (same table for the baseline g=0 at position 1: own record with all memory must give 1.0000)
    0.1         1.0000
    0.5         1.0000

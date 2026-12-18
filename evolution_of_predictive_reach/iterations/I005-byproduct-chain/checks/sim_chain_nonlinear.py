@@ -9,6 +9,13 @@ linearised.  Information is NOT a Gaussian equivalent:
               a 400-bin histogram of 290,000 values);
   own record I(U_{t+1}; U_t) from a 2-D histogram, with the estimator first run on a Gaussian
               pair whose information is known.
+After review: (i) the baseline rows (g = 0) are the LINEAR model with a clipped feed (mass action at
+fixed effort is a constant fraction), so this script is not a nonlinear case of Results 1, 2, 4,
+and its baseline "value by matched removal" equals the formula by definition (the forecast is the
+exact conditional mean and the catch factor is constant); (ii) I(next;last) is a histogram
+estimate that reads low at high correlation, only "A exact" is exact; (iii) the refuge rule is
+the control that separates forecasting from uptake slope: if relative variance did NOT grow by
+1/e_eff^2 per stage under it, Result 3b would be about forecasting; if it does, it is about slope.
 What could contradict the theory note:
   - relative variance growing along the forecasting chain without limit as the linear model
     says (X19 warns it should not), or not growing at all;
@@ -46,6 +53,11 @@ def run(T, s, g, rule, seed, Uref=None):
                 ee = Ebar + gj * (p - ur) / ur
                 if ee < 0: ee = 0.0
                 h = u * (1 - np.exp(-ee))
+            elif rule == 'R':
+                # refuge: NO forecast and no memory; consumers take whatever is above a fixed residual of the stock they meet
+                h = u - (1 - e) * ur
+                h = 0.0 if h < 0 else h
+                ee = -np.log(max(1 - h / u, 1e-12)) if u > 0 else 0.0
             else:
                 if gj > 0:
                     h = p - (1 - e) * ur
@@ -86,7 +98,7 @@ B = 10_000
 def report(label, out, Uref, g):
     U, H, P, E, Fm = out['U'][:, B:], out['H'][:, B:], out['P'][:, B:], out['E'][:, B:], out['Fmean']
     print(f"  {label}")
-    print("    j  mean supply  uptake/supply  cv^2 x1e4  lag-1 corr  effort=0   A exact  A gauss-eq  I(next;last) exact  gauss-eq | value by matched removal / first-order formula")
+    print("    j  mean supply  uptake/supply  cv^2 x1e4  lag-1 corr  effort=0   A exact  A gauss-eq  I(next;last) hist.   gauss-eq | value by matched removal / first-order formula")
     for j in range(J):
         u = U[j]; fin = (out['F1'][B:] if j == 0 else kap * H[j-1].mean() * np.ones(1)); msup = fin.mean()
         cv2 = u.var() / u.mean() ** 2; rho = np.corrcoef(u[:-1], u[1:])[0, 1]
@@ -109,6 +121,7 @@ for s in (0.03, 0.10):
     for label, g, rule in [("constant-fraction chain (g=0): the KL08 baseline", [0.0] * J, 'A'),
                            ("forecasting chain, mass-action effort rule, g=1 at every position", [1.0] * J, 'A'),
                            ("forecasting chain, exact constant escapement at every position", [1.0] * J, 'B'),
-                           ("forecasting chain, mass-action effort rule, g=2 (open-access level of I003)", [2.0] * J, 'A')]:
+                           ("forecasting chain, mass-action effort rule, g=2 (open-access level of I003)", [2.0] * J, 'A'),
+                           ("CONTROL added after review: refuge rule, no forecast and no memory (same uptake slope as g=1); value column not meaningful", [1.0] * J, 'R')]:
         out, Uref = settle(s, g, rule, 20261218)
         report(label, out, Uref, g)

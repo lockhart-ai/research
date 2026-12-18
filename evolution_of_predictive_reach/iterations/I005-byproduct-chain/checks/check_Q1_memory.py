@@ -5,11 +5,14 @@ What each part could have shown against the theory note:
      from (-1)^j a c0^j, would contradict Result 1a (order exactly j+1);
  (b) a recursive memory of m <= j numbers reaching the full-record error would contradict
      Result 1b (no fixed-size shortcut) and reduce the chain to I003's one step;
- (c) an upstream reader (present values of own stock and the stock one up) left with any
-     error at nu = 0, or with more than the conversion noise at nu > 0, would contradict 1c;
- (d) controls: with no carry-over and instantaneous conversion the order must stay 1 at every
-     position; a pool must add exactly one per stage; if the order grew without added state,
-     or failed to grow with it, the reading "memory reconstructs hidden upstream state" fails;
+ (c) NOT a check of the theory (review, Measurement): the upstream reader's zero residual is
+     the model's own recursion, and with noise the residual is the noise put in.  It tests the
+     code.  What is informative in (c) is the own-record column beside it.
+ (d) the rows with no carry-over are identities (the stage is a pure gain), so they also test
+     only the code.  The pool rows count state and could have disagreed with the count 2j / j.
+ (b2) added after review: the recursive reader at positions 5 and 6 and at higher carry-over,
+     with the share of forecast VARIANCE beside the error ratio.  "Two or three numbers are
+     nearly enough" could fail in error (it does) and in value (it does not).
  (e) an independent simulation (own loop, absolute units, mass action at fixed effort,
      non-Gaussian feed innovations) must show the same partial autocorrelations.
 """
@@ -62,6 +65,18 @@ for j in range(1, 5):
         rm = recursive_mse(ch, c, m, phi_start=phis[m - 1], restarts=5, seed=10 * j + m)
         row.append(f"m={m}: {rm/mse[-1]:10.4f} [{mse[m]/mse[-1]:10.4f}]")
     print(f"   j={j}: " + "  ".join(row))
+
+print("\n== (b2) recursive reader further down and at higher carry-over (added after review; reproduces the reviewer's R2 rows)")
+print("   error ratio = MSE(m)/MSE(all own record); value share = forecast variance with m numbers / with all own record")
+for (aa, ee, rr) in [(0.5, 0.3, 0.9), (0.5, 0.1, 0.95)]:
+    chb = Chain(6, a=aa, e=ee, r0=rr)
+    for j in (5, 6):
+        c = chb.cvec('u', j); mse, pac, phis = levinson(chb.acov(c, KBIG))
+        out = []
+        for m in (2, 3):
+            rm = recursive_mse(chb, c, m, phi_start=phis[m - 1], restarts=5, seed=10 * j + m)
+            out.append(f"m={m}: error ratio {rm/mse[-1]:10.4f} [window {mse[m]/mse[-1]:10.3f}], value share {(mse[0]-rm)/(mse[0]-mse[-1]):.6f}")
+        print(f"   a={aa} c0={rr*(1-ee):.3f} j={j}: " + ";  ".join(out))
 
 print("\n== (c) upstream reader: present values of own stock and the stock one position up, no memory")
 for nu2 in (0.0, 1e-4):

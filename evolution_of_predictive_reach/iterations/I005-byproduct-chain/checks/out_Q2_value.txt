@@ -71,3 +71,7 @@
                    2 :   0.1502                  0.6540  0.9711  1.0000  1.0000   | 0.2560
                    4 :   0.6231                  0.4941  0.8222  0.9661  0.9986   | 0.9484
                    6 :   0.9120                  0.5137  0.8034  0.9301  0.9814   | 1.0000
+
+== (e) added after review: scan of the one- and two-symbol shares at one-step lead (the reviewer's grid, R1 part a)
+  800 cases: one-symbol share min 0.864, 5th percentile 0.889, median 0.976; below 0.95 in 30% of cases, below 0.90 in 9%;  two-symbol share min 0.978
+  (the report's first version quoted 0.947 to 0.978 from one parameter set; this scan could, and does, go below it)

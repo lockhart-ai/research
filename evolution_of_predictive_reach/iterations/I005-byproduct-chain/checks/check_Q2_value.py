@@ -4,8 +4,8 @@ Valued quantity (I003 Result 4, assumption 10): forecast variance, Var(uhat) = V
 What could have contradicted the theory note:
  (a) the closed form for relative variance cv_j^2 (white feed) and its j^(-1/2) law: a geometric
      fall, or a different coefficient, would show up as a ratio drifting from 1;
- (b) the control with no added state (r0 = 0): relative variance must then NOT fall; if it fell
-     the fall would not be due to filtering through carry-over;
+ (b) the case with no added state (r0 = 0).  An identity (the stage is a pure gain), so it tests
+     the code only (review, Measurement);
  (c) the deepest-symbol formula  dV_j(j+1) = sigma_j^2 a^2 c0^(2j) / (1 - a^2 c0^(2j));
  (d) the claim that one or two symbols carry nearly all of the value at every position while
      information keeps rising with memory: a position where symbols 3.. carried a large share
@@ -83,3 +83,18 @@ for lead in (1, 3, 6):
         # upstream reader: all present stocks and the feed -> whole state; variance of lead-step forecast from full state
         Ml = np.linalg.matrix_power(ch.M, lead); vfull = c @ Ml @ ch.S @ Ml.T @ c
         print(f"                   {j} : {full/gam[0]:8.4f}                 " + " ".join(f"{x:7.4f}" for x in sh) + f"   | {vfull/gam[0]:.4f}")
+
+print("\n== (e) added after review: scan of the one- and two-symbol shares at one-step lead (the reviewer's grid, R1 part a)")
+sh1, sh2 = [], []
+for aa in (0.0, 0.2, 0.5, 0.8, 0.95):
+    for ee in (0.1, 0.3, 0.5, 0.7, 0.9):
+        for rr in (0.3, 0.6, 0.9, 0.99):
+            chs = Chain(8, a=aa, e=ee, r0=rr)
+            for j in range(1, 9):
+                mse, pac, _ = levinson(chs.acov(chs.cvec('u', j), 60))
+                full = mse[0] - mse[-1]
+                sh1.append((mse[0] - mse[1]) / full); sh2.append((mse[0] - mse[2]) / full)
+sh1, sh2 = np.array(sh1), np.array(sh2)
+print(f"  {len(sh1)} cases: one-symbol share min {sh1.min():.3f}, 5th percentile {np.percentile(sh1,5):.3f}, median {np.median(sh1):.3f};"
+      f" below 0.95 in {np.mean(sh1<0.95)*100:.0f}% of cases, below 0.90 in {np.mean(sh1<0.90)*100:.0f}%;  two-symbol share min {sh2.min():.3f}")
+print("  (the report's first version quoted 0.947 to 0.978 from one parameter set; this scan could, and does, go below it)")
