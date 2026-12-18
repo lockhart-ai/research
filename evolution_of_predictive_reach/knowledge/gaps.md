@@ -27,6 +27,19 @@ is the basis for choosing iterations. Decision D016 records the choice.
 | 7 | Remembering against re-reading the record (N003; P12). | 1.3, 3.2 | Decides where a record is held, not whether accumulation happens. | Model; the archive has a kit. | Queued |
 | 8 | A thermodynamically consistent variant of M01 (reversible reactions, chemostats). | 0.1, 1.3 | Needed before any statement about free energy or cost in M01 (C8). Not needed for rank 1, which D015 words as persistence. | Model. A day. | Queued; needed before costs are claimed |
 
+## Revision after I003 (18 December, 02:15)
+
+I003 is assessed: for a fixed, well-mixed supply the loop closes (P20 to
+P23). Depletion of a common stock is excluded as the source of a sequence
+(X20), and shared information is shown to lose its value while private
+information keeps it (P22). Rank 2 is done and rank 5 is re-posed. Two new
+gaps go to the top of the queue, below the function test:
+
+| Rank | Gap | Leaf | Bearing on the root | Kind and cost | Status |
+| --- | --- | --- | --- | --- | --- |
+| 2a | Does a chain of by-products supply a sequence of opportunities, with memory needed growing along it and value surviving the shrinking supply? | 3.1, 3.2, 4.1 | Depletion erases structure; a by-product adds it. The first candidate mechanism for a sequence not placed by hand. | Derivation in I003's framework. Hours. | I005, started |
+| 2b | When a supply pattern is carried past consumers at different places, what each can know depends on where it is. Does crowding still remove the value of a forecast? | 3.3, 3.1 | P22 makes privacy of information the condition for value. Space is the obvious source of privacy. Replaces rank 5. | Derivation, then a check in M01. | After I002 reports |
+
 ## Needs a person
 
 - Full texts of Mitchell et al. 2009 and Tagkopoulos et al. 2008, which no
