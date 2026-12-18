@@ -136,11 +136,18 @@ All of its points were accepted.
 | The READMEs and the gap ranking still presented superseded roots | Both READMEs now point to the governing text. The gap rankings are labelled historical. |
 | Report localization measurements in section 4 | Section 4's opening says where the information is held is reported with its quantities. |
 
+A second review, of commit c6f133d, raised two further points, both accepted.
+
+| Point | Change |
+| --- | --- |
+| The definition of accumulation made a rising frontier mandatory | Accumulation is now a rise in a statistic declared in advance, for the typical unit or the sustained maximum. A rise in the typical unit with the maximum unchanged counts. A rising maximum is labelled the stronger result (leaf 4.1). Both are reported. |
+| A remaining rise after the intervention only rules out strict necessity | Step 4 of 6.3, the demonstration's note and 6.4 now compare gains with their uncertainty against a tolerance set in advance: smaller supports a contribution, equivalent weakens the account, imprecise leaves it open. |
+
 Owed outside this pull request:
 
 - The ledgers carry the wording this review corrected: decision D015 and
   entries KL01 and KL07 say that at one temperature information cannot
-  return more than it costs. They need the whole-engine reading. To be done
+  return more than it costs. They need the whole-engine reading, with the qualifier that it holds at steady state (or with changes in stored free energy included over a finite interval), as the second review notes. To be done
   as a correction once section 6 of Ehrich and Sivak (2023) has been read
   directly; this session confirmed the paper and its framework and did not
   reach that section.
