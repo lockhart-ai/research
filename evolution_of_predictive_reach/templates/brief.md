@@ -12,6 +12,12 @@ verdict: pending
 
 # Brief: <short name>
 
+## The fundamental question (verbatim, from `programme/FUNDAMENTAL-QUESTION.md`)
+
+> Under what conditions does the dissipation of free energy give rise to the progressive accumulation of predictive information within localized physical structures?
+
+This iteration serves: (one or more of emergence, localization, directionality, recurrence, compression and reach, limits), in this way: ...
+
 ## Question
 
 The one question this iteration answers, with its number in the question tree.

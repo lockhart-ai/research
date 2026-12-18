@@ -1,5 +1,7 @@
 # The evolution of predictive reach
 
+**Start here: `programme/FUNDAMENTAL-QUESTION.md`.** It is the programme owner's own statement of what is to be shown and it governs every other file. Rule 10 below.
+
 A research programme on one question:
 
 > Can a system held out of equilibrium by a sustained supply of free energy
@@ -115,3 +117,5 @@ status: planned             # planned, preregistered, run, reviewed, assessed
 verdict: pending            # pending, supported, not-supported, inconclusive, withdrawn
 ---
 ```
+
+10. **The fundamental question is quoted, not restated.** `programme/FUNDAMENTAL-QUESTION.md` holds the owner's statement verbatim. Every brief opens by quoting its first section and naming which of its items (emergence, localization, directionality, recurrence, compression and reach, limits) the iteration serves and how. An agent's paraphrase of the root is never the authority. If a result seems to call for changing what the programme is trying to show, that is a question for the owner, not a decision.
