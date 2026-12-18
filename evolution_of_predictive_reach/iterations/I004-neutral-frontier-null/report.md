@@ -192,8 +192,25 @@ its wandering centre; the neutral rate of substitution and the ratio of
 fixation probabilities; the speed and logarithmic correction of a
 branching random walk; shorter lines of descent under selection; the
 passive trend against a boundary and McShea's tests; the neutral shadow.
-Nineteen of these citations are from memory and were not opened; they
-are listed there and need checking.
+Nineteen of these citations are from memory, not checked against the
+source, and need verification before they are relied on: Ohta and Kimura
+1973; Moran 1975; Kingman 1976 (neutral stepwise variation as a wandering
+cloud); Lynch and Hill 1986 (variance and divergence of a neutral trait);
+Kimura 1962 and Kimura 1968 (fixation probability; neutral substitution
+rate); Sella and Hirsh 2005 (ratio of fixation probabilities as a
+stationary law); Haigh 1978 (the Poisson balance behind my wrong guess);
+Hammersley 1974, Kingman 1975 and Biggins 1976 (speed of a branching
+random walk); Bramson 1978, Hu and Shi 2009, Addario-Berry and Reed 2009
+and Aïdékon 2013 (its logarithmic correction); Brunet and Derrida 1997,
+Tsimring, Levine and Kessler 1996 and Desai and Fisher 2007 (fronts and
+travelling waves under selection); Lévy's identity for the running
+maximum of Brownian motion. The many-to-one formula and the Airy form for
+diffusion with a linear gradient are also stated from memory, without a
+named source.
+
+All searches and fetches in this iteration were made before the
+coordinator's instruction, received after the work was complete, to stop
+using the web. None was made after it.
 
 ## Novelty
 

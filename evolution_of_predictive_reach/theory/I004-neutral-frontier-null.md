@@ -483,8 +483,8 @@ Read in this iteration (through a search tool's account unless stated):
 Could not be opened: Dawson and Hochberg 1982 at Project Euclid and
 Kingman 1976 at Scilit (both returned an automated-access challenge).
 
-Cited from memory and not opened in this iteration, so each needs
-checking before it is relied on: Ohta and Kimura 1973; Moran 1975;
+Cited from memory, not checked against the source; each needs
+verification before it is relied on: Ohta and Kimura 1973; Moran 1975;
 Kingman 1976; Lynch and Hill 1986; Kimura 1962 and 1968; Sella and Hirsh
 2005; Haigh 1978 (the source of the wrong guess in 5.1); Hammersley 1974; Kingman 1975; Biggins 1976; Bramson
 1978; Hu and Shi 2009; Addario-Berry and Reed 2009; Aïdékon 2013; Brunet
