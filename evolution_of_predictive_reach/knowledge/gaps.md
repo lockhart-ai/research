@@ -27,7 +27,7 @@ is the basis for choosing iterations. Decision D016 records the choice.
 | 7 | Remembering against re-reading the record (N003; P12). | 1.3, 3.2 | Decides where a record is held, not whether accumulation happens. | Model; the archive has a kit. | Queued |
 | 8 | A thermodynamically consistent variant of M01 (reversible reactions, chemostats). | 0.1, 1.3 | Needed before any statement about free energy or cost in M01 (C8). Not needed for rank 1, which D015 words as persistence. | Model. A day. | Queued; needed before costs are claimed |
 
-## Revision after I003 (18 December, 02:15)
+## Revision after I003 (18 December)
 
 I003 is assessed: for a fixed, well-mixed supply the loop closes (P20 to
 P23). Depletion of a common stock is excluded as the source of a sequence
