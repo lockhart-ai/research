@@ -24,6 +24,20 @@ transition table next_state[state, fuel_form]: the internal state a structure mo
 prepared form    the fuel form a structure can capture in the coming epoch; it is fixed
                  by the structure's internal state before the fuel arrives
 
+Convention of this design calculation, and its limit
+----------------------------------------------------
+Every table is scored for a structure started in internal state 0.  That is enough to
+find the best table with a given number of states (any closed set of states can be
+relabelled to contain state 0), and it defines what "a table drawn at random" holds here.
+It is NOT the registered measurement: a live structure inherits its parent's internal
+state and may occupy a closed set of states that state 0 never reaches, so the same table
+can hold different amounts in different lineages.  The registered measurement scores each
+structure in the closed class it actually occupies (prereg.md, "Observation").
+
+Likewise the prepared fraction reported here assigns to each internal state whichever
+prepared form captures more.  It is the most a table could capture, not what a structure
+with given prepared forms does capture.
+
 Timeline of one epoch (this fixes what "predictive" means here)
 ----------------------------------------------------------------
 The structure is in internal state s, set by the fuel forms of earlier epochs only.
@@ -163,6 +177,38 @@ def mutual_information_bits(joint_probability: np.ndarray) -> np.ndarray:
     return (joint_probability * log_ratio).sum(axis=(-2, -1))
 
 
+def conditional_mutual_information_bits(joint_by_condition: np.ndarray) -> np.ndarray:
+    """I(row ; column | condition) for a joint table [..., condition, row, column], in bits."""
+    condition_weight = joint_by_condition.sum(axis=(-2, -1), keepdims=True)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        joint_given_condition = np.where(condition_weight > 0, joint_by_condition / condition_weight, 0.0)
+    information_given_condition = mutual_information_bits(joint_given_condition)
+    return (condition_weight[..., 0, 0] * information_given_condition).sum(axis=-1)
+
+
+def source_that_also_tracks_previous_form(source: FuelSource) -> FuelSource:
+    """The same law, with the form delivered in the previous epoch added to the hidden state.
+
+    New hidden state index = 2 * (old hidden state) + (previous fuel form).  The sequence of
+    fuel forms is unchanged; this only lets a calculation condition on the previous form.
+    """
+    old_count = source.hidden_state_count
+    emission = np.repeat(source.emission_probability, FUEL_FORM_COUNT, axis=0)
+    transition = np.zeros((old_count * FUEL_FORM_COUNT, FUEL_FORM_COUNT, old_count * FUEL_FORM_COUNT))
+    for hidden, previous_form, form_now, next_hidden in itertools.product(
+        range(old_count), range(FUEL_FORM_COUNT), range(FUEL_FORM_COUNT), range(old_count)
+    ):
+        transition[
+            hidden * FUEL_FORM_COUNT + previous_form, form_now, next_hidden * FUEL_FORM_COUNT + form_now
+        ] = source.hidden_transition[hidden, form_now, next_hidden]
+    return FuelSource(
+        name=source.name,
+        description=source.description,
+        emission_probability=emission,
+        hidden_transition=transition,
+    )
+
+
 def long_run_power_of_lazy_chain(chain: np.ndarray) -> np.ndarray:
     """Raise the lazy version of a Markov chain [..., from, to] to a very high power.
 
@@ -189,9 +235,30 @@ def information_in_recent_forms(source: FuelSource, remembered_form_count: int) 
     This is what a perfect record of that many forms would hold.  It is a ceiling for
     any structure whose state depends only on that many forms.
     """
+    return _information_in_recent_forms(source, remembered_form_count, hidden_state_at_start_revealed=False)
+
+
+def information_in_recent_forms_and_earlier_hidden_state(source: FuelSource, remembered_form_count: int) -> float:
+    """As above, but the source's hidden state at the start of the remembered forms is revealed too.
+
+    That hidden state screens off everything earlier, so this is an UPPER bound on what the
+    whole past says about the next form.  information_in_recent_forms is a LOWER bound on
+    the same quantity.  The truth lies between the two.
+    """
+    return _information_in_recent_forms(source, remembered_form_count, hidden_state_at_start_revealed=True)
+
+
+def _information_in_recent_forms(
+    source: FuelSource, remembered_form_count: int, hidden_state_at_start_revealed: bool
+) -> float:
     # probability_of_history_and_hidden[history, hidden_state]: joint probability of a
-    # particular sequence of recent forms and the hidden state that follows it.
-    probability_of_history_and_hidden = stationary_hidden_distribution(source)[np.newaxis, :]
+    # particular record (recent forms, and the starting hidden state if revealed) and the
+    # hidden state that follows it.
+    stationary = stationary_hidden_distribution(source)
+    if hidden_state_at_start_revealed:
+        probability_of_history_and_hidden = np.diag(stationary)
+    else:
+        probability_of_history_and_hidden = stationary[np.newaxis, :]
     for _ in range(remembered_form_count):
         extended = np.einsum(
             "ih,hx,hxk->ixk",
@@ -220,14 +287,16 @@ def saturating_counter_table(state_count: int) -> np.ndarray:
     return table
 
 
-def joint_of_state_and_arriving_form(source: FuelSource, transition_tables: np.ndarray) -> np.ndarray:
-    """Long-run joint probability of (internal state before arrival, fuel form that arrives).
+def joint_of_previous_form_state_and_arriving_form(source: FuelSource, transition_tables: np.ndarray) -> np.ndarray:
+    """Long-run joint probability of (previous fuel form, internal state before arrival, arriving form).
 
     transition_tables has shape [table, state, fuel_form].  Every structure starts in
-    state 0, as a newly made copy does.  The long-run distribution is the limit reached
-    from that start; a lazy version of the chain is used so that the limit exists even
-    when the chain is periodic (the lazy chain has the same long-run average).
+    state 0 (the convention of this design calculation; see the top of the file).  The
+    long-run distribution is the limit reached from that start; a lazy version of the
+    chain is used so that the limit exists even when the chain is periodic (the lazy
+    chain has the same long-run average).
     """
+    source = source_that_also_tracks_previous_form(source)
     table_count, state_count, _ = transition_tables.shape
     hidden_count = source.hidden_state_count
     pair_count = hidden_count * state_count  # a pair is (hidden state of the source, internal state)
@@ -254,21 +323,40 @@ def joint_of_state_and_arriving_form(source: FuelSource, transition_tables: np.n
     long_run_pair_probability = np.einsum("p,tpq->tq", start, lazy_chain).reshape(
         table_count, hidden_count, state_count
     )
-    return np.einsum("ths,hx->tsx", long_run_pair_probability, source.emission_probability)
+    joint_of_tracked_hidden_state_and_form = np.einsum(
+        "ths,hx->thsx", long_run_pair_probability, source.emission_probability
+    )
+    # The tracked hidden state is 2 * (original hidden state) + (previous form): sum out the original.
+    return joint_of_tracked_hidden_state_and_form.reshape(
+        table_count, hidden_count // FUEL_FORM_COUNT, FUEL_FORM_COUNT, state_count, FUEL_FORM_COUNT
+    ).sum(axis=1)
 
 
 def summarise_tables(source: FuelSource, transition_tables: np.ndarray, batch_size: int = 8192) -> dict:
-    """Predictive information and prepared fraction for each table, computed in batches."""
+    """For each table (started in state 0), computed in batches:
+
+    predictive_information_bits            I(state before arrival ; arriving form)
+    information_beyond_last_form_bits      I(state before arrival ; arriving form | previous form):
+                                           what the state adds to simply knowing the last form
+    prepared_fraction_with_best_prepared_forms
+                                           the fraction of arrivals captured if each internal state
+                                           is given whichever prepared form captures more
+    """
     predictive_information = []
-    prepared_fraction = []
+    information_beyond_last_form = []
+    prepared_fraction_with_best_prepared_forms = []
     for batch_start in range(0, len(transition_tables), batch_size):
-        joint = joint_of_state_and_arriving_form(source, transition_tables[batch_start : batch_start + batch_size])
+        joint_with_previous_form = joint_of_previous_form_state_and_arriving_form(
+            source, transition_tables[batch_start : batch_start + batch_size]
+        )
+        joint = joint_with_previous_form.sum(axis=1)
         predictive_information.append(mutual_information_bits(joint))
-        # With the better of the two prepared forms assigned to each internal state:
-        prepared_fraction.append(joint.max(axis=-1).sum(axis=-1))
+        information_beyond_last_form.append(conditional_mutual_information_bits(joint_with_previous_form))
+        prepared_fraction_with_best_prepared_forms.append(joint.max(axis=-1).sum(axis=-1))
     return {
         "predictive_information_bits": np.concatenate(predictive_information),
-        "prepared_fraction": np.concatenate(prepared_fraction),
+        "information_beyond_last_form_bits": np.concatenate(information_beyond_last_form),
+        "prepared_fraction_with_best_prepared_forms": np.concatenate(prepared_fraction_with_best_prepared_forms),
     }
 
 
@@ -278,20 +366,32 @@ def characterise(source: FuelSource, largest_exhaustive_state_count: int, larges
     result["information_in_recent_forms_bits"] = {
         str(remembered): information_in_recent_forms(source, remembered) for remembered in range(0, 19)
     }
+    result["whole_past_information_bits"] = {
+        "lower_bound_from_last_18_forms": information_in_recent_forms(source, 18),
+        "upper_bound_with_hidden_state_before_them_revealed": information_in_recent_forms_and_earlier_hidden_state(
+            source, 18
+        ),
+        "held_by_last_form_alone": information_in_recent_forms(source, 1),
+    }
 
     exhaustive = {}
     for state_count in range(1, largest_exhaustive_state_count + 1):
         tables = all_transition_tables(state_count)
         summary = summarise_tables(source, tables)
-        best_prepared = int(np.argmax(summary["prepared_fraction"]))
+        prepared_fraction = summary["prepared_fraction_with_best_prepared_forms"]
+        best_prepared = int(np.argmax(prepared_fraction))
         best_information = int(np.argmax(summary["predictive_information_bits"]))
         exhaustive[str(state_count)] = {
             "table_count": int(len(tables)),
-            "largest_prepared_fraction": float(summary["prepared_fraction"][best_prepared]),
+            "largest_prepared_fraction": float(prepared_fraction[best_prepared]),
             "predictive_information_of_that_table_bits": float(summary["predictive_information_bits"][best_prepared]),
+            "information_beyond_last_form_of_that_table_bits": float(
+                summary["information_beyond_last_form_bits"][best_prepared]
+            ),
             "that_table": tables[best_prepared].tolist(),
             "largest_predictive_information_bits": float(summary["predictive_information_bits"][best_information]),
-            "prepared_fraction_of_that_table": float(summary["prepared_fraction"][best_information]),
+            "largest_information_beyond_last_form_bits": float(summary["information_beyond_last_form_bits"].max()),
+            "prepared_fraction_of_that_table": float(prepared_fraction[best_information]),
         }
     result["every_table_with_this_many_states"] = exhaustive
 
@@ -299,8 +399,9 @@ def characterise(source: FuelSource, largest_exhaustive_state_count: int, larges
     for state_count in range(1, largest_counter_state_count + 1):
         summary = summarise_tables(source, saturating_counter_table(state_count)[np.newaxis])
         counters[str(state_count)] = {
-            "prepared_fraction": float(summary["prepared_fraction"][0]),
+            "prepared_fraction_with_best_prepared_forms": float(summary["prepared_fraction_with_best_prepared_forms"][0]),
             "predictive_information_bits": float(summary["predictive_information_bits"][0]),
+            "information_beyond_last_form_bits": float(summary["information_beyond_last_form_bits"][0]),
         }
     result["saturating_counter"] = counters
 
@@ -310,12 +411,18 @@ def characterise(source: FuelSource, largest_exhaustive_state_count: int, larges
         tables = random_generator.integers(
             0, state_count, size=(RANDOM_TABLES_PER_STATE_COUNT, state_count, FUEL_FORM_COUNT)
         )
-        information = summarise_tables(source, tables, batch_size=1000)["predictive_information_bits"]
+        summary = summarise_tables(source, tables, batch_size=500)
+        information = summary["predictive_information_bits"]
+        beyond_last_form = summary["information_beyond_last_form_bits"]
         random_tables[str(state_count)] = {
             "median_predictive_information_bits": float(np.median(information)),
             "mean_predictive_information_bits": float(np.mean(information)),
             "ninety_fifth_percentile_bits": float(np.percentile(information, 95)),
+            "ninety_ninth_percentile_bits": float(np.percentile(information, 99)),
             "largest_bits": float(np.max(information)),
+            "median_beyond_last_form_bits": float(np.median(beyond_last_form)),
+            "ninety_ninth_percentile_beyond_last_form_bits": float(np.percentile(beyond_last_form, 99)),
+            "largest_beyond_last_form_bits": float(np.max(beyond_last_form)),
         }
     result["tables_drawn_at_random"] = random_tables
     return result
@@ -359,7 +466,8 @@ def main() -> None:
         for state_count_text, counter in characterisation["saturating_counter"].items():
             state_count = int(state_count_text)
             prepared_fraction_by_state_count[state_count] = max(
-                prepared_fraction_by_state_count.get(state_count, 0.0), counter["prepared_fraction"]
+                prepared_fraction_by_state_count.get(state_count, 0.0),
+                counter["prepared_fraction_with_best_prepared_forms"],
             )
         characterisation["best_known_prepared_fraction_by_state_count"] = {
             str(k): v for k, v in sorted(prepared_fraction_by_state_count.items())
@@ -396,13 +504,17 @@ def main() -> None:
         recent = characterisation["information_in_recent_forms_bits"]
         print("  bits about the next form held by the last k forms:",
               "  ".join(f"k={k}:{recent[str(k)]:.4f}" for k in (0, 1, 2, 3, 4, 6, 8, 12, 18)))
+        bounds = characterisation["whole_past_information_bits"]
+        print(f"  whole past: between {bounds['lower_bound_from_last_18_forms']:.6f} and"
+              f" {bounds['upper_bound_with_hidden_state_before_them_revealed']:.6f} bits;"
+              f" last form alone {bounds['held_by_last_form_alone']:.6f}")
         print("  every table with n states: n, tables, largest prepared fraction (its bits), largest bits")
         for state_count, row in characterisation["every_table_with_this_many_states"].items():
             print(f"    n={state_count}  tables={row['table_count']:>6}  prepared={row['largest_prepared_fraction']:.4f}"
                   f" ({row['predictive_information_of_that_table_bits']:.4f} bits)"
                   f"  largest bits={row['largest_predictive_information_bits']:.4f}  table={row['that_table']}")
         print("  saturating counter: n, prepared fraction, bits")
-        print("   ", "  ".join(f"n={k}:{v['prepared_fraction']:.4f}/{v['predictive_information_bits']:.4f}"
+        print("   ", "  ".join(f"n={k}:{v['prepared_fraction_with_best_prepared_forms']:.4f}/{v['predictive_information_bits']:.4f}"
                                for k, v in characterisation["saturating_counter"].items()))
         print("  tables drawn at random: n, median bits, mean bits, 95th percentile, largest")
         for state_count, row in characterisation["tables_drawn_at_random"].items():

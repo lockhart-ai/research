@@ -20,6 +20,13 @@ CHOSEN_REGIME_SWITCH_PROBABILITY = "0.02"
 CHOSEN_EMISSION_NOISE = "0.25"
 
 
+def bits(value: float, decimals: int = 4) -> str:
+    """Format a number of bits; a rounding residue below half the last digit prints as zero, never as -0."""
+    if abs(value) < 0.5 * 10 ** (-decimals):
+        value = 0.0
+    return f"{value:.{decimals}f}"
+
+
 def markdown_row(cells: list[str]) -> str:
     return "| " + " | ".join(cells) + " |"
 
@@ -68,15 +75,41 @@ def main() -> None:
     for name in SOURCE_ORDER:
         bits_by_count = sources[name]["information_in_recent_forms_bits"]
         lines.append(
-            markdown_row([f"`{name}`"] + [f"{bits_by_count[str(count)]:.4f}" for count in REMEMBERED_FORM_COUNTS_SHOWN])
+            markdown_row([f"`{name}`"] + [bits(bits_by_count[str(count)]) for count in REMEMBERED_FORM_COUNTS_SHOWN])
+        )
+
+    lines.append("\n## Bounds on what the whole past says about the next form\n")
+    lines.append(
+        "The last 18 forms give a lower bound. Revealing the source's hidden state just before those 18 forms "
+        "gives an upper bound, because that state screens off everything earlier. \"Beyond the last form\" is "
+        "the bound minus what the last form alone holds.\n"
+    )
+    lines.append(markdown_row(["Source", "Lower bound", "Upper bound", "Last form alone", "Beyond the last form, at most"]))
+    lines.append(markdown_rule(5))
+    for name in SOURCE_ORDER:
+        bounds = sources[name]["whole_past_information_bits"]
+        upper = bounds["upper_bound_with_hidden_state_before_them_revealed"]
+        lines.append(
+            markdown_row(
+                [
+                    f"`{name}`",
+                    bits(bounds["lower_bound_from_last_18_forms"], 6),
+                    bits(upper, 6),
+                    bits(bounds["held_by_last_form_alone"], 6),
+                    bits(upper - bounds["held_by_last_form_alone"], 6),
+                ]
+            )
         )
 
     lines.append("\n## What a structure with a given number of internal states can hold\n")
     lines.append(
-        "Every transition table was examined for one to four states. Each cell gives the largest fraction "
-        "of arrivals a structure with that many states can be prepared for and, in brackets, the predictive "
-        "information in bits of the table that achieves it. In every cell that table also holds the most "
-        "predictive information of any table with that many states (checked when this file is written).\n"
+        "Every transition table was examined for one to four states, each scored for a structure started in "
+        "internal state 0 and with the better prepared form assigned to each state (the convention of the "
+        "design calculation; the registered measurement differs, see `prereg.md`). Each cell gives the largest "
+        "fraction of arrivals a structure with that many states can be prepared for and, in brackets, the "
+        "predictive information in bits of the table that achieves it, then the part of it that goes beyond "
+        "what the last form alone would give. In every cell that table also holds the most predictive "
+        "information of any table with that many states (checked when this file is written).\n"
     )
     lines.append(markdown_row(["Source", "1 state", "2 states", "3 states", "4 states"]))
     lines.append(markdown_rule(5))
@@ -87,12 +120,15 @@ def main() -> None:
             entry = by_state_count[state_count]
             bits_of_best_prepared = max(entry["predictive_information_of_that_table_bits"], 0.0)
             assert abs(bits_of_best_prepared - entry["largest_predictive_information_bits"]) < 5e-5, (name, state_count)
-            cells.append(f"{entry['largest_prepared_fraction']:.4f} ({bits_of_best_prepared:.4f})")
+            bits_beyond_last_form = max(entry["information_beyond_last_form_of_that_table_bits"], 0.0)
+            cells.append(
+                f"{entry['largest_prepared_fraction']:.4f} ({bits(bits_of_best_prepared)}; {bits(bits_beyond_last_form)})"
+            )
         lines.append(markdown_row([f"`{name}`"] + cells))
 
     lines.append(
         "\nSaturating counters (one state up for form 1, one state down for form 0, stopping at the ends) give a "
-        "lower bound for more states. Same layout: prepared fraction (bits). In `hidden_regime` the counter equals "
+        "lower bound for more states. Same layout: prepared fraction (bits; bits beyond the last form). In `hidden_regime` the counter equals "
         "the best of all tables for one to four states.\n"
     )
     counter_state_counts = [str(count) for count in range(1, 9)]
@@ -104,7 +140,9 @@ def main() -> None:
             markdown_row(
                 [f"`{name}`"]
                 + [
-                    f"{counters[count]['prepared_fraction']:.4f} ({counters[count]['predictive_information_bits']:.4f})"
+                    f"{counters[count]['prepared_fraction_with_best_prepared_forms']:.4f} "
+                    f"({bits(counters[count]['predictive_information_bits'])}; "
+                    f"{bits(counters[count]['information_beyond_last_form_bits'])})"
                     for count in counter_state_counts
                 ]
             )
@@ -112,10 +150,25 @@ def main() -> None:
 
     lines.append("\n## What variation alone gives\n")
     lines.append(
-        "Predictive information in bits of 4,000 transition tables drawn uniformly at random, for each number of states.\n"
+        "Predictive information in bits of 4,000 transition tables drawn uniformly at random and started in state 0, "
+        "for each number of states, and the part beyond the last form.\n"
     )
-    lines.append(markdown_row(["Source", "States", "Median", "Mean", "95th percentile", "Largest"]))
-    lines.append(markdown_rule(6))
+    lines.append(
+        markdown_row(
+            [
+                "Source",
+                "States",
+                "Median",
+                "Mean",
+                "99th percentile",
+                "Largest",
+                "Beyond last form: median",
+                "Beyond last form: 99th percentile",
+                "Beyond last form: largest",
+            ]
+        )
+    )
+    lines.append(markdown_rule(9))
     for name in SOURCE_ORDER[1:]:
         for state_count in ("2", "4", "8", "16"):
             entry = sources[name]["tables_drawn_at_random"][state_count]
@@ -124,10 +177,13 @@ def main() -> None:
                     [
                         f"`{name}`",
                         state_count,
-                        f"{entry['median_predictive_information_bits']:.4f}",
-                        f"{entry['mean_predictive_information_bits']:.4f}",
-                        f"{entry['ninety_fifth_percentile_bits']:.4f}",
-                        f"{entry['largest_bits']:.4f}",
+                        bits(entry["median_predictive_information_bits"]),
+                        bits(entry["mean_predictive_information_bits"]),
+                        bits(entry["ninety_ninth_percentile_bits"]),
+                        bits(entry["largest_bits"]),
+                        bits(entry["median_beyond_last_form_bits"]),
+                        bits(entry["ninety_ninth_percentile_beyond_last_form_bits"]),
+                        bits(entry["largest_beyond_last_form_bits"]),
                     ]
                 )
             )

@@ -15,7 +15,17 @@ variation or selection.
 To regenerate: `python3 characterise_fuel_sources.py` (about ten seconds),
 then `python3 write_fuel_source_tables.py`. Needs numpy.
 
-Known answers the calculation reproduces: `one_step` with two states gives
+Quantities, all for a table started in internal state 0 (a convention of
+this calculation, not the registered measurement; see `prereg.md`):
+predictive information; information beyond the last form (conditional on
+the previous form); the largest prepared fraction over prepared forms.
+Bounds on what the whole past says about the next form: a lower bound from
+the last 18 forms and an upper bound with the source's hidden state before
+them revealed. The independent review computed the same two bounds for
+`hidden_regime` separately (0.119884 and 0.120178 bits).
+
+Known answers the calculation reproduces: under `one_step` the information
+beyond the last form is zero for every table; `one_step` with two states gives
 1 - H(0.62) = 0.0420 bits; `two_step_delay` with four states gives
 1 - H(0.8) = 0.2781 bits; `no_structure` gives zero for every table; the
 one-form reader in `hidden_regime` is prepared for 0.98 x (0.75^2 + 0.25^2)

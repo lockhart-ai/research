@@ -100,7 +100,13 @@ being copied.
 | Variation | Supplied, with stated kinds and rates. |
 | Selection | Not supplied as a rule. Differences in persistence come only from capture and copying. |
 | A predictor | Not supplied. The form of a possible predictor is: a finite table from (state, arriving form) to next state. That architecture is a choice and is declared as one. |
-| The premise of the hypothesis | **Built in, deliberately.** Capture requires preparation before arrival. This is the condition "when the surrounding environment supports it". What is not built in is any structure that meets it, any objective, or any direction for the number of states. |
+| The premise of the hypothesis | **Built in, deliberately.** Capture requires preparation before arrival. Mathematically that is a reward for a correct guess of the next form. A constant guess already captures half the supply, so the imposed benefit is for capture in excess of one half. No rule computes or refers to information, and no structure that earns the excess is supplied. |
+
+**What kind of result this can be.** A conditional existence test: given such a
+gate, do variation and turnover produce sustained accumulation, how far, and
+where does it stop? It cannot establish why such a gate would arise or recur.
+That is the owner's "when the surrounding environment supports it" taken as
+given, and it is where the central challenge of the programme begins.
 
 The origin of record-holding is not addressed. Because states arise here by
 a supplied rule of variation, nothing in this iteration bears on abiogenesis
@@ -116,12 +122,25 @@ exact and come from `design/fuel_source_tables.md`.
 | `no_structure` | Independent fair forms | 0, 0, 0, 0 | Nothing to know. Control. |
 | `one_step` | Repeats the previous form with probability 0.62 | 0.0420, 0.0420, 0.0420, 0.0420 | Everything knowable is in the last form. An immediate ceiling. Control. |
 | `two_step_delay` | Repeats the form of two epochs earlier with probability 0.8 | 0, 0.2781, 0.2781, 0.2781 | The last form says nothing; the one before says everything. A ceiling reached in three steps. |
-| `hidden_regime` | A regime that switches with probability 0.02 per epoch sets the usual form; each delivery departs from it with probability 0.25 | 0.0420, 0.0660, 0.0940, 0.1199 | More to know the more is remembered, with diminishing returns. No finite ceiling. |
+| `hidden_regime` | A regime that switches with probability 0.02 per epoch sets the usual form; each delivery departs from it with probability 0.25 | 0.0420, 0.0660, 0.0940, 0.1199 | More to know the more is remembered, with diminishing returns. The whole past holds between 0.1199 and 0.1202 bits (lower and upper bounds in the design tables); no finite record holds all of it. |
 
 `two_step_delay` and `hidden_regime` are the sources with more structure
 than a one-form reader can hold, which the programme requires (item 2).
 `one_step` has the same relation between successive forms as `hidden_regime`
 and nothing beyond it, so the pair isolates what further structure adds.
+
+### The decisive comparison
+
+Proposed by the independent review and adopted as the main diagnostic.
+`hidden_regime` and `one_step` both repeat the previous form with probability
+0.62. For any structure, score the **information beyond the last form**: what
+its internal state says about the next form once the last form is already
+known. Under `one_step` this is exactly zero for every table, because the last
+form is all there is. Under `hidden_regime` a one-form reader also scores
+zero, and anything above zero is a record of history that simple tracking
+does not have. A positive and rising excess in `hidden_regime`, beyond the
+matched neutral comparison, shows accumulation beyond tracking. A rise
+confined to the last form narrows the result to tracking.
 
 ## What the design calculation already shows
 
@@ -143,14 +162,17 @@ four states examined exactly).
    states it is 20% in `two_step_delay` and 32% in `hidden_regime`.
 
 2. **Variation alone produces information.** Transition tables drawn at
-   random hold predictive information: with sixteen states, a median of
+   random (and scored from internal state 0, the convention of the design
+   calculation) hold predictive information: with sixteen states, a median of
    0.033 bits in `hidden_regime` (27% of what there is to know) and 0.023
    bits in `one_step` (55%). A structure driven by the fuel holds a record
    of it whether or not the record does anything. So a rising curve is not
    evidence by itself, as P24 already warned for capacity, and the matched
    neutral population is a necessary control here and not a formality.
 
-3. **A condition for where the rise stops, stated before any run.** If
+3. **A benchmark for where the rise stops, stated before any run.** It is a
+   prediction and not a derived optimum: it ignores charge lost when a
+   structure is displaced or decays, and the timing of captures. If
    copies per epoch are proportional to (prepared fraction) / (cost of a
    copy), and the cost of a copy is proportional to 1 + (cost per state) ×
    (number of states), then a further state is kept only when it raises the
@@ -192,8 +214,11 @@ note on them is a deliverable of this iteration.
   "Optimized bacteria are environmental prediction engines". With a delay
   between sensing and action, the largest attainable growth rate is linear
   in the predictive information between a cell's inherited markers and
-  future environments. This is the closest prior result: it says what the
-  optimum is. It does not run a population towards it from no memory under
+  future environments. This is the closest prior result. It optimises
+  expected log growth over distributions of phenotypes under feasibility
+  conditions (their equations 2 to 4). That is context for this iteration and
+  not the optimum of this reactor, which has finite numbers, thresholds of
+  charge and displacement. It does not run a population from no memory under
   kinetic rules with costs.
 - [Rivoire and Leibler 2011](https://arxiv.org/abs/1010.5092), "The value
   of information for populations in varying environments". Mutual
@@ -263,6 +288,9 @@ starts after this.
   (and six if it can be done), committed as an addendum. The registered
   bands are recomputed from it by the formulas in `prereg.md` and by nothing
   else.
+- In the model: a neutral shadow table at every site, the recording of each
+  structure's state before every arrival, and the mutation-free invasion
+  tests, all as specified in `prereg.md`.
 - The registered runs, the analysis, and `report.md`.
 - A literature note on the four papers above, from their full texts.
 - `review.md` from an internal reviewer who did not build the model: reruns
@@ -271,8 +299,8 @@ starts after this.
 
 ## Budget and stop rule
 
-About 140 long runs and 20 short ones, each a few minutes on the present
-two cores. No further compute is needed. If the tests with known answers
+About 140 long runs and 100 short ones, each a few minutes or less on the
+present two cores. No further compute is needed. If the tests with known answers
 fail, or the check of the sampled estimate against the exact value fails,
 stop and report. Do not change a parameter after a registered run has been
 seen. Do not widen the question: the next steps are a separate proposal.
