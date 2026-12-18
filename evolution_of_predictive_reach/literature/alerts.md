@@ -1,0 +1,209 @@
+# Prior-art alerts
+
+Prior work that pre-empts, contradicts or constrains something the
+programme plans. Newest request first. Each entry separates what the source
+reports from our reading and names what it bears on. Nothing here changes
+the programme; that happens only through `log/decisions.md`.
+
+## From L001 (2026-12-17)
+
+### Summary
+
+- No work was found that answers the root question as a whole, or that
+  demonstrates self-reinforcement in a system with no designed agent.
+- No work was found that measures what I001 measures (memory or predictive
+  information that reaction-diffusion spots hold about a time-varying feed,
+  and the information in the depletion they leave). The searches behind
+  this statement are listed at the end.
+- Five works pre-empt part of the framing or part of the planned work
+  (A1 to A5). Seven points from the literature constrain an assumption or a
+  planned method (C1 to C7).
+
+### Works that pre-empt part of the plan
+
+**A1. Adaptation without design in a driven reaction-diffusion system.**
+Rivoire O., Bunin G., "Learning to outgrow the competition:
+reaction-diffusion systems that adapt to time-dependent environments",
+arXiv:2512.01007 (preprint; v1 November 2025, v2 August 2026).
+https://arxiv.org/abs/2512.01007 . Read in full. Note:
+`notes/rivoire2025-rd-adaptation.md`.
+
+- Source reports: a multistable chemical network on a chain of diffusively
+  coupled reactors, driven by a repeating sequence of reactant influxes,
+  reaches states that out-expand states trained on other sequences. The
+  effect is specific to the sequence, improves with repeated exposure,
+  carries over to related sequences, appears in a single reactor before any
+  competition, and is helped by spatial coupling. The authors state that
+  nothing in the model is designed for learning or replication. The
+  companion paper (Bunin and Rivoire 2025, PNAS,
+  https://doi.org/10.1073/pnas.2425753122 , not read in full) states that
+  the model is not open-ended.
+- Bears on: the function step planned after I001; the programme's standing
+  for function ("open for self-organised subsystems"); Q2.1, Q2.2, Q4.2.
+- Our reading: this already shows, for a self-organised system and with a
+  protocol fixed in advance, that spatial persistence under an environment
+  depends on the record of that environment a state carries. It does not
+  measure information, does not ablate the record while holding supply and
+  cost fixed, does not measure free energy capture, and uses a binary
+  reduction of a multistable network, not localised spots.
+
+**A2. Gray-Scott spots whose survival depends on a memory of their
+environment.** Bartlett S., Louapre D., "Provenance of life: Chemical
+autonomous agents surviving through associative learning", Phys. Rev. E
+106, 034401 (2022). https://doi.org/10.1103/PhysRevE.106.034401 . Read in
+full through a tool's account of the arXiv version. Note:
+`notes/bartlett2022-associative-spots.md`.
+
+- Source reports: spots given a hand-designed chemistry with short- and
+  long-term memory species survive a recurring toxin by producing antidote
+  on a warning stimulus only while the stimulus-toxin association is held
+  in memory. Spots with no defence, a reactive defence or an unconditional
+  pre-emptive defence die. No information measure is computed. The authors
+  say the network is designed.
+- Bears on: I001 (same model family, time-varying environment, memory) and
+  the function step (persistence depends on the record).
+- Our reading: prior art for existence of function in spots with designed
+  chemistry. It leaves I001's measurements undone and does not meet the
+  self-organisation standard, since the memory is put in.
+
+**A3. An analytical curve of production against bits, without sensors.**
+Piñero J., Sowinski D. R., Ghoshal G., Frank A., Kolchinsky A.,
+"Information bounds production in replicator systems", Communications
+Physics (2026). https://doi.org/10.1038/s42005-026-02527-5 . Read in full
+through a tool's account of arXiv v3. Note:
+`notes/pinero2026-information-production.md`.
+
+- Source reports: for replicators in a flow reactor under a fluctuating
+  environment, the bound on average production rises in proportion to the
+  mutual information between the winner in the next environment and the
+  chemical trace of the previous one. The trace helps only for positively
+  correlated environments. Thermodynamic cost is not treated; memory is one
+  step and reset each cycle.
+- Bears on: Q1.1 (this is a derived P*(I) for one physical setting), Q1.2,
+  Q2.1, P05, P06. The programme cites it under Q1.4 only.
+- Our reading: it is closer to the programme's function claim than its
+  current placement suggests, and it is silent on accumulation.
+
+**A4. The root question argued verbally.** Ueltzhöffer K., "On the
+thermodynamics of prediction under dissipative adaptation",
+arXiv:2009.04006 (2020, preprint; no journal version found).
+https://arxiv.org/abs/2009.04006 . Read in full through a tool's account.
+Note: `notes/ueltzhoffer2020-prediction-dissipative.md`.
+
+- Source reports: a qualitative argument that dissipative structures whose
+  harvest barely exceeds their maintenance cost are driven to be
+  predictive, with a hierarchy of structures sharpening the pressure. No
+  model, bound or simulation.
+- Bears on: the root's framing; P05; Q3.1.
+- Our reading: the framing has a precedent that should be cited. No
+  planned result is pre-empted. Its argument runs through efficiency, which
+  the programme explicitly does not claim.
+
+**A5. Information already measured in Gray-Scott spots, as a different
+quantity.** Lindgren K., "An information-theoretic perspective on
+coarse-graining, including the transition from micro to macro", Entropy
+17, 3332 (2015). https://doi.org/10.3390/e17053332 . Read in full through
+a tool's account. Note: `notes/lindgren2015-coarse-graining.md`. The
+earlier paper it builds on (Lindgren, Eriksson and Eriksson 2004) was not
+read.
+
+- Source reports: a position- and scale-resolved information density of a
+  chemical pattern relative to equilibrium, whose flow to the finest scale
+  equals entropy production, illustrated on self-replicating spots under a
+  constant supply.
+- Bears on: I001's terminology and `lib/`.
+- Our reading: I001 should say plainly that it measures information about
+  the supply, which this does not.
+
+### Points that constrain an assumption or a method
+
+**C1. The sign of the relation between holding a record of the drive and
+taking energy from it is not agreed.** Gold and England 2019 (preprint,
+https://arxiv.org/abs/1911.07216 , abstract and introduction read) report
+drive-specific states that absorb less work; Kachman, Owen and England 2017
+(https://doi.org/10.1103/PhysRevLett.119.038001 , abstract read) report
+resonant states that absorb more; Horowitz and England 2017
+(https://doi.org/10.1073/pnas.1700617114 , abstract read) report extremes
+of forcing; Baiesi and Maes 2018
+(https://doi.org/10.1088/2399-6528/aab654 , abstract read) give examples
+where performance falls as dissipation rises. Bears on: Q1.1, Q2.1, and the
+root's "use it to capture free energy". Our reading: acquisition results
+cannot be assumed to point toward capture.
+
+**C2. Free-running devices are limited in extracting work from
+correlations.** Stopnitzky et al. 2019
+(https://doi.org/10.1103/PhysRevE.99.042115 , abstract read) report that
+requiring time-continuous dynamics without an external protocol sharply
+lowers the efficiency of engines that exploit temporal correlations.
+Leighton, Ehrich and Sivak 2024
+(https://doi.org/10.1103/PhysRevX.14.041038 , abstract read) report that an
+information engine returns more than it costs only with access to distinct
+sources of fluctuation. Bears on: Q1.2 ("when the correlation supplies the
+work") and Q1.4. Our reading: a self-organised subsystem is a free-running
+device, so these limits apply to it; the positive results found are all of
+the "information points to fuel" kind.
+
+**C3. Measured viability curves are threshold-shaped.** Sowinski et al.
+2023 (https://doi.org/10.1103/PRXLife.1.023003 , read through a tool's
+account) and Brand et al. 2024 (preprint, https://arxiv.org/abs/2402.18465
+, read in part) report a plateau of viability with a sharp fall below a
+critical information level; Kolchinsky and Wolpert 2018 note that the
+viability value of information can be negative. Bears on: Q3.1's premise
+that the best payoff is concave in the information budget. Our reading:
+not a contradiction, because the premise concerns an optimum over mixed
+strategies and these are single intervention families, but the difference
+should be resolved before Q3.1 is used in a derivation.
+
+**C4. A formal treatment of open-ended evolution questions Shannon
+information as the quantity that grows.** Corominas-Murtra, Seoane and Solé
+2018 (https://doi.org/10.1098/rsif.2018.0395 , abstract read) conclude that
+statistical information is not conserved through an open-ended process and
+that standard information theory may be unsuitable for tracking its growth.
+Bears on: the programme's definition of sustained accumulation and Q4. Our
+reading: needs a full read before anything is concluded from it. Two of its
+authors wrote works the programme already cites.
+
+**C5. The semantic information framework proposes choosing the partition
+to maximise the measure.** Kolchinsky and Wolpert 2018, Section VI
+(https://doi.org/10.1098/rsfs.2018.0041 , read through a tool's account).
+Bears on: Q0.1, which requires the subsystem rule to be fixed in advance.
+Our reading: the programme's rule is stricter than the framework it
+borrows from, and should say so.
+
+**C6. "Functional information" is used in two senses.** Kolchinsky and
+Wolpert 2018 note that their semantic information has been called
+functional information by others; Piñero et al. 2026 use the term for
+correlations needed for function. Hazen et al. 2007
+(https://doi.org/10.1073/pnas.0701744104 , could not be opened in this
+pass) define it by the rarity of configurations reaching a level of
+function. Bears on: P06. Our reading: no stated relation between the two
+quantities was found, and P06 needs its terms fixed before testing.
+
+**C7. The nearest physics-alone models saturate.** Bunin and Rivoire 2025
+state that adaptation stops once a finite state space is explored; in
+Piñero et al. 2026 the usable information is bounded by the entropy of a
+fixed environment and the memory is reset each cycle. Bears on: Q3 and the
+definition of sustained accumulation. Our reading: this supports the
+programme's view that self-reinforcement is the open problem, and gives
+two concrete baselines in which it is known not to occur.
+
+### What was searched to establish the gaps
+
+For the root and for I001, web searches and arXiv look-ups were run in
+these vocabularies, each with several phrasings: Gray-Scott or
+reaction-diffusion spots with mutual, predictive, semantic or transfer
+information; Gray-Scott under time-varying, periodic or fluctuating feed;
+memory, hysteresis, learning, anticipation and reservoir computing in
+reaction-diffusion media; semantic information and viability applied to
+chemical, protocell, active-matter and chemotaxis models; dissipative
+adaptation, physical learning, memory formation in matter, novelty
+detection; precarious and individuated dissipative structures, autopoiesis,
+minimal agency, metabolism-based behaviour; autonomous information engines
+and emergent Maxwell demons; natural induction; open-ended evolution
+theory; stigmergy, trails, environmental memory, niche construction;
+thermodynamically consistent and reversible reaction-diffusion models;
+functional information against semantic information. The citation graph
+was followed backward through reference lists of the works read and
+forward only by keyword search, because the citation index used by our
+tools was not available. Absence of a result here means it was not found
+by these searches, not that it does not exist.

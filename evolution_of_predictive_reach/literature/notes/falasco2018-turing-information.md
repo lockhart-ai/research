@@ -43,7 +43,7 @@ consistent, and it already allows time-dependent chemostats, which is how a
 time-varying feed enters. The word "information" in the title means
 structure of the pattern, as in `lindgren2015-coarse-graining`, and does not
 mean information about the drive. Companion papers extend the framework to
-chemical waves (Avanzini et al. 2019; Crossref lists a correction to that
+chemical waves (Avanzini et al. 2019; Crossref lists a publisher's note on that
 paper, which we did not open) and to mutual information between coupled
 chemical subnetworks (Penocchio et al. 2022); abstracts only were read. The
 last of these is the closest existing formalism for "information a chemical
