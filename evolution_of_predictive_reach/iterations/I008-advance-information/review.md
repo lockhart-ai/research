@@ -268,7 +268,7 @@ zero and the far arms' edge counts follow it (below).
    stated in advance this is undecided on the window: the sign has turned
    but the interval includes zero. The difference from the first stage's
    value is +4.65 (standard error 1.65), so a difference between +3 and -3
-   as such is excluded as the cause. In the first three intervals, where
+   as such is rejected as the cause, at 2.8 standard errors. In the first three intervals, where
    the effect lives, continuing minus reversing is -6.6% [-7.5, -5.8],
    -9.6% [-11.1, -8.2] and -5.4% [-7.7, -3.1], against -6.4, -12.0 and -7.9
    in H3. The sequence table predicts +2.0% for this run. Pooled over both
@@ -335,8 +335,8 @@ arms, where a neighbour's present level does not announce the region's next
 one. No new run was needed. (`s5_edges.py`, rules stated first; H7 far arms
 +3, -3, +7; H3 far arms as replication.)
 
-**(a) A currently high neighbour does not pre-position pulses; it removes
-them.** Far arms, edge-zone count when the facing neighbour is now high
+**(a) A currently high neighbour does not pre-position pulses; the facing
+edge holds fewer.** Far arms, edge-zone count when the facing neighbour is now high
 minus when it is now low, within strata of the region's and the neighbour's
 previous level:
 
