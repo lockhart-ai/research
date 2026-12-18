@@ -4,9 +4,9 @@ Dec 17, 2026 · @Jared Lockhart
 
 ## The root question
 
-**Where free energy is out of reach without predicting more about the environment, can prediction pay for itself and for further prediction, and does exploiting one such opportunity create the next?**
+**Under what conditions does the dissipation of free energy give rise to the progressive accumulation of predictive information within localized physical structures?**
 
-Every question in this programme exists because the root cannot be answered without it. A second question stands beneath it: can subsystems that do this arise in a driven system without being designed? The root has four parts, in increasing order of strength, and origin is the fifth row.
+Every question in this programme exists because the root cannot be answered without it. This is the programme owner’s statement, kept verbatim in the repository as programme/FUNDAMENTAL-QUESTION.md, which governs this document. The one thing to show is that in a driven system whose parts can encode information about their environment, the amount encoded rises as the system runs. The four parts below are the proposed explanation of that rise. The transition from structures with no memory to structures with memory is a boundary of the process, to be located, and is the fifth row.
 
 | Part | Claim | Standing | Section |
 | --- | --- | --- | --- |
