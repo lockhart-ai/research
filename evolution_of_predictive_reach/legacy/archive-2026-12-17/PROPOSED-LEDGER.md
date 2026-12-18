@@ -1,5 +1,8 @@
 # Proposed ledger entries from the archive of 17 December 2026
 
+**Verified by task A003: see `VERIFICATION.md` in this folder for the check of every entry below, including corrections to K15, K22, K25, K30, AP4, AP6, AX1 and AX6.**
+**Ledger IDs: K14 to K18, K20 (host–parasite half), K21, K22, K26, K27 and K29 to K34 keep their numbers in `log/known-results.md`; K19, K20 (partner half), K23, K24 and K28 became candidates P15, P16, P17, P18 and P19, and K25 with AP4 became P12; AP1 to AP6 became P09 to P14; AX1 to AX9 became X10 to X18.**
+
 Task A001. Written 17 December 2026 on branch `inventory/A001-archive-results`.
 
 Nothing in this file is in a ledger. Each item is a proposal for whoever
