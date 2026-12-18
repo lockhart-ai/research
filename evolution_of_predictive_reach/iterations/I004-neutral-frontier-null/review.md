@@ -406,7 +406,8 @@ Confirmed against a source:
 Not checked against any source (from the reviewer's memory they look
 right in author, year and content): Moran 1975; Kimura 1962; Kimura 1968;
 Haigh 1978; Brunet and Derrida 1997; Desai and Fisher 2007; Lévy's
-identity; Dawson and Hochberg 1982. No attribution looks wrong.
+identity; and, outside the nineteen, Dawson and Hochberg 1982. No
+attribution looks wrong.
 
 Claimed as new, and what is known under another name:
 
@@ -491,8 +492,9 @@ safe it also needs:
 - Acceleration (K08) was not simulated by the theorist or the reviewer.
 - The share-of-window variant of F was not examined.
 - No model of the programme was run.
-- Eight of the nineteen citations were not checked against a source
-  (listed above). No paper was read in the original; every reading is a
+- Seven of the nineteen citations were not checked against a source
+  (listed above, with Dawson and Hochberg 1982, which is not one of the
+  nineteen). Twelve were confirmed, three of them by title only. No paper was read in the original; every reading is a
   tool's account or an abstract.
 - Power under an alternative with a driven minority was not computed.
 
@@ -532,4 +534,4 @@ took four minutes.
 | Report figures: "bound not exceeded"; third time point of row 5; mean 4.06 against 4.69; range power | Minor | Open |
 | R1 statement lacks the condition that population size does not depend on capacity, and the Moran form of the proof | Minor | Open |
 | Lawson and Jensen; gene dropping; the scaled population size of the fitness-wave literature not cited | Minor | Open. Cite and adjust the novelty list |
-| Eight citations still unverified | Minor | Open |
+| Seven of the nineteen citations still unverified | Minor | Open |
