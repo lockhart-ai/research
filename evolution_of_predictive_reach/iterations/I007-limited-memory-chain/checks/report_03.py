@@ -50,7 +50,7 @@ for sg in sigmas:
 # ---- summary over the six base sets
 def least(r, frac):
     full = r['v']['12']
-    for k in (1, 2, 3, 4, 6, 8, 12):
+    for k in sorted(int(x) for x in r['v']):
         if r['v'][str(k)] >= frac * full: return k
     return 13
 for sg in sigmas:

@@ -25,7 +25,14 @@ SIGMAS = [float(x) for x in sys.argv[2].split(',')] if len(sys.argv) > 2 else [0
 OUTNAME = f"out_03_nonlinear_chain_seed{seed}" + (f"_s{sys.argv[2]}" if len(sys.argv) > 2 else "") + ".json"
 BASE = [(0.5, 0.3, 0.9), (0.0, 0.3, 0.9), (0.9, 0.3, 0.9), (0.5, 0.7, 0.9), (0.5, 0.1, 0.95), (0.5, 0.5, 0.5)]
 kap, NU, J, T, KMAX = 0.5, 0.02, 10, 300_000, 4
-KS = (1, 2, 3, 4, 6, 8, 12)
+KS = (1, 2, 3, 4, 5, 6, 8, 10, 12)
+# Adjustment of the crowd's weights and reference mean in the running chain: ROUNDS rounds on 60,000 steps, weights
+# damped by one half, reference mean damped by DAMP_MEAN.  The first version of this script used one half for both and
+# six to eight rounds; it failed in 13 of 150 chains (outputs kept in v1_adjust_half/), because for windows whose weights
+# sum to a negative number the map 'reference mean -> realised mean' has slope s/(1+s), s = c0 g sum(b)/(1-c0), which is
+# below -1 once sum(b) < -(1-c0)/(2 c0 g): plain or half-damped adjustment of the reference mean then diverges although
+# the self-consistent state exists (it ceases to exist only at s = -1, where the linear loop has a pole at 1).
+ROUNDS, DAMP_MEAN = 14, 0.15
 t0 = time.time()
 
 def theta_of(e):
@@ -54,15 +61,16 @@ def run_batch(cfgs, seed, tag):
             for q, i in enumerate(ii):
                 if fixed[q]: b[0, q] = cfgs[i]['beta']
             if any(cfgs[i]['k'] > 0 and not fixed[q] for q, i in enumerate(ii)):
-                for it in range(8 if bprev is None else 6):
+                for it in range(ROUNDS):
                     Us, Es, Hs = run_stage(Fin[:, ii], e[ii], r0[ii], 'win', g[ii], b, ur, T=60_000)
                     bn = b.copy()
                     for q, i in enumerate(ii):
                         if cfgs[i]['k'] and not fixed[q]:
                             bn[:, q] = 0.0; bn[:cfgs[i]['k'], q] = win_weights(Us[2000:, q], cfgs[i]['k'])
                     chg = np.max(np.abs(bn - b), axis=0)
-                    b = 0.5 * b + 0.5 * bn; ur = 0.5 * ur + 0.5 * Us[2000:].mean(0)
-                lastchg[ii] = chg
+                    b = 0.5 * b + 0.5 * bn; ur = (1 - DAMP_MEAN) * ur + DAMP_MEAN * Us[2000:].mean(0)
+                    chgm = np.abs(Us[2000:].mean(0) / ur - 1)
+                lastchg[ii] = np.maximum(chg, chgm)
             U[:, ii], E[:, ii], H[:, ii] = run_stage(Fin[:, ii], e[ii], r0[ii], 'win', g[ii], b, ur)
             Uref[ii] = ur; bfin[:, ii] = b; bprev = b.copy()
             for q, i in enumerate(ii):                                    # regression slope of uptake on the stock met

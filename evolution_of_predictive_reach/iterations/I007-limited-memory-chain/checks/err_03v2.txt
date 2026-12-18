@@ -1,0 +1,6 @@
+   sigma 0.1: position 1 done (127 s)
+   sigma 0.1: position 2 done (231 s)
+   sigma 0.1: position 3 done (308 s)
+   sigma 0.1: position 4 done (387 s)
+   sigma 0.1: position 5 done (510 s)
+   sigma 0.1: position 6 done (633 s)

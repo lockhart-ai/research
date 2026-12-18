@@ -7,3 +7,5 @@
    sigma 0.3: position 7 done (347 s)
    sigma 0.3: position 8 done (392 s)
    sigma 0.3: position 9 done (436 s)
+   sigma 0.3: position 10 done (482 s)
+time 482 s

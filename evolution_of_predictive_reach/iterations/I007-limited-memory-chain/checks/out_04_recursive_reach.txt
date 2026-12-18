@@ -60,3 +60,127 @@
    g=1/theta k=8 J=8: no stable state above
 
 == Part A, all 36 base sets, g=1, nu=0: recursive m = 2 and 3 (and windows), exploiters' k in {1, 2, 4, 8}, reader at J = 4 and 8
+   m=2: recursive share min/median/max 0.630/0.956/1.000; fraction of the 288 cases with at least 0.95: 0.524, at least 0.99: 0.208 | window of 2: 0.354/0.784/0.991; at least 0.95: 0.052
+      k=1 J=4: 0.989/0.992/1.000  at least 0.95 in 1.00 of 36
+      k=1 J=8: 0.982/0.989/0.998  at least 0.95 in 1.00 of 36
+      k=2 J=4: 0.930/0.970/1.000  at least 0.95 in 0.83 of 36
+      k=2 J=8: 0.929/0.946/0.989  at least 0.95 in 0.42 of 36
+      k=4 J=4: 0.816/0.940/0.999  at least 0.95 in 0.39 of 36
+      k=4 J=8: 0.734/0.848/0.946  at least 0.95 in 0.00 of 36
+      k=8 J=4: 0.728/0.948/1.000  at least 0.95 in 0.47 of 36
+      k=8 J=8: 0.630/0.821/0.960  at least 0.95 in 0.08 of 36
+   m=3: recursive share min/median/max 0.664/0.991/1.000; fraction of the 288 cases with at least 0.95: 0.733, at least 0.99: 0.507 | window of 3: 0.387/0.858/0.994; at least 0.95: 0.229
+      k=1 J=4: 0.999/1.000/1.000  at least 0.95 in 1.00 of 36
+      k=1 J=8: 0.988/0.998/1.000  at least 0.95 in 1.00 of 36
+      k=2 J=4: 0.994/0.999/1.000  at least 0.95 in 1.00 of 36
+      k=2 J=8: 0.942/0.989/0.997  at least 0.95 in 0.97 of 36
+      k=4 J=4: 0.880/0.985/1.000  at least 0.95 in 0.78 of 36
+      k=4 J=8: 0.664/0.928/0.986  at least 0.95 in 0.11 of 36
+      k=8 J=4: 0.869/0.976/1.000  at least 0.95 in 0.72 of 36
+      k=8 J=8: 0.709/0.902/0.986  at least 0.95 in 0.28 of 36
+   cases where three numbers capture less than 0.95 (a, e, r0, k, J: recursive 2 / 3, window 3):
+      0.0 0.1 0.5 k=4 J=8: 0.910 / 0.925, window 0.860
+      0.0 0.1 0.9 k=4 J=4: 0.837 / 0.926, window 0.731
+      0.0 0.1 0.9 k=4 J=8: 0.791 / 0.794, window 0.580
+      0.0 0.1 0.9 k=8 J=4: 0.932 / 0.941, window 0.915
+      0.0 0.1 0.9 k=8 J=8: 0.726 / 0.837, window 0.660
+      0.0 0.1 0.99 k=4 J=4: 0.896 / 0.940, window 0.818
+      0.0 0.1 0.99 k=4 J=8: 0.809 / 0.792, window 0.451
+      0.0 0.1 0.99 k=8 J=4: 0.941 / 0.949, window 0.922
+      0.0 0.1 0.99 k=8 J=8: 0.765 / 0.835, window 0.678
+      0.0 0.3 0.5 k=4 J=4: 0.855 / 0.938, window 0.480
+      0.0 0.3 0.5 k=4 J=8: 0.899 / 0.914, window 0.808
+      0.0 0.3 0.5 k=8 J=4: 0.728 / 0.897, window 0.570
+      0.0 0.3 0.5 k=8 J=8: 0.630 / 0.709, window 0.447
+      0.0 0.3 0.9 k=4 J=4: 0.893 / 0.948, window 0.696
+      0.0 0.3 0.9 k=4 J=8: 0.849 / 0.914, window 0.634
+      0.0 0.3 0.9 k=8 J=4: 0.882 / 0.935, window 0.821
+      0.0 0.3 0.9 k=8 J=8: 0.751 / 0.817, window 0.648
+      0.0 0.3 0.99 k=4 J=8: 0.855 / 0.932, window 0.580
+      0.0 0.3 0.99 k=8 J=4: 0.897 / 0.940, window 0.839
+      0.0 0.3 0.99 k=8 J=8: 0.794 / 0.875, window 0.664
+      0.0 0.5 0.5 k=2 J=8: 0.945 / 0.942, window 0.727
+      0.0 0.5 0.5 k=4 J=8: 0.801 / 0.935, window 0.455
+      0.0 0.5 0.5 k=8 J=8: 0.818 / 0.839, window 0.613
+      0.0 0.5 0.9 k=4 J=8: 0.844 / 0.941, window 0.562
+      0.0 0.5 0.9 k=8 J=4: 0.867 / 0.946, window 0.684
+      0.0 0.5 0.9 k=8 J=8: 0.814 / 0.890, window 0.583
+      0.0 0.5 0.99 k=4 J=8: 0.852 / 0.944, window 0.575
+      0.0 0.5 0.99 k=8 J=8: 0.819 / 0.902, window 0.600
+      0.0 0.7 0.5 k=4 J=8: 0.827 / 0.931, window 0.387
+      0.0 0.7 0.9 k=4 J=8: 0.815 / 0.664, window 0.438
+      0.0 0.7 0.9 k=8 J=8: 0.801 / 0.924, window 0.541
+      0.0 0.7 0.99 k=4 J=8: 0.815 / 0.922, window 0.459
+      0.0 0.7 0.99 k=8 J=8: 0.794 / 0.902, window 0.545
+      0.5 0.1 0.5 k=4 J=8: 0.899 / 0.908, window 0.845
+      0.5 0.1 0.9 k=4 J=4: 0.816 / 0.880, window 0.621
+      0.5 0.1 0.9 k=4 J=8: 0.801 / 0.830, window 0.619
+      0.5 0.1 0.9 k=8 J=4: 0.815 / 0.869, window 0.767
+      0.5 0.1 0.9 k=8 J=8: 0.681 / 0.783, window 0.589
+      0.5 0.1 0.99 k=4 J=4: 0.876 / 0.935, window 0.751
+      0.5 0.1 0.99 k=4 J=8: 0.809 / 0.786, window 0.478
+      0.5 0.1 0.99 k=8 J=4: 0.868 / 0.904, window 0.824
+      0.5 0.1 0.99 k=8 J=8: 0.683 / 0.821, window 0.573
+      0.5 0.3 0.5 k=4 J=8: 0.873 / 0.892, window 0.766
+      0.5 0.3 0.5 k=8 J=8: 0.832 / 0.890, window 0.809
+      0.5 0.3 0.9 k=4 J=4: 0.890 / 0.941, window 0.703
+      0.5 0.3 0.9 k=4 J=8: 0.842 / 0.916, window 0.609
+      0.5 0.3 0.9 k=8 J=4: 0.885 / 0.927, window 0.829
+      0.5 0.3 0.9 k=8 J=8: 0.744 / 0.841, window 0.641
+      0.5 0.3 0.99 k=4 J=4: 0.898 / 0.949, window 0.719
+      0.5 0.3 0.99 k=4 J=8: 0.847 / 0.931, window 0.557
+      0.5 0.3 0.99 k=8 J=4: 0.879 / 0.920, window 0.818
+      0.5 0.3 0.99 k=8 J=8: 0.785 / 0.821, window 0.642
+      0.5 0.5 0.5 k=4 J=8: 0.846 / 0.948, window 0.593
+      0.5 0.5 0.5 k=8 J=8: 0.824 / 0.864, window 0.633
+      0.5 0.5 0.9 k=4 J=8: 0.855 / 0.946, window 0.581
+      0.5 0.5 0.9 k=8 J=8: 0.825 / 0.898, window 0.623
+      0.5 0.5 0.99 k=4 J=8: 0.860 / 0.948, window 0.588
+      0.5 0.5 0.99 k=8 J=8: 0.827 / 0.906, window 0.631
+      0.5 0.7 0.9 k=4 J=8: 0.831 / 0.897, window 0.514
+      0.5 0.7 0.9 k=8 J=8: 0.824 / 0.922, window 0.601
+      0.5 0.7 0.99 k=4 J=8: 0.838 / 0.843, window 0.524
+      0.5 0.7 0.99 k=8 J=8: 0.817 / 0.915, window 0.597
+      0.9 0.1 0.5 k=4 J=8: 0.734 / 0.838, window 0.567
+      0.9 0.1 0.9 k=4 J=8: 0.803 / 0.775, window 0.473
+      0.9 0.1 0.9 k=8 J=8: 0.668 / 0.761, window 0.544
+      0.9 0.1 0.99 k=4 J=8: 0.822 / 0.842, window 0.437
+      0.9 0.1 0.99 k=8 J=8: 0.736 / 0.794, window 0.615
+      0.9 0.3 0.5 k=4 J=8: 0.907 / 0.948, window 0.760
+      0.9 0.3 0.9 k=4 J=8: 0.851 / 0.941, window 0.558
+      0.9 0.3 0.9 k=8 J=8: 0.814 / 0.902, window 0.736
+      0.9 0.3 0.99 k=4 J=8: 0.856 / 0.948, window 0.568
+      0.9 0.3 0.99 k=8 J=8: 0.831 / 0.910, window 0.718
+      0.9 0.5 0.9 k=8 J=8: 0.890 / 0.947, window 0.803
+      0.9 0.5 0.99 k=4 J=8: 0.893 / 0.949, window 0.688
+      0.9 0.5 0.99 k=8 J=8: 0.881 / 0.944, window 0.782
+      0.9 0.7 0.9 k=4 J=8: 0.915 / 0.932, window 0.778
+      0.9 0.7 0.99 k=4 J=8: 0.911 / 0.859, window 0.761
+
+== Part B, readers with reach.  Entries: fraction of the available forecast variance NOT captured.
+   columns: whole own record (no reach) | own + upstream present | + upstream last 1, 2, .., k values | + upstream consumers' forecast (algebra: 0 at nu=0)
+   reference, nu=0.0, k=1, J=2: 4.84e-02 | 4.21e-02 | 4.58e-16 | 0.00e+00
+   reference, nu=0.0, k=1, J=4: 1.81e-03 | 4.11e-02 | -4.18e-16 | 2.09e-16
+   reference, nu=0.0, k=1, J=8: 1.32e-06 | 3.67e-02 | 5.27e-16 | -5.27e-16
+   reference, nu=0.0, k=2, J=2: 1.39e-01 | 7.23e-02 | 4.29e-03 | 1.70e-16 | -3.40e-16
+   reference, nu=0.0, k=2, J=4: 4.43e-02 | 1.49e-01 | 1.33e-03 | 2.11e-16 | -8.45e-16
+   reference, nu=0.0, k=2, J=8: 1.01e-03 | 2.93e-01 | 2.44e-01 | -1.46e-15 | -3.97e-16
+   reference, nu=0.0, k=4, J=2: 2.14e-01 | 6.52e-02 | 2.46e-02 | 1.98e-02 | 9.07e-04 | 1.65e-16 | -3.30e-16
+   reference, nu=0.0, k=4, J=4: 1.25e-01 | 1.04e-01 | 4.84e-02 | 4.81e-02 | 3.10e-03 | 0.00e+00 | -5.31e-16
+   reference, nu=0.0, k=4, J=8: 1.71e-02 | 1.68e-01 | 8.08e-02 | 5.68e-02 | 5.66e-02 | 3.99e-16 | 3.99e-16
+   reference, nu=0.02, k=1, J=2: 7.45e-02 | 4.23e-02 | -2.18e-16 | 8.68e-17
+   reference, nu=0.02, k=1, J=4: 3.16e-02 | 4.15e-02 | -3.48e-16 | 6.54e-17
+   reference, nu=0.02, k=1, J=8: 5.24e-03 | 3.68e-02 | 1.24e-16 | -7.91e-16
+   reference, nu=0.02, k=2, J=2: 1.54e-01 | 7.20e-02 | 4.75e-03 | 9.66e-17 | -2.42e-16
+   reference, nu=0.02, k=2, J=4: 1.13e-01 | 1.48e-01 | 2.79e-03 | 5.48e-16 | -2.85e-16
+   reference, nu=0.02, k=2, J=8: 3.18e-02 | 2.96e-01 | 2.36e-01 | -3.00e-15 | -1.82e-15
+   reference, nu=0.02, k=4, J=2: 2.19e-01 | 6.50e-02 | 2.47e-02 | 1.98e-02 | 1.84e-03 | -5.63e-16 | 9.37e-17
+   reference, nu=0.02, k=4, J=4: 1.54e-01 | 1.03e-01 | 4.77e-02 | 4.74e-02 | 5.70e-03 | -4.14e-16 | 1.11e-16
+   reference, nu=0.02, k=4, J=8: 5.35e-02 | 1.68e-01 | 7.80e-02 | 5.66e-02 | 5.65e-02 | -4.49e-16 | -4.49e-16
+   all 36 base sets, nu=0, g=1, k in (1,2,4), J in (2,4,8): 324 cases
+     whole own record, not captured: min/median/max -0.000/0.035/0.880
+     own + upstream present, no memory: 0.000/0.039/0.741;  fraction of cases in which this memoryless reach reader does WORSE than the whole own record: 0.506
+     reach + upstream memory one short of the exploiters' (k-1 past values; k=2,4 only): 0.000/0.001/0.571
+     reach + upstream memory equal to the exploiters' (k past values): largest 4.3e-15  (algebra)
+     reach + the exploiters' forecast: largest 3.9e-15  (algebra)
+   time 1503 s

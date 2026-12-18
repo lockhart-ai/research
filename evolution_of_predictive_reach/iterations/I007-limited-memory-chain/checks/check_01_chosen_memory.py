@@ -25,9 +25,11 @@ import os, sys, json, time
 os.environ.setdefault('I007_LOGN', '12')
 import numpy as np
 from lm import *
-kap, NU, SIG, KC, JM = 0.5, 0.02, 0.1, 6, 6
+kap, NU, SIG, KC, JM = 0.5, 0.02, 0.1, int(os.environ.get('I007_KC', '6')), 6
+REFONLY = os.environ.get('I007_REFONLY') == '1'      # reference set only, with a larger cap on the candidates (I007_KC)
 COSTS = (1e-6, 1e-5, 1e-4, 1e-3)
 A_ = (0.0, 0.5, 0.9); E_ = (0.1, 0.3, 0.5, 0.7); R_ = (0.5, 0.9, 0.99)
+if REFONLY: A_, E_, R_ = (0.5,), (0.3,), (0.9,)
 t0 = time.time()
 
 def cov_qp(gam, w, b):
@@ -99,7 +101,7 @@ for a in A_:
                         f = add(fk, nz)
                     res.append(dict(a=a, e=e, r0=r0, c=c, mode=mode, seq=seq, flags=flags, cv2=cvs))
             print(f"   done a={a} e={e} r0={r0} ({time.time()-t0:.0f} s)", file=sys.stderr, flush=True)
-json.dump(res, open('out_01_chosen_memory.json', 'w'))
+json.dump(res, open('out_01_chosen_memory' + ('_ref_cap%d' % KC if REFONLY else '') + '.json', 'w'))
 
 LAB = dict(S="S   sole owner, g=1", L="L   lone designs, crowd at g=1", U="U   uninvaded from above, g=1/theta", C0="C0  passive chain", C1x="C1x fixed-residual chain")
 print("== reference set a=0.5 e=0.3 r0=0.9: chosen memory at positions 1..6 (and relative variance x1e4 of the stock there)")
@@ -107,7 +109,8 @@ for c in COSTS:
     print(f"   cost per symbol {c:g}")
     for mode in ('S', 'L', 'U', 'C0', 'C1x'):
         r = next(r for r in res if (r['a'], r['e'], r['r0'], r['c'], r['mode']) == (0.5, 0.3, 0.9, c, mode))
-        print(f"     {LAB[mode]:38s}: {r['seq']}   cv2x1e4 " + " ".join(f"{x*1e4:.1f}" for x in r['cv2']) + ("   flags " + ",".join(x for x in r['flags'] if x) if any(r['flags']) else ""))
+        print(f"     {LAB[mode]:38s}: (cap {KC}) {r['seq']}   cv2x1e4 " + " ".join(f"{x*1e4:.1f}" for x in r['cv2']) + ("   flags " + ",".join(x for x in r['flags'] if x) if any(r['flags']) else ""))
+if REFONLY: sys.exit(0)
 print("\n== all 36 base sets: by cost and way of choosing")
 print("   columns: mean chosen memory at positions 1..6 | sets in which memory at position 6 exceeds position 1 | sets still rising between positions 5 and 6 | sets at the cap of 6 anywhere"
       " | sets where the sequence is non-decreasing | sets where chosen memory at position 6 exceeds the passive chain's | exceeds the fixed-residual chain's | flags")
