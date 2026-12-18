@@ -48,8 +48,9 @@ about the programme:
 | ID | Question | Verdict | Result |
 | --- | --- | --- | --- |
 | I002 | Does the persistence of pulses in M01 depend on their relationship to the drive and on the substrate record? | pending | pending |
-| I003 | What ceiling replaces K01 where a subsystem alters its environment, and what does the reinvestment law do when consumers produce its ceiling? | pending | pending |
-| I004 | The distribution of the sustained maximum when capacity brings no advantage | pending | pending |
+| I003 | What ceiling replaces K01 where a subsystem alters its environment, and what does the reinvestment law do when consumers produce its ceiling? | Supported, narrowed | For a fixed, well-mixed supply with forecasters supplied, the loop closes. Using a shared forecast lowers what there is to know and removes its value; information the crowd lacks keeps its value. Depletion opens one further step and no sequence. Every branch saturates. Much of it is known under other names in economics. P20 to P23, X19, X20. |
+| I004 | The distribution of the sustained maximum when capacity brings no advantage | Supported, narrowed | A frontier rises under neutrality as the square root of time and leaves the simplest in place, so the pattern that motivates section 4 is not evidence of a drive. A shadow-trait rank test separates the cases; a rejection shows only that capacity affects the genealogy. P24, X21. |
+| I005 | Does a chain of by-products supply a sequence of opportunities? | under review | pending |
 
 ## Decisions made alone, for review
 
