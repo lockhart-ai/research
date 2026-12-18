@@ -37,7 +37,7 @@ every leaf file has been reviewed.
 | --- | --- | --- | --- |
 | July 2026 manuscript | `legacy/july-2026-manuscript/` | K01 to K13 | Extracted. Being checked against Still's papers by L003. |
 | Legacy models of 16 and 17 December | `legacy/` | P01 to P04, X01 to X06 | Extracted |
-| Iteration I001 | `iterations/I001-acquisition-baseline/` | Leaves 2.1, 1.3, 3.2 | Reviewed. Assessment pending. |
+| Iteration I001 | `iterations/I001-acquisition-baseline/` | Leaves 2.1, 1.3, 3.2; P07, P08, X08, X09 | Assessed and merged |
 | Archive: models, assignments, exploratory work | `legacy/archive-2026-12-17/` | To be proposed in `PROPOSED-LEDGER.md` | Inventory A001 running |
 | Archive: superseded programme, differences only | `legacy/archive-2026-12-17/PROGRAMME-DIFFERENCES.md` | `log/proposals.md` | Compared: 71 differences, 6 conflicts, none adopted. Seven results without ledger entries passed to inventory A001. |
 | Literature landscape | `literature/map.md`, `literature/alerts.md` | All leaves | First pass done, mostly from abstracts |

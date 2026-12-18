@@ -35,6 +35,15 @@ m - q is the non-predictive remainder.
 | K12 | A matched intervention tests function: switch which feature a slot tracks, from persistent to refreshed, while holding the sensing energetics and present memory fixed. Predictive information and the work account change by the Still amount. (Section 8) | The matched-slot construction. | A template for the function step: remove the predictive content, hold everything else fixed, and measure the change. |
 | K13 | What the manuscript says it does not show: spontaneous seeding (the predictive direction was designed in), an autonomous clock, open-ended capacity, a population of inherited copies, and the effect of shared returns. (Sections 6.7, 9, 10) | | These are the gaps the current programme addresses: seeding is acquisition and function under self-organisation, and open-ended capacity is self-reinforcement. |
 
+## What iteration I001 adds to these
+
+I001 gives a physical instance of K01 to K03 in a self-organised
+reaction-diffusion system and verifies the bound of K01 under every variation
+tried. It also locates where their shared assumption fails: the feed has no
+feedback from the subsystems, but the substrate does, because the subsystems
+deplete it. The substrate is therefore the part of the environment where the
+ceilings of K01 and K02 need not hold.
+
 ## How the legacy models fit
 
 They showed how a population moves through a sequence of opportunities that

@@ -1,0 +1,106 @@
+# Working plan for the night of 17 to 18 December 2026
+
+Written before the programme owner went offline, so that the work can be
+resumed from this file alone. If you are picking this up with no memory of
+the conversation, read this file, then `README.md`, then `log/decisions.md`.
+
+## The north star
+
+Can a system held out of equilibrium by a sustained supply of free energy
+spontaneously give rise to persistent subsystems that acquire information
+about the future of their environment, use it to capture free energy, and go
+on acquiring more?
+
+Everything done tonight has to serve that question. The aim is an analytical
+theory, not a tuned demonstration. When in doubt between two pieces of work,
+do the one that bears on self-reinforcement (why accumulation would continue),
+because every source so far agrees that is the open centre.
+
+## What the owner delegated (decision D013)
+
+1. Keep the root question as the fixed point.
+2. Iterate on the open questions beneath it.
+3. Use judgment on how to apply findings from the literature, the archive and
+   earlier models.
+
+Review happens together at broad checkpoints. The next one is the morning
+of 18 December.
+
+## Limits I keep while working alone
+
+- The root question does not change. Changes to the programme beneath it are
+  allowed, each as a decision in `log/decisions.md` marked "made alone, for
+  review", with the record that prompted it.
+- Nothing from a superseded programme edition is adopted by copying (rule 9).
+- Every result goes through the loop: brief naming what is known, pre-
+  registration, report, independent review, assessment. No step is skipped
+  to save time.
+- All work happens on branches. `main` is only ever merged into after review.
+- At most four agents at once, and at most one running simulations (two cores).
+- Literature agents fetch only links returned by a search or written in a
+  brief, and never wait on an approval prompt.
+- No action outside this repository and this session.
+
+## Order of work
+
+### 1. Finish the groundwork (D012)
+
+- [ ] Inventory A001 returns: read `INVENTORY.md` and `PROPOSED-LEDGER.md`,
+      spot-check the most important claims against the archive files, then
+      enter what holds into the ledgers. Merge.
+- [ ] L002 (closest prior art) and L003 (Still's results, reference index)
+      return: check the key claims, update `literature/alerts.md`, correct any
+      ledger entry L003 finds inaccurate. Merge.
+- [ ] Fill `knowledge/`, one file per leaf, from the ledgers, the inventory and
+      the literature notes. Use one agent per section of the question tree.
+      Have a separate agent check each leaf file against its sources.
+- [ ] Write `knowledge/gaps.md`: the open items across all leaves, ranked by how
+      much each bears on the root question and how cheaply it can be moved.
+
+### 2. Decide what the gaps imply
+
+- [ ] Resolve proposals N001 to N004, and the seven results and six conflicts
+      listed in `legacy/archive-2026-12-17/PROGRAMME-DIFFERENCES.md`.
+- [ ] Record any change to the programme as a decision, with its reason.
+
+### 3. Iterate on the top gaps
+
+- [ ] Take the top one or two items from `gaps.md`. For each, decide whether it
+      needs a derivation, a model or more reading. Prefer a derivation where
+      one is possible.
+- [ ] Run each as an iteration through the full loop. Known candidates, to be
+      confirmed or displaced by the gap ranking:
+      - the function test, using the matched intervention of K12 and the
+        repairs the I001 review asked for;
+      - whether a sequence of opportunities can arise from a single law of
+        motion, building on whatever the archive's prediction-limits package
+        established;
+      - when holding a record internally beats re-reading it from the
+        environment (proposal N003).
+- [ ] A finding that looks like a principle is rebuilt in a second,
+      independently constructed model before it is called one (rule 6).
+
+### 4. Morning checkpoint
+
+- [ ] Write `log/checkpoint-2026-12-18.md`: what is now known for each part of
+      the root question, the gap ranking, the iterations run and their
+      verdicts, every decision made alone, what failed, and the questions that
+      need the owner's judgment.
+
+## If something goes wrong
+
+- An agent stalls or returns nothing: record it, relaunch once with a narrower
+  task, then move on.
+- A push fails: retry once, then keep working locally and record it.
+- A result contradicts the programme: do not adjust the programme to fit.
+  Record the contradiction, send it to an independent reviewer, and put it at
+  the top of the checkpoint.
+- Nothing left that clearly serves the root question: stop and write the
+  checkpoint. Do not invent work.
+
+## Progress notes
+
+Append dated lines below as each item completes.
+
+- 2026-12-17 23:30. I001 assessed (supported, narrowed) and merged. Programme
+  comparison A002 merged. A001, L002 and L003 running.
