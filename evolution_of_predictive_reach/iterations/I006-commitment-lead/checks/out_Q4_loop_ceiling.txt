@@ -1,0 +1,48 @@
+== A. monotonicity in the lead ==
+two timescales                   rises with L in 60 steps: whole record 0, one symbol 0, two symbols 0 | one symbol at L=3,6,12: 0.221 0.174 0.120; whole record: 0.320 0.262 0.181
+three timescales                 rises with L in 60 steps: whole record 0, one symbol 0, two symbols 0 | one symbol at L=3,6,12: 0.104 0.066 0.032; whole record: 0.170 0.119 0.072
+long memory d=0.3                rises with L in 60 steps: whole record 0, one symbol 0, two symbols 0 | one symbol at L=3,6,12: 0.078 0.045 0.026; whole record: 0.143 0.105 0.079
+periodic control (period 12)     rises with L in 60 steps: whole record 0, one symbol 30, two symbols 30 | one symbol at L=3,6,12: 0.002 0.649 0.509; whole record: 0.710 0.679 0.533
+failures: 0
+
+== B. the value of memory beyond one symbol, M(L) = P(L) - rho(L)^2 ==
+shares [0.5 0.5] a=[0.3, 0.97]: components seen: L* numerical 3.133, formula 3.133 (tau form 3.133), peak value 0.1962 = 0.785 x w_f w_s | own record: peak at L=3, value 0.0994; at L=50: 0.0060; at L=150: 0.00001  ok
+shares [0.8 0.2] a=[0.5, 0.99]: components seen: L* numerical 6.198, formula 6.198 (tau form 6.198), peak value 0.1372 = 0.857 x w_f w_s | own record: peak at L=6, value 0.0743; at L=50: 0.0317; at L=150: 0.00425  ok
+shares [0.3 0.7] a=[0.6, 0.9]: components seen: L* numerical 3.893, formula 3.893 (tau form 3.893), peak value 0.0582 = 0.277 x w_f w_s | own record: peak at L=4, value 0.0070; at L=50: 0.0000; at L=150: 0.00000  ok
+failures: 0
+
+== C. repayment of a unit built in the high state (Monte Carlo of the definition) ==
+p=0.95 eps=0.3 lam=0.2 D=0: rhobar 0.6429; repayment/R0 simulated 1.1925 +- 0.0006, formula 1.1929  ok
+p=0.95 eps=0.3 lam=0.2 D=5: rhobar 0.3796; repayment/R0 simulated 1.1140 +- 0.0011, formula 1.1139  ok
+p=0.8 eps=0.2 lam=0.05 D=2: rhobar 0.0251; repayment/R0 simulated 1.0053 +- 0.0004, formula 1.0050  ok
+p=0.95 eps=0.3 lam=1.0 D=4: rhobar 0.5905; repayment/R0 simulated 1.1777 +- 0.0007, formula 1.1771  ok
+p=0.5 eps=0.3 lam=0.2 D=0: rhobar 0.0000; repayment/R0 simulated 1.0001 +- 0.0003, formula 1.0000  ok
+failures: 0
+
+== D. growth threshold of the store-and-capacity dynamics (linear regime, almost-sure growth) ==
+  p     eps   lam   D   rhobar   R0c (4.3)   simulated: forecaster   always builds
+ 0.95  0.10  0.20   0   0.6429    0.9396            0.9410              1.0024
+ 0.95  0.30  0.20   0   0.6429    0.8383            0.8477              1.0130
+ 0.95  0.30  0.20   5   0.3796    0.8978            0.9232              1.0352
+ 0.95  0.30  0.05   0   0.3103    0.9148            0.9339              1.0122
+ 0.80  0.30  0.20   0   0.2308    0.9353            0.9479              1.0150
+ 0.99  0.30  0.20   5   0.8202    0.8025            0.8121              1.0299
+ 0.50  0.30  0.20   0   0.0000    1.0000            1.0066              1.0076
+failures: 0
+
+== E. greatest viable pure lead (lam = 1, lead L = D + 1) at a return number below one ==
+p=0.95 (tau_c=9.5) eps=0.3 R0=0.9: expected-return bound (4.4) L_max = 9.43; almost-sure criterion (4.5) L_max = 6.72; simulated greatest viable lead 6 (viable leads contiguous from 1: True); always-building growth rate at L=1: -0.0747  ok
+p=0.95 (tau_c=9.5) eps=0.3 R0=0.8: expected-return bound (4.4) L_max = 1.73; almost-sure criterion (4.5) L_max = 1.29; simulated greatest viable lead 1 (viable leads contiguous from 1: True); always-building growth rate at L=1: -0.1342  ok
+p=0.98 (tau_c=24.5) eps=0.2 R0=0.9: expected-return bound (4.4) L_max = 14.40; almost-sure criterion (4.5) L_max = 11.70; simulated greatest viable lead 11 (viable leads contiguous from 1: True); always-building growth rate at L=1: -0.0640  ok
+p=0.8 (tau_c=2.0) eps=0.3 R0=0.85: expected-return bound (4.4) L_max = 1.04; almost-sure criterion (4.5) L_max = 0.76; simulated greatest viable lead 0 (viable leads contiguous from 1: True); always-building growth rate at L=1: -0.1045  ok
+failures: 0
+
+== F. beyond the linear regime: saturating uptake H = U (1 - exp(-phi K)), mass conserved ==
+  R0    forecaster: mean phi K, uptake/supply    always builds: mean phi K, uptake/supply   (p=0.95, eps=0.3, lam=0.2, D=0; R0c = 0.838)
+ 0.80          0.0000   0.0000                       0.0000   0.0000
+ 0.86          0.0119   0.0138                       0.0000   0.0000
+ 0.90          0.0696   0.0773                       0.0000   0.0000
+ 0.95          0.1398   0.1471                       0.0000   0.0000
+ 1.05          0.2738   0.2607                       0.0596   0.0567
+ 1.50          0.8027   0.5349                       0.8309   0.5538
+ 4.00          3.0667   0.7664                       3.8921   0.9727

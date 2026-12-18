@@ -1,0 +1,41 @@
+Ebar = 0.5, theta = 0.4585, 1/theta = 2.181, phi(Ebar) = 0.7869
+
+== A. the residue at g = 1 (cv = 0.02) ==
+a=0.9 L=1 r0=0.0: lag: simulated (theory)  1: +0.000 (+0.000)  2: +0.001 (+0.000)  3: -0.000 (+0.000)  ok
+a=0.9 L=4 r0=0.0: lag: simulated (theory)  1: +0.740 (+0.740)  2: +0.489 (+0.489)  3: +0.244 (+0.243)  4: +0.002 (+0.000)  5: +0.004 (+0.000)  6: +0.004 (+0.000)  ok
+a=0.9 L=8 r0=0.0: lag: simulated (theory)  1: +0.852 (+0.852)  2: +0.712 (+0.713)  3: +0.581 (+0.583)  4: +0.458 (+0.459)  5: +0.339 (+0.340)  6: +0.223 (+0.224)  7: +0.109 (+0.112)  8: -0.003 (+0.000)  9: -0.002 (+0.000)  10: -0.002 (+0.000)  ok
+a=0.9 L=4 r0=0.6: lag: simulated (theory)  1: +0.778 (+0.778)  2: +0.492 (+0.493)  3: +0.210 (+0.212)  4: -0.003 (+0.000)  5: -0.003 (+0.000)  6: -0.003 (+0.000)  ok
+a=0.6 L=3 r0=0.6: lag: simulated (theory)  1: +0.677 (+0.677)  2: +0.291 (+0.292)  3: -0.001 (+0.000)  4: -0.001 (+0.000)  5: -0.000 (+0.000)  ok
+failures: 0
+
+== B, C. valued parts against the crowd's activity ==
+cv=0.02 a=0.9 L=4 r0=0.0
+   g=0.00: same lead +0.986 +- 0.403 (theory +1.000) | lead 1 +0.989 +- 0.293 (theory +1.000; no carry-over form +1.000) | Var(uhat_L)/Var(uhat_1) 0.531 | uptake/feed 0.3935, of which covariance with forecasts -0.00000; effort at zero 0.000
+   g=1.00: same lead +0.539 +- 0.386 (theory +0.541) | lead 1 +0.752 +- 0.281 (theory +0.756; no carry-over form +0.756) | Var(uhat_L)/Var(uhat_1) 0.531 | uptake/feed 0.3935, of which covariance with forecasts +0.00010; effort at zero 0.000
+   g=2.18: same lead +0.011 +- 0.430 (theory +0.000) | lead 1 +0.472 +- 0.313 (theory +0.467; no carry-over form +0.469) | Var(uhat_L)/Var(uhat_1) 0.531 | uptake/feed 0.3935, of which covariance with forecasts +0.00023; effort at zero 0.000  FAIL
+cv=0.02 a=0.9 L=1 r0=0.0
+   g=0.00: same lead +0.973 +- 0.289 (theory +1.000) | lead 1 +0.973 +- 0.289 (theory +1.000; no carry-over form +1.000) | Var(uhat_L)/Var(uhat_1) 1.000 | uptake/feed 0.3935, of which covariance with forecasts +0.00000; effort at zero 0.000
+   g=1.00: same lead +0.522 +- 0.321 (theory +0.541) | lead 1 +0.522 +- 0.321 (theory +0.541; no carry-over form +0.541) | Var(uhat_L)/Var(uhat_1) 1.000 | uptake/feed 0.3936, of which covariance with forecasts +0.00020; effort at zero 0.000
+   g=2.18: same lead +0.026 +- 0.334 (theory +0.000) | lead 1 +0.026 +- 0.334 (theory +0.000; no carry-over form +0.000) | Var(uhat_L)/Var(uhat_1) 1.000 | uptake/feed 0.3934, of which covariance with forecasts +0.00043; effort at zero 0.000
+cv=0.02 a=0.9 L=4 r0=0.6
+   g=0.00: same lead +0.999 +- 0.403 (theory +1.000) | lead 1 +0.999 +- 0.312 (theory +1.000; no carry-over form +1.000) | Var(uhat_L)/Var(uhat_1) 0.578 | uptake/feed 0.6186, of which covariance with forecasts -0.00000; effort at zero 0.000
+   g=1.00: same lead +0.526 +- 0.498 (theory +0.541) | lead 1 +0.808 +- 0.301 (theory +0.818; no carry-over form +0.756) | Var(uhat_L)/Var(uhat_1) 0.395 | uptake/feed 0.6187, of which covariance with forecasts +0.00009; effort at zero 0.000
+   g=2.18: same lead -0.010 +- 0.538 (theory +0.000) | lead 1 +0.701 +- 0.282 (theory +0.704; no carry-over form +0.469) | Var(uhat_L)/Var(uhat_1) 0.297 | uptake/feed 0.6186, of which covariance with forecasts +0.00012; effort at zero 0.000  FAIL
+cv=0.02 a=0.0 L=4 r0=0.0
+   g=0.00: white feed: valued parts 8.04e-22 +- 5.7e-23, 8.04e-22 +- 5.7e-23 (must be zero)  ok
+   g=1.00: white feed: valued parts 8.82e-22 +- 5.3e-23, 8.82e-22 +- 5.3e-23 (must be zero)  ok
+   g=2.18: white feed: valued parts 8.41e-22 +- 5.9e-23, 8.41e-22 +- 5.9e-23 (must be zero)  ok
+cv=0.1 a=0.9 L=4 r0=0.0
+   g=0.00: same lead +0.998 +- 0.077 (theory +1.000) | lead 1 +0.999 +- 0.056 (theory +1.000; no carry-over form +1.000) | Var(uhat_L)/Var(uhat_1) 0.531 | uptake/feed 0.3935, of which covariance with forecasts +0.00000; effort at zero 0.000
+   g=1.00: same lead +0.543 +- 0.082 (theory +0.541) | lead 1 +0.756 +- 0.060 (theory +0.756; no carry-over form +0.756) | Var(uhat_L)/Var(uhat_1) 0.531 | uptake/feed 0.3946, of which covariance with forecasts +0.00263; effort at zero 0.000
+   g=2.18: same lead +0.018 +- 0.089 (theory +0.000) | lead 1 +0.478 +- 0.065 (theory +0.468; no carry-over form +0.469) | Var(uhat_L)/Var(uhat_1) 0.531 | uptake/feed 0.3929, of which covariance with forecasts +0.00577; effort at zero 0.000
+cv=0.25 a=0.9 L=4 r0=0.0
+   g=0.00: same lead +1.006 +- 0.034 (theory +1.000) | lead 1 +0.990 +- 0.024 (theory +1.000; no carry-over form +1.000) | Var(uhat_L)/Var(uhat_1) 0.531 | uptake/feed 0.3935, of which covariance with forecasts +0.00000; effort at zero 0.000
+   g=1.00: same lead +0.564 +- 0.031 (theory +0.541) | lead 1 +0.759 +- 0.023 (theory +0.756; no carry-over form +0.756) | Var(uhat_L)/Var(uhat_1) 0.531 | uptake/feed 0.4019, of which covariance with forecasts +0.01655; effort at zero 0.001
+   g=2.18: same lead +0.901 +- 0.026 (theory +0.000) | lead 1 +0.886 +- 0.019 (theory +0.468; no carry-over form +0.469) | Var(uhat_L)/Var(uhat_1) 0.531 | uptake/feed 0.4012, of which covariance with forecasts +0.03254; effort at zero 0.082
+failures: 2
+
+== Exact information (Gaussian feed, exogenous) held by the two forecasts, nats ==
+a=0.9 L=4: about the feed at the time of use: lead 1 0.8304, lead L 0.2815; one-step predictable fraction of the g = 1 residue (no carry-over) 0.6664 = 0.5489 nats
+a=0.9 L=8: about the feed at the time of use: lead 1 0.8304, lead L 0.1025; one-step predictable fraction of the g = 1 residue (no carry-over) 0.7668 = 0.7279 nats
+a=0.6 L=3: about the feed at the time of use: lead 1 0.2231, lead L 0.0239; one-step predictable fraction of the g = 1 residue (no carry-over) 0.3287 = 0.1993 nats
