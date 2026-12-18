@@ -6,3 +6,8 @@ __pycache__/
 legacy/core_ladder
 legacy/coevolve
 legacy/coord
+# compiled model programs
+models/*/rd1d
+# transient field dumps (regenerable from config and seed)
+scratch/
+*.fields
