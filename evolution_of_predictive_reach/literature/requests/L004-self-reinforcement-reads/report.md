@@ -324,7 +324,7 @@ log2(1 + 1/tau_m), which is largest for short memory and vanishes for long
 memory. Appendix C states that adding it only moves the optimal memory to
 a larger value, and that under perturbative assumptions a passive
 population is driven toward stronger stabilisation and lower sensory
-precision. Stabilisers also pay a cost proportional to how far they move
+precision. Stabilisers also pay a cost that measures how far they move
 the switching rate.
 
 **Our reading.**
