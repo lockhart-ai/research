@@ -1,0 +1,82 @@
+{
+ "note": "I008 pilot. Parameters differ from production on purpose (dead end X09): 28 regions of 20 length units instead of 32 of 25, other feed levels, other switch interval, other fork spacing and seeds. Used to debug the pipeline, to time it, and to get the order of magnitude of the scatter of a contrast between arms. No contrast of the pilot is carried into the pre-registration as an expectation.",
+ "common": {
+  "N": 2800,
+  "dx": 0.2,
+  "dt": 0.1,
+  "Du": 1.0,
+  "Dv": 0.01,
+  "kappa": 0.09,
+  "F_lo": 0.015,
+  "F_hi": 0.045,
+  "Lr": 100,
+  "t_switch": 80,
+  "sigma_u": 0.002,
+  "sigma_v": 0.02,
+  "n_init": 12,
+  "p_stay": 0.5,
+  "jump_lags": 3
+ },
+ "general": {
+  "theta": 0.1,
+  "t_out": 10,
+  "T_cont": 640,
+  "T_disp": 160,
+  "horizons": [
+   160,
+   320
+  ],
+  "edge_cells": 40,
+  "bin_len": 80,
+  "near": 1,
+  "far": 3,
+  "far2": 5,
+  "far_condition": "P3",
+  "near_condition": "P1"
+ },
+ "conditions": {
+  "P3": {
+   "s_base": 3,
+   "n_hist": 4,
+   "seed0": 95000,
+   "forks": [
+    1600,
+    1920,
+    2240,
+    2560
+   ],
+   "arms": [
+    1,
+    -1,
+    3,
+    -3,
+    5
+   ]
+  },
+  "P1": {
+   "s_base": 1,
+   "n_hist": 4,
+   "seed0": 96000,
+   "forks": [
+    1600,
+    1920,
+    2240,
+    2560
+   ],
+   "arms": [
+    1,
+    -1,
+    3,
+    -3,
+    5
+   ],
+   "disp_cells": [
+    24,
+    -24,
+    40,
+    -40,
+    100
+   ]
+  }
+ }
+}

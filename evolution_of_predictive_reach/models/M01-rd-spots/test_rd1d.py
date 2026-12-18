@@ -300,8 +300,251 @@ def test_travelling_restart_options():
     assert m0["final_checksum"] == run("trav3", T=90, restart=pf + ".s200.state", alt_seed=5, alt_W=0, **kw)[1]["final_checksum"]
 
 
+# ---- jump rotation (drive 3, added in I008) --------------------------------
+
+REF_COMMIT = "7789632"   # the last commit before the jump-rotation option was added
+
+
+def _unequal_pairs(g, d):
+    return int((g != np.roll(g, d)).sum())
+
+
+def _jump_seps(nreg, lags):
+    out = set()
+    for m in range(1, lags + 1):
+        for b in (1, 3, 5):
+            d = (b * m) % nreg
+            out.add(min(d, nreg - d))
+    out.discard(0)
+    return sorted(out)
+
+
+def test_existing_drives_unchanged_by_jump_option():
+    """The option adds a feed pattern and nothing else: a binary built from
+    the source as it stood before the option gives, for the constant, the
+    switching, the unstructured and the travelling drive, the same frames,
+    time series, drive log, state file and final checksum, bit for bit,
+    including across a restart with field substitution and the comb."""
+    repo = subprocess.run(["git", "-C", HERE, "rev-parse", "--show-toplevel"], capture_output=True, text=True)
+    if repo.returncode != 0:
+        print("  (skipped: no git repository to take the reference source from)"); return
+    rel = os.path.relpath(os.path.join(HERE, "rd1d.c"), repo.stdout.strip())
+    src = subprocess.run(["git", "-C", HERE, "show", f"{REF_COMMIT}:{rel}"], capture_output=True)
+    if src.returncode != 0:
+        print(f"  (skipped: commit {REF_COMMIT} not available)"); return
+    ref_c, ref_bin = os.path.join(TMP, "rd1d_ref.c"), os.path.join(TMP, "rd1d_ref")
+    with open(ref_c, "wb") as f:
+        f.write(src.stdout)
+    subprocess.run(["gcc", "-O3", "-march=native", "-o", ref_bin, ref_c, "-lm"], check=True)
+
+    def both(tag, **kw):
+        res = []
+        for name, exe in (("new", BIN), ("ref", ref_bin)):
+            prefix = os.path.join(TMP, f"{tag}_{name}")
+            kk = {k: (v.replace("@", name) if isinstance(v, str) else v) for k, v in kw.items()}
+            subprocess.run([exe] + [f"{k}={v}" for k, v in kk.items()] + [f"out={prefix}"], check=True)
+            res.append(prefix)
+        return res
+
+    def same(pa, pb, exts):
+        for e in exts:
+            with open(pa + e, "rb") as fa, open(pb + e, "rb") as fb:
+                assert fa.read() == fb.read(), (pa, e)
+        assert m01io.load_meta(pa)["final_checksum"] == m01io.load_meta(pb)["final_checksum"]
+
+    base = dict(N=800, dx=0.2, dt=0.1, kappa=0.09, F_lo=0.01, F_hi=0.05, Lr=100, t_switch=20, sigma_u=0.002,
+                sigma_v=0.02, T=300, t_burn=100, t_out=10, n_init=4, seed=3, seed_drive=5, save_times="150,205",
+                T_drive=450)
+    for drive, p_stay in ((0, 0.9), (1, 0.9), (1, 0.5), (2, 0.5)):
+        tag = f"bit{drive}{int(p_stay * 10)}"
+        kw = dict(base, drive=drive, p_stay=p_stay)
+        pa, pb = both(tag, **kw)
+        same(pa, pb, (".fields", ".ts", ".drive", ".s1500.state", ".s2050.state"))
+        # restart inside an interval, fresh noise, whole-ring substitution of u from the other state
+        kr = dict(kw, T=400, seed=9, reseed_noise=1, init_frame=1)
+        kr.pop("save_times")
+        ra, rb = both(tag + "r", restart=os.path.join(TMP, f"{tag}_@.s2050.state"),
+                      sub_u=os.path.join(TMP, f"{tag}_@.s1500.state"), **kr)
+        same(ra, rb, (".fields", ".ts", ".drive"))
+        if drive == 2:
+            ca, cb = both(tag + "c", restart=os.path.join(TMP, f"{tag}_@.s1500.state"), alt_seed=5, alt_W=50,
+                          alt_class=1, alt_nclass=4, **kr)
+            same(ca, cb, (".fields", ".ts", ".drive"))
+
+
+def test_jump_pattern_pair_counts():
+    """The pattern has half its regions high and exactly nreg/2 unequal
+    cyclic pairs at every separation |s m| with s in {1, 3, 5} and m up to
+    jump_lags (default 3); with jump_lags = 1 these are separations 1, 3, 5."""
+    seen = set()
+    for nreg, Lr in ((32, 5), (28, 5), (16, 5)):
+        for lags in (1, 3):
+            for sd in range(1, 7):
+                p, m = run(f"jp{nreg}_{lags}_{sd}", N=nreg * Lr, dx=0.2, dt=0.1, drive=3, Lr=Lr, t_switch=1, T=1, t_out=1,
+                           noV=1, n_init=0, seed_drive=sd, jump_lags=lags, dump=0)
+                g = np.fromfile(p + ".drive", dtype=np.int8).reshape(-1, nreg)[0]
+                assert set(np.unique(g)) == {0, 1} and g.sum() == nreg // 2
+                for d in _jump_seps(nreg, lags):
+                    assert _unequal_pairs(g, d) == nreg // 2, (nreg, lags, sd, d)
+                assert m["jump_lags"] == lags and m["jump_draws"] >= 1
+                if nreg == 32 and lags == 3:
+                    seen.add(g.tobytes())
+    assert len(seen) == 6                                   # different drive seeds give different patterns
+    assert _jump_seps(32, 1) == [1, 3, 5] and _jump_seps(32, 3) == [1, 2, 3, 5, 6, 9, 10, 15]
+    # a ring whose number of regions is not a multiple of 4 is refused
+    r = subprocess.run([BIN, "N=150", "Lr=5", "drive=3", "T=1", "t_out=1", "noV=1", "n_init=0", f"out={TMP}/jpbad"],
+                       capture_output=True)
+    assert r.returncode != 0
+
+
+def test_jump_rotation_is_the_specified_map():
+    """Level of region j in interval k is g[(j - s k) mod nreg], for every
+    jump s used; nreg/2 regions change level at every switch whatever s; at
+    every instant every arm holds the same levels in the same cyclic order;
+    the feed that acts on the fields, measured cell by cell and step by step
+    on passive medium, is the one rebuilt from the log; and the log does not
+    depend on anything but the pattern, s and the step count."""
+    nreg, Lr, dt = 32, 5, 0.1
+    j = np.arange(nreg)
+    logs = {}
+    for s in (1, -1, 3, -3, 5):
+        # (40 switches of 2.5 time units: longer than one turn of the ring for every s; T = 100 keeps 1 - u
+        # well above the precision of the float32 frames)
+        p, m = run(f"jr{s}", N=nreg * Lr, dx=0.2, dt=dt, Du=0, F_lo=0.01, F_hi=0.05, drive=3, Lr=Lr, t_switch=2.5, T=100,
+                   t_out=dt, noV=1, n_init=0, u0=0.2, seed_drive=11, jump_s=s)
+        st = np.fromfile(p + ".drive", dtype=np.int8).reshape(-1, nreg)
+        assert st.shape[0] == 40 and m["n_intervals_written"] == 40 and m["jump_s"] == s
+        g = st[0]
+        for k in range(st.shape[0]):
+            assert np.array_equal(st[k], g[(j - s * k) % nreg]), (s, k)
+        assert ((st[1:] != st[:-1]).sum(axis=1) == nreg // 2).all()        # same number of changes for every s
+        assert ((st[2:] != st[:-2]).sum(axis=1) == nreg // 2).all()        # and at lags 2 and 3 (jump_lags = 3)
+        assert ((st[3:] != st[:-3]).sum(axis=1) == nreg // 2).all()
+        logs[s] = st
+        # the feed that acted: decay rate of 1 - u between frames, cell by cell
+        t, u, v = m01io.load_fields(p, m)
+        w = 1.0 - np.asarray(u, dtype=np.float64)
+        F = (1.0 - w[1:] / w[:-1]) / dt
+        feed = m01io.Feed(p, m)
+        x = (np.arange(nreg * Lr) + 0.5) * 0.2
+        assert np.abs(F - feed.value(x[None, :], t[1:, None])).max() < 2e-4
+        assert np.array_equal(feed.level(x, 3.7), np.repeat(st[1], Lr))
+    for s in logs:                                          # same pattern in every arm
+        assert np.array_equal(logs[s][0], logs[1][0])
+    # the log is the same whatever the fields do: with autocatalyst, noise, other feed levels, another noise seed
+    kw = dict(N=nreg * Lr, dx=0.2, dt=dt, drive=3, Lr=Lr, t_switch=2.5, T=100, t_out=50, seed_drive=11, jump_s=3)
+    pa, ma = run("jf_a", n_init=4, sigma_u=0.002, sigma_v=0.02, seed=1, **kw)
+    pb, mb = run("jf_b", n_init=2, sigma_u=0.01, sigma_v=0.05, seed=2, F_lo=0.02, F_hi=0.04, kappa=0.08, **kw)
+    for p in (pa, pb):
+        assert np.array_equal(np.fromfile(p + ".drive", dtype=np.int8).reshape(-1, nreg), logs[3])
+    assert ma["final_checksum"] != mb["final_checksum"]
+
+
+def test_jump_restart():
+    """Restart under the jump rotation: with the same jump the continuation
+    is bit-identical (state written at a switch instant and inside an
+    interval); with another jump the levels in force at the restart are
+    kept and rotated by the new jump from the next switch on; arms from one
+    state differ in nothing but the feed's arrangement."""
+    nreg, Lr = 16, 50
+    kw = dict(N=nreg * Lr, dx=0.2, dt=0.1, kappa=0.09, F_lo=0.01, F_hi=0.05, drive=3, Lr=Lr, t_switch=20, sigma_u=0.002,
+              sigma_v=0.02, t_burn=0, t_out=10, n_init=4, seed=4, seed_drive=6, jump_s=3)
+    pf, mf = run("jfull", T=300, save_times="100,170", **kw)
+    full = np.fromfile(pf + ".drive", dtype=np.int8).reshape(-1, nreg)
+    j = np.arange(nreg)
+    for st in ("s1000", "s1700"):
+        pr, mr = run("jre" + st, T=300, restart=f"{pf}.{st}.state", **dict(kw, seed=99, seed_drive=98))
+        assert mr["final_checksum"] == mf["final_checksum"]
+        _same_tail(pf, mf, pr, mr)
+        log = np.fromfile(pr + ".drive", dtype=np.int8).reshape(-1, nreg)
+        assert np.array_equal(log, full[mr["first_interval"]:])
+    # fork at the switch instant t = 100 (interval 5 begins): arms with other jumps
+    prev = full[4]                                          # levels in force during the interval that ended at the fork
+    arms = {}
+    for s in (1, -1, 3, -3, 5):
+        pa, ma = run(f"jarm{s}", T=300, restart=pf + ".s1000.state", init_frame=1, **dict(kw, jump_s=s))
+        log = np.fromfile(pa + ".drive", dtype=np.int8).reshape(-1, nreg)
+        assert ma["first_interval"] == 5 and log.shape[0] == 10
+        for q in range(log.shape[0]):
+            assert np.array_equal(log[q], prev[(j - s * (q + 1)) % nreg]), (s, q)
+        t, u, v = m01io.load_fields(pa, ma)
+        arms[s] = (ma, np.asarray(u[0]).copy(), np.asarray(v[0]).copy(), log)
+    assert arms[3][0]["final_checksum"] == mf["final_checksum"]             # the arm with the history's own jump
+    for s in arms:
+        assert np.array_equal(arms[s][1], arms[1][1]) and np.array_equal(arms[s][2], arms[1][2])   # same fields at the fork
+        # same levels in the same cyclic order at every instant: each row is a rotation of the first arm's row
+        for q in range(10):
+            assert any(np.array_equal(np.roll(arms[1][3][q], r), arms[s][3][q]) for r in range(nreg))
+    assert len({arms[s][0]["final_checksum"] for s in arms}) == 5
+    # fork inside an interval: the stored levels stay in force until the next switch
+    pa, ma = run("jarm_mid", T=300, restart=pf + ".s1700.state", **dict(kw, jump_s=-1))
+    log = np.fromfile(pa + ".drive", dtype=np.int8).reshape(-1, nreg)
+    assert np.array_equal(log[0], full[8]) and np.array_equal(log[1], full[8][(j + 1) % nreg])
+
+
+def test_jump_set():
+    """The set of jumps for which the pattern is balanced can be named
+    (jump_set). The default, 1,3,5, gives the same run bit for bit as the
+    source before the key existed (commit 837c654, with which I008's first
+    campaign was run); another set gives a pattern with nreg/2 unequal pairs
+    at the separations that those jumps reach in 1 to jump_lags switches."""
+    repo = subprocess.run(["git", "-C", HERE, "rev-parse", "--show-toplevel"], capture_output=True, text=True)
+    src = None
+    if repo.returncode == 0:
+        rel = os.path.relpath(os.path.join(HERE, "rd1d.c"), repo.stdout.strip())
+        src = subprocess.run(["git", "-C", HERE, "show", f"837c654:{rel}"], capture_output=True)
+    if src is None or src.returncode != 0:
+        print("  (reference comparison skipped: commit 837c654 not available)")
+    else:
+        ref_c, ref_bin = os.path.join(TMP, "rd1d_837.c"), os.path.join(TMP, "rd1d_837")
+        with open(ref_c, "wb") as f:
+            f.write(src.stdout)
+        subprocess.run(["gcc", "-O3", "-march=native", "-o", ref_bin, ref_c, "-lm"], check=True)
+        kw = dict(N=1600, dx=0.2, dt=0.1, kappa=0.09, F_lo=0.01, F_hi=0.05, drive=3, Lr=50, t_switch=20, sigma_u=0.002,
+                  sigma_v=0.02, T=300, t_burn=0, t_out=10, n_init=4, seed=2, seed_drive=3, jump_s=3, save_times="200")
+        out = []
+        for name, exe, extra in (("new", BIN, {}), ("newset", BIN, dict(jump_set="1,3,5")), ("ref", ref_bin, {})):
+            prefix = os.path.join(TMP, f"jset_{name}")
+            subprocess.run([exe] + [f"{k}={v}" for k, v in dict(kw, **extra).items()] + [f"out={prefix}"], check=True)
+            out.append(prefix)
+        for e in (".fields", ".ts", ".drive", ".s2000.state"):
+            a = open(out[0] + e, "rb").read()
+            assert a == open(out[1] + e, "rb").read() == open(out[2] + e, "rb").read(), e
+        # an arm with another jump, restarted by both binaries from the reference binary's state
+        arm = []
+        for name, exe in (("new", BIN), ("ref", ref_bin)):
+            prefix = os.path.join(TMP, f"jset_arm_{name}")
+            ka = dict(kw, T=500, jump_s=-1, restart=out[2] + ".s2000.state", init_frame=1); ka.pop("save_times")
+            subprocess.run([exe] + [f"{k}={v}" for k, v in ka.items()] + [f"out={prefix}"], check=True)
+            arm.append(prefix)
+        for e in (".fields", ".ts", ".drive"):
+            assert open(arm[0] + e, "rb").read() == open(arm[1] + e, "rb").read(), e
+    nreg = 32
+    pats = set()
+    for sd in range(1, 7):
+        p, m = run(f"jset7_{sd}", N=nreg * 5, dx=0.2, dt=0.1, drive=3, Lr=5, t_switch=1, T=1, t_out=1, noV=1, n_init=0,
+                   seed_drive=sd, jump_set="1,3,7", dump=0)
+        g = np.fromfile(p + ".drive", dtype=np.int8).reshape(-1, nreg)[0]
+        assert g.sum() == nreg // 2 and m["jump_set"] == "1,3,7"
+        for d in (1, 2, 3, 6, 9, 7, 14, 11):
+            assert _unequal_pairs(g, d) == nreg // 2, (sd, d)
+        pats.add(g.tobytes())
+    assert len(pats) == 6
+    # under a jump of 7 half the regions change at every switch, and half differ from two and three switches before
+    p, m = run("jset7_rot", N=nreg * 5, dx=0.2, dt=0.1, drive=3, Lr=5, t_switch=1, T=40, t_out=40, noV=1, n_init=0,
+               seed_drive=3, jump_set="1,3,7", jump_s=7, dump=0)
+    st = np.fromfile(p + ".drive", dtype=np.int8).reshape(-1, nreg)
+    j = np.arange(nreg)
+    for k in range(st.shape[0]):
+        assert np.array_equal(st[k], st[0][(j - 7 * k) % nreg])
+    for lag in (1, 2, 3):
+        assert ((st[lag:] != st[:-lag]).sum(axis=1) == nreg // 2).all()
+
+
 if __name__ == "__main__":
     test_diffusion_solver(); test_reaction_conserves_mass(); test_passive_relaxation_follows_feed()
     test_switching_statistics(); test_reproducible_and_observer_free()
     test_restart_bit_for_bit(); test_restart_options(); test_travelling_restart_options()
+    test_existing_drives_unchanged_by_jump_option(); test_jump_pattern_pair_counts()
+    test_jump_rotation_is_the_specified_map(); test_jump_restart(); test_jump_set()
     print("rd1d: all tests passed")

@@ -1,0 +1,2 @@
+rd1d: all tests passed
+exit status 0

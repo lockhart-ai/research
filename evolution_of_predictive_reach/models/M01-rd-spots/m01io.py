@@ -50,7 +50,7 @@ class Feed:
         if raw is None:
             raw = np.fromfile(prefix + ".drive", dtype=np.int8)
         raw = np.asarray(raw, dtype=np.int8)
-        if self.drive == 1:
+        if self.drive in (1, 3):                          # 3: jump rotation (I008), logged like drive 1
             self.states = raw.reshape(-1, m["nreg"])      # (interval, region)
             self.k0 = m.get("first_interval", 0)          # index of the first logged interval (restarts)
         elif self.drive == 2:
@@ -66,7 +66,7 @@ class Feed:
         t = np.asarray(t, dtype=float)
         if self.drive == 0:
             return np.zeros(np.broadcast(x, t).shape, dtype=np.int8)
-        if self.drive == 1:
+        if self.drive in (1, 3):
             # the level set at step k*sw_steps holds for t in (k, k+1] * t_switch
             # as seen in the frames (a frame at time t shows the state after the
             # step that ended at t), so use the interval containing t - eps.
@@ -108,7 +108,7 @@ assert STATE_HDR.itemsize == 272
 def read_state(path):
     """Read a state file written by rd1d (save_times). Returns a dict with
     'hdr' (numpy record), 'u', 'v' (float64, length N) and 'drive_state'
-    (int8: the region levels for drive 1, the sequence g for drive 2, empty
+    (int8: the region levels for drives 1 and 3, the sequence g for drive 2, empty
     for drive 0)."""
     with open(path, "rb") as f:
         hdr = np.frombuffer(f.read(STATE_HDR.itemsize), dtype=STATE_HDR)[0]

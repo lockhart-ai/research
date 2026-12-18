@@ -1,0 +1,10 @@
+{
+ "note": "I008 review, R4 (rule in prestated.md): histories under a base jump of -3 at the production parameters and pattern law; arms +3 and -3 only. Tests whether the arm that reverses the history's jump is the favoured one.",
+ "common": {"N": 4000, "dx": 0.2, "dt": 0.1, "Du": 1.0, "Dv": 0.01, "kappa": 0.09, "F_lo": 0.01, "F_hi": 0.05,
+            "Lr": 125, "t_switch": 100, "sigma_u": 0.002, "sigma_v": 0.02, "n_init": 16, "p_stay": 0.5, "jump_lags": 3},
+ "general": {"theta": 0.1, "t_out": 10, "T_cont": 800, "T_disp": 200, "horizons": [200, 400], "edge_cells": 50, "bin_len": 100},
+ "conditions": {
+  "Hm3": {"s_base": -3, "n_hist": 12, "seed0": 37000, "forks": [2000, 2400, 2800, 3200, 3600, 4000, 4400, 4800],
+          "arms": [3, -3]}
+ }
+}
