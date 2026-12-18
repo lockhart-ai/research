@@ -38,7 +38,7 @@ every leaf file has been reviewed.
 | July 2026 manuscript | `legacy/july-2026-manuscript/` | K01 to K13 | Extracted. Being checked against Still's papers by L003. |
 | Legacy models of 16 and 17 December | `legacy/` | P01 to P04, X01 to X06 | Extracted |
 | Iteration I001 | `iterations/I001-acquisition-baseline/` | Leaves 2.1, 1.3, 3.2; P07, P08, X08, X09 | Assessed and merged |
-| Archive: models, assignments, exploratory work | `legacy/archive-2026-12-17/` | To be proposed in `PROPOSED-LEDGER.md` | Inventory A001 running |
+| Archive: models, assignments, exploratory work | `legacy/archive-2026-12-17/INVENTORY.md`, `PROPOSED-LEDGER.md` | Proposed K14 to K34, candidate principles and dead ends, corrections to K09 to K11, K13, P01, P05 | Inventoried. Three headline numbers spot-checked. Independent verification and entry into the ledgers running (A003). |
 | Archive: superseded programme, differences only | `legacy/archive-2026-12-17/PROGRAMME-DIFFERENCES.md` | `log/proposals.md` | Compared: 71 differences, 6 conflicts, none adopted. Seven results without ledger entries passed to inventory A001. |
 | Literature landscape | `literature/map.md`, `literature/alerts.md` | All leaves | First pass done, mostly from abstracts |
 | Closest prior art, full reads | `literature/requests/L002-closest-prior-art/report.md` | Leaves 1.2, 1.3, 1.4, 2.2, 3.2, 3.3 | Done and merged. Two citations spot-checked. Not reached: Lindgren et al. 2004, the journal text of Rivoire and Bunin 2026, Liang 2022. |
