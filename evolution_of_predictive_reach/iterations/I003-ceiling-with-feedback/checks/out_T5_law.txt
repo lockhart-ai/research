@@ -1,0 +1,65 @@
+a=0.5 r=0.9: undisturbed ceiling Q(0) = 1.4589 nats; linear instability at g_c = 2.111
+
+(1) one class on its own stock, mass-action crowding theta = 1/2
+   R0     chi    q*        g*=chi q*  Q(g*)    R(g*)    K09 value Q(0)(1-1/R0)
+   0.8    0.0    0.00000   0.0000     1.4589   0.8000   0.00000
+   0.8    0.5    0.00000   0.0000     1.4589   0.8000   0.00000
+   0.8    2.0    0.00000   0.0000     1.4589   0.8000   0.00000
+   0.8    10.0   0.00000   0.0000     1.4589   0.8000   0.00000
+   1      0.0    0.00000   0.0000     1.4589   1.0000   0.00000
+   1      0.5    0.00000   0.0000     1.4589   1.0000   0.00000
+   1      2.0    0.00000   0.0000     1.4589   1.0000   0.00000
+   1      10.0   0.00000   0.0000     1.4589   1.0000   0.00000
+   1.5    0.0    0.48630   0.0000     1.4589   1.5000   0.48630
+   1.5    0.5    0.08134   0.0407     1.3088   1.0663   0.48630
+   1.5    2.0    0.02352   0.0470     1.2892   1.0186   0.48630
+   1.5    10.0   0.00491   0.0491     1.2830   1.0038   0.48630
+   4      0.0    1.09418   0.0000     1.4589   4.0000   1.09418
+   4      0.5    0.32303   0.1615     1.0367   1.4527   1.09418
+   4      2.0    0.11161   0.2232     0.9468   1.1336   1.09418
+   4      10.0   0.02504   0.2504     0.9134   1.0282   1.09418
+   20     0.0    1.38596   0.0000     1.4589   20.0000   1.38596
+   20     0.5    0.63724   0.3186     0.8418   4.1146   1.38596
+   20     2.0    0.30915   0.6183     0.6521   1.9013   1.38596
+   20     10.0   0.08398   0.8398     0.5833   1.1682   1.38596
+   1000   0.0    1.45745   0.0000     1.4589   1000.0000   1.45745
+   1000   0.5    0.77773   0.3889     0.7824   167.7230   1.45745
+   1000   2.0    0.53435   1.0687     0.5500   35.2067   1.45745
+   1000   10.0   0.18617   1.8617     0.8076   1.2996   1.45745
+   1e+06  0.0    1.45891   0.0000     1.4589   1000000.0000   1.45891
+   1e+06  0.5    0.78111   0.3906     0.7811   166942.4383   1.45891
+   (next line: 3 fixed points, [(0.5482, 'stable'), (0.9799, 'unstable'), (0.9945, 'stable')]; lowest shown)
+   1e+06  2.0    0.54816   1.0963     0.5482   33030.8308   1.45891
+   1e+06  10.0   0.19968   1.9968     1.0978   1.2223   1.45891
+   400 random parameter sets with theta in [1/2, 1], R0 > 1: sets without exactly one fixed point 0; fixed points above K09's value 0
+   uniqueness is therefore not general: see the R0 = 1e6, chi = 2 line above (second stable point at g just below 1/theta)
+
+(2) crowding switched off (theta = 0, hypothetical): R(g) and Q(g) both diverge at g_c
+   R0=1.5   chi=0.5: fixed points [(0.0916, 'stable'), (4.2219, 'unstable')]; sign of dq/dt just below g_c: +
+   R0=1.5   chi=2.0: fixed points [(0.0273, 'stable'), (1.0413, 'unstable')]; sign of dq/dt just below g_c: +
+   R0=4.0   chi=0.5: fixed points [(0.3717, 'stable'), (4.2219, 'unstable')]; sign of dq/dt just below g_c: +
+   R0=4.0   chi=2.0: fixed points [(0.1494, 'stable'), (1.028, 'unstable')]; sign of dq/dt just below g_c: +
+   R0=20.0  chi=0.5: fixed points [(0.677, 'stable'), (4.2219, 'unstable')]; sign of dq/dt just below g_c: +
+   R0=20.0  chi=2.0: fixed points [(0.4167, 'stable'), (1.0003, 'unstable')]; sign of dq/dt just below g_c: +
+   R0=4 chi=2, start 0.01 above the unstable point [1.0280422862717764]: q reaches q_c = 1.0556 at t = 0.01 (units of 1/lambda)
+
+(3) public record: N identical readers of one stock, theta = 1/2, R0 = 20, chi = 0.5
+   N       q* per reader   g* (all readers)   R(g*)     N q*
+   1       0.637237        0.31862            4.11455   0.6372
+   3       0.370572        0.55586            2.19687   1.1117
+   10      0.154753        0.77376            1.34794   1.5475
+   100     0.017934        0.89671            1.03238   1.7934
+   1000    0.001820        0.90986            1.00321   1.8197
+   100000  0.000018        0.91131            1.00003   1.8226
+   limit: R(g) = 1 at g = 0.91133; per-reader trait falls as 1/N
+
+(4) K10's optimum with the consumer-produced ceiling (private, theta = 1/2), R_info = 4
+   chi=0.0  : best eta = 0.500 (K10: 0.500); net return there 0.3647; at eta = 0.5 0.3647
+   chi=0.5  : best eta = 0.485 (K10: 0.500); net return there 0.0422; at eta = 0.5 0.0421
+   chi=2.0  : best eta = 0.485 (K10: 0.500); net return there 0.0116; at eta = 0.5 0.0116
+   chi=10.0 : best eta = 0.485 (K10: 0.500); net return there 0.0024; at eta = 0.5 0.0024
+
+(5) K14 control: the return to the lineage held at an external constant (the value at eta = 0.5)
+   chi=0.0: net return at eta = 0, 0.25, 0.5, 0.75 with supply fixed: 0.7295, 0.5471, 0.3647, 0.1824  (greatest at eta = 0)
+   chi=2.0: net return at eta = 0, 0.25, 0.5, 0.75 with supply fixed: 0.0232, 0.0174, 0.0116, 0.0058  (greatest at eta = 0)
+RESULT 5 CHECK: PASS
