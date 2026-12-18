@@ -1,34 +1,35 @@
 r_eff = 0.778; linear instability at g_c = 2.286; window crowding limit 1/theta = 2.069
 
 geometry: window
-   g      uptake/phi   info about next stock (nats)   return per unit modulation (rel.)   mean stock   sd stock   uptake of a constant harvest with the same mean fraction
+   g      uptake/phi   info about next stock (nats)   return per unit modulation (rel.)   mean stock   sd stock   uptake of a constant harvest with the same time-averaged fraction
    0.0    0.8156         1.014                          +1.000                           4.500        0.1195     0.8158
    0.25   0.8157         0.749                          +0.463                           4.498        0.0917     0.8158
    0.5    0.8157         0.614                          +0.278                           4.498        0.0801     0.8158
-   1.0    0.8157         0.498                          +0.134                           4.498        0.0713     0.8159
-   1.5    0.8157         0.505                          +0.073                           4.498        0.0718     0.8159
-   2.0    0.8157         0.733                          +0.017                           4.499        0.0902     0.8158
-   2.2    0.8155         1.182                          -0.091                           4.502        0.1414     0.8157
-   2.4    0.8202         2.106                          -0.941                           4.413        0.3563     0.8203
-   3.0    0.8535         2.250                          -0.905                           3.780        0.4114     0.8536
-   4.0    0.8979         2.354                          -0.425                           2.937        0.4561     0.8980
-   6.0    0.9440         2.440                          -3.359                           2.061        0.4973     0.9442
+   1.0    0.8157         0.498                          +0.134                           4.498        0.0713     0.8157
+   1.5    0.8157         0.505                          +0.073                           4.498        0.0718     0.8157
+   2.0    0.8157         0.733                          +0.017                           4.499        0.0902     0.8153
+   2.2    0.8155         1.182                          -0.091                           4.502        0.1414     0.8140
+   2.4    0.8202         2.106                          -0.941                           4.413        0.3563     0.8081
+   3.0    0.8535         2.250                          -0.905                           3.780        0.4114     0.8380
+   4.0    0.8979         2.354                          -0.425                           2.937        0.4561     0.8806
+   6.0    0.9440         2.440                          -3.359                           2.061        0.4973     0.9237
 
 geometry: pulse
-   g      uptake/phi   info about next stock (nats)   return per unit modulation (rel.)   mean stock   sd stock   uptake of a constant harvest with the same mean fraction
+   g      uptake/phi   info about next stock (nats)   return per unit modulation (rel.)   mean stock   sd stock   uptake of a constant harvest with the same time-averaged fraction
    0.0    0.8156         1.014                          +1.000                           4.500        0.1195     0.8158
    0.25   0.8157         0.749                          +0.526                           4.498        0.0917     0.8158
-   0.5    0.8157         0.614                          +0.366                           4.498        0.0801     0.8159
-   1.0    0.8158         0.498                          +0.259                           4.497        0.0713     0.8159
-   1.5    0.8159         0.505                          +0.265                           4.495        0.0718     0.8160
-   2.0    0.8162         0.734                          +0.506                           4.489        0.0903     0.8163
-   2.2    0.8173         1.175                          +1.436                           4.468        0.1404     0.8174
-   2.4    0.8355         2.106                         +10.064                           4.123        0.3562     0.8356
-   3.0    0.9090         2.610                         +27.862                           2.726        0.5897     0.9092
-   4.0    0.9573         2.438                         +19.689                           1.809        0.4964     0.9574
-   6.0    0.9748         2.404                         +18.400                           1.475        0.4800     0.9750
+   0.5    0.8157         0.614                          +0.366                           4.498        0.0801     0.8158
+   1.0    0.8158         0.498                          +0.259                           4.497        0.0713     0.8158
+   1.5    0.8159         0.505                          +0.265                           4.495        0.0718     0.8158
+   2.0    0.8162         0.734                          +0.506                           4.489        0.0903     0.8158
+   2.2    0.8173         1.175                          +1.436                           4.468        0.1404     0.8158
+   2.4    0.8355         2.106                         +10.064                           4.123        0.3562     0.8235
+   3.0    0.9090         2.610                         +27.862                           2.726        0.5897     0.8919
+   4.0    0.9573         2.438                         +19.689                           1.809        0.4964     0.9386
+   6.0    0.9748         2.404                         +18.400                           1.475        0.4800     0.9524
 
 uptake never exceeds the feed in any run: True
 pulse geometry: information at g = 3 against g = 0: 2.61 vs 1.01 nats; uptake/phi: 0.9090 vs 0.8156
-largest uptake minus matched constant-harvest uptake over all runs: -0.00012
+window: uptake minus matched constant-harvest uptake, by g: 0.0: -0.0001, 0.25: -0.0001, 0.5: -0.0000, 1.0: +0.0000, 1.5: +0.0001, 2.0: +0.0004, 2.2: +0.0015, 2.4: +0.0121, 3.0: +0.0155, 4.0: +0.0173, 6.0: +0.0203
+pulse: uptake minus matched constant-harvest uptake, by g: 0.0: -0.0001, 0.25: -0.0001, 0.5: -0.0000, 1.0: +0.0000, 1.5: +0.0001, 2.0: +0.0004, 2.2: +0.0015, 2.4: +0.0119, 3.0: +0.0171, 4.0: +0.0187, 6.0: +0.0225
 K14 CONTROL: PASS

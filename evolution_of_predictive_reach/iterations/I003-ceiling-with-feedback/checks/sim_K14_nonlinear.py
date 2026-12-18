@@ -5,7 +5,7 @@ efforts and harvested fractions clipped to their physical ranges. Two harvest ge
   'pulse'  : instantaneous split, residual X = U (1 - h), h in [0, 1]   (no crowding, theta = 0; hypothetical)
 Both have the same linearisation x = rho (u - g uhat), rho = exp(-Ebar), and the same mean harvest.
 Reported per g: total uptake / phi (cannot exceed 1), the uptake of a forecast-free consumer harvesting a
-constant fraction equal to the run's mean fraction (matched control), the Gaussian-equivalent information about the next
+constant fraction equal to the run's time-averaged fraction (matched control), the Gaussian-equivalent information about the next
 stock 0.5 ln(Var(U)/Var(U - forecast)), and the forecast-dependent return per unit modulation
 Cov(forecast, uptake per unit effort) in units of its g -> 0 value. One process, seeds fixed."""
 import numpy as np
@@ -30,8 +30,10 @@ def run(geom, g, n=120000, a=0.5, r0=0.95, Ebar=0.2, sdf=0.05, seed=0):
     b = n // 5; U_, Uh_, up_, per_ = U_[b:], Uh_[b:], up_[b:], per_[b:]
     info = 0.5 * np.log(np.var(U_) / np.var(U_ - Uh_))
     val = np.cov(Uh_, per_)[0, 1]
-    hm = up_.sum() / U_.sum()                            # stock-weighted mean harvested fraction
+    hm = np.mean(up_ / U_)                               # time-averaged harvested fraction (not stock-weighted)
     matched = hm / (1 - r0 * (1 - hm))                   # uptake of a constant fraction hm with no forecast
+    # mass balance gives uptake = hw/(1 - r0 (1 - hw)) exactly, with hw the stock-weighted mean fraction;
+    # uptake - matched is therefore the part due to the covariance of the harvested fraction with the stock
     return up_.mean(), info, val, U_.mean(), U_.std(), matched
 
 r_eff = 0.95 * np.exp(-0.2)
@@ -39,7 +41,7 @@ print(f"r_eff = {r_eff:.3f}; linear instability at g_c = {1+1/r_eff:.3f}; window
 base = {}
 for geom in ('window', 'pulse'):
     print(f"\ngeometry: {geom}")
-    print("   g      uptake/phi   info about next stock (nats)   return per unit modulation (rel.)   mean stock   sd stock   uptake of a constant harvest with the same mean fraction")
+    print("   g      uptake/phi   info about next stock (nats)   return per unit modulation (rel.)   mean stock   sd stock   uptake of a constant harvest with the same time-averaged fraction")
     v0 = None
     for g in (0.0, 0.25, 0.5, 1.0, 1.5, 2.0, 2.2, 2.4, 3.0, 4.0, 6.0):
         res = np.array([run(geom, g, seed=s) for s in (0, 1)]); up, info, val, mU, sU, mt = res.mean(0)
@@ -52,5 +54,6 @@ ok = all(v[0] <= 1.0 + 1e-3 for v in base.values())
 print("\nuptake never exceeds the feed in any run:", ok)
 print("pulse geometry: information at g = 3 against g = 0:", f"{base[('pulse',3.0)][1]:.2f} vs {base[('pulse',0.0)][1]:.2f} nats;",
       "uptake/phi:", f"{base[('pulse',3.0)][0]:.4f} vs {base[('pulse',0.0)][0]:.4f}")
-print("largest uptake minus matched constant-harvest uptake over all runs:", f"{max(v[0]-v[3] for v in base.values()):+.5f}")
+for geom in ('window', 'pulse'):
+    print(f"{geom}: uptake minus matched constant-harvest uptake, by g: " + ", ".join(f"{g}: {v[0]-v[3]:+.4f}" for (ge, g), v in base.items() if ge == geom))
 print("K14 CONTROL:", "PASS" if ok else "FAIL")
