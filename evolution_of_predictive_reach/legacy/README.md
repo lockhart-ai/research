@@ -36,8 +36,11 @@ project IDs are those used in the reference guide
 | --- | --- | --- |
 | `ladder_of_gradients.pdf`, `ladder_checks.py` | p04 | An independent exact solution of the nested ladder by pooling. Derives invasion and coexistence. All checks in the script pass. Agrees with P01 to P03. |
 | `priced_ladder_review.pdf`, `priced_relay.py`, `probe_relay.py` | p05 | A relay model that prices added history by conditional entropy. Reproduces its stated thresholds. The probe shows the relay model caps at depth 3. |
-| `coevolution_review.pdf`, `coevolution_checks.py`, `coevolution_runs.csv` | p06 | Exact equilibrium of the host and parasite model, and a leak floor that caps depth at one plus the inverse of the leak. Per-seed values match the simulation in `coevolve.c`. Also the corrections recorded as X01 and X02. |
+| `coevolution_review.pdf`, `coevolution_checks.py`, `coevolution_runs.csv` | p06 | Exact equilibrium of the host and parasite model, and a leak floor that caps depth at one plus the inverse of the leak. Per-seed values match the simulation in `coevolve.c`. |
 | `predictive_information_thesis.pdf` | | A two-page statement of the thesis from the morning of 17 December, before the programme was restructured. |
+
+These notes are also the source of the corrections recorded as X01 and X02 in
+`log/dead-ends.md`.
 
 The 27-page research plan that the current programme replaced is in
 `programme/history/`.
