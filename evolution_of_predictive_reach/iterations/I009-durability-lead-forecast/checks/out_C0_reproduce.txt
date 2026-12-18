@@ -1,0 +1,24 @@
+== (a) single builder, loss through the surface, on a depleted stock (own integrator) ==
+   Fbar   K*          share(K*)  turnover T   slow relax (eigen)   | mean K      share   lag of peak  corr^2(0)  budget resid | info one T ahead (nats)
+     0.4       7.823  0.887         22.1          39.7           |      8.127  0.888     23.0      0.689     +2.0e-14    | 0.5154
+     1.0      35.527  0.973         36.5          57.1           |     36.688  0.973     32.0      0.608     +8.7e-15    | 0.3286
+     4.0     294.795  0.997         73.9         111.5           |    303.251  0.997     53.0      0.445     -2.4e-14    | 0.1293
+    16.0    2368.870  1.000        148.1         222.3           |   2429.407  1.000     83.0      0.296     +1.5e-14    | 0.0265
+    64.0   18961.463  1.000        296.3         444.5           |  19394.450  1.000    115.0      0.181     -1.3e-14    | 0.0013
+   review: T = [22.1, 36.5, 73.9, 148.1, 296.3]; slow relaxation = [39.7, 57.1, 111.5, 222.3, 444.5]; lag of peak 24, 32, 55, 86, 114; corr^2(0) 0.682, 0.596, 0.413, 0.241, 0.118;
+           info 0.5154, 0.3286, 0.1293, 0.0265, 0.0013
+   deterministic figures (T, slow relaxation) match the review to its printed precision: True
+   turnover time rises with the feed in every row: True
+
+== (b) two designs, loss rates 0.09 and 0.045, one stock; four feeds (identity; integrator only) ==
+   exact exponential step, h = 0.1           : d ln(K2/K1)/dt = 0.04500, 0.04500, 0.04500, 0.04500   (constant; 30 pc tau 100; 30 pc tau 5; two-state)
+   explicit step, h = 0.02 (the reviewer's)  : d ln(K2/K1)/dt = 0.04502, 0.04502, 0.04502, 0.04502   (constant; 30 pc tau 100; 30 pc tau 5; two-state)
+   review: 0.04502 under all four feeds; lam1 - lam2 = 0.04500
+
+== (c) lead x forecastable fraction ==
+   one timescale tau_c = 10: L x P(L) is greatest at L = 5 (tau_c/2 = 5) and is 0.0e+00 at L = 10,000
+   one timescale tau_c = 100: L x P(L) is greatest at L = 50 (tau_c/2 = 50) and is 1.4e-83 at L = 10,000
+   long memory d = 0.2: L x P(L) = 0.090, 0.121, 0.185, 0.283, 0.455, 0.705, 1.141, 1.770, 2.866; log-log slope over the last four leads 0.400 (2d = 0.4)
+   long memory d = 0.3: L x P(L) = 0.240, 0.429, 0.857, 1.641, 3.368, 6.504, 13.390, 25.884, 53.302; log-log slope over the last four leads 0.600 (2d = 0.6)
+   long memory d = 0.4: L x P(L) = 0.517, 1.205, 3.116, 7.474, 19.555, 47.074, 123.316, 296.961, 778.030; log-log slope over the last four leads 0.800 (2d = 0.8)
+   review: slopes 0.400, 0.600, 0.800; products at L = 10,000: 2.866, 53.302, 778.030
