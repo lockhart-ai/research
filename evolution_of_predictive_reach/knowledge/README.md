@@ -44,6 +44,7 @@ every leaf file has been reviewed.
 | Closest prior art, full reads | `literature/requests/L002-closest-prior-art/report.md` | Leaves 1.2, 1.3, 1.4, 2.2, 3.2, 3.3 | Done and merged. Two citations spot-checked. Not reached: Lindgren et al. 2004, the journal text of Rivoire and Bunin 2026, Liang 2022. |
 | Still's results | `literature/requests/L003-still-results/report.md` | Leaves 1.2, 1.3, 1.4, 4.2; KL01, KL02, KL06 | Done and merged. All read as arXiv versions. K04, K11 and K12 corrected. |
 | Works bearing on self-reinforcement and function | `literature/requests/L004-self-reinforcement-reads/report.md` | Leaves 1.1, 1.2, 1.4, 3.1, 3.2, 3.3; KL07 to KL11; D015 | Done and merged. Not reached: full texts of Mitchell 2009, Tagkopoulos 2008, Moffett and Eckford 2022. |
+| The programme's own citations, checked | `literature/requests/L005-programme-citations/report.md` | Leaves 1.3, 2.1, 4.1, 4.2, 6.2; alerts C20 to C26; proposal N005 | Done and merged. 19 statements checked. Several works read only as abstracts or through a tool's account; the report says which. |
 | Reference guide, 101 works | `literature/bibliography.md` | All leaves | Indexed by key with the leaf each bears on. 87 of the 101 had not been covered by the first literature pass. |
 
 ## Leaves

@@ -5,6 +5,123 @@ programme plans. Newest request first. Each entry separates what the source
 reports from our reading and names what it bears on. Nothing here changes
 the programme; that happens only through `log/decisions.md`.
 
+## From L005 (2026-12-18)
+
+Request L005 checked the programme's own statements against the works it
+cites. The table of statements, what was read for each work, and the
+answers on the C1 sign, holding cost and estimator bias are in
+`requests/L005-programme-citations/report.md`. Notes are named below.
+Numbering continues from L003.
+
+Numbering: these entries were renumbered when L005 was merged after L004. In L005's own report and notes they appear as C15 to C21; here they are C20 to C26.
+
+### Summary
+
+- Nothing found pre-empts a planned iteration.
+- One entry revises C1 (C20). Three concern the programme's wording and
+  are for assessment or synthesis (C21 to C23). Two bear on method and on
+  leaf 1.3 (C24, C25). One bears on leaf 4.1 (C26).
+
+### Points that constrain an assumption or a method
+
+**C20. Revises C1: matter adapted to a drive absorbs more work or less,
+and one of the cited papers reports both.** Horowitz and England 2017
+(https://doi.org/10.1073/pnas.1700617114 , abstract and significance
+statement read): fixed points are biased toward extremal forcing, in rare
+states either atypically weakly or atypically strongly coupled to the
+drive. Kachman, Owen and England 2017
+(https://doi.org/10.1103/PhysRevLett.119.038001 , abstract read): resonant
+structures absorb more, and the abstract ties their stability to that.
+Gold and England 2019 (preprint, full text through a tool's account): less,
+in the one regime studied, with no information measure computed. Kedia et
+al. 2019 (preprint, arXiv:1908.09332, full text through a tool's account):
+less, with the mechanism that absorbed work drives transitions out of the
+configuration that absorbs it, at intermediate drive strength. Notes:
+`horowitz2017-fine-tuning`, `kachman2017-resonance`,
+`gold2019-novelty-detection`, `kedia2019-bistable-springs`. Bears on: Q1.1,
+Q2.1, the function step, step 2 of the order of inquiry. Our reading: the
+sign follows whether absorbed work destabilises a configuration or helps
+hold it together; the second half of that rests on an abstract. The
+best-documented cases of drive-specific memory in thermodynamically
+consistent models are low-absorption cases. A function claim should say
+which class its model is in.
+
+**C21. England 2013 does not support the programme's row on dissipative
+adaptation.** England 2013 (https://doi.org/10.1063/1.4818538 , arXiv
+version read in full through a tool's account) derives a lower bound on
+the heat a self-replicator releases. It does not treat matter matched to a
+drive or memory of a drive. Note: `england2013-self-replication`. Bears on:
+the programme's section 6.1 row "Dissipative adaptation and many-body
+learning" and the literature line of leaf 2.1. Our reading: the row needs
+another source for dissipative adaptation; Chvykov et al. 2021 supports
+drive-specific states and, in the part read, not retention of information;
+Zhong et al. 2021 supports retention, in simulation of one model in one
+regime (`chvykov2021-low-rattling`, `zhong2021-many-body-learning`).
+
+**C22. Lan et al. 2012 is a trade-off for sensory adaptation, not for
+sensing.** (https://doi.org/10.1038/nphys2276 , main text read.) Dissipation
+rate is about a constant times adaptation speed times the logarithm of
+inverse adaptation error. Note: `lan2012-energy-speed-accuracy`. Bears on:
+Q1.3, "Sensing trades energy against speed and accuracy". Our reading: the
+sentence should name adaptation, and cite Govern and ten Wolde 2014 for
+sensing precision.
+
+**C23. The square-root relation in E. coli is the form of a bound and
+holds along the measured curve by linear response.** Mattingly et al. 2021
+(https://doi.org/10.1038/s41567-021-01380-3 , full text read): drift speed
+is at most a factor times the square root of the information rate; speed
+was measured linear in gradient steepness over 0.1 to 0.4 per mm; the
+information rate was computed as proportional to steepness squared; cells
+reach about 65% of the bound. Note: `mattingly2021-information-limited`.
+Bears on: Q6.2, Q1.1, K33, KL05. Our reading: the statement is right in
+form. It should not be used as an independently measured shape for an
+access curve, and its performance variable is speed, not power.
+
+**C24. Costs of holding a record as a function of lifetime and error exist
+for stated implementations, and none is universal.** Chiuchiù et al. 2018
+(arXiv:1703.05544, full text through a tool's account): one bit kept by
+periodic refresh; minimum heat (t / t_R) kT ln(sigma_f / sigma_i); no fixed
+floor. Tanabe 2026 (arXiv:2611.35518, unreviewed preprint, through a tool's
+account): a minimum steady dissipation per bit for memory repaired against
+noise that cannot be switched off, with a capacity set by the ratio of
+repair to noise rates. Tzelios and Bishop 2021 (preprint, read in part):
+driving buys lifetime in networks without barriers, as a numerical trend.
+Notes: `chiuchiu2018-remembering-bit`, `tanabe2026-storage-noise`,
+`tzelios2021-patterns-persist`. Bears on: Q1.3 ("Holding"), Q5, N003, X06.
+Our reading: consistent with X06. The knowledge file's statement that no
+such result is in our sources can be narrowed. None covers a record in the
+environment or a self-organised structure.
+
+**C25. No published correction covers the mixed discrete-continuous
+estimator near the ceiling.** Ross 2014 (the estimator in `lib/mi.py`; prose
+read through a tool's account) does not examine the regime where the
+information approaches the entropy of the discrete variable. Gao, Ver Steeg
+and Galstyan (arXiv:1411.2003) show nearest-neighbour estimators
+under-estimate under strong dependence, for continuous pairs. Holmes and
+Nemenman 2019 give a subsample-drift diagnostic. Paninski 2003 and Panzeri
+et al. 2007 cover the discrete case, where the sign of the bias of mutual
+information is usually upward and not guaranteed. Notes:
+`ross2014-discrete-continuous`, `gao2015-strongly-dependent`,
+`holmes2019-controlled-bias`, `paninski2003-entropy-estimation`,
+`panzeri2007-sampling-bias`. Bears on: `lib/`, I001, X08. Our reading: the
+bias the I001 review found is in the expected direction and has no
+off-the-shelf fix; calibrate on matched synthetic cases and add the drift
+check.
+
+**C26. Anticipatory responses evolved in the laboratory were often
+transient.** López García de Lomana et al. 2017
+(https://doi.org/10.1093/gbe/evx116 , full main text read): the
+cue-dependent response in yeast appeared within 50 to 150 generations and
+in several lines was lost or replaced by constitutive resistance while the
+cue sequence was still imposed. Mahilkar et al. 2022
+(https://doi.org/10.3389/fmicb.2021.796228 , full main text read): two of
+three E. coli lines by 600 generations. Notes:
+`lomana2017-adaptive-prediction`, `mahilkar2022-anticipatory-regulation`.
+Bears on: Q6.2, Q4.1 (reversal), Q2.2 (establishment and retention). Our
+reading: living-system evidence for emergence comes with evidence that a
+cheaper non-predictive solution can displace the predictive one, which is
+the comparison leaf 1.2 asks for.
+
 ## From L004 (2026-12-18)
 
 Request L004 read works bearing on self-reinforcement and on what a
