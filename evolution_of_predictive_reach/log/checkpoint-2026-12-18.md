@@ -51,7 +51,9 @@ about the programme:
 | I003 | What ceiling replaces K01 where a subsystem alters its environment, and what does the reinvestment law do when consumers produce its ceiling? | Supported, narrowed | For a fixed, well-mixed supply with forecasters supplied, the loop closes. Using a shared forecast lowers what there is to know and removes its value; information the crowd lacks keeps its value. Depletion opens one further step and no sequence. Every branch saturates. Much of it is known under other names in economics. P20 to P23, X19, X20. |
 | I004 | The distribution of the sustained maximum when capacity brings no advantage | Supported, narrowed | A frontier rises under neutrality as the square root of time and leaves the simplest in place, so the pattern that motivates section 4 is not evidence of a drive. A shadow-trait rank test separates the cases; a rejection shows only that capacity affects the genealogy. P24, X21. |
 | I005 | Does a chain of by-products supply a sequence of opportunities? | Inconclusive | A passive chain grades positions by hidden state, with almost no value at short lead. The theorist's exclusion of by-products was overturned in review: forecasters with limited memory write a pattern into their by-product that deeper readers can use, with value (one reviewer's computation). P25; X22, X23. |
-| I006 | The commitment lead | under review | pending |
+| I006 | The commitment lead | Inconclusive | Prediction beyond tracking has value only when the lead lies between modes of the supply. The theorist's exclusion of a loop through scale and lead was overturned in review: with loss through a surface, or under heredity, larger consumers commit further ahead. A crowd bound to a lead leaves shorter structure to a later committer. P27 to P29; X26, X27. |
+| I008 | A clean test of advance information in M01 | planned | pending |
+| I009 | Durability, lead and forecasting under competition | running | pending |
 | I007 | Do exploiters with limited memory create demand for more? | running | pending |
 
 ## Decisions made alone, for review

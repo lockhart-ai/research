@@ -46,12 +46,17 @@ that in M01 the cue is the supply.
   supply; pilot at parameters other than production.
 - **K01, K02, P07, P26**; **D015, KL07, alert C8** (persistence and
   consumption only; no claim about free energy).
-- **I006** (`iterations/I006-commitment-lead/report.md`, section on M01, at
-  the read-only path given by the coordinator; under review): its
-  predictions for M01. State them in the prereg as the expectation to be
-  tested, with the numbers it gives, and add its displacement test as a
-  secondary, clearly separated analysis if it can be run from the same
-  histories without changing the primary design.
+- **I006** (report, review and assessment; section on M01). Its review found
+  that the percentages it gives for M01 rest on analogy and that one
+  statement marked proved is false: M01's feed switches on a fixed clock,
+  so time since the last switch is usable information (X27). In the jump
+  design every region switches at the same instants in every arm, so the
+  clock is the same everywhere; say so in the prereg. The one prediction of
+  I006 a simulation can test is its displacement test: add it as a
+  secondary, clearly separated analysis, with the direction and range the
+  review specifies (the gaining arm is new(x) = old(x − d), with d of 6 to
+  10 length units), if it can be run from the same histories without
+  changing the primary design.
 - **Rule 7**: the new feed option is a property of the environment chosen to
   pose the question. Nothing that acts on pulses may refer to the future of
   the feed. Declare the option in `SPEC.md` and test that the feed at each
