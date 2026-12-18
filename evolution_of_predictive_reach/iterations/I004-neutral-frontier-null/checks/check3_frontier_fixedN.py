@@ -8,7 +8,9 @@ cost, reflecting bound, all starting at 0.
      the window w.
 (iii) N mu << 1: the sustained maximum follows the single fixed type.
 (iv) record high against current frontier.
-Seed 1003. Runtime about 4 minutes.
+(v), (vi) added after review: the pre-registered 10% criterion; how long
+     capacity 0 stays present.
+Seed 1003. Runtime about 1 minute.
 """
 import numpy as np
 from common import simulate_wf, walk_dist, sustained
@@ -64,4 +66,22 @@ for (N, mu, T, R) in cfg:
     say("   minimum: fraction of replicates with min > 0 at t = T/4, T/2, T: " +
         ", ".join(f"{(mn[:, t] > 0).mean():.2f}" for t in times) +
         f";  range M - min at T: mean {(o['top'][0][:, T]-mn[:, T]).mean():.2f} = {(o['top'][0][:, T]-mn[:, T]).mean()/np.sqrt(th):.2f} sqrt(N mu)")
+    # added after review: (v) the pre-registered criterion for prediction 3, applied literally:
+    # mean M against sqrt(2 mu t / pi) + a sqrt(N mu) at fixed a, deviation as a share of the leading term
+    if th >= 1:
+        for a_fix in (1.9, 1.75):
+            s = f"   criterion (a = {a_fix}): "
+            for t in times:
+                lead = np.sqrt(2 * mu * t / np.pi); pred = lead + a_fix * np.sqrt(th)
+                Mm = o['top'][0][:, t].mean(); se = o['top'][0][:, t].std(ddof=1) / np.sqrt(R)
+                dev = (Mm - pred) / lead
+                s += f"t={t/N:g} N: mean M {Mm:.2f} (s.e. {se:.2f}) against {pred:.2f}, {100*dev:+.0f}% of the leading term{' FAILS' if abs(dev) > 0.10 else ''};  "
+            say(s)
+    # (vi) is capacity 0 still present? against erf(1.34 sqrt(N / t)) = P(|Normal(0, mu t)| < 1.9 sqrt(N mu))
+    import math
+    tt2 = [t for t in (N // 2, N, 2 * N, 5 * N, 10 * N, 20 * N, 50 * N, 100 * N) if t <= T]
+    say("   capacity 0 present (simulated / erf(1.34 sqrt(N/t))): " +
+        "; ".join(f"t={t/N:g} N: {(o['bot'][0][:, t] == 0).mean():.2f} / {math.erf(1.34*math.sqrt(N/t)):.2f}" for t in tt2))
+    say("   frontier F(w=10,k=5) >= 3 with 5 or more at capacity 0 throughout the window: " +
+        "; ".join(f"t={t/N:g} N: {((sustained(o['top'][1], t, 10) >= 3) & (o['bot'][1][:, max(0, t-10):t+1].max(1) == 0)).mean():.2f}" for t in tt2))
 open("out/check3.txt", "w").write("\n".join(out) + "\n")

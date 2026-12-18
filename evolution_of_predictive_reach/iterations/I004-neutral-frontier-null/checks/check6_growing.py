@@ -6,7 +6,8 @@
 (ii) First-moment identity E[count >= x] = m^t P(Y_t >= x).
 (iii) Growth to a ceiling K, then fixed size: the head start from growth
      against the later cloud.
-Seed 1006. Runtime about 20 s.
+(iv) added after review: Poisson offspring.
+Seed 1006. Runtime about 30 s.
 """
 import numpy as np
 from scipy.optimize import minimize_scalar
@@ -77,4 +78,25 @@ for K in (1000, 100000):
     tg = int(np.ceil(np.log2(K)))
     for t in (tg, 3 * tg, 100, 300, 1000, 3000):
         say(f"   K={K} t={t}: grown {Mg[:, t].mean():.2f}   fixed-from-start {o['top'][0][:, t].mean():.2f}")
+# added after review: Poisson offspring (pre-registered, not run in the first pass), conditioned on survival
+say("\nPoisson offspring, start from one individual, runs that survive: mean M minus (v t - (3/(2 theta*)) ln t), and s.d.")
+def brw_poisson(mu, m, T, R, L, rng):
+    n = np.zeros((R, L), dtype=np.int64); n[:, L // 2] = 1
+    M = np.zeros((R, T + 1))
+    for t in range(T + 1):
+        rc = np.cumsum(n[:, ::-1], axis=1)
+        M[:, t] = L - 1 - np.argmax(rc >= 1, axis=1) - L // 2
+        if t == T:
+            break
+        kids = np.where(n < 10**9, rng.poisson(m * np.minimum(n, 10**9)), np.rint(m * n + np.sqrt(m * n) * rng.standard_normal(n.shape)).astype(np.int64))
+        up = rng.binomial(kids, mu / 2); dn = rng.binomial(kids - up, (mu / 2) / (1 - mu / 2))
+        n = kids - up - dn
+        n[:, 1:] += up[:, :-1]; n[:, :-1] += dn[:, 1:]
+    alive = n.sum(1) > 0
+    return M[alive], alive.mean()
+for (mu, m, T) in [(0.1, 2.0, 45), (0.5, 2.0, 45), (0.1, 1.3, 100)]:
+    v, th = brw_speed(mu, m)
+    M, surv = brw_poisson(mu, m, T, 600, 2 * T + 20, rng)
+    say(f"mu={mu} m={m}: v={v:.4f}, theta*={th:.3f}; survived {surv:.2f}; " +
+        "; ".join(f"t={t}: {M[:, t].mean() - (v*t - 1.5/th*np.log(t)):+.2f} (s.d. {M[:, t].std():.2f})" for t in (T // 3, 2 * T // 3, T)))
 open("out/check6.txt", "w").write("\n".join(out) + "\n")

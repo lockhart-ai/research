@@ -28,3 +28,8 @@ Growth to ceiling K then fixed size (mu=0.1): mean M at times after the start; c
    K=100000 t=300: grown 22.20   fixed-from-start 21.77
    K=100000 t=1000: grown 37.36   fixed-from-start 37.24
    K=100000 t=3000: grown 60.34   fixed-from-start 59.92
+
+Poisson offspring, start from one individual, runs that survive: mean M minus (v t - (3/(2 theta*)) ln t), and s.d.
+mu=0.1 m=2.0: v=0.4415, theta*=2.668; survived 0.81; t=15: -0.26 (s.d. 0.93); t=30: -0.30 (s.d. 0.99); t=45: -0.29 (s.d. 0.99)
+mu=0.5 m=2.0: v=0.7799, theta*=2.090; survived 0.80; t=15: -0.67 (s.d. 1.57); t=30: -0.73 (s.d. 1.65); t=45: -0.70 (s.d. 1.71)
+mu=0.1 m=1.3: v=0.2519, theta*=1.845; survived 0.42; t=33: +0.42 (s.d. 1.51); t=66: +0.42 (s.d. 1.70); t=100: +0.31 (s.d. 1.65)
