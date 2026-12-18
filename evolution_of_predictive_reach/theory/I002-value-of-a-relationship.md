@@ -4,9 +4,12 @@ Bears on: leaf 2.2 and item 2 under "Open" in `knowledge/Q3.2.md`; K01, K02,
 K12; P07, P08, P09; decision D015. Written for iteration I002.
 
 Sections 1 to 5 were written on 2026-12-18 before any production run of I002
-and are committed with the pre-registration. Section 6, the comparison with
-the results, was added afterwards. Each step is marked proved, argued or
-assumed.
+and are committed with the pre-registration. They are left as written.
+Section 6, the comparison with the results, was added afterwards and was
+amended after the independent review. Section 7 gives the corrections the
+review made necessary, including to the reading of sections 1 and 2: where
+those sections say "tracking" as opposed to prediction, read section 7.1.
+Each step is marked proved, argued or assumed.
 
 History of the estimates, so that they can be weighed (dead end X09). The
 estimates in sections 2 and 4 were worked out from the model's timescales
@@ -252,9 +255,12 @@ Numbers from `iterations/I002-function-in-m01/analysis/out/summary.md` and
 [-4.3, +5.1] in pulse count over (0, 200]. D0: +1.4% [+0.2, +2.6] with the
 six pre-registered histories, +0.6% [-0.8, +2.0] with 24 further ones; the
 two arms are exchangeable there, so the first was a chance exclusion (report,
-"Calibration"). The consequence drawn for constraint 6 was also borne out:
-matching each region's fields to its present level removed the whole D1
-effect on pulse number (share explained 1.08 [0.85, 1.45]).
+"Calibration"; the reviewer's 96 further histories give -0.2% [-0.9, +0.5]
+and all 126 together +0.03% [-0.55, +0.61]). The consequence drawn for
+constraint 6 was borne out to the resolution of the arm: matching each
+region's fields to its present level removed the D1 effect on pulse number,
+share explained 1.08 [0.85, 1.45], which supports "at least about four
+fifths" and not "all" (section 7.2).
 
 **Section 2 (drive effect under D1).**
 
@@ -272,8 +278,8 @@ effect on pulse number (share explained 1.08 [0.85, 1.45]).
 | D2 whole pattern | -3% to -10% | -0.4% [-15.3, +14.5]: not resolved |
 
 What was right: the amount of mismatch, the sign, the time of the largest
-deficit, the loss of lineages, the D3 value, and that the whole effect is
-coarse tracking.
+deficit, the loss of lineages, the D3 value, and that the effect lies in the
+coarse match of pulse density to the level of each region.
 
 What was wrong, and why. The form -A (exp(-t/tau_g) - exp(-t/tau_d)) assumes
 that both the loss of excess pulses and the replacement of missing ones begin
@@ -320,13 +326,23 @@ the note did not consider, it gives more pulses (+1.9% at r = 0), the
 opposite sign. The section's reasoning about marginal pulses at low feed is
 not supported as the main effect: lineage survival changes by 0.025 at most.
 
+After the review (section 7.4): only the whole-ring arm is a clean contrast,
+because the masked arms leave 14 to 23% less substrate on the ring with the
+independent donor; "twin minus untouched" compares a run with a near copy of
+itself; and nothing in section 3 or in the runs is a test of the substrate
+as a record of the past.
+
 **Section 4 (advance information).** The prediction U minus D = 0 failed:
 -2.3% [-3.1, -1.5]. So did "within 3%" for D minus S (+3.4% [+2.9, +3.9]).
 U minus S was within the tolerance (+1.1% [+0.4, +1.9]).
 
-The part of the argument that survives: a pulse cannot use the lead. In the
-first 100 time units, when every point of a window meets its first
-unannounced arrival, U minus S is +0.2% [-0.1, +0.5]; no loss is seen.
+Withdrawn after the review. An earlier version of this section said that one
+part of the argument survives, that a pulse cannot use the lead, on the
+ground that U minus S shows no loss in the first 100 time units. That
+inference does not hold: the first arrivals are announced in both arms, and
+U minus S mixes a gain from the seam with whatever is lost with the
+precursor (section 7.5). Whether a pulse can use the lead is not settled by
+these runs.
 
 The parts that fail: (i) "the mean lateral supply is the same in every arm".
 The mean level of a neighbour is the same, but a seam holds a boundary
@@ -351,3 +367,158 @@ times. For section 3, an account of the substrate within one pulse spacing,
 where the sign is decided. For section 4, a treatment of a stationary against
 a moving boundary between feed levels, with the direction of motion kept.
 None of these was attempted here.
+
+## 7. Corrections after the independent review
+
+The review (`iterations/I002-function-in-m01/review.md`) accepted the
+measurements and narrowed three readings. This section says what in the
+note was wrong or incomplete. Numbers are from the report and from
+`analysis/out/after_review.md`.
+
+### 7.1 "Tracking" and prediction (sections 1 and 2)
+
+The exact statement of section 1 stands: the continuation is
+V = f(X(t0), Y(t0), xi), so the value of the fields' relationship to the
+drive is the value of their relationship to the drive's present state. What
+the note drew from it was worded wrongly. It called the resulting effect
+tracking of the present as opposed to prediction. Two things follow from the
+same statement and the note did not say them.
+
+First (proved). f depends on Y(t0) only through the law of the feed after
+t0. Fields that match the present state are worth something only in so far
+as that state says what the feed will be. Under a Markov drive the present
+state is the whole of the predictive information (K01, K02), so the
+relationship that has value and the predictive information are the same
+thing. By the programme's definition, mutual information between a
+subsystem's present state and the future of its environment, the
+arrangement of pulses under D1 holds predictive information and the
+experiment measured its value. It is the weakest kind: a forecast by
+persistence, which a system obtains in full by reacting to the present
+level. What is absent, and impossible under D1 and D3, is value beyond that.
+
+Second (argued, then tested). The size should follow how well the present
+level forecasts the next ones. Let m(t) be the probability that a region's
+level at t0 + t equals the level its fields were shaped by. For independent
+fields m = 1/2 at all times. For the twin's fields, after k switches,
+m = (1 + 0.8^k)/2 under D1 and 1/2 under D3 once k is at least 1. The
+mismatch that the intervention adds is m_twin - 1/2:
+
+| Fork | D3 | D1 |
+| --- | --- | --- |
+| Inside an interval | 1/2 for 50 time units, then 0 | 1/2 for 50, then 0.40, 0.32, ... |
+| At a switch instant | 0 from the start | 0.40 from the start, then 0.32, ... |
+
+So the value at a switch instant should be zero under D3 and, under D1,
+somewhat less than inside an interval: four fifths if the response were
+proportional to the mismatch in the first interval, more than that because
+the loss of excess pulses takes about 40 time units to begin and regrowth
+about 100, so that the first 50 time units matter less than the next few
+hundred. Stated before the run (`runs/posthoc_d1s.md`): -16% (-12 to -20).
+
+Measured, pulse count over (0, 200]:
+
+| Fork | D3 | D1 |
+| --- | --- | --- |
+| Inside an interval | -5.3% [-9.1, -1.5] | -20.1% [-26.2, -14.0] |
+| At a switch instant | +0.4% [-4.3, +5.1] | -21.8% [-27.9, -15.8] (12 histories, post hoc); -13.2% [-19.7, -6.6] (reviewer's 8); -18.6% [-23.3, -13.8] (all 20) |
+
+The zero and the non-zero are as derived, and they are the test: the value
+exists only where the present level persists. The ratio within D1 is not
+resolved by the raw numbers, because per-history effects vary widely with
+the drive realisations. Adjusted post hoc for the donors' pulse numbers at
+the fork, which have equal expectation, the effect is -19.2% [-20.8, -17.7]
+at a switch instant and -20.9% [-23.2, -18.5] inside an interval, a ratio of
+about nine tenths, consistent with the argument above and not
+distinguishable from one.
+
+Two further points belong here. The information is held by the density of
+pulses in a region and not by any pulse: a pulse in a low region survives as
+well as any other if the density around it was set by that low level (0.885
+against 0.407). And no pulse acquires it; the population does, by
+differential death and division.
+
+### 7.2 "All of the effect" (section 2, the level-matched arm)
+
+The level-matched arm tests whether the value lies in anything finer than
+the match of density to level, region by region. It cannot test reaction to
+the present against prediction, because under D1 it restores all the
+predictive information there is. What it shows is bounded by its interval:
+level-matched minus twin is +0.9 pulses [-2.3, +4.1] against a deficit of
+11.1, so at least about four fifths of the effect is the coarse match and up
+to a fifth could lie in something finer. The note's tolerance of 3% of the
+count was tighter than the arm could resolve (+-5.6%).
+
+### 7.3 Lineage survival in transplant arms
+
+Not a matter of the derivation, but section 6 and the report had read a
+lower lineage survival in the level-matched arm as something left
+unrestored. Region-wise transplants cut pulses at region edges and each
+piece is counted at the fork. The lower figure is what the twin's survival
+becomes when about a tenth of the "pulses" are fragments
+(0.880 x 57.8 / 64.8 = 0.785; stored 0.796).
+
+### 7.4 The substrate (section 3)
+
+- Section 3 reasoned about "the record". What the arms replace is the
+  present substrate field. No arm shares the present and differs in the
+  past, so nothing tested is memory.
+- The section expected one systematic difference, that every substitution
+  lowers the mean substrate a little. It is not little and not equal between
+  donors: with a neighbourhood kept, the independent donor leaves 14 to 23%
+  less substrate on the ring than the twin under D1 (7 to 14% under D3). Only
+  whole-ring substitution keeps the amount equal, so only it is a scramble
+  in the sense of section 0. There the value is -1.5% [-2.3, -0.7] under D1
+  and +2.0% [+1.4, +2.6] under D3.
+- The section said the twin's substrate "is the record of other pulses".
+  It is not: under D1, 78% of a run's pulse cells are pulse cells in the
+  twin and the substrate fields correlate at 0.85, because all runs start
+  from the same positions and the drive's history fixes where pulses are.
+  So twin minus untouched cannot test the part of the substrate field tied
+  to a run's own pulse positions. The reviewer's donor with unrelated
+  positions under the same drive does, and gives +0.01% [-0.29, +0.31] for
+  the pulse count, with a short-lived rise in autocatalyst.
+
+### 7.5 Advance information (section 4)
+
+Section 4 asked what a single pulse can do within the lead and concluded
+that the two seams are equivalent and nearly without effect. The reasoning
+left out the population. The numbers needed to see this were available
+before the run: I001's base counts are 29.9 pulses under D2 and 39.5 under
+D3, with identical statistics of the feed at every point. The two drives
+differ in the spatial structure of the feed: D3 has a stationary boundary at
+every region edge and D2 has none away from the ring's seam. A design that
+creates stationary boundaries should have been expected to raise pulse
+numbers, by an amount of this order, whatever it does to precursors.
+
+Measured: in untouched runs the window on each side of the ring's own seam
+holds 25% [+7, +42] and 32% [+12, +52] more pulses than interior windows,
+and about half as many again in the 10 length units next to the seam. The
+comb's effects after 400 time units (+1.9% and +6.1%) are the beginning of
+that adjustment. The pre-registered contrast U minus D is a difference in
+how fast the two sides adjust. The reviewer's suggested mechanism, that a
+pulse near such a boundary draws on two independent supplies which are both
+low a quarter of the time and not half, is untested.
+
+The warning at the end of section 4 was right and was not heeded in the
+design: in M01 the precursor and the lateral supply are one quantity, so an
+intervention on the neighbouring feed changes supply as well as
+information. The first-100 argument added in section 6 was wrong about
+timing: at each fork the pattern's blocks coincide with the comb's windows,
+so the first block to arrive had already written itself into the substrate
+next to the seam.
+
+The prediction "U minus D is zero" therefore failed for a reason that says
+nothing about advance information. What the runs do support is a bundled
+statement: under the travelling drive the relation between a stretch and its
+neighbours, taken as a whole, has a negative value for pulse number.
+
+### 7.6 What a correct treatment needs
+
+For the drive effect: dead times for loss and regrowth, and the mismatch
+m(t) - 1/2 as the driving term, which gives the dependence on persistence
+and on fork phase in one expression. For the substrate: an account of the
+field within one pulse spacing, with the amount of substrate held fixed. For
+advance information: a design in which the spatial law of the feed is the
+same in every arm (the reviewer's pattern that moves in jumps), and before
+that a derivation of how many pulses a stationary boundary between
+independent supplies supports.
