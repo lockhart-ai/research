@@ -8,7 +8,7 @@ a weaker condition.  For window forecasters, linear model, exact:
   for each stage: does a self-consistent state exist; largest modulus; largest real part;
   and for the reference mean: s = c0 g sum(b)/(1 - c0); batch adjustment of the mean diverges
   for s < -1/2, slow continual adjustment only for s <= -1 (where the linear state is lost).
-Twelve of the 36 base sets (every third), k = 1, 2, 3, 4, 6, 8, positions 1..8, nu = 0.02.
+Twelve of the 36 base sets (four at each r0, every a and e), k = 1, 2, 3, 4, 6, 8, positions 1..8, nu = 0.02.
 What would show the report's results are biased by conditioning on convergence: a large class of
 stages in which the state exists but NO adjustment, however slow, reaches it (real part >= 1).
 What would show the failures are a property of the procedure: real part < 1 wherever a state exists.
@@ -18,7 +18,7 @@ import numpy as np
 import rv
 t0 = time.time()
 ALL = [(a, e, r0) for a in (0.0, 0.5, 0.9) for e in (0.1, 0.3, 0.5, 0.7) for r0 in (0.5, 0.9, 0.99)]
-SETS = ALL[::3]
+SETS = [ALL[3 * i + i % 3] for i in range(12)]       # twelve sets, four at each r0, covering every a and e
 print("   activity | k | stages with a state (of those reached) | batch replacement diverges (modulus >= 1) | slow adjustment diverges (real part >= 1) | reference mean: s < -1/2 | s <= -1 | chains with no state by position 8 (of 12)")
 for glab in ('1', '1/theta'):
     for k in (1, 2, 3, 4, 6, 8):
