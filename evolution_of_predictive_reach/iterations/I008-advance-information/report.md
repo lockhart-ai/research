@@ -329,7 +329,7 @@ From `prereg.md` and from the review's design, in order of weight:
    each arm for the first history of each condition, printed by a check of
    file structure; and the reduced calculation's answer about reversed arms.
    The addendum says so. It also says that four histories had finished; the
-   log shows eight or nine had. None of the others had been opened.
+   log shows that eight had. None of the others had been opened.
 3. I read the first stage's contrast table while the second stage was
    running, after its design, rule and runs were fixed. No decision depended
    on it.
@@ -464,9 +464,10 @@ displacement result.
 
 1. For the review: is contrast 2 pulse drift along a substrate gradient,
    spread by division across a boundary, or competition with established
-   neighbours? A fork in which the pattern keeps moving and division is
-   observed pulse by pulse (lineage tracks across boundaries are already
-   computed and not yet used) would separate the first two with no new run.
+   neighbours? Following pulses one by one across boundaries would separate
+   the first two. The lineage tracker already links them frame by frame;
+   the frames are not stored, so this needs the campaign regenerated with
+   the tracks kept, and no new design.
 2. The whole-ring question needs a design whose arms give regions the same
    sequences of levels, not only the same pair statistics: for instance one
    pattern and one jump, with the comparison made between rings whose
