@@ -79,8 +79,10 @@ bud = B.budget()
 shp = (P, len(cfgs), len(residents), ns, nr)
 Rr = r.reshape(shp); Se = se.reshape(shp)
 BL = blocks.reshape((20,) + shp)
+_vb = BL[..., 1::2] - BL[..., 2::2]                 # matched-removal differences for the four signal rules, by block
 np.savez_compressed(f"../runs/C3_competition_{LAW}{TAG}.npz", r=Rr.astype(np.float32), se=Se.astype(np.float32), mU=mU, sdU=sdU, share=share,
-                    w32=w32, w512=w512, cfgs=np.array(cfgs))
+                    w32=w32, w512=w512, cfgs=np.array(cfgs), val=_vb.mean(0).astype(np.float32),
+                    vse=(_vb.std(0, ddof=1) / np.sqrt(_vb.shape[0])).astype(np.float32))
 MUr = mU.reshape(P, len(cfgs), len(residents)); SDr = sdU.reshape(MUr.shape); SHr = share.reshape(MUr.shape)
 W32 = w32.reshape(MUr.shape); W512 = w512.reshape(MUr.shape)
 FLOOR = 1e-5
@@ -181,13 +183,13 @@ print(f"   the no-forecast design of the same size invades the forecasting crowd
 
 print("\n== E3b. Who keeps the value: forecast value (F4, matched removal, per turnover) of a rare design of size i, by who holds the stock ==")
 print("   (beta 0.25, leak eps = 0.1, sigma 0.6). Rows: rare size; columns: resident size (no-forecast resident / F4 resident)")
-c = cfgs.index((1, 1, 1))
+CREF = cfgs.index((1, 1, 1))
 for p in range(P):
     print(f"   {SUPS[p][0]}")
     for i in range(ns):
         row = []
         for j in range(ns):
-            a_ = value(p, c, ridx[(j, 0)], i, 7)[0] / lam_s[i]; b_ = value(p, c, ridx[(j, 7)], i, 7)[0] / lam_s[i]
+            a_ = value(p, CREF, ridx[(j, 0)], i, 7)[0] / lam_s[i]; b_ = value(p, CREF, ridx[(j, 7)], i, 7)[0] / lam_s[i]
             row.append(f"{a_:+.3f}/{b_:+.3f}")
         print(f"      rare T={T[i]:6.1f}: " + "  ".join(row))
 slow_q = slow_tot = fast_q = fast_tot = 0
@@ -212,7 +214,7 @@ print("\n== what the resident leaves in the stock: sd of the stock over its mean
 print("   (beta 0.25, leak eps, sigma 0.6; no-forecast residents by size, then F4 residents)")
 for p in range(P):
     for rr_, nm in ((0, "N "), (7, "F4")):
-        row = [f"{SDr[p, c, ridx[(j, rr_)]] / MUr[p, c, ridx[(j, rr_)]]:.3f}/{W32[p, c, ridx[(j, rr_)]] / MUr[p, c, ridx[(j, rr_)]]:.3f}/{W512[p, c, ridx[(j, rr_)]] / MUr[p, c, ridx[(j, rr_)]]:.3f}"
+        row = [f"{SDr[p, CREF, ridx[(j, rr_)]] / MUr[p, CREF, ridx[(j, rr_)]]:.3f}/{W32[p, CREF, ridx[(j, rr_)]] / MUr[p, CREF, ridx[(j, rr_)]]:.3f}/{W512[p, CREF, ridx[(j, rr_)]] / MUr[p, CREF, ridx[(j, rr_)]]:.3f}"
                for j in range(ns)]
         print(f"   {SUPS[p][0]:11s} {nm}: " + "  ".join(row))
 
@@ -251,9 +253,9 @@ print(f"   of {len(examples)} coexisting pairs listed: the slow member has the l
 print("\n== absolute terms: share of the feed a monoculture secures, with its forecast (F4), with the matched removal (F4'), with none (N) ==")
 print("   (beta 0.25, leak eps, sigma 0.6)")
 for p in range(P):
-    print(f"   {SUPS[p][0]:11s} N : " + "  ".join(f"{SHr[p, c, ridx[(j, 0)]]:.4f}" for j in range(ns)))
-    print(f"   {'':11s} F4: " + "  ".join(f"{SHr[p, c, ridx[(j, 7)]]:.4f}" for j in range(ns)))
-    print(f"   {'':11s} F4': " + "  ".join(f"{SHr[p, c, ridx[(j, 8)]]:.4f}" for j in range(ns)))
+    print(f"   {SUPS[p][0]:11s} N : " + "  ".join(f"{SHr[p, CREF, ridx[(j, 0)]]:.4f}" for j in range(ns)))
+    print(f"   {'':11s} F4: " + "  ".join(f"{SHr[p, CREF, ridx[(j, 7)]]:.4f}" for j in range(ns)))
+    print(f"   {'':11s} F4': " + "  ".join(f"{SHr[p, CREF, ridx[(j, 8)]]:.4f}" for j in range(ns)))
 dmax = 0.0; cnt = 0
 for p in range(P):
     for cc in range(len(cfgs)):

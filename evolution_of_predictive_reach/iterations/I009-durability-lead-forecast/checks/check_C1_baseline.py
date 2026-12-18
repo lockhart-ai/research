@@ -31,6 +31,7 @@ from common import *
 H = float(sys.argv[1]) if len(sys.argv) > 1 else 0.5
 TOTAL = float(sys.argv[2]) if len(sys.argv) > 2 else 60_000.0
 TAG = sys.argv[3] if len(sys.argv) > 3 else ""
+RHO_ = float(sys.argv[4]) if len(sys.argv) > 4 else 1.0
 
 LAWS = [("L1", None), ("L2", None), ("L3", 0.01), ("L3", 0.03), ("L4", None)]
 BETAS = [0.0, 0.15, 0.25, 1.0 / 3.0, 0.45]
@@ -59,14 +60,14 @@ lam = np.repeat(lam, P, 0); phi = np.repeat(phi, P, 0); delta = np.repeat(delta,
 sigma = np.repeat(sigma, P, 0); cpl = np.repeat(cpl, P, 0)
 n = ns + 1
 t0 = time.time()
-B = Batch([s for _, s in SUPS], lam, phi, delta, 0.0, np.zeros(n, int), np.zeros(n, bool), np.ones(n), cpl, sigma, h=H, seed=9101)
+B = Batch([s for _, s in SUPS], lam, phi, delta, 0.0, np.zeros(n, int), np.zeros(n, bool), np.ones(n), cpl, sigma, h=H, seed=9101, rho=RHO_)
 blocks = B.run(4000.0, TOTAL, nblocks=20)
 r, se = mean_se(blocks)                       # (P, W, n)
 mU, sdU, share = B.stock_stats()
 bud = B.budget()
 np.savez_compressed(f"../runs/C1_baseline{TAG}.npz", r=r.astype(np.float32), se=se.astype(np.float32), mU=mU, sdU=sdU, share=share,
                     cfgs=np.array(cfgs), lam=lam[0], phi=phi[0], delta=delta[0])
-print(f"C1 baseline: {P} supplies x {len(cfgs)} parameter cells x {ns} residents; step {H}; {TOTAL:.0f} time units after burn-in; "
+print(f"C1 baseline: {P} supplies x {len(cfgs)} parameter cells x {ns} residents; build rate rho = {RHO_}; step {H}; {TOTAL:.0f} time units after burn-in; "
       f"{time.time() - t0:.0f} s; seed 9101")
 print(f"mass-budget residuals as fractions of the feed (stock, reserve, capacity ledgers): {bud[0]:.1e}, {bud[1]:.1e}, {bud[2]:.1e}")
 

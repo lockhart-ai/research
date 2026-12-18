@@ -173,7 +173,10 @@ class Batch:
         # ledger for reserves and capacity of residents (mass budget)
         self.sbuilt = np.zeros((P, W)); self.sleak = np.zeros((P, W)); self.sloss = np.zeros((P, W))
         self.S_start = (self.S * self.cpl).sum(-1); self.K_start = (self.K * self.cpl).sum(-1)
+        lengths = list(getattr(self, 'win', {}).keys())
         self.win = {}
+        for L in lengths:
+            self.add_window_stat(L)
 
     def add_window_stat(self, length):
         """Track the variance of the stock's mean over windows of `length` steps."""

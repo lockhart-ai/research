@@ -5,10 +5,13 @@ N lineages share one stock (same equations and integrator as common.py; every li
 acts on the stock). A lineage carries a size class a (s^(1/3) = 2^a, a = 0..6) and a
 strength class b (g = 0, 1, 2, 4; b = 0 holds no forecast and pays no cost of memory).
 Its rule is F: build rate modulated on the forecast of the log-feed at its own lead.
-Every 10 time units the `nrep` lineages with least wealth (reserve + capacity / eta) are
-replaced: each by a child of a parent drawn in proportion to wealth, which hands over a
-fifth of its reserve and capacity; the replaced lineage's reserve goes to the child and
-its capacity is written off as loss (mass ledger kept). The child's size class and,
+Every 10 time units `nrep` parents are drawn in proportion to wealth (reserve + capacity
+/ eta); each splits in two equal halves, and the child takes the place of one of the
+`nrep` lineages of least wealth, whose reserve and capacity it also takes over (so that
+replacement adds no loss; the amount is reported). Capacity handed to a child counts as
+capacity of the child's own kind (a shortcut: one capacity per lineage is tracked, so a
+child of a different size class starts with capacity that was built by another kind).
+The child's size class and,
 independently, its strength class move one step up or down with probability `up` each
 (suppressed at the ends). 19 shadow copies of each trait are carried down the same lines
 of descent with the same variation rule (lib/frontier_null.Shadows); nothing reads them.
@@ -39,8 +42,8 @@ H = 0.5
 RHO_ = 5.0
 GS = np.array([0.0, 1.0, 2.0, 4.0])
 NCL = len(SIZES3)
-TOTAL = float(sys.argv[1]) if len(sys.argv) > 1 else 40_000.0
-NRUN = int(sys.argv[2]) if len(sys.argv) > 2 else 8
+TOTAL = float(sys.argv[1]) if len(sys.argv) > 1 else 60_000.0
+NRUN = int(sys.argv[2]) if len(sys.argv) > 2 else 12
 ONLY = sys.argv[3] if len(sys.argv) > 3 else None
 NLIN, NREP, EVERY, UP = 200, 10, 10.0, 0.05
 S_SH = 19
@@ -72,6 +75,7 @@ def run_scenario(name, law, lam_h, beta, leak, sup, sigma, c_m, xi, a0, seed):
     sh_b = [[Shadows(b_tr[m, r_], S=S_SH, up=UP, down=UP, ceiling=len(GS) - 1) for r_ in range(NRUN)] for m in range(2)]
     nsteps = int(TOTAL / H); ev = int(EVERY / H)
     feed = dec = upt = built = leaked = lost = written = 0.0
+    relabelled = [0.0]
     U_start = U.copy(); S_start = S.sum(); K_start = K.sum()
     hist = []                                                   # census of traits at each event after half the run
     snaps_a = [[[] for _ in range(NRUN)] for _ in range(2)]
@@ -106,19 +110,13 @@ def run_scenario(name, law, lam_h, beta, leak, sup, sigma, c_m, xi, a0, seed):
             for m_ in range(2):
                 for r_ in range(NRUN):
                     w = wealth[m_, r_]
-                    dead = np.argpartition(w, NREP)[:NREP]
-                    alive = np.ones(NLIN, bool); alive[dead] = False
-                    pw = np.where(alive, w, 0.0); pw = pw / pw.sum()
-                    par = rng.choice(NLIN, size=NREP, p=pw)
+                    par = rng.choice(NLIN, size=NREP, replace=False, p=w / w.sum())
+                    w2 = w.copy(); w2[par] = np.inf
+                    dead = np.argpartition(w2, NREP)[:NREP]
                     parents = np.arange(NLIN); parents[dead] = par
-                    written += K[m_, r_, dead].sum()
-                    # hand over a fifth of reserve and capacity, sequentially so that a parent chosen twice is treated consistently
-                    Sd = S[m_, r_, dead].copy()
-                    for d_, p_ in zip(dead, par):
-                        gs_, gk_ = 0.2 * S[m_, r_, p_], 0.2 * K[m_, r_, p_]
-                        S[m_, r_, p_] -= gs_; K[m_, r_, p_] -= gk_
-                        S[m_, r_, d_] = gs_; K[m_, r_, d_] = gk_
-                    S[m_, r_, dead] += Sd
+                    relabelled[0] += K[m_, r_, dead].sum() / ETA + S[m_, r_, dead].sum()
+                    S[m_, r_, par] *= 0.5; K[m_, r_, par] *= 0.5
+                    S[m_, r_, dead] += S[m_, r_, par]; K[m_, r_, dead] += K[m_, r_, par]
                     born = np.zeros(NLIN, bool); born[dead] = True
                     a_new = a_tr[m_, r_][parents]; b_new = b_tr[m_, r_][parents]
                     for tr, top in ((a_new, NCL - 1), (b_new, len(GS) - 1)):
@@ -152,7 +150,8 @@ def run_scenario(name, law, lam_h, beta, leak, sup, sigma, c_m, xi, a0, seed):
     gens = births / NLIN
     print(f"\n-- {name}: law {law}{'' if law != 'L3' else ' hazard %.2f' % lam_h}, beta {beta:.2f}, leak {leak}, sigma {sigma}, cost of memory c_m = {c_m:g} with xi = {xi:g}, start class {a0}; "
           f"{NRUN} runs x {NLIN} lineages; {TOTAL:.0f} time units = {gens:.0f} generations (births / lineages); seed {seed}")
-    print(f"   mass-budget residuals (stock, reserve, capacity ledgers): {resid:+.1e}, {resid2:+.1e}, {resid3:+.1e}")
+    print(f"   mass-budget residuals (stock, reserve, capacity ledgers): {resid:+.1e}, {resid2:+.1e}, {resid3:+.1e}; "
+          f"wealth of replaced lineages passed to their successors, as a fraction of uptake: {relabelled[0] / upt:.2e}")
     print(f"   turnover time by size class: " + ", ".join(f"{1 / l:.0f}" for l in lam_c) + "; exact nats at own lead by class: " + ", ".join(f"{v:.3f}" for v in infn))
     lab = ["mean size class (lineages)", "mean size class (by wealth)", "mean strength class", "share of wealth that forecasts", "nats held at own lead (by wealth)", "turnover time (by wealth)"]
     for q in range(6):
