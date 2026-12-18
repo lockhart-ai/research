@@ -1,6 +1,6 @@
 # The evolution of predictive reach
 
-**Start here: `programme/FUNDAMENTAL-QUESTION.md`.** It is the programme owner's own statement of what is to be shown and it governs every other file. Rule 10 below.
+**Start here: `programme/FUNDAMENTAL-QUESTION.md`.** It is the programme owner's own statement of what is to be shown and it governs every other file. Rule 10 below. Reviewers and contributors: see `REVIEWING.md`.
 
 A research programme on one question:
 

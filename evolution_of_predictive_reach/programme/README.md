@@ -31,3 +31,11 @@ Standards a result can claim: existence, self-organisation, robustness, explanat
 Scopes a result can claim: physics alone, or heredity assumed.
 
 18 December 2026, later: the root question was restated with the programme owner (decision D018). Current snapshot: `2026-12-18-programme-rev2.md` (document revision 45). `2026-12-18-programme.md` is the snapshot before the restatement.
+
+## How this folder works from 18 December 2026
+
+- `FUNDAMENTAL-QUESTION.md` is the programme owner's statement and governs everything.
+- `programme.md` is the living programme. It changes only by pull request, merged by the owner (see `REVIEWING.md` at the top level).
+- `ALIGNMENT-AUDIT.md` records the alignment of 18 December.
+- The dated files are snapshots of earlier states and are not edited.
+- The Claude document is a reading copy and is brought into line with `programme.md` after each merge.
