@@ -55,11 +55,11 @@ every leaf file has been reviewed.
 | 1.2 | When is a forecast physically necessary? | `Q1.2.md` | Not started |
 | 1.3 | What does predictive capacity cost? | `Q1.3.md` | Not started |
 | 1.4 | What can the return sustain? | `Q1.4.md` | Not started |
-| 2.1 | What can exist before a predictor? | `Q2.1.md` | Not started |
-| 2.2 | How is a first useful dependence established and retained? | `Q2.2.md` | Not started |
-| 3.1 | What could supply a sequence of opportunities? | `Q3.1.md` | Not started |
-| 3.2 | Can exploitation make prediction more valuable? | `Q3.2.md` | Not started |
-| 3.3 | When do the two effects reinforce each other? | `Q3.3.md` | Not started |
+| 2.1 | What can exist before a predictor? | `Q2.1.md` | Drafted, not yet checked against sources |
+| 2.2 | How is a first useful dependence established and retained? | `Q2.2.md` | Drafted, not yet checked against sources |
+| 3.1 | What could supply a sequence of opportunities? | `Q3.1.md` | Drafted, not yet checked against sources |
+| 3.2 | Can exploitation make prediction more valuable? | `Q3.2.md` | Drafted, not yet checked against sources |
+| 3.3 | When do the two effects reinforce each other? | `Q3.3.md` | Drafted, not yet checked against sources |
 | 4.1 | Why might the frontier move while most stay simple? | `Q4.1.md` | Drafted, not yet checked against sources |
 | 4.2 | Why might a general representation pay? | `Q4.2.md` | Drafted, not yet checked against sources |
 | 5 | Where does it stop? | `Q5.md` | Drafted, not yet checked against sources |
