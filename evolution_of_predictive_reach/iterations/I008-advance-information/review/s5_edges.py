@@ -81,6 +81,11 @@ def analyse(cname, far_arms, near=(1, -1)):
     k = np.isfinite(d)
     print(f"  region low for two intervals, neighbour low before: neighbour newly high minus neighbour still low: {rv.fmt(d[k], nd=3)} = {rv.fmt(100 * d[k] / ref[k], nd=1)} per cent ({k.sum()} histories with at least {MINN} edge zones in each group)")
 
+    print("\n**(a') What a neighbour that was high is worth after the switch** (far arms; added after the stated read-outs). Edge-zone count by the facing neighbour's previous level, "
+          "high minus low, within strata of the neighbour's present level:")
+    for name, op, oc in (("region newly high", 0, 1), ("region staying high", 1, 1), ("region newly low", 1, 0), ("region staying low", 0, 0)):
+        d = np.array([strat_diff(R, (R["own_prev"] == op) & (R["own"] == oc) & (R["nb_prev"] == 1), (R["own_prev"] == op) & (R["own"] == oc) & (R["nb_prev"] == 0), R["nb"]) for R in P])
+        print(f"  {name}: {rv.fmt(d, nd=3)} pulses per zone = {rv.fmt(100 * d / ref, nd=1)} per cent of the mean edge count")
     print("\n**(b) The neighbour's past** (far arms): edge zones whose facing neighbour has held the region's levels one interval ahead of it for at least D intervals (lead depth >= D) "
           "minus edge zones where the region has held the neighbour's levels one interval ahead (lag depth >= D); per cent of the far arms' mean edge count. "
           "Beside it the near arms of the same histories: advance edge minus retrospective edge in the D-th interval after the fork.\n")
@@ -152,3 +157,25 @@ def analyse(cname, far_arms, near=(1, -1)):
 print("# I008 review S5: the edge contrast taken apart (reviewer's sub-analysis; rules in prestated.md)")
 analyse("H7", (3, -3, 7))
 analyse("H3", (3, -3, 5))
+
+
+# ---- added after the stated read-outs: the zone zero of the second stage and the pattern's unbalanced separation 4 ----
+print("\n## The zone zero and separation 4 (added; not in prestated.md)\n")
+print("Under a jump of 3 the pattern law leaves separation 4 unbalanced. In arm +3 the level the low-x neighbour will hand on is compared with the region's at separation 2 (balanced), "
+      "but the region's level one interval ago and the low-x neighbour's present level stand at separation 4, and so do the high-x neighbour's level one interval ago and the region's next. "
+      "If more than 16 of the 32 pairs at separation 4 are unequal, arm +3 is weakly the opposite of a near arm on one side of each boundary and arm -3 on the other, and the zone zero is pushed off zero.")
+from scipy import stats
+for cname in ("H7", "H3"):
+    hs = rv.load(cname)
+    zz = []
+    for H in hs:
+        v = {}
+        for s_ in (3, -3):
+            idx = rv.arm_idx(H, s_)
+            v[s_] = np.mean([H["zone"][i][1:, :, 0, 0].sum(axis=1).mean() - H["zone"][i][1:, :, 2, 0].sum(axis=1).mean() for i in idx])
+            ref_ = np.mean([0.5 * (H["zone"][i][1:, :, 0, 0].sum(axis=1).mean() + H["zone"][i][1:, :, 2, 0].sum(axis=1).mean()) for i in idx])
+        zz.append(100 * 0.5 * (v[3] - v[-3]) / ref_)
+    zz = np.array(zz); d4 = np.array([(H["pattern"] != np.roll(H["pattern"], 4)).sum() for H in hs])
+    sl = stats.linregress(d4 - 16, zz)
+    print(f"{cname}: zone zero per history {np.round(zz, 1).tolist()}; unequal pairs at separation 4: {d4.tolist()}; mean zone zero {rv.fmt(zz, nd=1)}; "
+          f"regression on (pairs - 16): intercept {sl.intercept:+.1f} (se {sl.intercept_stderr:.1f}), slope {sl.slope:+.2f} per pair (se {sl.stderr:.2f}), r = {sl.rvalue:+.2f}")

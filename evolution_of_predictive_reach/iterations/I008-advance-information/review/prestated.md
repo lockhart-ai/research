@@ -134,3 +134,24 @@ by bin for H1 before writing this, which suggests a positive value of about 2% i
 Student t over histories as registered; beside it my own bootstrap over histories (100 000
 resamples, percentile and bootstrap-t), a sign-flip test (all 4096 assignments), and the
 ratio-of-means form of each percentage, for the headline calibrations and contrasts.
+
+## Added during the review, each before its computation or run
+
+**S8 (mirror test; added after S4 to S7 were computed).** Prompted by the far arms' edge counts in the builder's
+results (15.97 pulses in the low-x edges against 16.85 in the high-x edges, second stage). Sub-analysis of the
+committed outputs and of R4: the edge asymmetry of mirror-image protocols must sum to zero. Already computed when
+this paragraph was written: sums of -15.0 (standard error 9.1) and -0.4 (7.0), and a negative mean asymmetry of
+arms +s and -s in every condition (-1.3 to -5.7 per cent of the edge count, none excluding zero). That is
+suggestive of a small left-right bias and decides nothing, so:
+
+**R6 (new run, a case with a known answer for the zone measure; stated before it was run).** The zone measure
+(`analysis/extract.py`) was written for I008 and has no test against a known answer. Under the unstructured
+switching drive (drive 1 with p_stay = 0.5: every region redraws its level independently at every switch) nothing
+in the model has a direction, so the low-x and high-x edge zones must hold the same number of pulses. Run: 16
+histories at the production parameters, seeds 39001, 39011, ..., 39151, T = 4500, frames every 10 from t = 500,
+measured with the builder's `extract.measures` unmodified. Read-out: (low-x edges minus high-x edges) as per cent
+of the mean edge count, per history, 95% t interval over 16 histories.
+- Interval includes zero: no bias detected, to the half-width stated.
+- Interval excludes zero: the measure or the integrator has a left-right bias of that size. Contrast 2 is a
+  difference between arms +1 and -1 of the same geometric quantity and would be unaffected in expectation; the
+  zone zero likewise; the far arms' raw edge counts would not.

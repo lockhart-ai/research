@@ -23,7 +23,7 @@ In interval i after the fork (i = 1 is the first), arm s gives region j the leve
 
 ## Own-sequence table with M = 6 intervals (64 sequences) (the stated rule)
 
-Table fitted on H7: region-intervals per sequence, min 472, median 2020; mean count from 0.54 (sequence 000000, present level is the last digit... see note) to 3.25.
+Table fitted on H7: region-intervals per sequence, min 472, median 2020; mean count from 0.54 (low for six intervals) to 3.25 (high for six intervals).
 Mean pulse count of a region by the number of consecutive intervals it has held its present level (H7 table):
   present level high: 1: 0.85, 2: 1.49, 3: 1.89, 4: 2.27, 5: 2.85, 6+: 3.25
   present level low: 1: 1.39, 2: 0.84, 3: 0.75, 4: 0.70, 5: 0.64, 6+: 0.54

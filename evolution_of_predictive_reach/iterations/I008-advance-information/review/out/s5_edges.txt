@@ -13,6 +13,12 @@ Far arms: mean pulse count per edge zone and interval 0.512; edge-zone intervals
   neighbour now high minus now low, region now high, within strata of (region's previous level, neighbour's previous level): -0.023 [-0.046, -0.000] pulses per zone = -4.2 [-8.5, +0.1] per cent of the mean edge count
   region low for two intervals, neighbour low before: neighbour newly high minus neighbour still low: -0.027 [-0.047, -0.007] = -5.2 [-9.1, -1.4] per cent (12 histories with at least 20 edge zones in each group)
 
+**(a') What a neighbour that was high is worth after the switch** (far arms; added after the stated read-outs). Edge-zone count by the facing neighbour's previous level, high minus low, within strata of the neighbour's present level:
+  region newly high: -0.009 [-0.027, +0.009] pulses per zone = -1.7 [-5.1, +1.8] per cent of the mean edge count
+  region staying high: +0.001 [-0.051, +0.053] pulses per zone = +0.6 [-9.3, +10.5] per cent of the mean edge count
+  region newly low: -0.053 [-0.073, -0.033] pulses per zone = -10.3 [-14.2, -6.4] per cent of the mean edge count
+  region staying low: -0.041 [-0.064, -0.017] pulses per zone = -7.8 [-12.3, -3.4] per cent of the mean edge count
+
 **(b) The neighbour's past** (far arms): edge zones whose facing neighbour has held the region's levels one interval ahead of it for at least D intervals (lead depth >= D) minus edge zones where the region has held the neighbour's levels one interval ahead (lag depth >= D); per cent of the far arms' mean edge count. Beside it the near arms of the same histories: advance edge minus retrospective edge in the D-th interval after the fork.
 
 | D | far arms: lead minus lag | share of far edge zones with lead depth >= D | neighbour's present level equals the region's next level, in those | near arms, D-th interval: advance minus retrospective |
@@ -57,6 +63,12 @@ Far arms: mean pulse count per edge zone and interval 0.506; edge-zone intervals
   neighbour now high minus now low, region now high, within strata of (region's previous level, neighbour's previous level): -0.048 [-0.075, -0.021] pulses per zone = -9.5 [-14.7, -4.2] per cent of the mean edge count
   region low for two intervals, neighbour low before: neighbour newly high minus neighbour still low: -0.019 [-0.042, +0.004] = -3.8 [-8.1, +0.6] per cent (11 histories with at least 20 edge zones in each group)
 
+**(a') What a neighbour that was high is worth after the switch** (far arms; added after the stated read-outs). Edge-zone count by the facing neighbour's previous level, high minus low, within strata of the neighbour's present level:
+  region newly high: -0.009 [-0.031, +0.014] pulses per zone = -1.7 [-6.3, +2.9] per cent of the mean edge count
+  region staying high: -0.047 [-0.085, -0.009] pulses per zone = -9.2 [-16.7, -1.7] per cent of the mean edge count
+  region newly low: -0.074 [-0.114, -0.034] pulses per zone = -14.7 [-22.9, -6.5] per cent of the mean edge count
+  region staying low: -0.047 [-0.072, -0.021] pulses per zone = -8.9 [-13.5, -4.4] per cent of the mean edge count
+
 **(b) The neighbour's past** (far arms): edge zones whose facing neighbour has held the region's levels one interval ahead of it for at least D intervals (lead depth >= D) minus edge zones where the region has held the neighbour's levels one interval ahead (lag depth >= D); per cent of the far arms' mean edge count. Beside it the near arms of the same histories: advance edge minus retrospective edge in the D-th interval after the fork.
 
 | D | far arms: lead minus lag | share of far edge zones with lead depth >= D | neighbour's present level equals the region's next level, in those | near arms, D-th interval: advance minus retrospective |
@@ -87,3 +99,9 @@ Far arms, by exact class (per cent of the mean edge count, difference from edge 
 | 7 | +39.6 [+33.1, +46.1] | +7.9 [+5.4, +10.5] | +31.6 [+25.2, +38.1] |
 | 8 | +43.9 [+36.0, +51.9] | +7.9 [+5.4, +10.5] | +36.0 [+28.6, +43.4] |
 | 2 to 8 (the registered window) | +27.3 [+24.1, +30.5] | +8.4 [+6.3, +10.6] | +18.8 [+15.7, +22.0] |
+
+## The zone zero and separation 4 (added; not in prestated.md)
+
+Under a jump of 3 the pattern law leaves separation 4 unbalanced. In arm +3 the level the low-x neighbour will hand on is compared with the region's at separation 2 (balanced), but the region's level one interval ago and the low-x neighbour's present level stand at separation 4, and so do the high-x neighbour's level one interval ago and the region's next. If more than 16 of the 32 pairs at separation 4 are unequal, arm +3 is weakly the opposite of a near arm on one side of each boundary and arm -3 on the other, and the zone zero is pushed off zero.
+H7: zone zero per history [6.599999904632568, -6.800000190734863, 10.199999809265137, 5.099999904632568, 1.0, -4.599999904632568, 3.4000000953674316, -6.400000095367432, 7.599999904632568, 6.400000095367432, 7.099999904632568, 13.0]; unequal pairs at separation 4: [18, 14, 16, 20, 16, 14, 16, 14, 22, 16, 18, 22]; mean zone zero +3.5 [-0.6, +7.7]; regression on (pairs - 16): intercept +1.5 (se 1.4), slope +1.72 per pair (se 0.46), r = +0.77
+H3: zone zero per history [2.299999952316284, -0.4000000059604645, 10.100000381469727, -10.0, 3.299999952316284, -6.400000095367432, 4.699999809265137, -0.10000000149011612, 3.0999999046325684, -15.800000190734863, 4.800000190734863, -1.600000023841858]; unequal pairs at separation 4: [20, 14, 26, 18, 20, 14, 18, 22, 20, 12, 24, 16]; mean zone zero -0.5 [-5.1, +4.0]; regression on (pairs - 16): intercept -4.0 (se 1.6), slope +1.32 per pair (se 0.34), r = +0.77
