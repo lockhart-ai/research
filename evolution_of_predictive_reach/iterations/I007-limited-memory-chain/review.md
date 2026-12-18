@@ -30,7 +30,7 @@ of that forecast a reader holding the writers' own k symbols does not get.
 
 | Answer in the report | Verdict | In one sentence |
 | --- | --- | --- |
-| 1. Chosen memory rises down the chain to whatever cap is allowed; no window is an equilibrium | **Stands narrowed; the reason given is wrong** | The sole owner's sequence reproduces exactly (2, 3, 6, 7, 11, 12) but is the same with the cap at 16, so it is an interior optimum set by the cost; there is no equilibrium among lone designs, but near the feed that is because windows of three or more are invaded by shorter ones (a cycle), not by ever longer ones |
+| 1. Chosen memory rises down the chain to whatever cap is allowed; no window is an equilibrium | **Stands narrowed; the reason given is wrong near the feed** | The sole owner's sequence reproduces exactly (2, 3, 6, 7, 11, 12) but is the same with the cap at 16, so it is an interior optimum set by the cost; there is no equilibrium among lone designs, but at positions 1 to 3 that is because long windows are invaded by shorter ones (a cycle), and only from position 4 by ever longer ones; under absolute valuation the sequence falls |
 | 2. A window of k writes lag k + 1; several positions down a reader needs k + 1 to k + 2 and the part beyond k is 15 to 45 per cent | **Stands, with three missing conditions** | Reproduced to three decimals in the linear model and in my own nonlinear simulation with exact information; it needs the by-product to arrive as a sharp one-step-delayed copy (a pool that releases half its content per step removes it), activity of about 0.75 or more, and noise in the writers' read-out of about a tenth or less |
 | 3. Recursive memory: two numbers are full information at position 1; below recursive writers the need is 1 to 3 and does not rise; so "for memory as such at most a single step" | **Stands narrowed** | The proof is right and I confirm it independently, but the statement is about recursive memory whose coefficients are fitted to the loop, at sole-owner activity; for memories with fixed time constants the need below creeps up with the number of time constants when they are closely spaced, and at competitive activity one fitted number leaves as much as a window does |
 | 4. Forecasting or slope: neither; lagged responders who forecast nothing reproduce one-symbol exploiters | **Stands for one lag; the generalisation in the candidate principle does not stand** | For k = 1 it is an identity of the rule, not a finding; hand-set responses of the same length as a forecaster's window (moving averages, pure delays, the forecaster's weights halved) leave a need of 2 whatever their length |
@@ -130,13 +130,14 @@ Independent reproduction with my own code:
   the choice is interior and finite. What is not known is whether it keeps
   rising below position 6; nothing beyond six positions was computed by
   either of us.
-- (b) Outside the reference set (cap 8): it rises in 8 of 10 further sets
-  (4 of them outside the pre-registered grid) and equals the passive
-  chain's in 2 (a = 0.9, e = 0.3, r0 = 0.9: 2 at every position; a = 0,
-  e = 0.1, r0 = 0.99: 0).
+- (b) Outside the reference set (cap 8; ten further sets, four of them
+  outside the pre-registered grid): it rises to 7 or 8 in seven, by one
+  symbol in one (a = 0, e = 0.9, r0 = 0.9), and does not exceed the
+  passive chain's in two (a = 0.9, e = 0.3, r0 = 0.9: 2 at every
+  position; a = 0, e = 0.1, r0 = 0.99: 0).
 - (c) Amplitude. At sigma = 0.03 and the same cost the sole owner chooses 1
-  at every position, like the controls; at sigma = 0.3 it is at the cap
-  from position 2. Under relative valuation the cost that matters is the
+  at every position, like the controls; at sigma = 0.3 it is at 11 or 12
+  (cap 12) from position 2. Under relative valuation the cost that matters is the
   cost divided by sigma squared. The report gives sigma = 0.1 only
   (deviation 3) and does not say this.
 - (d) How value scales with supply (X23). Costing each symbol as a
@@ -158,9 +159,13 @@ Independent reproduction with my own code:
   and cost 1e-4 the best responses to crowds holding 0, 1, 2, 3, 4, ... are
   2, 2, 3, 1, 1, ...: every crowd holding three or more is invaded by a
   one-symbol design. It is a cycle (2, 3, 1, 2, ...), and the report's
-  "chosen" value there is where a twelve-step walk happened to stop.
-  R5B_DEEP At cost 1e-5 the escalation to the cap is real at
-  position 2 (best response exceeds the crowd's window up to 16). With
+  "chosen" value there is where a twelve-step walk happened to stop
+  (cap 16; positions solved below the end of that walk).
+  At position 2 it is a cycle among 4, 6 and 8 (crowds holding 8 or more
+  are invaded by windows of 3 or 4), at position 3 among 7, 12 and 14.
+  Only from position 4 is every window up to 16 invaded by a longer one.
+  At cost 1e-5 the escalation to the cap is already there at position 2.
+  So the report's description fits positions 4 to 6 and not 1 to 3. With
   read-out noise of a tenth common to the crowd, equilibria appear (windows
   of 11 and 12 at position 2, cost 1e-5). The mechanism the theory note
   gives (a window never reaches what two recursive numbers hold) does not
@@ -185,7 +190,14 @@ which supply the window and the delay. See Novelty on "derived".
 Downstream, my checks:
 
 - Reproduction, linear and nonlinear, with exact information: above.
-- Outside the grid (`R1` b): R1_OUT
+- Outside the grid (`R1` b), W95 at position 8 for k = 1, 2, 4, 8 (the
+  passive chain gives 1 in every case): 3, 5, 9, 15 at a = 0.7, e = 0.2,
+  r0 = 0.8; 3, 5, 6, 9 at (0.3, 0.6, 0.7); 3, 6, 10, 10 at (0.2, 0.4,
+  0.3); 3, 4, 5, 9 at a = 0.98; unchanged (3, 4, 7, 10) when the fraction
+  converted is 0.2 or 0.9 instead of 0.5. It fails where almost everything
+  is taken each step (e = 0.9: 2, 3, 3, 3, part beyond k of 0.01 or less
+  for k of 4 and 8) and for k = 8 at a = 0.95 (6, part beyond k 0.04). So
+  it holds in six of eight sets outside the grid for every k.
 - **Conversion through a pool** (`R4` a, `R4b` f, `R6 pool`). The report's
   by-product arrives exactly one step after the uptake. If instead it
   passes through a well-mixed pool that releases a fraction d of its
@@ -274,7 +286,8 @@ afterwards. Those 13 are near-optimal forecasters of unknown order.
 **What does support it.** (i) The theorist's simulation (`sim_06`: one
 seed, one amplitude, g = 1). (ii) My independent linear computation of
 writers with one fitted number (`R2`, last part; the pole iteration
-converged at every position in all six sets): probe W95 at positions 2 to
+converged at every position in all six sets; the pole was confined to
+(-0.98, 0.98) and sits on the lower bound at some positions): probe W95 at positions 2 to
 8 is 1 throughout at the reference set; 2 2 2 1 1 1 1; 1 1 3 3 3 3 3;
 3 throughout; 1 1 3 3 3 3 3; 3 2 2 3 3 3 3 in the other five. That agrees
 with `sim_06` in five of six sets and gives 1 to 3, not rising with
@@ -294,14 +307,15 @@ eigenvalues is negative) though batch replacement does not (modulus up to
   with the theorist's numerical-response control.
 - *Several, not including the last value* ({2, 8}, {4, 32}, {2, 8, 32}):
   W95 of 2 at every position, in the linear model and in simulation. A
-  reader holding exactly the writers' filters captures 0.30 to 0.61 of the
+  reader holding exactly the writers' filters captures 0.39 to 0.61 of the
   forecast; with the best one further filter from the bank, 0.92 to 0.97.
   One step, of a faster kind, and no more.
 - *The m fastest of the bank, last value included.* With time constants a
   factor 2 apart, W95 at position 8 is 3, 4, 4, 4, 4, 4, 4, 4 for m = 1 to
   8 at the reference set (the 99 per cent window: 4, 5, 6, 6, 6, 8, 8, 8),
-  and does not rise with position after position 5. In simulation: 3 for
-  m = 2, 4 for m = 4 at positions 4 to 6. With time constants a factor
+  and does not rise with position after position 4. In simulation: 3 for
+  m = 2, 4 for m = 4 at positions 4 to 6 (6 to 7 at positions 7 and 8,
+  where the simulated chain's variance has stopped growing smoothly). With time constants a factor
   1.41 apart it creeps: 3, 4, 4, 4, 5, 5 for m = 1 to 6 at the reference
   set and 3, 5, 6, 6, 7, 7 at a = 0.5, e = 0.5, r0 = 0.5 (99 per cent
   window: 4, 5, 7, 9, 11, 13 and 4, 6, 8, 9, 10, 12). For m of 7 or more
@@ -330,7 +344,27 @@ the second.
 
 **Competitive activity** (`R2c`, `R2d`). Recursive writers were examined
 by the theorist at g = 1 only, although question 6 asks for everything at
-both activities. R2D_TEXT
+both activities, and the theorist's own condition c0 g (1 + a) < 1 fails
+there in most sets. My linear computation of writers with one fitted
+number, in four sets, probe W95 at positions 2 to 6:
+
+| Set (a, e, r0) | g = 1 | g = 1/theta | One-symbol windows at 1/theta | Full information at 1/theta |
+| --- | --- | --- | --- | --- |
+| 0.5, 0.3, 0.9 | 1 1 1 1 1 | 4 5 5, then no convergence | 3 3 3 3 2 | 2 2 1 1 1 |
+| 0.0, 0.3, 0.9 | 2 2 2 1 1 | 3 3 5, then no convergence | 3 3 3 3 2 | 2 2 1 1 1 |
+| 0.5, 0.5, 0.5 | 3 2 2 3 3 | 1 1 3 2 6 | 3 4 4 4 4 | 1 2 2 2 1 |
+| 0.5, 0.7, 0.9 | 3 3 3 3 3 | 3 4 5 6 6 | 3 3 3 4 4 | 1 2 3 1 1 |
+
+At competitive activity the need below one fitted number rises with
+position to 5 or 6 in all four sets, above what one-symbol windows leave,
+and the writers' own forecast covers a falling share of what their whole
+record could forecast (0.97 falling to 0.78 in the last set; 0.73 falling
+to 0.42 at the reference set). Caution: I confined the pole to (-0.98,
+0.98) and in three of the four sets it sits on the lower bound, so these
+writers are the best one-number filters within that bound, and the
+iteration stopped converging at position 4 in two sets. This is an
+indication, not a result. It is enough to say that the headline was not
+shown at competitive activity and may not hold there.
 
 **Recursive readers** (`check_04` A): not recomputed. The numerical
 optimum is a bound, as the report says.
@@ -339,8 +373,10 @@ optimum is a bound, as the report says.
 recursive filters only?** Yes, and about sole-owner activity only. For
 those it stands. This is the same kind of gap as X20, X22 and X26 (an
 exclusion drawn from the best case), but smaller in effect than in those
-three: untuned memory moves the need below from 1 to 3 symbols to 2 to 5,
-it does not restore the window's ladder.
+three at sole-owner activity: untuned memory moves the need below from 1
+to 3 symbols to 2 to 5 (7 in one set with a dense bank); it does not
+restore the window's ladder. At competitive activity it may be a gap of
+the same size as theirs.
 
 ### 4. Forecasting or slope
 
@@ -361,7 +397,7 @@ general statement in the candidate principle does not stand.*
   the threshold: at 0.5 two symbols capture 0.948 without conversion noise
   (his run) and 0.957 with it (mine).
 - Lag (`R3` a). With positive gain up to 0.75 a pure delay of 2, 3 or 4
-  steps leaves W95 of 2, not lag plus one. Only near the edge of
+  steps leaves W95 of 1 to 2, not lag plus one. Only near the edge of
   stability (gain 1 or more at lag 3 or 4, stable in two sets of six) does
   the need rise with the lag (5 to 8).
 - Hand-set kernels as long as a forecaster's window (`R3b`), median W95 at
@@ -372,8 +408,8 @@ general statement in the candidate principle does not stand.*
   kernel with alternating signs and total gain 1, 2.5, 8, 9; the
   self-consistent forecasters, 4, 8, 10. In simulation a four-lag
   moving-average response leaves 2 to 4.
-- A response through an exponential average (`R3` b): 1 to 2 for every
-  gain and time constant that is stable.
+- A response through an exponential average with a time constant of 2
+  steps or more (`R3` b): 1 to 2 for every gain that is stable.
 - Not the slope (`R3` c): W95 of 1 to 2 for uptake slopes 0.1 to 1.0 on
   the stock met; 2 to 3 at 1.3.
 
@@ -501,17 +537,17 @@ memory, adjustment rule. What happens is under each answer.
 
 | Script | Question | Result |
 | --- | --- | --- |
-| `R1_reader_need.py` | Does the reference table reproduce, and does the need hold outside the grid? | R1_ROW |
+| `R1_reader_need.py` | Does the reference table reproduce, and does the need hold outside the grid? | To three decimals; holds in six of eight sets outside the grid, fails at e = 0.9 |
 | `R2_fixed_timescales.py` | Writers and readers with fixed, log-spaced time constants; one fitted number recomputed | Need 1 to 2 below slow pools, 3 to 4 below banks that include the last value; one fitted number: 1 to 3, converged in all six sets |
 | `R2b_fixed_timescales_more.py` | Does the need creep with the number of fixed filters? Noise, competition | Levels at 4 with spacing 2; creeps to 5 to 7 (95 per cent) and 12 to 14 (99 per cent) with spacing 1.41; slow adjustment always converges |
 | `R2c_feed_and_tuned_writers.py` | Two fitted numbers at position 1, one-mode and four-mode feed, both activities | Theorist's poles recovered; four modes cost 0.1 per cent; my pole iteration failed to converge in most multi-pole cases, which I do not use |
-| `R2d_tuned_one_pole_competition.py` | One fitted number at competitive activity | R2D_ROW |
+| `R2d_tuned_one_pole_competition.py` | One fitted number at competitive activity | Need rises to 5 or 6 by positions 4 to 6 in four sets of four (pole on the bound of my search in three) |
 | `R3_lagged_responders.py` | Other lags and gains; distributed lag; slope | Need 2 for positive gains to 0.75 at any lag; 3 only at lag 1, gain 0.75 |
 | `R3b_handset_kernels.py` | Hand-set kernels as long as a window | Need 2 for moving averages and delays of length 2 to 8 |
 | `R4_hidden_assumptions.py` | Pool, reader's noise, lead, conversion noise | Pool with half released per step: need 1 to 2. Others: robust |
 | `R4b_noise_and_pool.py` | Writers' noise; finer pool map | Robust to 0.1; gone between release 0.7 and 0.5 |
 | `R5_chosen_memory.py` | Cap, other sets, amplitude, valuation | Same sequence at cap 16; falls under absolute valuation |
-| `R5b_lone_designs.py` | Is "no equilibrium" escalation? | A cycle among short windows at position 1 |
+| `R5b_lone_designs.py` | Is "no equilibrium" escalation? | No equilibrium at any of five positions; cycles at positions 1 to 3, escalation to the cap from position 4 |
 | `R6_nonlinear.py` (main, large, hidden, pool) | Everything above in a mass-conserving simulation with exact information | Reproduces the theorist's probe table; pool and fixed-timescale results confirmed |
 | `R7_adjustment.py` | Is non-convergence a property of the procedure? | Yes for weights: slow adjustment converges wherever batch fails at g = 1 |
 | `R8_activity.py` | Activity | Nothing below g = 0.5 |
@@ -560,7 +596,7 @@ against 1.00 in the passive chain.
 | Two recursive numbers are full information; recursive writers leave little | New to the ledgers; a short step from I005 (full-information writers leave nothing) and X20 | My R2, R2c |
 | Dependence on a sharp conversion delay, on activity and on the sign pattern of the kernel | New to the ledgers; mine. Not searched for in the literature beyond the above | R3b, R4, R4b, R8 |
 
-Nothing was read in the original by me. I ran five searches and seven
+Nothing was read in the original by me. I ran six searches and seven
 fetches; one fetch (an IJCAI page on the evolution of memory size in the
 minority game, Araujo and Lamb 2005) returned no abstract.
 
@@ -600,7 +636,7 @@ minority game, Araujo and Lamb 2005) returned no abstract.
 | Hand-set kernels of the same length leave a need of 2; the candidate principle says the window length creates the need whether or not it is a forecast | High | Withdraw that clause. State: a lagged response gives one step; the graded need was found only for sign-alternating kernels of gain near one |
 | "At most a single step for memory as such" rests on memory fitted to the loop at g = 1; fixed time constants creep; competitive activity untested by the theorist | High | Reword as above; report the fixed-timescale and competitive results or mark both open |
 | The linear computation for recursive writers converged in 2 of 21 cases and is cited as "computed" | Medium | Replace it by a computation that converges (iterate on the pole, as in my R2) or drop it |
-| "Rises to whatever cap is allowed"; "each window is invaded by a longer one" | Medium | Sole owner: interior at cap 16. Lone designs: a cycle at position 1. Correct both and the reason in theory section 6 |
+| "Rises to whatever cap is allowed"; "each window is invaded by a longer one" | Medium | Sole owner: interior at cap 16. Lone designs: cycles at positions 1 to 3, escalation from position 4. Correct both and the reason in theory section 6 |
 | The direction of answer 1 reverses under absolute valuation; nothing at other amplitudes | Medium | Show the sensitivity the pre-registration promised; state the dependence on cost over sigma squared |
 | The result needs activity of about 0.75 or more; the pre-registered mapping at g = 0.5 and 1.5 is absent | Medium | Add it (my R8) and list the omission |
 | E4 reported as holding; fails by its own wording at gain 0.25 | Low | Say for which gains it holds |
@@ -620,8 +656,8 @@ minority game, Araujo and Lamb 2005) returned no abstract.
    hand-set kernels show.
 3. The pool result, the activity scan and the writers' noise reported as
    conditions of answer 2.
-4. Answer 1 corrected: interior choice at cap 16; cycle, not escalation,
-   among lone designs near the feed; sensitivity to valuation and
+4. Answer 1 corrected: interior choice at cap 16; cycles, not escalation,
+   among lone designs at positions 1 to 3; sensitivity to valuation and
    amplitude shown.
 5. Recursive writers in the linear model redone or dropped; the
    after-the-fact criterion named as such.
