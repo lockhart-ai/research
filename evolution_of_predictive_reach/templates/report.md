@@ -34,6 +34,11 @@ that way, say so.
 
 An argument for why it should hold, however incomplete. Where it breaks.
 
+## Relation to what was already known
+
+Which parts of the result restate entries in `log/known-results.md` or works
+in `literature/`, and which parts are new.
+
 ## What it does not show
 
 Limits of the claim: the scope, the standard, the parameter range, what was

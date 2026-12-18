@@ -20,6 +20,12 @@ The one question this iteration answers, with its number in the question tree.
 
 What the answer would change in the programme, whichever way it comes out.
 
+## What is already known
+
+The entries in `log/known-results.md`, `log/principles.md` and
+`literature/alerts.md` that bear on this question, and what each already
+settles. State what this iteration adds beyond them.
+
 ## Context given
 
 - Programme snapshot: `programme/YYYY-MM-DD-programme.md`

@@ -9,6 +9,7 @@ literature/
   alerts.md       prior work that pre-empts, contradicts or constrains something we plan
   leads.md        works not yet read or verified
   notes/          one file per important work: <firstauthor><year>-<keyword>.md
+  sources/        the reference guide of 17 December 2026: 101 works, each with a use and a check
   requests/
     L001-landscape/
       brief.md    what was asked

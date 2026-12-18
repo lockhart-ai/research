@@ -18,6 +18,7 @@ evolution_of_predictive_reach/
   programme/        where the research programme lives, and dated snapshots of it
   log/
     index.md        one line per iteration: ID, question, verdict
+    known-results.md  what was established before these iterations began
     principles.md   candidate principles and their standing
     dead-ends.md    what failed and why
     decisions.md    changes to the programme or the method, and what prompted them
@@ -83,6 +84,10 @@ line in `log/decisions.md`.
    second, independently constructed model. Until then it is a candidate.
 7. Nothing in a model's rules may refer to prediction or reward it. Predictive
    information is measured by an observer whose removal changes nothing.
+8. Build on what is known. Every brief names the entries in
+   `log/known-results.md`, `log/principles.md` and `literature/alerts.md` it
+   builds on. Every report says how its finding relates to them, and every
+   review checks whether the finding was already known.
 
 ## Record header
 

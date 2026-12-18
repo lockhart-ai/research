@@ -31,6 +31,11 @@ answers? Could the effect be estimator bias?
 
 Simpler accounts of the result that the report did not rule out.
 
+## Novelty
+
+Is the finding, or its derivation, already in `log/known-results.md`,
+`log/principles.md` or the literature? Say which parts are restatements.
+
 ## Does the claim match the evidence
 
 Is the standard claimed the standard met?
