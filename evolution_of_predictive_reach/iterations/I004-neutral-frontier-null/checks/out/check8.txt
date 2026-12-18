@@ -1,0 +1,12 @@
+
+== N=100 mu=0.001 (N mu=0.1), R=200, S=19; reject when F_real > all 19 shadow F (nominal 0.05)
+null (a)          : t=500: reject 0.000, F_real 0.3, shadow F mean 0.4, shadow max mean 1.6;  t=1000: reject 0.010, F_real 0.5, shadow F mean 0.5, shadow max mean 2.2;  t=2000: reject 0.015, F_real 0.8, shadow F mean 0.8, shadow max mean 2.9;  
+null (b), N c=1   : t=500: reject 0.000, F_real 0.2, shadow F mean 0.4, shadow max mean 1.7;  t=1000: reject 0.005, F_real 0.2, shadow F mean 0.6, shadow max mean 2.2;  t=2000: reject 0.000, F_real 0.3, shadow F mean 0.9, shadow max mean 3.0;  
+driven, N s=1     : t=500: reject 0.055, F_real 0.6, shadow F mean 0.3, shadow max mean 1.6;  t=1000: reject 0.155, F_real 1.2, shadow F mean 0.5, shadow max mean 2.1;  t=2000: reject 0.205, F_real 2.1, shadow F mean 0.9, shadow max mean 3.0;  
+driven, N s=5     : t=500: reject 0.495, F_real 2.1, shadow F mean 0.3, shadow max mean 1.6;  t=1000: reject 0.805, F_real 4.2, shadow F mean 0.5, shadow max mean 2.2;  t=2000: reject 0.950, F_real 8.1, shadow F mean 0.8, shadow max mean 3.1;  
+
+== N=100 mu=0.1 (N mu=10), R=200, S=19; reject when F_real > all 19 shadow F (nominal 0.05)
+null (a)          : t=500: reject 0.040, F_real 7.9, shadow F mean 8.3, shadow max mean 17.4;  t=1000: reject 0.045, F_real 10.1, shadow F mean 10.7, shadow max mean 23.7;  t=2000: reject 0.055, F_real 15.1, shadow F mean 14.3, shadow max mean 33.3;  
+null (b), N c=1   : t=500: reject 0.000, F_real 3.3, shadow F mean 8.1, shadow max mean 17.3;  t=1000: reject 0.000, F_real 3.1, shadow F mean 10.7, shadow max mean 23.9;  t=2000: reject 0.000, F_real 3.2, shadow F mean 14.2, shadow max mean 33.4;  
+driven, N s=1     : t=500: reject 0.945, F_real 26.4, shadow F mean 8.0, shadow max mean 17.0;  t=1000: reject 0.995, F_real 53.2, shadow F mean 10.5, shadow max mean 24.0;  t=2000: reject 1.000, F_real 105.6, shadow F mean 13.9, shadow max mean 33.0;  
+driven, N s=5     : t=500: reject 1.000, F_real 62.2, shadow F mean 7.3, shadow max mean 16.4;  t=1000: reject 1.000, F_real 125.8, shadow F mean 9.5, shadow max mean 22.7;  t=2000: reject 1.000, F_real 252.8, shadow F mean 12.8, shadow max mean 31.3;  
