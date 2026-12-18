@@ -58,13 +58,13 @@ every leaf file has been reviewed.
 | 1.4 | What can the return sustain? | `Q1.4.md` | Drafted, not yet checked against sources |
 | 2.1 | What can exist before a predictor? | `Q2.1.md` | Drafted, not yet checked against sources |
 | 2.2 | How is a first useful dependence established and retained? | `Q2.2.md` | Drafted, not yet checked against sources |
-| 3.1 | What could supply a sequence of opportunities? | `Q3.1.md` | Drafted, not yet checked against sources |
-| 3.2 | Can exploitation make prediction more valuable? | `Q3.2.md` | Drafted, not yet checked against sources |
-| 3.3 | When do the two effects reinforce each other? | `Q3.3.md` | Drafted, not yet checked against sources |
-| 4.1 | Why might the frontier move while most stay simple? | `Q4.1.md` | Drafted, not yet checked against sources |
-| 4.2 | Why might a general representation pay? | `Q4.2.md` | Drafted, not yet checked against sources |
-| 5 | Where does it stop? | `Q5.md` | Drafted, not yet checked against sources |
-| 6.2 | What has been measured in living systems? | `Q6.2.md` | Drafted, not yet checked against sources |
+| 3.1 | What could supply a sequence of opportunities? | `Q3.1.md` | Checked against sources (see `CHECK-C2.md`). Updates from L004 being applied. |
+| 3.2 | Can exploitation make prediction more valuable? | `Q3.2.md` | Checked against sources (see `CHECK-C2.md`). Updates from L004 being applied. |
+| 3.3 | When do the two effects reinforce each other? | `Q3.3.md` | Checked against sources (see `CHECK-C2.md`). Updates from L004 being applied. |
+| 4.1 | Why might the frontier move while most stay simple? | `Q4.1.md` | Checked against sources (see `CHECK-C2.md`). Updates from L004 being applied. |
+| 4.2 | Why might a general representation pay? | `Q4.2.md` | Checked against sources (see `CHECK-C2.md`). Updates from L004 being applied. |
+| 5 | Where does it stop? | `Q5.md` | Checked against sources (see `CHECK-C2.md`). Updates from L004 being applied. |
+| 6.2 | What has been measured in living systems? | `Q6.2.md` | Checked against sources (see `CHECK-C2.md`). Updates from L004 being applied. |
 
 After the leaves are filled, `gaps.md` in this folder ranks the open items
 across all leaves, and that ranking decides what the next iterations are.
