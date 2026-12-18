@@ -1,1 +1,111 @@
 == estimator tests: mutual information of a bivariate Gaussian with correlation 0.8: 0.499 (exact 0.511); entropy of a unit Gaussian: 1.4168 (exact 1.4189)
+
+== part main: sigma 0.1, 8 positions, kappa 0.5, conversion noise 0.02; 150000 steps of adjustment, 200000 measured
+   per chain: PROBE n95 by position | INSIDE n95 by position | cv2 of the crowd's stock at the last position | effort at zero there | largest wander of a weight over the last 10 blocks (sd), at positions 1, 4, last
+   A passive                                     : P  1  1  1  1  1  1  1  1 | I  1  1  1  1  1  1  1  1 | 0.0021 | 0.000 | 0.000 0.000 0.000
+   A full information                            : P  1  1  1  1  1  1  1  1 | I  6  1  1  1  1  1  1  2 | 0.0473 | 0.017 | 0.000 0.000 0.000
+   A window 1                                    : P  1  2  3  3  3  3  3  2 | I  3  3  3  4  4  5  4  4 | 0.6035 | 0.246 | 0.000 0.000 0.000
+   A window 2                                    : P  1  3  4  4  4  6  6  7 | I  3  5  5  5  5  7  6  3 | 0.0027 | 0.999 | 0.000 0.000 0.000
+   A window 3                                    : P  1  3  4  4  4  5  4  4 | I  4  6  7  7  7  7  8  8 | 0.1656 | 0.067 | 0.000 0.000 0.000
+   A window 4                                    : P  1  2  5  5  6  6  6  8 | I  5  6  8  9  9  9 11 11 | 0.0986 | 0.048 | 0.000 0.000 0.000
+   A passive (0.0, 0.3, 0.9)                     : P  1  1  1  1  1  1  1  1 | I  1  1  1  1  1  1  1  1 | 0.0008 | 0.000 | 0.000 0.000 0.000
+   A window 1 (0.0, 0.3, 0.9)                    : P  1  2  3  3  3  3  3  3 | I  2  3  3  3  3  4  5  4 | 0.2449 | 0.100 | 0.000 0.000 0.000
+   A window 2 (0.0, 0.3, 0.9)                    : P  1  3  3  4  4  5  5  5 | I  3  5  5  5  5  5  5  5 | 0.0008 | 0.999 | 0.000 0.000 0.000
+   A window 4 (0.0, 0.3, 0.9)                    : P  1  2  5  5  6  6  6  6 | I  4  6  8  9  9  9  9  9 | 0.0202 | 0.004 | 0.000 0.000 0.000
+   A passive (0.5, 0.5, 0.5)                     : P  1  1  2  2  1  1  1  1 | I  1  1  2  2  1  1  1  1 | 0.0061 | 0.000 | 0.000 0.000 0.000
+   A window 1 (0.5, 0.5, 0.5)                    : P  1  2  3  3  3  3  3  2 | I  2  3  3  3  4  4  4  4 | 0.9188 | 0.000 | 0.000 0.000 0.000
+   A window 2 (0.5, 0.5, 0.5)                    : P  1  3  4  4  4  4  4  3 | I  3  5  5  5  5  4  6  6 | 0.4551 | 0.065 | 0.000 0.000 0.000
+   A window 4 (0.5, 0.5, 0.5)                    : P  1  3  5  5  6  5  5  5 | I  2  6  7  8  8  8  6  5 | 0.5216 | 0.058 | 0.000 0.000 0.000
+   B bank {1,2}                                  : P  1  3  3  3  3  3  3  7 | I  3  4  4  4  6  7  7  7 | 0.0554 | 0.000 | 0.000 0.000 0.000
+   B bank {1,2,4,8}                              : P  1  3  3  4  4  4  7  6 | I  3  4  4  6  7  7  8  7 | 0.1274 | 0.001 | 0.000 0.000 0.000
+   B bank {2}                                    : P  1  2  2  2  2  2  2  2 | I  2  2  2  2  2  4  4  4 | 0.6480 | 0.184 | 0.000 0.000 0.000
+   B bank {8}                                    : P  1  2  1  1  1  1  1  2 | I  2  2  2  2  2  2  2  2 | 0.1223 | 0.007 | 0.000 0.000 0.000
+   B bank {2,8}                                  : P  1  2  2  2  2  2  2  1 | I  2  3  3  3  3  3  2  1 | 68.5358 | 0.001 | 0.000 0.000 0.000
+   B bank {2,8,32}                               : P  1  2  2  2  2  2  2  2 | I  2  3  3  3  3  5  5  7 | 0.4362 | 0.163 | 0.000 0.000 0.000
+   B bank {2,4,8,16}                             : P  1  2  3  3  3  3  3  3 | I  3  3  3  3  5  5  5  5 | 0.1360 | 0.002 | 0.000 0.000 0.000
+   B bank {1,2,4,8}, common read-out noise 0.3   : P  1  2  2  3  3  3  3  3 | I  3  3  3  3  3  3  3  3 | 0.1001 | 0.023 | 0.000 0.000 0.000
+   B bank {2,8}, common read-out noise 0.3       : P  1  2  2  2  2  2  2  2 | I  2  2  2  2  2  2  2  3 | 0.3065 | 0.164 | 0.000 0.000 0.000
+   C lagged responder, lag 1, gain 0.67          : P  1  2  3  3  3  3  3  2 | I  3  3  3  3  4  5  4  4 | 0.6523 | 0.373 | 0.000 0.000 0.000
+   C lagged responder, lag 1, gain 1.0           : P  1  3  3  3  2  2  2  3 | I  3  3  3  4  5  6  8  8 | 1.8112 | 0.655 | 0.000 0.000 0.000
+   C lagged responder, lag 3, gain 0.5           : P  1  2  2  2  2  2  2  2 | I  3  2  2  2  2  3  3  6 | 1.4363 | 0.452 | 0.000 0.000 0.000
+   C moving-average responder, 4 lags, gain 1.0  : P  1  2  2  2  4  4  4  2 | I  3  2  2  4  5  5  5  5 | 1.7806 | 0.482 | 0.000 0.000 0.000
+   D window 2, slow adjustment never frozen      : P  1  3  4  4  4  6  6  6 | I  3  5  5  5  5  7  3  3 | 0.6142 | 0.116 | 0.002 0.004 0.094
+   D window 2, batch replacement never frozen    : P  1  3  4  4  4  3  3  3 | I  3  5  5  5  3  3  3  4 | 2.1363 | 0.323 | 0.014 0.102 0.369
+   D window 4, batch replacement never frozen    : P  1  2  5  5  6  5  5  5 | I  5  6  8  9  5  5  3  5 | 1.4829 | 0.289 | 0.023 0.181 0.368
+   F window 1, g = 1/theta                       : P  1  3  3  3  5  3  3  3 | I  3  3  2  4  5  6  8  8 | 1.6485 | 0.576 | 0.000 0.000 0.000
+   F window 2, g = 1/theta                       : P  1  4  3  6  6  6  8  4 | I  4  5  3  7  3  3  2  4 | 0.9686 | 0.441 | 0.000 0.000 0.000
+   F window 5, g = 1/theta                       : P  1  5  4  6  6  8  7  6 | I  1  1  8  8  8 10 10 10 | 0.7263 | 0.362 | 0.000 0.000 0.000
+   F window 6, g = 1/theta                       : P  1  8  1  1  1  1  1  1 | I  8  8  1  1  1  1  1  1 | 12.5646 | 0.971 | 0.000 0.000 0.000
+
+   relative variance of the crowd's stock by position (x 1e4) and, in brackets, fraction of steps with effort at zero
+   A passive                                     : 58[0.00] 41[0.00] 33[0.00] 29[0.00] 26[0.00] 24[0.00] 23[0.00] 21[0.00]
+   A full information                            : 32[0.00] 31[0.00] 48[0.00] 73[0.00] 112[0.00] 176[0.00] 282[0.00] 473[0.02]
+   A window 1                                    : 36[0.00] 68[0.00] 154[0.00] 350[0.00] 794[0.01] 1739[0.06] 3478[0.15] 6035[0.25]
+   A window 2                                    : 34[0.00] 67[0.00] 128[0.00] 212[0.00] 308[0.00] 398[0.01] 467[0.00] 27[1.00]
+   A window 3                                    : 34[0.00] 62[0.00] 114[0.00] 197[0.00] 331[0.00] 554[0.00] 945[0.02] 1656[0.07]
+   A window 4                                    : 33[0.00] 61[0.00] 111[0.00] 187[0.00] 296[0.00] 454[0.00] 684[0.02] 986[0.05]
+   A passive (0.0, 0.3, 0.9)                     : 23[0.00] 13[0.00] 10[0.00] 9[0.00] 8[0.00] 8[0.00] 8[0.00] 8[0.00]
+   A window 1 (0.0, 0.3, 0.9)                    : 20[0.00] 23[0.00] 48[0.00] 107[0.00] 239[0.00] 537[0.00] 1182[0.03] 2449[0.10]
+   A window 2 (0.0, 0.3, 0.9)                    : 19[0.00] 22[0.00] 36[0.00] 56[0.00] 77[0.00] 98[0.00] 116[0.00] 8[1.00]
+   A window 4 (0.0, 0.3, 0.9)                    : 19[0.00] 20[0.00] 33[0.00] 50[0.00] 71[0.00] 98[0.00] 137[0.00] 202[0.00]
+   A passive (0.5, 0.5, 0.5)                     : 103[0.00] 88[0.00] 79[0.00] 73[0.00] 69[0.00] 65[0.00] 63[0.00] 61[0.00]
+   A window 1 (0.5, 0.5, 0.5)                    : 93[0.00] 146[0.00] 280[0.00] 566[0.00] 1164[0.00] 2393[0.00] 4813[0.00] 9188[0.00]
+   A window 2 (0.5, 0.5, 0.5)                    : 93[0.00] 149[0.00] 297[0.00] 587[0.00] 1106[0.00] 1955[0.02] 3153[0.04] 4551[0.06]
+   A window 4 (0.5, 0.5, 0.5)                    : 93[0.00] 148[0.00] 299[0.00] 565[0.00] 1018[0.00] 1797[0.01] 3112[0.03] 5216[0.06]
+   B bank {1,2}                                  : 35[0.00] 69[0.00] 141[0.00] 262[0.00] 434[0.01] 713[0.00] 671[0.00] 554[0.00]
+   B bank {1,2,4,8}                              : 35[0.00] 68[0.00] 133[0.00] 240[0.00] 409[0.00] 671[0.01] 1298[0.00] 1274[0.00]
+   B bank {2}                                    : 42[0.00] 71[0.00] 150[0.00] 331[0.00] 744[0.00] 1659[0.03] 3488[0.10] 6480[0.18]
+   B bank {8}                                    : 53[0.00] 57[0.00] 82[0.00] 130[0.00] 217[0.00] 374[0.00] 665[0.00] 1223[0.01]
+   B bank {2,8}                                  : 41[0.00] 72[0.00] 151[0.00] 316[0.00] 740[0.00] 940[0.00] 103[1.00] 685358[0.00]
+   B bank {2,8,32}                               : 41[0.00] 72[0.00] 153[0.00] 321[0.00] 651[0.01] 1301[0.04] 2611[0.10] 4362[0.16]
+   B bank {2,4,8,16}                             : 39[0.00] 73[0.00] 153[0.00] 305[0.00] 578[0.01] 1465[0.00] 973[0.00] 1360[0.00]
+   B bank {1,2,4,8}, common read-out noise 0.3   : 37[0.00] 66[0.00] 125[0.00] 221[0.00] 362[0.00] 545[0.00] 764[0.01] 1001[0.02]
+   B bank {2,8}, common read-out noise 0.3       : 42[0.00] 69[0.00] 130[0.00] 246[0.00] 453[0.00] 800[0.01] 1376[0.03] 3065[0.16]
+   C lagged responder, lag 1, gain 0.67          : 36[0.00] 68[0.00] 143[0.00] 317[0.00] 734[0.01] 1703[0.09] 3612[0.24] 6523[0.37]
+   C lagged responder, lag 1, gain 1.0           : 38[0.00] 190[0.00] 1015[0.15] 3504[0.36] 6794[0.48] 10009[0.55] 13694[0.60] 18112[0.65]
+   C lagged responder, lag 3, gain 0.5           : 62[0.00] 133[0.00] 354[0.00] 1008[0.00] 2779[0.05] 6327[0.20] 10721[0.35] 14363[0.45]
+   C moving-average responder, 4 lags, gain 1.0  : 70[0.00] 498[0.01] 2824[0.21] 7924[0.37] 12352[0.43] 14831[0.46] 16381[0.47] 17806[0.48]
+   D window 2, slow adjustment never frozen      : 34[0.00] 67[0.00] 131[0.00] 221[0.00] 325[0.00] 425[0.01] 2933[0.05] 6142[0.12]
+   D window 2, batch replacement never frozen    : 34[0.00] 68[0.00] 134[0.00] 1758[0.03] 5425[0.15] 9050[0.19] 13991[0.24] 21363[0.32]
+   D window 4, batch replacement never frozen    : 33[0.00] 61[0.00] 115[0.00] 219[0.00] 3601[0.10] 6216[0.17] 9312[0.24] 14829[0.29]
+   F window 1, g = 1/theta                       : 42[0.00] 264[0.01] 1376[0.18] 4514[0.36] 8067[0.44] 10931[0.49] 13642[0.54] 16485[0.58]
+   F window 2, g = 1/theta                       : 47[0.00] 331[0.05] 1945[0.00] 1124[0.04] 1249[0.20] 4917[0.39] 7952[0.38] 9686[0.44]
+   F window 5, g = 1/theta                       : 82[0.03] 1100[0.28] 2602[0.29] 2143[0.24] 1769[0.20] 2619[0.25] 4475[0.31] 7263[0.36]
+   F window 6, g = 1/theta                       : 55[0.00] 336[0.96] 201757[0.01] 153428[0.03] 158322[0.03] 89777[0.03] 64124[0.07] 125646[0.97]
+
+== A: share of the twelve-symbol probe reader's value secured by k' symbols, position 6, and exact information (nats)
+   chain | k' = 1, 2, 3, 4, 5, 6, 8 | available about the next stock | held by the forecast of a reader with 1, 2, 4, 6, 12 symbols
+   A passive             | 0.991 0.997 0.999 1.000 1.000 1.000 1.000 | 1.89 | 1.42 1.48 1.51 1.51 1.51
+   A full information    | 0.971 1.000 1.000 1.000 1.000 1.000 1.000 | 3.39 | 0.61 0.65 0.65 0.65 0.65
+   A window 1            | 0.616 0.923 0.977 0.985 0.992 0.999 1.000 | 3.81 | 0.47 0.99 1.34 1.37 1.38
+   A window 2            | 0.102 0.516 0.925 0.933 0.949 0.955 0.992 | 2.94 | 0.05 0.35 0.85 0.92 1.02
+   A window 3            | 0.718 0.742 0.758 0.949 0.980 0.980 0.995 | 3.54 | 0.56 0.61 1.06 1.20 1.31
+   A window 4            | 0.451 0.613 0.616 0.658 0.925 0.967 0.968 | 3.25 | 0.26 0.39 0.44 0.89 0.98
+
+== A: weights the crowds arrived at by slow continual adjustment at positions 1 and 6, beside the linear model's self-consistent weights
+   window 1: simulation [0.67] / [0.62];  linear [0.67] / [0.64]
+   window 2: simulation [ 0.906 -0.417] / [ 0.371 -0.663];  linear [ 0.908 -0.415] / [ 0.398 -0.656]
+   window 4: simulation [ 1.046 -0.795  0.57  -0.266] / [ 0.703 -0.671  0.322 -0.399];  linear [ 1.043 -0.787  0.563 -0.263] / [ 0.701 -0.656  0.328 -0.41 ]
+
+== B: fixed-timescale writers: share of the twelve-symbol probe reader's forecast (r2) captured by a reader holding the writers' own filters | by all eight filters of the bank; positions 4, 6, 8
+   B bank {1,2}                                  : 0.601 | 0.758  0.609 | 0.821  0.630 | 0.864   read-out weights at position 1: [ 1.101 -0.645]
+   B bank {1,2,4,8}                              : 0.662 | 0.702  0.587 | 0.655  0.651 | 0.696   read-out weights at position 1: [ 1.546 -2.345  2.36  -1.096]
+   B bank {2}                                    : 0.541 | 0.975  0.443 | 0.961  0.393 | 0.940   read-out weights at position 1: [0.681]
+   B bank {8}                                    : 0.347 | 1.000  0.320 | 0.999  0.286 | 0.997   read-out weights at position 1: [0.684]
+   B bank {2,8}                                  : 0.535 | 0.960  0.530 | 0.956  1.407 | 1.628   read-out weights at position 1: [ 0.951 -0.669]
+   B bank {2,8,32}                               : 0.534 | 0.956  0.522 | 0.950  0.497 | 0.936   read-out weights at position 1: [ 1.022 -1.031  0.674]
+   B bank {2,4,8,16}                             : 0.535 | 0.919  0.506 | 0.933  0.509 | 0.942   read-out weights at position 1: [ 2.459 -4.705  4.673 -2.123]
+   B bank {1,2,4,8}, common read-out noise 0.3   : 0.898 | 0.913  0.893 | 0.911  0.914 | 0.930   read-out weights at position 1: [ 0.748 -0.132 -0.153  0.066]
+   B bank {2,8}, common read-out noise 0.3       : 0.620 | 0.990  0.589 | 0.992  0.625 | 0.989   read-out weights at position 1: [ 0.794 -0.434]
+
+== D: adjustment never frozen: last four blocks of the first two weights at positions 3 and 6
+   D window 2, slow adjustment never frozen      : position 3 [[0.722, -0.549], [0.717, -0.552], [0.72, -0.55], [0.718, -0.548]] | position 6 [[0.365, -0.667], [0.368, -0.665], [0.376, -0.657], [0.371, -0.66]] | reference-mean wander (relative sd over the last 10 blocks) at 3, 6: 0.000 0.001
+   D window 2, batch replacement never frozen    : position 3 [[0.699, -0.525], [0.732, -0.567], [0.709, -0.533], [0.74, -0.549]] | position 6 [[0.262, -0.826], [0.975, -0.014], [0.546, -0.846], [1.076, -0.167]] | reference-mean wander (relative sd over the last 10 blocks) at 3, 6: 0.001 0.226
+   D window 4, batch replacement never frozen    : position 3 [[1.03, -0.724], [0.868, -0.835], [0.639, -0.44], [0.874, -0.636]] | position 6 [[0.981, -0.934], [0.607, -0.807], [0.336, -0.177], [0.622, -0.593]] | reference-mean wander (relative sd over the last 10 blocks) at 3, 6: 0.001 0.268
+
+== H: the I005 reviewer's ratio.  INSIDE reader's value by matched removal (G, per unit of forecast sd and mean stock) with 1, 2, 4 symbols at position 6, and ratios 4:1 and 4:k (k = the crowd's own memory)
+   A passive   : G = 4.0717e-02 4.0840e-02 4.0904e-02 4.0910e-02 (1, 2, 4, 8 symbols); ratio 4:1 = 1.00; ratio 4:k = 1.00; ratio 8:k = 1.00; share of the 12-symbol reader's value v held by 1 symbol 0.991
+   A window 1  : G = 1.1954e-01 2.3946e-01 2.4745e-01 2.5443e-01 (1, 2, 4, 8 symbols); ratio 4:1 = 2.07; ratio 4:k = 2.07; ratio 8:k = 2.13; share of the 12-symbol reader's value v held by 1 symbol 0.220
+   A window 2  : G = 1.9553e-02 5.9104e-02 1.1294e-01 1.1895e-01 (1, 2, 4, 8 symbols); ratio 4:1 = 5.78; ratio 4:k = 1.91; ratio 8:k = 2.01; share of the 12-symbol reader's value v held by 1 symbol 0.027
+   A window 4  : G = 3.6035e-02 4.6308e-02 6.0884e-02 1.1479e-01 (1, 2, 4, 8 symbols); ratio 4:1 = 1.69; ratio 4:k = 1.00; ratio 8:k = 1.89; share of the 12-symbol reader's value v held by 1 symbol 0.091
+time 102 s

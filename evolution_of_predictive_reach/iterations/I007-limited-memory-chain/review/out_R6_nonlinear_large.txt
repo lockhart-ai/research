@@ -1,0 +1,30 @@
+== estimator tests: mutual information of a bivariate Gaussian with correlation 0.8: 0.499 (exact 0.511); entropy of a unit Gaussian: 1.4168 (exact 1.4189)
+
+== part large: sigma 0.3, 10 positions, kappa 0.5, conversion noise 0.02; 150000 steps of adjustment, 200000 measured
+   per chain: PROBE n95 by position | INSIDE n95 by position | cv2 of the crowd's stock at the last position | effort at zero there | largest wander of a weight over the last 10 blocks (sd), at positions 1, 4, last
+   passive                                       : P  1  2  1  1  1  1  1  1  1  1 | I  1  2  1  1  1  1  1  1  1  1 | 0.0153 | 0.000 | 0.000 0.000 0.000
+   window 1                                      : P  1  3  3  3  3  2  2  2  2  2 | I  3  4  5  5  4  4  4  4  6  6 | 2.9278 | 0.504 | 0.001 0.001 0.001
+   window 2                                      : P  1  3  4  3  5  5  5  5  5  5 | I  3  5  4  3  4  6  6  5  4  4 | 0.3281 | 0.095 | 0.002 0.003 0.004
+   window 4                                      : P  1  3  5  5  5  5  6  6  6  5 | I  5  6  8  6  5  5  6  6  6  6 | 0.8867 | 0.168 | 0.005 0.016 0.015
+   full information                              : P  1  1  1  1  1  1  1  1  1  1 | I  5  1  1  2  2  3  4  6  1  1 | 2.8392 | 0.695 | 0.000 0.000 0.000
+
+   relative variance of the crowd's stock by position (x 1e4) and, in brackets, fraction of steps with effort at zero
+   passive                                       : 522[0.00] 358[0.00] 287[0.00] 246[0.00] 219[0.00] 199[0.00] 184[0.00] 172[0.00] 161[0.00] 153[0.00]
+   window 1                                      : 334[0.00] 640[0.02] 1450[0.06] 3166[0.16] 6116[0.26] 10083[0.34] 14594[0.39] 19378[0.43] 24320[0.47] 29278[0.50]
+   window 2                                      : 321[0.00] 621[0.01] 1178[0.05] 1793[0.08] 2219[0.10] 2448[0.10] 2605[0.10] 2777[0.10] 2993[0.10] 3281[0.10]
+   window 4                                      : 310[0.00] 573[0.01] 1059[0.04] 1743[0.08] 2572[0.11] 3592[0.13] 4737[0.14] 6011[0.15] 7387[0.16] 8867[0.17]
+   full information                              : 302[0.01] 285[0.01] 445[0.03] 727[0.07] 1266[0.13] 2416[0.23] 4990[0.36] 10181[0.49] 18336[0.61] 28392[0.69]
+
+== growth of relative variance per stage (ratio of successive positions)
+   passive           : 0.69 0.80 0.86 0.89 0.91 0.92 0.93 0.94 0.95 | stock's coefficient of variation at the last position 0.12
+   window 1          : 1.92 2.26 2.18 1.93 1.65 1.45 1.33 1.26 1.20 | stock's coefficient of variation at the last position 1.71
+   window 2          : 1.93 1.90 1.52 1.24 1.10 1.06 1.07 1.08 1.10 | stock's coefficient of variation at the last position 0.57
+   window 4          : 1.85 1.85 1.65 1.48 1.40 1.32 1.27 1.23 1.20 | stock's coefficient of variation at the last position 0.94
+   full information  : 0.94 1.56 1.63 1.74 1.91 2.07 2.04 1.80 1.55 | stock's coefficient of variation at the last position 1.69
+   twelve-symbol INSIDE reader's value v by position (x 1e4)
+   passive           : 405 344 287 248 221 201 186 173 163 156
+   window 1          : 92 314 689 1278 1927 2349 2523 2539 2508 2432
+   window 2          : 72 235 452 629 727 791 844 885 923 944
+   window 4          : 59 153 333 536 676 805 923 1066 1218 1351
+   full information  : 49 19 28 37 44 38 22 5 1 12
+time 54 s
