@@ -327,6 +327,21 @@ to supply; in both the intervention itself hands the pulses a richer or
 steadier surrounding. They are consistent with the record being, close to
 its makers, a record of what has already been eaten.
 
+### 8. Checks on the machinery
+
+- `models/M01-rd-spots/test_rd1d.py` passes, including: a state written at a
+  switch instant, inside an interval and at a step that is not a frame time,
+  then restarted, gives the same final-state checksum, later frames, time
+  series and drive log as the uninterrupted run, for D0, D1, D3 and D2;
+  substituting a state's own fields is the identity; masked substitution
+  puts exactly the donor's values on exactly the masked cells.
+- The modified binary reproduces the stored final-state checksum of I001's
+  production run D1_s1 (41718c49eb8ec199), so the existing code path is
+  unchanged.
+- History 0, fork 1 of D1 (17 arms) was regenerated from `runs/configs.json`
+  after the campaign: every arm's checksum and every stored pulse count and
+  autocatalyst value are identical to the stored ones.
+
 ## Ablation
 
 The interventions are the ablations; their shams are the twin arm and, for
