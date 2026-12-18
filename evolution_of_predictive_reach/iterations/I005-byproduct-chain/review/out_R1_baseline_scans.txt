@@ -1,0 +1,103 @@
+== (a) one-step lead: share of the own record's forecast variance captured by one symbol and by two
+   scan: a in {0, .2, .5, .8, .95} x e in {.1, .3, .5, .7, .9} x r0 in {.3, .6, .9, .99}, positions 1..8 (feed sd irrelevant)
+/home/claude/research-lit2/evolution_of_predictive_reach/iterations/I005-byproduct-chain/review/R1_baseline_scans.py:52: RuntimeWarning: invalid value encountered in log
+  rows.append((sh[0], sh[1], a, e, r0, j, tot, 0.5 * np.log(mse[0] / mse[-1])))
+   800 cases. one-symbol share: min 0.864, 5th percentile 0.889, median 0.976; cases below 0.90: 0.086, below 0.95: 0.305
+   two-symbol share: min 0.978, 5th percentile 0.985
+   the ten lowest one-symbol shares:  share1  share2   a    e    r0   c0    j   own record forecasts this fraction of variance
+      0.864   0.980  0.20 0.7 0.60 0.180  8   0.863
+      0.867   0.978  0.20 0.3 0.30 0.210  8   0.916
+      0.868   0.984  0.20 0.5 0.30 0.150  8   0.784
+      0.869   0.982  0.20 0.3 0.30 0.210  7   0.874
+      0.870   0.981  0.00 0.3 0.30 0.210  8   0.877
+      0.871   0.985  0.20 0.7 0.60 0.180  7   0.810
+      0.871   0.985  0.00 0.7 0.60 0.180  8   0.803
+      0.877   0.986  0.00 0.3 0.30 0.210  7   0.818
+      0.877   0.986  0.20 0.3 0.30 0.210  6   0.815
+      0.879   0.989  0.20 0.5 0.30 0.150  7   0.722
+   by carry-over c0 = r0(1-e): lowest one-symbol share over a and positions 1..8
+      c0 in [0, 0.1): min 0.897, median 0.987  (200 cases)
+      c0 in [0.1, 0.3): min 0.864, median 0.948  (240 cases)
+      c0 in [0.3, 0.5): min 0.886, median 0.955  (160 cases)
+      c0 in [0.5, 0.7): min 0.931, median 0.980  (120 cases)
+      c0 in [0.7, 0.9): min 0.976, median 0.997  (80 cases)
+
+== (b) commitment lead: one-symbol / two-symbol / four-symbol share of own-record forecast variance, and (in brackets) the fraction of the stock's variance the own record forecasts
+   a=0.5 c0=0.630
+     lead  1:  j=1: 0.97/1.00/1.00 [0.764]   j=2: 0.95/1.00/1.00 [0.953]   j=4: 0.97/1.00/1.00 [0.999]   j=6: 0.98/1.00/1.00 [1.000]   j=8: 0.98/1.00/1.00 [1.000]
+     lead  2:  j=1: 0.93/1.00/1.00 [0.464]   j=2: 0.86/0.99/1.00 [0.807]   j=4: 0.88/0.98/1.00 [0.987]   j=6: 0.92/0.99/1.00 [0.999]   j=8: 0.94/0.99/1.00 [1.000]
+     lead  3:  j=1: 0.90/1.00/1.00 [0.246]   j=2: 0.79/0.99/1.00 [0.605]   j=4: 0.77/0.95/1.00 [0.948]   j=6: 0.83/0.97/1.00 [0.996]   j=8: 0.87/0.98/1.00 [1.000]
+     lead  6:  j=1: 0.86/1.00/1.00 [0.024]   j=2: 0.65/0.97/1.00 [0.150]   j=4: 0.49/0.82/1.00 [0.623]   j=6: 0.51/0.80/0.98 [0.912]   j=8: 0.58/0.85/0.98 [0.987]
+     lead 12:  j=1: 0.84/1.00/1.00 [0.000]   j=2: 0.56/0.96/1.00 [0.003]   j=4: 0.27/0.66/1.00 [0.071]   j=6: 0.20/0.48/0.91 [0.325]   j=8: 0.19/0.45/0.83 [0.660]
+   a=0.9 c0=0.630
+     lead  1:  j=1: 0.98/1.00/1.00 [0.968]   j=2: 0.98/1.00/1.00 [0.995]   j=4: 0.99/1.00/1.00 [1.000]   j=6: 0.99/1.00/1.00 [1.000]   j=8: 0.99/1.00/1.00 [1.000]
+     lead  2:  j=1: 0.96/1.00/1.00 [0.894]   j=2: 0.94/1.00/1.00 [0.973]   j=4: 0.95/1.00/1.00 [0.999]   j=6: 0.96/1.00/1.00 [1.000]   j=8: 0.97/1.00/1.00 [1.000]
+     lead  3:  j=1: 0.94/1.00/1.00 [0.795]   j=2: 0.90/0.99/1.00 [0.926]   j=4: 0.90/0.98/1.00 [0.994]   j=6: 0.92/0.99/1.00 [1.000]   j=8: 0.94/0.99/1.00 [1.000]
+     lead  6:  j=1: 0.91/1.00/1.00 [0.486]   j=2: 0.80/0.98/1.00 [0.678]   j=4: 0.72/0.92/1.00 [0.916]   j=6: 0.74/0.93/0.99 [0.986]   j=8: 0.77/0.95/1.00 [0.998]
+     lead 12:  j=1: 0.89/1.00/1.00 [0.146]   j=2: 0.73/0.97/1.00 [0.237]   j=4: 0.52/0.80/1.00 [0.490]   j=6: 0.43/0.71/0.95 [0.748]   j=8: 0.42/0.69/0.93 [0.909]
+   a=0.0 c0=0.630
+     lead  1:  j=1: 1.00/1.00/1.00 [0.397]   j=2: 0.97/1.00/1.00 [0.843]   j=4: 0.96/1.00/1.00 [0.995]   j=6: 0.98/1.00/1.00 [1.000]   j=8: 0.98/1.00/1.00 [1.000]
+     lead  2:  j=1: 1.00/1.00/1.00 [0.158]   j=2: 0.92/1.00/1.00 [0.594]   j=4: 0.87/0.98/1.00 [0.965]   j=6: 0.91/0.99/1.00 [0.998]   j=8: 0.93/0.99/1.00 [1.000]
+     lead  3:  j=1: 1.00/1.00/1.00 [0.063]   j=2: 0.89/1.00/1.00 [0.371]   j=4: 0.77/0.96/1.00 [0.889]   j=6: 0.81/0.96/1.00 [0.990]   j=8: 0.86/0.98/1.00 [0.999]
+     lead  6:  j=1: 1.00/1.00/1.00 [0.004]   j=2: 0.83/1.00/1.00 [0.061]   j=4: 0.54/0.88/1.00 [0.475]   j=6: 0.51/0.81/0.99 [0.851]   j=8: 0.57/0.84/0.98 [0.975]
+     lead 12:  j=1: 1.00/1.00/1.00 [0.000]   j=2: 0.78/1.00/1.00 [0.001]   j=4: 0.35/0.78/1.00 [0.036]   j=6: 0.22/0.54/0.96 [0.231]   j=8: 0.19/0.46/0.86 [0.564]
+   a=0.5 c0=0.270
+     lead  1:  j=1: 0.98/1.00/1.00 [0.470]   j=2: 0.95/1.00/1.00 [0.657]   j=4: 0.90/0.99/1.00 [0.875]   j=6: 0.90/0.98/1.00 [0.959]   j=8: 0.91/0.98/1.00 [0.987]
+     lead  2:  j=1: 0.96/1.00/1.00 [0.156]   j=2: 0.89/1.00/1.00 [0.286]   j=4: 0.78/0.97/1.00 [0.564]   j=6: 0.73/0.94/1.00 [0.773]   j=8: 0.72/0.92/1.00 [0.894]
+     lead  3:  j=1: 0.95/1.00/1.00 [0.045]   j=2: 0.86/1.00/1.00 [0.099]   j=4: 0.70/0.96/1.00 [0.277]   j=6: 0.60/0.89/1.00 [0.495]   j=8: 0.56/0.84/0.99 [0.687]
+     lead  6:  j=1: 0.95/1.00/1.00 [0.001]   j=2: 0.83/1.00/1.00 [0.002]   j=4: 0.58/0.93/1.00 [0.012]   j=6: 0.41/0.80/1.00 [0.043]   j=8: 0.32/0.67/0.98 [0.110]
+     lead 12:  j=1: 0.94/1.00/1.00 [0.000]   j=2: 0.82/1.00/1.00 [0.000]   j=4: 0.53/0.92/1.00 [0.000]   j=6: 0.33/0.73/1.00 [0.000]   j=8: 0.20/0.55/0.97 [0.000]
+   a=0.5 c0=0.855
+     lead  1:  j=1: 0.98/1.00/1.00 [0.919]   j=2: 0.99/1.00/1.00 [0.997]   j=4: 1.00/1.00/1.00 [1.000]   j=6: 1.00/1.00/1.00 [1.000]   j=8: 1.00/1.00/1.00 [1.000]
+     lead  2:  j=1: 0.96/1.00/1.00 [0.771]   j=2: 0.95/1.00/1.00 [0.983]   j=4: 0.98/1.00/1.00 [1.000]   j=6: 0.99/1.00/1.00 [1.000]   j=8: 0.99/1.00/1.00 [1.000]
+     lead  3:  j=1: 0.94/1.00/1.00 [0.610]   j=2: 0.91/0.99/1.00 [0.951]   j=4: 0.96/1.00/1.00 [1.000]   j=6: 0.98/1.00/1.00 [1.000]   j=8: 0.98/1.00/1.00 [1.000]
+     lead  6:  j=1: 0.92/1.00/1.00 [0.260]   j=2: 0.80/0.98/1.00 [0.760]   j=4: 0.85/0.98/1.00 [0.995]   j=6: 0.91/0.99/1.00 [1.000]   j=8: 0.93/1.00/1.00 [1.000]
+     lead 12:  j=1: 0.92/1.00/1.00 [0.041]   j=2: 0.67/0.97/1.00 [0.314]   j=4: 0.59/0.87/1.00 [0.899]   j=6: 0.69/0.92/0.99 [0.995]   j=8: 0.77/0.96/1.00 [1.000]
+
+== (c) pool and conversion noise (a=0.5, e=0.3, r0=0.9; one-step lead): one/two-symbol share; held information, all own record (nats)
+   instantaneous, no noise (the report's case)  j=1: 0.966/1.000, 0.72   j=2: 0.947/0.998, 1.53   j=4: 0.965/0.997, 3.33   j=6: 0.978/0.999, 5.21   j=8: 0.984/0.999, 7.12
+/home/claude/research-lit2/evolution_of_predictive_reach/iterations/I005-byproduct-chain/review/R1_baseline_scans.py:83: RuntimeWarning: invalid value encountered in log
+  out.append(f"j={j}: {sh[0]:.3f}/{sh[1]:.3f}, {0.5*np.log(mse[0]/mse[-1]):.2f}")
+   pool mu=0.4                                  j=1: 0.966/1.000, 0.72   j=2: 0.953/0.996, 2.35   j=4: 0.980/0.999, 5.95   j=6: 0.988/1.000, 9.66   j=8: 0.991/1.000, nan
+   pool mu=0.1                                  j=1: 0.966/1.000, 0.72   j=2: 0.983/0.999, 3.35   j=4: 0.997/1.000, 9.58   j=6: 0.999/1.000, nan   j=8: 0.999/1.000, nan
+   pool mu=0.4, no carry-over                   j=1: 1.000/1.000, 0.14   j=2: 0.966/1.000, 0.68   j=4: 0.948/0.996, 2.22   j=6: 0.968/0.997, 3.92   j=8: 0.978/0.999, 5.67
+   noise 0.5% of mean flux                      j=1: 0.966/1.000, 0.72   j=2: 0.948/0.998, 1.51   j=4: 0.969/0.999, 2.49   j=6: 0.981/0.999, 2.64   j=8: 0.987/0.999, 2.67
+   noise 2%                                     j=1: 0.966/1.000, 0.72   j=2: 0.959/1.000, 1.31   j=4: 0.982/0.997, 1.57   j=6: 0.990/0.996, 1.57   j=8: 0.994/0.997, 1.55
+   noise 10%                                    j=1: 0.966/1.000, 0.72   j=2: 0.997/0.999, 0.60   j=4: 0.999/0.999, 0.65   j=6: 0.999/1.000, 0.70   j=8: 1.000/1.000, 0.75
+   pool mu=0.4 and noise 2%                     j=1: 0.966/1.000, 0.72   j=2: 0.970/0.999, 1.54   j=4: 0.991/0.996, 1.60   j=6: 0.996/0.997, 1.56   j=8: 0.997/0.998, 1.52
+
+== (d) own record read with finite precision: reader sees stock + independent error of sd = q x (sd of the stock)
+   held information about the NEXT stock from the whole noisy own record (nats), baseline chain a=0.5 e=0.3 r0=0.9, no conversion noise
+   reading error 0.000:  j=1: 0.72 (one symbol 0.67; share of variance 0.966)  j=2: 1.53 (one symbol 1.16; share of variance 0.947)  j=4: 3.33 (one symbol 1.66; share of variance 0.965)  j=6: 5.21 (one symbol 1.91; share of variance 0.978)  j=8: 7.12 (one symbol 2.08; share of variance 0.984)
+   reading error 0.001:  j=1: 0.72 (one symbol 0.67; share of variance 0.966)  j=2: 1.53 (one symbol 1.16; share of variance 0.947)  j=4: 3.32 (one symbol 1.66; share of variance 0.965)  j=6: 4.68 (one symbol 1.91; share of variance 0.978)  j=8: 5.21 (one symbol 2.08; share of variance 0.984)
+   reading error 0.010:  j=1: 0.72 (one symbol 0.67; share of variance 0.966)  j=2: 1.52 (one symbol 1.16; share of variance 0.947)  j=4: 2.96 (one symbol 1.66; share of variance 0.967)  j=6: 3.49 (one symbol 1.91; share of variance 0.979)  j=8: 3.73 (one symbol 2.08; share of variance 0.985)
+   reading error 0.050:  j=1: 0.72 (one symbol 0.67; share of variance 0.968)  j=2: 1.44 (one symbol 1.15; share of variance 0.954)  j=4: 2.21 (one symbol 1.63; share of variance 0.973)  j=6: 2.47 (one symbol 1.86; share of variance 0.983)  j=8: 2.62 (one symbol 2.01; share of variance 0.987)
+
+== (e) feeds that are not first-order autoregressive: exponent of relative variance against position, held information, one-symbol share
+   white (alpha = 0)
+      log-log slope of relative variance, j=20..40: -0.514, j=40..80: -0.507 (reviewer's prediction -0.50); variance at j=1,6,40 relative to the feed's: 0.227, 0.058, 0.0210
+      one/two-symbol share and held information (40-symbol window): j=1: 1.000/1.000, 0.25 nats  j=2: 0.965/1.000, 0.93 nats  j=4: 0.961/0.997, 2.67 nats  j=6: 0.976/0.998, 4.54 nats  j=10: 0.987/1.000, 8.37 nats
+   first-order autoregressive a=0.5 (alpha = 0)
+      log-log slope of relative variance, j=20..40: -0.506, j=40..80: -0.503 (reviewer's prediction -0.50); variance at j=1,6,40 relative to the feed's: 0.436, 0.165, 0.0626
+      one/two-symbol share and held information (40-symbol window): j=1: 0.966/1.000, 0.72 nats  j=2: 0.947/0.998, 1.53 nats  j=4: 0.965/0.997, 3.33 nats  j=6: 0.978/0.999, 5.21 nats  j=10: 0.988/1.000, 9.05 nats
+   hidden two-state signal, flip prob 0.05, + white noise of equal variance (alpha = 0)
+      log-log slope of relative variance, j=20..40: -0.363, j=40..80: -0.407 (reviewer's prediction -0.50); variance at j=1,6,40 relative to the feed's: 0.524, 0.329, 0.1784
+      one/two-symbol share and held information (40-symbol window): j=1: 1.000/1.000, 0.84 nats  j=2: 0.985/1.000, 1.73 nats  j=4: 0.985/0.999, 3.64 nats  j=6: 0.990/1.000, 5.58 nats  j=10: 0.993/1.000, 9.48 nats
+   long memory d=0.30 (alpha = -0.6)
+      log-log slope of relative variance, j=20..40: -0.205, j=40..80: -0.202 (reviewer's prediction -0.20); variance at j=1,6,40 relative to the feed's: 0.483, 0.292, 0.1962
+      one/two-symbol share and held information (40-symbol window): j=1: 0.996/0.997, 0.77 nats  j=2: 0.981/0.999, 1.65 nats  j=4: 0.985/0.999, 3.54 nats  j=6: 0.991/0.999, 5.49 nats  j=10: 0.995/1.000, 9.41 nats
+   long memory d=0.45 (alpha = -0.9)
+      log-log slope of relative variance, j=20..40: -0.051, j=40..80: -0.051 (reviewer's prediction -0.05); variance at j=1,6,40 relative to the feed's: 0.817, 0.724, 0.6559
+      one/two-symbol share and held information (40-symbol window): j=1: 0.998/0.999, 1.54 nats  j=2: 0.995/1.000, 2.50 nats  j=4: 0.996/1.000, 4.47 nats  j=6: 0.998/1.000, 6.45 nats  j=10: 0.999/1.000, 10.41 nats
+   differenced white noise (alpha = 2)
+      log-log slope of relative variance, j=20..40: -1.573, j=40..80: -1.535 (reviewer's prediction -1.50); variance at j=1,6,40 relative to the feed's: 0.084, 0.001, 0.0000
+      one/two-symbol share and held information (40-symbol window): j=1: 0.205/0.347, 0.09 nats  j=2: 0.593/0.643, 0.10 nats  j=4: 0.877/0.994, 1.11 nats  j=6: 0.912/0.993, 2.67 nats  j=10: 0.957/0.998, 6.19 nats
+
+== (f) unequal parameters along the chain (a=0.5): order found (|pacf| > 1e-6) and relative-variance ratio between positions 8 and 1
+   trial 0: c0 = [0.773  0.4014 0.2656 0.5745 0.6032 0.1226 0.3362 0.6827]; order at j=1..8 [2, 3, 4, 5, 6, 7, 8, 9]; relative variance at 8 over 1: 0.559; one-symbol share at 8: 0.978
+   trial 1: c0 = [0.2332 0.4461 0.4387 0.136  0.2239 0.356  0.5283 0.3176]; order at j=1..8 [2, 3, 4, 5, 6, 7, 8, 9]; relative variance at 8 over 1: 0.370; one-symbol share at 8: 0.936
+   trial 2: c0 = [0.4043 0.1051 0.2091 0.1745 0.2731 0.7701 0.1914 0.1894]; order at j=1..8 [2, 3, 4, 5, 6, 7, 8, 9]; relative variance at 8 over 1: 0.364; one-symbol share at 8: 0.949
+   trial 3: c0 = [0.3992 0.8653 0.6597 0.2092 0.3333 0.1566 0.6096 0.2226]; order at j=1..8 [2, 3, 4, 5, 6, 7, 8, 9]; relative variance at 8 over 1: 0.205; one-symbol share at 8: 0.982
+   trial 4: c0 = [0.291  0.0814 0.4358 0.1905 0.7908 0.2356 0.1638 0.1496]; order at j=1..8 [2, 3, 4, 5, 6, 7, 8, 9]; relative variance at 8 over 1: 0.295; one-symbol share at 8: 0.954
+   declining carry-over down the chain, c0_j = 0.8 x 0.6^(j-1): averaging time converges, so relative variance should level off
+   relative variance at j=1..10 over its value at 1: [1.     0.7894 0.745  0.7283 0.7204 0.7163 0.714  0.7127 0.7119 0.7115]

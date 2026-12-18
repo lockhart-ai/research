@@ -1,0 +1,13 @@
+{
+ "note": "I002 review. Reviewer's own runs with fresh seeds. Rules stated in prestated.md and committed before any of these was run. Model parameters are those of runs/configs.json.",
+ "common": {"N": 4000, "dx": 0.2, "dt": 0.1, "Du": 1.0, "Dv": 0.01, "kappa": 0.09, "F_lo": 0.01, "F_hi": 0.05,
+            "Lr": 125, "t_switch": 100, "sigma_u": 0.002, "sigma_v": 0.02, "n_init": 16},
+ "conditions": {
+  "D0r": {"drive": 0, "p_stay": 0.9, "n_hist": 96, "seed0": 25000, "T_cont": 200, "horizons": [100, 200],
+          "forks": [{"t": 2000, "arms": ["drive"]}, {"t": 2600, "arms": ["drive"]}]},
+  "D1s": {"drive": 1, "p_stay": 0.9, "n_hist": 8, "seed0": 27000, "T_cont": 600, "horizons": [100, 200, 400, 600],
+          "forks": [{"t": 2000, "arms": ["drive"]}, {"t": 2600, "arms": ["drive"]},
+                    {"t": 3200, "arms": ["drive"]}, {"t": 3800, "arms": ["drive"]}]}
+ },
+ "general": {"theta": 0.1, "t_out": 10, "T_comb": 0, "radii": [], "comb_W": 125, "comb_zone": 50, "comb_bins": []}
+}

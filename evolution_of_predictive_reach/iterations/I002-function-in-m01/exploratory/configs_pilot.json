@@ -1,0 +1,18 @@
+{
+ "note": "I002 pilot. Parameters differ from production on purpose (dead end X09): smaller ring, other feed levels, other switch interval and region length, other seeds. Used to debug the pipeline, time it, and get the order of magnitude of fork-to-fork scatter.",
+ "common": {"N": 2000, "dx": 0.2, "dt": 0.1, "Du": 1.0, "Dv": 0.01, "kappa": 0.09, "F_lo": 0.015, "F_hi": 0.045,
+            "Lr": 100, "t_switch": 80, "sigma_u": 0.002, "sigma_v": 0.02, "n_init": 8},
+ "general": {"theta": 0.1, "t_out": 10, "T_cont": 480, "T_comb": 320, "horizons": [80, 160, 320, 480],
+             "radii": [0, 2, 4, 8, 16], "comb_W": 100, "comb_zone": 40,
+             "comb_bins": [[0, 0], [0, 40], [40, 80], [80, 160], [160, 240], [240, 320]]},
+ "conditions": {
+  "P0": {"drive": 0, "p_stay": 0.9, "n_hist": 2, "seed0": 90000,
+         "forks": [{"t": 1600, "arms": ["drive", "record"]}]},
+  "P1": {"drive": 1, "p_stay": 0.9, "n_hist": 4, "seed0": 91000,
+         "forks": [{"t": 1640, "arms": ["drive", "lm", "record"]}, {"t": 2120, "arms": ["drive", "lm", "record"]}]},
+  "P3": {"drive": 1, "p_stay": 0.5, "n_hist": 4, "seed0": 93000,
+         "forks": [{"t": 1600, "arms": ["drive"]}, {"t": 2120, "arms": ["drive", "lm", "record"]}]},
+  "P2": {"drive": 2, "p_stay": 0.5, "n_hist": 4, "seed0": 92000,
+         "forks": [{"t": 1600, "arms": ["drive", "comb"]}, {"t": 1920, "arms": ["comb"]}]}
+ }
+}

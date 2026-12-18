@@ -1,0 +1,191 @@
+{
+ "base": {
+  "0": {
+   "A": {
+    "checksum": "ef3ee2b7a8625d19",
+    "seed": 20001,
+    "seed_drive": 20001
+   },
+   "Ap": {
+    "checksum": "985ddbec8de99f61",
+    "seed": 20002,
+    "seed_drive": 20001
+   },
+   "B": {
+    "checksum": "17f7ffa026d4f1f5",
+    "seed": 20003,
+    "seed_drive": 20003
+   }
+  },
+  "1": {
+   "A": {
+    "checksum": "e35990043c9aa73d",
+    "seed": 20011,
+    "seed_drive": 20011
+   },
+   "Ap": {
+    "checksum": "56e8e81c9144daea",
+    "seed": 20012,
+    "seed_drive": 20011
+   },
+   "B": {
+    "checksum": "9f3cb6c65da60fd0",
+    "seed": 20013,
+    "seed_drive": 20013
+   }
+  },
+  "2": {
+   "A": {
+    "checksum": "fd3516e4fa661502",
+    "seed": 20021,
+    "seed_drive": 20021
+   },
+   "Ap": {
+    "checksum": "675a5f04cc7d8ca2",
+    "seed": 20022,
+    "seed_drive": 20021
+   },
+   "B": {
+    "checksum": "95dce21dbb0ce713",
+    "seed": 20023,
+    "seed_drive": 20023
+   }
+  },
+  "3": {
+   "A": {
+    "checksum": "7651055b76d62361",
+    "seed": 20031,
+    "seed_drive": 20031
+   },
+   "Ap": {
+    "checksum": "af14e5f44c214bbc",
+    "seed": 20032,
+    "seed_drive": 20031
+   },
+   "B": {
+    "checksum": "cec22651005fd554",
+    "seed": 20033,
+    "seed_drive": 20033
+   }
+  },
+  "4": {
+   "A": {
+    "checksum": "40d7a3f178eb502e",
+    "seed": 20041,
+    "seed_drive": 20041
+   },
+   "Ap": {
+    "checksum": "91b7f71b9c3e397b",
+    "seed": 20042,
+    "seed_drive": 20041
+   },
+   "B": {
+    "checksum": "2ecf253b33873447",
+    "seed": 20043,
+    "seed_drive": 20043
+   }
+  },
+  "5": {
+   "A": {
+    "checksum": "91766643aa77a4c2",
+    "seed": 20051,
+    "seed_drive": 20051
+   },
+   "Ap": {
+    "checksum": "e99250af77b918e7",
+    "seed": 20052,
+    "seed_drive": 20051
+   },
+   "B": {
+    "checksum": "4345406ca9f29f34",
+    "seed": 20053,
+    "seed_drive": 20053
+   }
+  }
+ },
+ "common": {
+  "Du": 1.0,
+  "Dv": 0.01,
+  "F_hi": 0.05,
+  "F_lo": 0.01,
+  "Lr": 125,
+  "N": 4000,
+  "dt": 0.1,
+  "dx": 0.2,
+  "kappa": 0.09,
+  "n_init": 16,
+  "sigma_u": 0.002,
+  "sigma_v": 0.02,
+  "t_switch": 100
+ },
+ "condition": {
+  "drive": 0,
+  "forks": [
+   {
+    "arms": [
+     "drive",
+     "record"
+    ],
+    "t": 2000
+   },
+   {
+    "arms": [
+     "drive",
+     "record"
+    ],
+    "t": 2600
+   }
+  ],
+  "n_hist": 6,
+  "p_stay": 0.9,
+  "seed0": 20000
+ },
+ "general": {
+  "T_comb": 400,
+  "T_cont": 600,
+  "comb_W": 125,
+  "comb_bins": [
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    50
+   ],
+   [
+    50,
+    100
+   ],
+   [
+    100,
+    200
+   ],
+   [
+    200,
+    300
+   ],
+   [
+    300,
+    400
+   ]
+  ],
+  "comb_zone": 50,
+  "horizons": [
+   100,
+   200,
+   400,
+   600
+  ],
+  "radii": [
+   -1,
+   0,
+   1,
+   2,
+   4,
+   8
+  ],
+  "t_out": 10,
+  "theta": 0.1
+ }
+}

@@ -1,0 +1,77 @@
+== (a) relative variance of stock j, white feed: closed form against the state space, and the j^(-1/2) law
+  c0=0.630: cv^2 at j=1,2,5,10,20,40: [0.22699 0.11934 0.06399 0.0433  0.02999 0.021  ]; closed/asymptote at j=10,20,40: [0.9878  0.99418 0.99715]
+  c0=0.855: cv^2 at j=1,2,5,10,20,40: [0.07817 0.03932 0.02145 0.01454 0.01008 0.00706]; closed/asymptote at j=10,20,40: [0.98639 0.99353 0.99684]
+  c0=0.200: cv^2 at j=1,2,5,10,20,40: [0.66667 0.48148 0.26336 0.17046 0.11633 0.08098]; closed/asymptote at j=10,20,40: [1.01341 1.0048  1.00211]
+  c0=0.240: cv^2 at j=1,2,5,10,20,40: [0.6129  0.42157 0.22414 0.14671 0.10059 0.07013]; closed/asymptote at j=10,20,40: [1.00572 1.00186 1.00077]
+  largest relative error closed form vs state space: 2.41e-14
+  log-log slope of cv^2 against j between j=20 and j=40 (theory -1/2; geometric decay would give a slope growing with j):
+   a=0.0: slope -0.514;  cv_j^2/cv_1^2 at j=2,4,8,16: [0.52576 0.3227  0.21554 0.14848]
+   a=0.5: slope -0.506;  cv_j^2/cv_1^2 at j=2,4,8,16: [0.68452 0.47019 0.32663 0.2287 ]
+   a=0.9: slope -0.353;  cv_j^2/cv_1^2 at j=2,4,8,16: [0.90514 0.79807 0.68129 0.56058]
+
+== (b) control: no carry-over, instantaneous conversion (no state added)
+  cv_j^2/cv_1^2, j=1..8: [1. 1. 1. 1. 1. 1. 1. 1.]   (must be 1: nothing is averaged)
+
+== (c) value of the deepest symbol: dV_j(j+1) against sigma_j^2 a^2 c0^(2j)/(1-a^2 c0^(2j))
+   j=1: computed 1.101551e-01   formula 1.101551e-01
+   j=2: computed 9.224316e-04   formula 9.224316e-04
+   j=3: computed 8.038784e-06   formula 8.038784e-06
+   j=4: computed 7.110738e-08   formula 7.110738e-08
+   j=5: computed 6.326249e-10   formula 6.326249e-10
+   j=6: computed 5.641100e-12   formula 5.641100e-12
+   j=7: computed 5.034678e-14   formula 5.034673e-14
+
+== (d) forecast variance by memory, per unit of squared mean stock (x 1e4; feed innovation sd = 10% of mean feed)
+  a=0.5, c0=0.63
+    j : cv^2      k=1       k=2       k=3       k=4     all own   upstream | gain of symbol k as share of all own: k=2, 3, 4 | mean flux
+    1 :  58.1016   42.9036   44.4116   44.4116   44.4116   44.4116   44.4116 | 3.40e-02 0.00e+00 0.00e+00 | 1.000e+00
+    2 :  39.7718   35.8885   37.8208   37.8977   37.8977   37.8977   39.7718 | 5.10e-02 2.03e-03 0.00e+00 | 4.054e-01
+    3 :  31.8787   30.1866   31.5019   31.6181   31.6222   31.6222   31.8787 | 4.16e-02 3.67e-03 1.29e-04 | 1.644e-01
+    4 :  27.3187   26.3368   27.2010   27.2757   27.2834   27.2836   27.3187 | 3.17e-02 2.74e-03 2.81e-04 | 6.663e-02
+    5 :  24.2691   23.6109   24.2169   24.2586   24.2637   24.2643   24.2691 | 2.50e-02 1.72e-03 2.10e-04 | 2.701e-02
+    6 :  22.0495   21.5698   22.0213   22.0458   22.0484   22.0488   22.0495 | 2.05e-02 1.11e-03 1.18e-04 | 1.095e-02
+  a=0.9, c0=0.63
+    j : cv^2      k=1       k=2       k=3       k=4     all own   upstream | gain of symbol k as share of all own: k=2, 3, 4 | mean flux
+    1 : 432.3561  412.1796  418.6661  418.6661  418.6661  418.6661  418.6661 | 1.55e-02 0.00e+00 0.00e+00 | 1.000e+00
+    2 : 391.3426  382.4810  389.1943  389.4684  389.4684  389.4684  391.3426 | 1.72e-02 7.04e-04 0.00e+00 | 4.054e-01
+    3 : 364.8631  359.1317  364.2830  364.5928  364.6065  364.6065  364.8631 | 1.41e-02 8.50e-04 3.75e-05 | 1.644e-01
+    4 : 345.0513  340.7596  344.7941  344.9968  345.0154  345.0162  345.0513 | 1.17e-02 5.88e-04 5.39e-05 | 6.663e-02
+    5 : 329.1646  325.7215  329.0171  329.1470  329.1586  329.1598  329.1646 | 1.00e-02 3.95e-04 3.51e-05 | 2.701e-02
+    6 : 315.8981  313.0218  315.8015  315.8902  315.8966  315.8974  315.8981 | 8.80e-03 2.81e-04 2.02e-05 | 1.095e-02
+  a=0.5, c0=0.27 (e=0.7)
+    j : cv^2      k=1       k=2       k=3       k=4     all own   upstream | gain of symbol k as share of all own: k=2, 3, 4 | mean flux
+    1 : 100.5629   46.2836   47.2729   47.2729   47.2729   47.2729   47.2729 | 2.09e-02 0.00e+00 0.00e+00 | 1.000e+00
+    2 :  82.7911   51.4301   54.3551   54.3929   54.3929   54.3929   82.7911 | 5.38e-02 6.95e-04 0.00e+00 | 4.795e-01
+    3 :  71.9908   52.2522   56.6489   56.8559   56.8574   56.8574   71.9908 | 7.73e-02 3.64e-03 2.58e-05 | 2.299e-01
+    4 :  64.7300   51.1924   56.1956   56.6521   56.6653   56.6654   64.7300 | 8.83e-02 8.05e-03 2.34e-04 | 1.102e-01
+    5 :  59.4429   49.4657   54.4455   55.1017   55.1445   55.1452   59.4429 | 9.03e-02 1.19e-02 7.75e-04 | 5.284e-02
+    6 :  55.3594   47.5931   52.2419   52.9836   53.0656   53.0692   55.3594 | 8.76e-02 1.40e-02 1.55e-03 | 2.534e-02
+  a=0.0, c0=0.63
+    j : cv^2      k=1       k=2       k=3       k=4     all own   upstream | gain of symbol k as share of all own: k=2, 3, 4 | mean flux
+    1 :  22.6994    9.0094    9.0094    9.0094    9.0094    9.0094    9.0094 | 0.00e+00 0.00e+00 0.00e+00 | 1.000e+00
+    2 :  11.9345    9.7099   10.0603   10.0603   10.0603   10.0603   11.9345 | 3.48e-02 0.00e+00 0.00e+00 | 4.054e-01
+    3 :   8.8273    8.1650    8.5536    8.5707    8.5707    8.5707    8.8273 | 4.53e-02 2.00e-03 0.00e+00 | 1.644e-01
+    4 :   7.3251    7.0023    7.2668    7.2891    7.2900    7.2900    7.3251 | 3.63e-02 3.06e-03 1.23e-04 | 6.663e-02
+    5 :   6.3986    6.1989    6.3783    6.3923    6.3938    6.3938    6.3986 | 2.81e-02 2.19e-03 2.27e-04 | 2.701e-02
+    6 :   5.7535    5.6142    5.7438    5.7519    5.7528    5.7529    5.7535 | 2.25e-02 1.39e-03 1.60e-04 | 1.095e-02
+
+== (d') the same with a longer commitment lead: share of own-record forecast variance captured by k symbols
+  lead 1 steps:   j : forecast variance/total     k=1     k=2     k=3     k=4   (shares of the k=40 value) | upstream reader, present values of whole chain
+                   1 :   0.7644                  0.9660  1.0000  1.0000  1.0000   | 0.7644
+                   2 :   0.9529                  0.9470  0.9980  1.0000  1.0000   | 1.0000
+                   4 :   0.9987                  0.9653  0.9970  0.9997  1.0000   | 1.0000
+                   6 :   1.0000                  0.9783  0.9988  0.9999  1.0000   | 1.0000
+  lead 3 steps:   j : forecast variance/total     k=1     k=2     k=3     k=4   (shares of the k=40 value) | upstream reader, present values of whole chain
+                   1 :   0.2455                  0.9022  1.0000  1.0000  1.0000   | 0.2455
+                   2 :   0.6049                  0.7869  0.9863  1.0000  1.0000   | 0.8069
+                   4 :   0.9484                  0.7667  0.9493  0.9926  0.9997   | 1.0000
+                   6 :   0.9961                  0.8254  0.9662  0.9925  0.9985   | 1.0000
+  lead 6 steps:   j : forecast variance/total     k=1     k=2     k=3     k=4   (shares of the k=40 value) | upstream reader, present values of whole chain
+                   1 :   0.0245                  0.8620  1.0000  1.0000  1.0000   | 0.0245
+                   2 :   0.1502                  0.6540  0.9711  1.0000  1.0000   | 0.2560
+                   4 :   0.6231                  0.4941  0.8222  0.9661  0.9986   | 0.9484
+                   6 :   0.9120                  0.5137  0.8034  0.9301  0.9814   | 1.0000
+
+== (e) added after review: scan of the one- and two-symbol shares at one-step lead (the reviewer's grid, R1 part a)
+  800 cases: one-symbol share min 0.864, 5th percentile 0.889, median 0.976; below 0.95 in 30% of cases, below 0.90 in 9%;  two-symbol share min 0.978
+  (the report's first version quoted 0.947 to 0.978 from one parameter set; this scan could, and does, go below it)
