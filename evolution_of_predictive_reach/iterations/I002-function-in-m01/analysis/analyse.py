@@ -148,13 +148,16 @@ def comb_contrast(c, forks, measure, zone_x, zone_y, rx, ry):
     S = comb_roles(c, forks, measure, zone_y)["S"]
     bins = c.gen["comb_bins"]
     out = {}
+    dur = np.array([max(hi - lo, 1e-9) for lo, hi in bins], dtype=float)
     def add(name, sel):
-        d = np.nanmean(np.nanmean(X[:, :, sel] - Y[:, :, sel], axis=2), axis=1)
-        scale = float(np.nanmean(S[:, :, sel]))
+        w = dur[sel] / dur[sel].sum()                 # time-weighted mean over the bins
+        tm = lambda a: np.nanmean((a[:, :, sel] * w).sum(axis=2), axis=1)
+        d = tm(X) - tm(Y)
+        scale = float(np.nanmean(tm(S)))
         r = ci(d)
         r.update(scale=scale, rel=100 * r["mean"] / scale, rel_lo=100 * r["lo"] / scale, rel_hi=100 * r["hi"] / scale,
                  rel_half=100 * r["half"] / scale, rel_half_bonf=100 * r["half_bonf"] / scale,
-                 x_mean=float(np.nanmean(X[:, :, sel])), y_mean=float(np.nanmean(Y[:, :, sel])))
+                 x_mean=float(np.nanmean(tm(X))), y_mean=float(np.nanmean(tm(Y))))
         out[name] = r
     for b, (lo, hi) in enumerate(bins):
         add(f"{lo}-{hi}", [b])

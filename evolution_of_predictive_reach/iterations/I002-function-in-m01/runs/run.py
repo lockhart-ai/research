@@ -19,7 +19,7 @@ from then on and A's noise stream) with fields substituted as the arm says:
   drive_lm             both fields from B, each region of A's drive filled with a
                        region of B that has the same feed level now
   rec_twin_r<r>        substrate farther than r from A's pulses, from A'   (sham)
-  rec_indep_r<r>       the same cells, from B
+  rec_indep_r<r>       the same cells, from B   (r = -1: the substrate of the whole ring)
   comb_c<j>            drive 2: cells of comb class j follow an independent
                        travelling sequence from the fork on (nothing substituted)
 
@@ -120,7 +120,10 @@ def job(args):
                 arms.append((name, dict(sub_u=dpath, sub_v=dpath), gen["T_cont"]))
         if "record" in kinds:
             for r in gen["radii"]:
-                mask = extract.far_mask(A["v"], theta, int(round(r / p["dx"]))).astype(np.uint8)
+                if r < 0:      # no neighbourhood kept: the substrate of the whole ring
+                    mask = np.ones(p["N"], dtype=np.uint8)
+                else:
+                    mask = extract.far_mask(A["v"], theta, int(round(r / p["dx"]))).astype(np.uint8)
                 mpath = os.path.join(scratch, f"mask_{fi}_r{r}.bin"); mask.tofile(mpath)
                 arms.append((f"rec_twin_r{r}", dict(sub_u=st["Ap"], sub_mask=mpath), gen["T_cont"]))
                 arms.append((f"rec_indep_r{r}", dict(sub_u=st["B"], sub_mask=mpath), gen["T_cont"]))
