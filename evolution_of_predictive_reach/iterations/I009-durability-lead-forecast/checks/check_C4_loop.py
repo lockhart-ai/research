@@ -30,7 +30,8 @@ Pre-registered expectation E4 and WHAT WOULD CONTRADICT IT:
  runs AND the strength trait ranks above its shadows (summed-rank p < 0.05) in that arm.
  A rising mean or frontier in one arm alone is not evidence either way (X21).
 
-Run: python3 check_C4_loop.py > out_C4_loop.txt     (about 10 minutes)
+Run: python3 check_C4_loop.py 60000 12 A > out_C4_loop_A.txt, or with no scenario letter for all (the first run printed A to F into out_C4_loop.txt, about 10 minutes)
+     python3 check_C4_loop.py 60000 12 G > out_C4_loop_G.txt   and likewise H to N (scenarios added later, about 1.5 minutes each)
 """
 import sys, time
 import numpy as np
@@ -49,7 +50,7 @@ NLIN, NREP, EVERY, UP = 200, 10, 10.0, 0.05
 S_SH = 19
 
 
-def run_scenario(name, law, lam_h, beta, leak, sup, sigma, c_m, xi, a0, seed):
+def run_scenario(name, law, lam_h, beta, leak, sup, sigma, c_m, xi, a0, seed, signal="feed"):
     """Both arms (index 0 forecast, 1 ablation) x NRUN runs, batched: arrays (2, NRUN, NLIN)."""
     rng = np.random.default_rng(seed)
     taus, wts = sup
@@ -81,6 +82,10 @@ def run_scenario(name, law, lam_h, beta, leak, sup, sigma, c_m, xi, a0, seed):
     snaps_a = [[[] for _ in range(NRUN)] for _ in range(2)]
     births = 0
     arm_abl = np.array([False, True])[:, None, None]
+    # signal = "stock": every lineage reads the present stock (log, relative to its own slow running mean, in units of 0.3);
+    # the ablation arm reads the same quantity as it was LAGST steps earlier (same law, no relation to the present)
+    LAGST = int(5000 / H)
+    lnU_ref = np.log(U).copy(); ring = np.zeros((LAGST, 2, NRUN)); zst_lag = np.zeros((2, NRUN))
     for t in range(nsteps):
         rn = rng.standard_normal((2, NRUN, J))
         x = aa * x + bb * rn[0][None]; xi_ = aa * xi_ + bb * rn[1][None]
@@ -92,7 +97,13 @@ def run_scenario(name, law, lam_h, beta, leak, sup, sigma, c_m, xi, a0, seed):
         loss = K * (1 - el2); K = K - loss
         leak_ = S * (1 - ed2); S = S - leak_
         zt = x @ A.T; zi = xi_ @ A.T                                                      # (2, NRUN, NCL)
-        z = np.where(arm_abl, np.take_along_axis(zi, a_tr, -1), np.take_along_axis(zt, a_tr, -1))
+        if signal == "feed":
+            z = np.where(arm_abl, np.take_along_axis(zi, a_tr, -1), np.take_along_axis(zt, a_tr, -1))
+        else:
+            lnU_ref += (H / 1000.0) * (np.log(U) - lnU_ref)
+            zst = (np.log(U) - lnU_ref) / 0.3
+            zst_lag = ring[t % LAGST].copy(); ring[t % LAGST] = zst
+            z = np.where(arm_abl, zst_lag[..., None], zst[..., None]) * np.ones(NLIN)
         m = np.maximum(0.0, 1.0 + GS[b_tr] * z)
         bf = 1.0 - np.exp(-0.5 * RHO_ * H * m)
         b1 = S * bf; S = S - b1; K = K + ETA * b1
@@ -148,6 +159,8 @@ def run_scenario(name, law, lam_h, beta, leak, sup, sigma, c_m, xi, a0, seed):
             ranks[1, m_, r_] = shadow_rank(b_tr[m_, r_].mean(), sh_b[m_][r_].values.mean(1))
     fm = np.array([[sustained_max(snaps_a[m_][r_], w=20, k=5) for r_ in range(NRUN)] for m_ in range(2)])
     gens = births / NLIN
+    if signal != "feed":
+        print(f"\n   [signal: the PRESENT STOCK, the same for every size; 'nats held' below is the feed-forecast figure and does not apply to this signal]", end="")
     print(f"\n-- {name}: law {law}{'' if law != 'L3' else ' hazard %.2f' % lam_h}, beta {beta:.2f}, leak {leak}, sigma {sigma}, cost of memory c_m = {c_m:g} with xi = {xi:g}, start class {a0}; "
           f"{NRUN} runs x {NLIN} lineages; {TOTAL:.0f} time units = {gens:.0f} generations (births / lineages); seed {seed}")
     print(f"   mass-budget residuals (stock, reserve, capacity ledgers): {resid:+.1e}, {resid2:+.1e}, {resid3:+.1e}; "
@@ -179,6 +192,16 @@ scen = [
     ("D  hazard, interior best size, S2", "L3", 0.01, 0.25, ("eps", 0.1), S2, 0.6, 2e-4, 1.0, 3, 9404),
     ("E  as B with a cost of memory per unit, not per capacity (xi = 0)", "L2", 0.0, 1 / 3, ("eps", 0.1), S2, 0.6, 2e-3, 0.0, 3, 9405),
     ("F  as B with one timescale (tau 100)", "L2", 0.0, 1 / 3, ("eps", 0.1), S1, 0.6, 2e-4, 1.0, 3, 9406),
+    # added after C7 showed that a forecast of the stock is worth several times a forecast of the feed (a deviation; see the report)
+    ("G  as B, every lineage reads the present stock in place of a feed forecast", "L2", 0.0, 1 / 3, ("eps", 0.1), S2, 0.6, 2e-4, 1.0, 3, 9407, "stock"),
+    ("H  as F (one timescale), present stock", "L2", 0.0, 1 / 3, ("eps", 0.1), S1, 0.6, 2e-4, 1.0, 3, 9408, "stock"),
+    ("I  as A (largest wins at the mean), present stock", "L2", 0.0, 0.25, ("eps", 0.1), S2, 0.6, 2e-4, 1.0, 2, 9409, "stock"),
+    ("J  slower designs inferior at the mean by 3.5 per cent per size step (beta 0.35), present stock", "L2", 0.0, 0.35, ("eps", 0.1), S2, 0.6, 2e-4, 1.0, 3, 9410, "stock"),
+    ("K  as J, feed forecast at own lead", "L2", 0.0, 0.35, ("eps", 0.1), S2, 0.6, 2e-4, 1.0, 3, 9411),
+    # added after C8: can the conjectured direction appear if memory is a cost per unit that the smallest cannot bear?
+    ("L  slower inferior by 2.5 per cent per step (beta 0.345), present stock, memory cost PER UNIT (xi = 0) of 0.02, S1", "L2", 0.0, 0.345, ("eps", 0.1), S1, 0.6, 2e-2, 0.0, 1, 9412, "stock"),
+    ("M  as L with the memory cost per capacity (xi = 1, 2e-4)", "L2", 0.0, 0.345, ("eps", 0.1), S1, 0.6, 2e-4, 1.0, 1, 9413, "stock"),
+    ("N  as L with sizes neutral at the mean (beta 1/3)", "L2", 0.0, 1 / 3, ("eps", 0.1), S1, 0.6, 2e-2, 0.0, 1, 9414, "stock"),
 ]
 t0 = time.time()
 print(f"C4 loop: lineages with heritable size and forecast strength; rho = {RHO_}; step {H}; replacement of {NREP} of {NLIN} lineages every {EVERY:g} time units; "
@@ -191,5 +214,7 @@ for sc in scen:
 print(f"\nsummary ({time.time() - t0:.0f} s)")
 for o in out:
     verdict = "LOOP CRITERION MET" if (o["xi"] == 1.0 and o["dsize"] > 2 * o["se"] and o["p_strength"] < 0.05) else "criterion not met"
+    if o["xi"] != 1.0 and o["dsize"] > 2 * o["se"] and o["p_strength"] < 0.05:
+        verdict = "larger with the signal, and the signal selected, under a cost of memory per unit (xi = 0): the pre-registered criterion is for xi = 1"
     print(f"   {o['name']}: size class (by wealth), forecast minus ablation {o['dsize']:+.3f} (se {o['se']:.3f}); strength above shadows p = {o['p_strength']:.4f}; "
           f"share of wealth forecasting {o['fore']:.3f}; nats held {o['nats']:.3f}  ->  {verdict}")

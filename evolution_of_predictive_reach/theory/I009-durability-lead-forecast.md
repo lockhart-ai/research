@@ -236,13 +236,19 @@ all of it.** This is I006's privacy by timing obtained without any crowd of
 forecasters, from turnover alone, and it gives the direction in which value
 moves: toward the shorter lead.
 
-**3c. Consequence for the conjecture (argued from 2d, 3b).** A long-lead
-design that is inferior at the mean to a shorter-lead resident meets a
-stock whose long averages hardly move (3.4), and cannot be rescued by any
-forecast (2d). A long-lead design that is superior at the mean needs no
-forecast (1a). The design a forecast can rescue is a shorter-lead design
-beside a more durable one that holds the mean stock below its break-even
-and, being slow, leaves the stock fluctuating.
+**3c. Consequence for the conjecture (argued from 2d, 3b; the widths are
+from simulation).** A long-lead design that is inferior at the mean to a
+shorter-lead resident meets a stock whose long averages move little (3.4),
+so by 2d a forecast can rescue it only if its break-even stock is close to
+the resident's. A shorter-lead design beside a more durable resident meets
+nearly the whole of the feed's variation at its own lead, and can be
+rescued across a wider gap. A long-lead design that is superior at the mean
+needs no forecast (1a). I first wrote here that the inferior long-lead
+design "cannot be rescued by any forecast". That was an over-reading of
+(3.4), which leaves a small fraction and not zero, and `check_C7_oracle.py`
+contradicts it: with a forecast of the stock such designs are rescued at
+gaps up to 4 per cent of break-even stock (0 of 75 cases above), against 10
+to 20 per cent for shorter-lead designs.
 
 Checks: `check_C3b_who_keeps.py` part D1 for (3.2); `check_C3_competition.py`
 for 3c.
@@ -254,11 +260,15 @@ Stated in the report with ranges; the structure is:
 - A forecast's advantage over no forecast is a few per cent of a turnover
   at most, so it decides persistence only between designs whose break-even
   stocks are within a few per cent (the "band").
-- Inside the band, the designs for which a signal turns failure into
-  persistence are almost all shorter-lead than the resident. For supplies
-  with more than one timescale some of them need the forecast and fail with
-  the present value alone: this is the place where anticipation, and not
-  reaction, is necessary for persistence, and it is the fast design's.
+- Inside the band, a signal can turn failure into persistence for designs
+  on either side of the resident, but the band is several times wider for
+  the shorter-lead design, and at every gap more of them are rescued. Some
+  need the forecast and fail with the present value alone: that is where
+  anticipation, and not reaction, is necessary for persistence, and it
+  occurs mostly, not only, for the faster design.
+- What is worth forecasting is the stock. Signals taken from the stock
+  rescue several times as many designs as the feed signals do (32 and 52
+  against 6 and 6 of 108 shorter-lead cases).
 - The feed forecast at a design's own lead is not a forecast of the stock
   it will meet: among its own size, the resident's numerical response has
   removed from the stock the slow components that the forecast weights most
@@ -266,9 +276,13 @@ Stated in the report with ranges; the structure is:
 - In a crowd that all use the signal a member's value by matched removal is
   below a lone user's, and strong use is worse than none (P22 with a
   numerical response).
-- Mutual invasibility (coexistence) occurs only with a signal, and in every
-  pair in which no member's rule is worse than none the more durable member
-  has the lower mean stock: the
+- Mutual invasibility (coexistence) occurs only with a signal. With feed
+  signals and the first grid, in every pair in which no member's rule is
+  worse than none the more durable member has the lower mean stock (the
+  reverse arrangement, a slower reader of the stock with the higher
+  break-even beside a faster design without a signal, was found later in a
+  joint run, and at a smaller gap the slower reader took the whole stock):
+  the
   gleaner and opportunist arrangement, with the reserve as the buffered
   stage (the storage effect; Chesson) and information supplying the
   nonlinearity that mass action lacks.
@@ -292,8 +306,14 @@ The structure expected from Results 1 to 3, and found: where a larger size
 wins at the mean, it wins with and without forecasts and the forecast does
 not change the size reached; where sizes are neutral at the mean, forecasts
 move the population toward the shorter-lead end, where more is forecastable
-and the more durable leave more to be used. Larger, slower designs hold
-less predictive information at their own lead, not more.
+and the more durable leave more to be used; a better signal (the present
+stock) moves it further the same way. Larger, slower designs hold less
+predictive information at their own lead, not more. One exception was
+found by looking for it: if memory costs a fixed amount per unit that the
+smallest design cannot bear, and the next size is inferior at the mean by
+only a few per cent, the reader displaces the non-reader (3c) and the
+population ends one size step larger with the signal than without. Beyond
+that step both neighbours read and the faster wins, so it does not repeat.
 
 ## 7. The class covered, and the nearest class not covered
 
@@ -310,9 +330,10 @@ Not covered, nearest first.
    kinds of capacity to build, or when to reproduce. (2.2) is a ceiling for
    the timing of building only. A durable design may have a use for a
    forecast that timing does not give it.
-2. **A forecast of the stock itself**, or of competitors, in place of the
-   feed. Result 4's third item shows the feed forecast is the wrong thing
-   to hold among one's own kind.
+2. **A forecast of the stock at a lead, held by designs that act on the
+   stock** (tried here only for rare designs, with an oracle, and for
+   whole populations with the present stock), or a forecast of
+   competitors.
 3. **Uptake that saturates in the stock**, where two no-forecast designs
    can already coexist (relative nonlinearity) and the baseline changes.
 4. **Size as the dynamic variable of one builder** (the review's R2 part

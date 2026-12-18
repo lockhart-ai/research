@@ -216,6 +216,7 @@ class Batch:
             ex = np.exp(-rr * h)
             intU = Ueq * h + (self.U - Ueq) * (1 - ex) / rr
             Unew = Ueq + (self.U - Ueq) * ex
+            self.last_intU = intU                      # stock integrated over the step (read by check_C7)
             up = self.phi * self.K * intU[..., None]
             self.S += up
             b2 = self.S * bf

@@ -5,7 +5,7 @@ question: Q3.3 (with Q1.2, Q1.4 and Q5)
 scope: heredity assumed; supplied predictors
 standard: explanation
 models: []
-seeds: [C0: 9000, C1: 9101, C2: 9201, C3: 9301, C4: 9401 to 9406, C5: 9501, C6: 9601]
+seeds: [C0: 9000, C1: 9101, C2: 9201, C3: 9301, C4: 9401 to 9414, C5: 9501, C6: 9601, C7: 9701, C8: 9801]
 status: run
 verdict: pending
 ---
@@ -166,14 +166,16 @@ own lead is not a forecast of what the design will meet.** Under S1 the
 two rules are the same rule (an identity, not evidence).
 
 **2.6 Does a forecast decide whether a long-lead design persists?
-(expectation E2f: held; the conjecture is not supported in this class.)**
-`check_C3_competition.py` and `check_C3b_who_keeps.py`: every size as a
-rare design, under N, R and F at two strengths with matched removals, in
-no-forecast monocultures of every size; 4 costs of durability, 2 leak
-rules, 2 amplitudes, 3 supplies. A case counts only if the design fails
-with no forecast, invades with a signal, and the same rule fed an
-independent feed does not invade (without the last condition an inferior
-design that merely withholds looks rescued).
+(expectation E2f: held on the first grid, which could not have failed on
+this point; contradicted in part once the grid was completed.)** A case
+counts only if the design fails with no forecast, invades with a signal,
+and the same rule fed an independent feed does not invade (without the
+last condition an inferior design that merely withholds looks rescued).
+
+*First grid* (`check_C3_competition.py`, `check_C3b_who_keeps.py`): every
+size as a rare design under N, R and F at two strengths with matched
+removals, in no-forecast monocultures of every size; 4 costs of
+durability, 2 leak rules, 2 amplitudes, 3 supplies; feed signals only.
 
 | Law L2: rare design's lead against the resident's | S1 tau 100 | S2 | S3 d 0.4 |
 | --- | --- | --- | --- |
@@ -182,18 +184,66 @@ design that merely withholds looks rescued).
 | Longer: by reacting or forecasting | 7 of 328 | 7 of 324 | 4 of 324 |
 
 All 18 longer-lead cases are at beta = 1/3 with the invader's break-even
-stock 0.2 to 0.7 per cent **below** the resident's: not inferior at the
-mean, a near-tie the signal resolves. No longer-lead design inferior at the
-mean was rescued (0 cases, both laws). Under L3 flips of any kind are 0 to
-3 per cell group. A flip needs the signal to add more than the gap in
-break-even stock: at beta 0.15 and 0.25 the gap between neighbouring sizes
-is 32 and 16 per cent of a turnover and the signal adds at most 8.
+stock 0.2 to 0.7 per cent **below** the resident's: near-ties, not inferior
+designs. Under L3 flips of any kind are 0 to 3 per supply. But in this grid
+a longer-lead design is either level with the resident (beta = 1/3) or
+inferior by 27 per cent and more per size step (beta = 0.45): **it
+contained no longer-lead design inferior by a small margin, so it could
+not have shown one rescued.**
 
-So **the place where anticipation, and not reaction, is necessary for
-persistence is the shorter-lead design** beside a more durable resident,
-under a supply with more than one timescale, in about 5 to 6 per cent of
-the cases tried. The long-lead design persists by durability or not at
-all.
+*Completed grid* (`check_C7_oracle.py`, added for this reason; not
+pre-registered): nine costs of durability from 0.30 to 0.36, so that
+inferior designs with shorter and with longer leads are tried at the same
+gaps (0 to 20 per cent and beyond); law L2, sigma 0.6, three supplies,
+residents of turnover 10, 40 and 160. Four signals: the present feed, the
+feed forecast at the design's own lead, the **present stock**, and an
+**oracle** (the true future stock averaged over the design's own turnover
+kernel, which no forecast of the stock at that lead can better). Share of
+inferior rare designs rescued:
+
+| Gap in break-even stock | Shorter lead than resident: present feed / feed forecast / present stock / oracle | Longer lead than resident: the same |
+| --- | --- | --- |
+| up to 2% | 9 cases: 0.11 / 0.11 / 0.78 / 1.00 | 9 cases: 0.33 / 0.11 / 0.44 / 0.67 |
+| 2 to 4% | 15: 0.20 / 0.20 / 0.73 / 1.00 | 24: 0 / 0 / 0.38 / 0.46 |
+| 4 to 6% | 21: 0.05 / 0.05 / 0.38 / 0.86 | 24: 0 / 0 / 0 / 0 |
+| 6 to 10% | 21: 0.05 / 0.05 / 0.24 / 0.38 | 15: 0 / 0 / 0 / 0 |
+| 10 to 20% | 24: 0 / 0 / 0.04 / 0.08 | 30: 0 / 0 / 0 / 0 |
+| over 20% | 18: none | 6: none |
+| all | 108: 6 / 6 / 32 / 52 rescued | 108: 3 / 1 / 13 / 17 rescued |
+
+So:
+
+- **A forecast can be what lets a long-lead design persist**, against a
+  faster resident, when its break-even stock is within about 4 per cent of
+  the resident's (0 of 75 cases above 4 per cent, by any signal). The
+  conjecture is supported in that band, in the rare-invader sense.
+- **The band for a shorter-lead design is several times wider** (rescues
+  out to between 10 and 20 per cent with the oracle), and at every gap a
+  larger share is rescued. Result 3 gives the reason: a faster resident leaves little of
+  the stock's variation at a slower design's lead; a slower resident leaves
+  a faster design nearly all of it.
+- **What must be forecast is the stock, not the supply.** The feed signals
+  rescue 6 and 6 of 108 shorter-lead designs and 3 and 1 of 108 longer-lead
+  ones; the stock signals 32 and 52, and 13 and 17. The oracle attains a
+  median 41 per cent of the ceiling of 2.1 and at most 82; no growth rate
+  exceeds the ceiling (0 of 9,639).
+- **Anticipation as distinct from reaction.** The oracle rescues 52
+  shorter-lead designs where the present stock rescues 32, and 17
+  longer-lead designs against 13. In the first grid, forecasting the feed
+  succeeded where reacting to it failed in 5 to 6 per cent of shorter-lead
+  cases under S2 and S3 and in none under S1.
+
+The table is for a rare design entering a resident that uses no signal.
+Joint runs (`check_C8_joint_slow_reader.py`, added, could have failed):
+with both designs acting on the stock for 160,000 time units, a slower
+design that reads the present stock **displaces** a faster no-signal
+design that is superior at the mean by 2.5 per cent in three of four cases
+(its share of uptake capacity goes to 1.0000) and is excluded in the
+fourth; with the signal lagged by 5,000 time units, or with none, it is
+excluded in all four. At a gap of 5.8 per cent it persists as a minority
+beside the faster design in one case of two (5 to 24 per cent of capacity
+over the last six periods of 20,000) and is excluded in the other. Where
+the residents use the signal too, see Question 4.
 
 ### Question 3: who keeps the value
 
@@ -229,25 +279,37 @@ member's value by matched removal is below a lone forecaster's in 206 of
 size invades that crowd in 247 of 302 and 162 of 222: strong shared use is
 worse than none.
 
-**3.4 Does grading by lead persist? (E3c: held.)** No two no-forecast
-designs coexist. Mutual invasibility in which no member's rule is worse
-than none occurs only as a faster forecasting design with a slower design:
-26 pairs under L2 (19 with a slower no-forecast design), 1 under L3. In
-every one the slower member has the lower mean stock, and in none is the
-slower member the one that needs its signal. A further 277 pairs (L2) are
-mutually invasible only because one member's forecasting rule handicaps it;
-they are not counted. Joint runs (`check_C6_joint.py`, could have failed):
-in four cases the faster forecaster settles at 21, 83, 63 and 56 per cent
-of uptake capacity beside the slower design over 80,000 time units; with
-no forecast or with the matched removal it falls to zero; with a 16 per
-cent gap in break-even stock it is excluded with the forecast too. It
-depends on: break-even stocks within what the signal adds; a feed that
-fluctuates on timescales the slower member cannot follow; a reserve that
-outlasts the lean times.
+**3.4 Does grading by lead persist? (E3c: first clause held; the last
+clause contradicted once small gaps and a signal from the stock were
+tried.)** No two no-forecast designs coexist (0 of 1,316 pairs; 0 of 1,125
+cells twice). With feed signals on the first grid, mutual invasibility in
+which no member's rule is worse than none occurs only as a faster
+forecasting design with a slower design: 26 pairs under L2 (19 with a
+slower no-forecast design), 1 under L3; in every one the slower member has
+the lower mean stock, and in none is the slower member the one that needs
+its signal. A further 277 pairs (L2) are mutually invasible only because
+one member's forecasting rule handicaps it; they are not counted. Joint
+runs (`check_C6_joint.py`, could have failed): in four cases the faster
+forecaster settles at 21, 83, 63 and 56 per cent of uptake capacity beside
+the slower design over 80,000 time units; with no forecast or with the
+matched removal it falls to zero; with a 16 per cent gap in break-even
+stock it is excluded with the forecast too.
+
+That grid had no slower member inferior by a small margin. C8 (above)
+supplies it: the reverse arrangement, a **slower reader with the higher
+break-even stock beside a faster design with no signal**, persisted in one
+case (gap 5.8 per cent), and at 2.5 per cent the slower reader took the
+whole stock. So grading by lead can persist either way round. What decides
+it is **who holds a signal the other lacks**, within a band of break-even
+stocks that is several times wider when the holder is the faster design.
+It depends on: break-even stocks within what the signal adds; a stock
+that fluctuates on timescales the holder can act on and the other has not
+removed; a reserve that outlasts the lean times. With both holding the
+signal the faster wins (Question 4, scenarios G, J, M).
 
 ### Question 4: is there a loop
 
-**Not of the conjectured kind, in this class (E4 not contradicted).**
+**No loop in this class; one step in the conjectured direction appears under one assumption about the cost of memory (E4 not contradicted).**
 `check_C4_loop.py`: 200 lineages, heritable size class and forecast
 strength, 12 runs of 300 generations per arm, shadow traits from
 `lib/frontier_null.py`, ablation on the same feed.
@@ -260,6 +322,14 @@ strength, 12 runs of 300 generations per arm, shadow traits from
 | D: L3, interior best size, S2 | -0.028 (0.003) | 0.54 / 0.21 | 0.33 / 0.13 | 1.00 |
 | E: as B, memory cost per unit (xi = 0) | -1.27 (0.12) | 0.80 / 0.52 | 0.37 / 0.14 | 0.34 |
 | F: as B, S1 tau 100 | -1.55 (0.11) | 0.89 / 0.28 | 0.78 / 0.13 | 0.0002 |
+| G: as B, signal is the present stock | -2.61 (0.06) | 1.00 / 0.31 | not defined | < 0.0001 |
+| H: as F, present stock | -1.71 (0.09) | 0.99 / 0.23 | not defined | < 0.0001 |
+| I: as A, present stock | -0.002 (0.003) | 0.54 / 0.52 | not defined | 1.00 |
+| J: slower designs inferior by 3.5% per size step, present stock | -0.02 (0.003) | 1.00 / 0.06 | not defined | < 0.0001 |
+| K: as J, feed forecast | -0.014 (0.002) | 0.71 / 0.08 | 0.55 / 0.06 | 1.00 |
+| L: slower inferior by 2.5% per step, present stock, memory cost **per unit** (xi = 0) that the smallest cannot bear, S1 | **+0.73 (0.15)** | 0.68 / 0.02 | not defined | 0.002 |
+| M: as L, memory cost per capacity (xi = 1) | -0.09 (0.01) | 1.00 / 0.14 | not defined | < 0.0001 |
+| N: as L, sizes neutral at the mean | -1.55 (0.13) | 0.99 / 0.37 | not defined | < 0.0001 |
 
 - Where a larger size wins at the mean (A) it is reached with and without
   forecasts; size ranks above its shadows in both arms (p < 0.0001). That
@@ -269,8 +339,30 @@ strength, 12 runs of 300 generations per arm, shadow traits from
   population with forecasts moves **smaller and faster**, by 1.3 to 1.6
   size classes (turnover 36 against 93 in B), and holds 2.5 to 6 times the
   predictive information. The movement is toward shorter leads.
-- The loop criterion (larger with forecasts under xi = 1, and strength
-  above its shadows) is met in no scenario.
+- Scenarios G to K were added after C7 (not pre-registered). With the
+  better signal (the present stock, the same for every size) the signal is
+  taken up by nearly the whole population and ranks above its shadows in
+  every run, and the movement toward the short-lead end is larger (2.6
+  size classes in G). Where a longer-lead design could in principle be
+  rescued as a rare invader (J: a gap of 3.5 per cent per size step, inside
+  the band of 2.6), the population in which every size may use the signal
+  still ends at the smallest size, with and without the signal.
+- **Scenario L** (added after C8): if memory costs a fixed amount per
+  unit, so that the smallest size cannot bear it, and the next size up is
+  inferior at the mean by only 2.5 per cent, the population with the
+  signal ends larger and slower than the one denied it (size class 0.99
+  against 0.26; turnover 11.7 against 6.7; the signal ranks above its
+  shadows, p = 0.002; the outcome varies between runs, sd 0.53). This is
+  2.6 at the level of the population: a reader displaces a faster
+  non-reader inside the band. It is **one step**, to the smallest size
+  that can afford to read: beyond it both neighbours read and the faster
+  wins. With the same cost per capacity (M) the direction is reversed, and
+  with sizes neutral at the mean (N) the readers again sit below the
+  population denied signals.
+- The pre-registered loop criterion (larger with forecasts under xi = 1,
+  and strength above its shadows) is met in no scenario. Under xi = 1 the
+  population with signals is never larger or slower than the one denied
+  them (12 scenarios); under xi = 0 it is in one of three (L).
 - The shadow test on strength is uninformative in A to D: strength sits
   **below** its shadows in both arms (P(sum <= observed) < 0.0001), because
   shared use has an interior equilibrium at low strength (3.3) while
@@ -278,13 +370,21 @@ strength, 12 runs of 300 generations per arm, shadow traits from
   informative comparison there. My expectation that strength would rank
   above its shadows among short-lead designs was not tested by class.
 
-What stops it, in the order the results give: (i) durability replaces
-anticipation (2.2) and removes the fluctuation a forecast would relieve;
-(ii) each design's numerical response removes from the stock the structure
-longer than its own response time, so what is forecastable is left for the
-shorter lead (3.1); (iii) the supply's predictability at the lead (exact
-nats at own lead fall from 0.78 to 0.13 across sizes under S2); (iv) the
-fixed supply (2.4, absolute terms).
+What stops it, in the order the results give: (i) the fast taking the
+value: each design's numerical response removes from the stock the
+structure longer than its own response time, so most of what is
+forecastable is left for the shorter lead (3.1, 2.6), and with the signal
+open to all sizes the shorter lead wins; (ii) durability replacing
+anticipation (2.2): a design that wins by durability does not need the
+signal and does not take it up (A, I); (iii) the supply's predictability
+at the lead (exact nats at own lead fall from 0.78 to 0.13 across sizes
+under S2); (iv) the fixed supply (2.4, absolute terms). The cost of
+durability decides which size wins at the mean and so whether (i) or (ii)
+applies. The cost of memory moves the outcome by about one size class: a
+cost per unit keeps readers from being the very smallest (E against B),
+and in L it is what hands the signal to the larger design alone. That
+step is the assumption xi = 0 at work (X23); nothing in these runs repeats
+it.
 
 ### Question 5: the class
 
@@ -294,9 +394,12 @@ forecasts run under L2 and L3; under L1 size does not change the lead, so
 questions 2 to 4 reduce to one column of the L2 tables); a cost of
 durability on uptake; one decision, the timing of irreversible building
 from a leaking reserve; supplied exact forecasts of the feed; heredity;
-log-amplitudes to 0.6. Not covered, nearest first: another decision (how
-hard to work capacity, which kind to build, when to reproduce); a forecast
-of the stock or of competitors; uptake that saturates; size as the dynamic
+log-amplitudes to 0.6; and, for rare designs and for the loop, signals
+taken from the stock itself (present value; for rare designs an oracle).
+Not covered, nearest first: another decision (how hard to work capacity,
+which kind to build, when to reproduce); a forecast of the stock at a lead
+held by residents that act on it (an oracle is not causal there);
+forecasts of competitors; uptake that saturates; size as the dynamic
 variable of one builder with a collapse threshold; a store that outlasts
 turnover increasingly with size; space. **No exclusion is claimed beyond
 the class.** In particular the ceiling of 2.1 is a ceiling on timing of
@@ -308,7 +411,9 @@ equalise the whole stock.
 Matched removal for every value; for persistence, the three-part criterion
 of 2.6; for question 4, the population denied forecasts on the same feed.
 Controls that could have failed and did not: C5 (1) and (2); C3b D1; C6;
-C2 (b). Checks that cannot fail, labelled so: C0 (b); F against R under S1.
+C2 (b); C7 (1). Checks that could have failed and did: C7 (3) and C8,
+against the first draft's statements that an inferior longer-lead design
+is never rescued and never the member of a pair that needs the signal. Checks that cannot fail, labelled so: C0 (b); F against R under S1.
 
 ## Deviations
 
@@ -336,11 +441,21 @@ C2 (b). Checks that cannot fail, labelled so: C0 (b); F against R under S1.
    least wealthy lineages are replaced by halves of parents drawn by
    wealth, and the successor takes over the replaced lineage's wealth as
    its own kind. In scenario A the wealth so passed is 65 per cent of
-   uptake (7 to 16 elsewhere), so the speed of change there is not
-   interpretable; both arms share the scheme.
+   uptake (the same in I; 2 to 16 elsewhere), so the speed of change
+   there is not interpretable; both arms share the scheme.
 9. L4 and the cost on yield in place of uptake: baseline only, or not run.
 10. One process at a time was not kept for about two minutes early on (a
     short test beside the first baseline run).
+11. **C7, C8 and scenarios G to N of C4 were not pre-registered.** They
+    were added after the first draft of this report, on seeing that C3's
+    grid could not have contradicted E2f or the last clause of E3c for
+    small gaps, and that C2 had found the feed forecast to be the wrong
+    signal. They changed the answers to questions 2 and 3 (a long-lead
+    design can be rescued and can displace a faster one, in a narrow
+    band) and qualified question 4 (scenario L). The first draft's
+    statements that an inferior long-lead design is never rescued, and
+    that the durable member of a coexisting pair never needs the signal,
+    were wrong beyond the first grid and are withdrawn.
 
 ## Candidate principles
 
@@ -351,25 +466,32 @@ C2 (b). Checks that cannot fail, labelled so: C0 (b); F against R under S1.
    below the reserve's, on the stock as the community leaves it; a design
    can be rescued by a forecast only if the stock averaged over its own
    turnover time sometimes exceeds its break-even.
-3. **Value moves to the shorter lead by turnover alone.** A consumer's
-   numerical response removes the supply's structure on timescales longer
-   than its response time and leaves the shorter; so what is forecastable
-   in a shared stock is left for designs faster than the residents.
-4. **Under competition the forecaster is the fast one.** Grading by lead
-   persists as a durable design with the lower break-even stock and no
-   forecast beside a faster design that needs a signal.
-5. **A method.** Value by matched removal can be positive for a rule worse
+3. **Most of the value moves to the shorter lead, by turnover alone.** A
+   consumer's numerical response removes the supply's structure on
+   timescales longer than its response time and leaves the shorter. A
+   forecast can make a design persist against a resident on either side,
+   but the band of break-even stocks in which it can is several times
+   wider for the faster design (to 10 to 20 per cent against 4 here).
+4. **What is worth forecasting is the stock the design will meet, not the
+   supply**, and the two differ by exactly what the residents have
+   removed.
+5. **Who holds a signal the other lacks decides, inside the band; under
+   open use the faster wins.** A reader can displace or live beside a
+   non-reader on either side of it in lead. With signals open to every
+   size the population moves toward the shorter lead. A cost of memory per
+   unit closes the signal to the smallest and gives the larger one step.
+6. **A method.** Value by matched removal can be positive for a rule worse
    than none, and advantage over no forecast can be positive from
    withholding alone. Persistence needs: fails without, succeeds with,
    fails with the matched removal.
 
 ## Attempted derivation
 
-Principles 1 and 2 are proved (theory note 2a, 2b, 2d). Principle 3 is
-derived by linearisation (3a, 3b) and checked at sigma 0.3 for one
-timescale. Principle 4 is argued from 2 and 3 and found in simulation; it
-is not proved, and the size of the band in which it holds is measured, not
-derived. It breaks where the fast cannot equalise the stock (space).
+Principles 1 and 2 are proved (theory note 2a, 2b, 2d). The mechanism of
+principle 3 is derived by linearisation (3a, 3b) and checked at sigma 0.3
+for one timescale; the widths of the two bands are measured at sigma 0.6,
+not derived. Principles 4 and 5 are from simulation, with 3a as the
+reason. All of it breaks where the fast cannot equalise the stock (space).
 
 ## Relation to what was already known
 
@@ -425,14 +547,21 @@ may not have asked: what a forecast is worth to each design and who keeps
 it. Among sources read at tool-summary level none combines a cue's value
 with competition for a shared stock, a lead tied to size, and competing
 users; I did not find, and cannot exclude, such a treatment in the seed
-bank literature. (d) The method of principle 5. Everything in Question 1 is
+bank literature. (d) The method of principle 6. Everything in Question 1 is
 restated.
 
 ## What it does not show
 
 - Nothing about prediction arising; nothing physics-alone.
-- Not that long-lead designs never need forecasts: only that the timing of
-  building gives them none here.
+- Not that long-lead designs never need forecasts. One can be rescued by
+  a forecast of the stock within about 4 per cent of break-even (as a rare
+  design entering residents that use no signal); other decisions than the
+  timing of building were not tried.
+- The rescue bands are from one law (L2), one amplitude (0.6), one leak
+  rule and three resident sizes; the joint runs of the reverse arrangement
+  are six cases with one strength.
+- Scenario L is one parameter set (12 runs); the size of the step and the
+  range of costs over which it appears were not mapped.
 - The ceiling is attained to at most 57 per cent by the rules run; better
   rules were not sought.
 - One build rate for forecasts; amplitudes to 0.6; turnover 5 to 320
