@@ -1,0 +1,495 @@
+{
+ "base": {
+  "0": {
+   "A": {
+    "checksum": "25e75db7da0f4e34",
+    "seed": 24001,
+    "seed_drive": 24001
+   },
+   "Ap": {
+    "checksum": "86604d01cbe18499",
+    "seed": 24002,
+    "seed_drive": 24001
+   },
+   "B": {
+    "checksum": "d326c3150aae5a4d",
+    "seed": 24003,
+    "seed_drive": 24003
+   }
+  },
+  "1": {
+   "A": {
+    "checksum": "334ba7cf0caf9b10",
+    "seed": 24011,
+    "seed_drive": 24011
+   },
+   "Ap": {
+    "checksum": "75ac6c862206aab6",
+    "seed": 24012,
+    "seed_drive": 24011
+   },
+   "B": {
+    "checksum": "2aa86591972a0f8e",
+    "seed": 24013,
+    "seed_drive": 24013
+   }
+  },
+  "10": {
+   "A": {
+    "checksum": "17055a556b7a9f6c",
+    "seed": 24101,
+    "seed_drive": 24101
+   },
+   "Ap": {
+    "checksum": "0df0c73f4e878c6c",
+    "seed": 24102,
+    "seed_drive": 24101
+   },
+   "B": {
+    "checksum": "60302b44a1219ac5",
+    "seed": 24103,
+    "seed_drive": 24103
+   }
+  },
+  "11": {
+   "A": {
+    "checksum": "eca861978d519e01",
+    "seed": 24111,
+    "seed_drive": 24111
+   },
+   "Ap": {
+    "checksum": "038a69618a7dae2d",
+    "seed": 24112,
+    "seed_drive": 24111
+   },
+   "B": {
+    "checksum": "18f356c45f448359",
+    "seed": 24113,
+    "seed_drive": 24113
+   }
+  },
+  "12": {
+   "A": {
+    "checksum": "4750ea3b9d3cd656",
+    "seed": 24121,
+    "seed_drive": 24121
+   },
+   "Ap": {
+    "checksum": "a3a65c24a183c227",
+    "seed": 24122,
+    "seed_drive": 24121
+   },
+   "B": {
+    "checksum": "0c617d427c8215cf",
+    "seed": 24123,
+    "seed_drive": 24123
+   }
+  },
+  "13": {
+   "A": {
+    "checksum": "ea06237b36bdeb49",
+    "seed": 24131,
+    "seed_drive": 24131
+   },
+   "Ap": {
+    "checksum": "67756ae583e96034",
+    "seed": 24132,
+    "seed_drive": 24131
+   },
+   "B": {
+    "checksum": "e313d9af1ee15d6e",
+    "seed": 24133,
+    "seed_drive": 24133
+   }
+  },
+  "14": {
+   "A": {
+    "checksum": "70684f0ac6644f07",
+    "seed": 24141,
+    "seed_drive": 24141
+   },
+   "Ap": {
+    "checksum": "777337f885442d84",
+    "seed": 24142,
+    "seed_drive": 24141
+   },
+   "B": {
+    "checksum": "64185fd37d47afcc",
+    "seed": 24143,
+    "seed_drive": 24143
+   }
+  },
+  "15": {
+   "A": {
+    "checksum": "7b5dca6b443ed9d7",
+    "seed": 24151,
+    "seed_drive": 24151
+   },
+   "Ap": {
+    "checksum": "929d7c279f0b281a",
+    "seed": 24152,
+    "seed_drive": 24151
+   },
+   "B": {
+    "checksum": "f6136ca4e5919346",
+    "seed": 24153,
+    "seed_drive": 24153
+   }
+  },
+  "16": {
+   "A": {
+    "checksum": "70405a7f5f928bda",
+    "seed": 24161,
+    "seed_drive": 24161
+   },
+   "Ap": {
+    "checksum": "7ed5de3de8a7fe2b",
+    "seed": 24162,
+    "seed_drive": 24161
+   },
+   "B": {
+    "checksum": "f1fc4dce23de901f",
+    "seed": 24163,
+    "seed_drive": 24163
+   }
+  },
+  "17": {
+   "A": {
+    "checksum": "4d68471f2556cb54",
+    "seed": 24171,
+    "seed_drive": 24171
+   },
+   "Ap": {
+    "checksum": "7f7f2a0831cdccc4",
+    "seed": 24172,
+    "seed_drive": 24171
+   },
+   "B": {
+    "checksum": "82b63c7a64be9fbf",
+    "seed": 24173,
+    "seed_drive": 24173
+   }
+  },
+  "18": {
+   "A": {
+    "checksum": "8bdeb631eebadbca",
+    "seed": 24181,
+    "seed_drive": 24181
+   },
+   "Ap": {
+    "checksum": "8f4b79a393f18b34",
+    "seed": 24182,
+    "seed_drive": 24181
+   },
+   "B": {
+    "checksum": "b22cfe803320540c",
+    "seed": 24183,
+    "seed_drive": 24183
+   }
+  },
+  "19": {
+   "A": {
+    "checksum": "36b9d16ca1e38dda",
+    "seed": 24191,
+    "seed_drive": 24191
+   },
+   "Ap": {
+    "checksum": "5161ba8495c9113e",
+    "seed": 24192,
+    "seed_drive": 24191
+   },
+   "B": {
+    "checksum": "1bd7b4ba8da5f979",
+    "seed": 24193,
+    "seed_drive": 24193
+   }
+  },
+  "2": {
+   "A": {
+    "checksum": "0cc888f022265d50",
+    "seed": 24021,
+    "seed_drive": 24021
+   },
+   "Ap": {
+    "checksum": "3dec86f811a275ab",
+    "seed": 24022,
+    "seed_drive": 24021
+   },
+   "B": {
+    "checksum": "6bef285d65cb1215",
+    "seed": 24023,
+    "seed_drive": 24023
+   }
+  },
+  "20": {
+   "A": {
+    "checksum": "c3108c1ce8a084e6",
+    "seed": 24201,
+    "seed_drive": 24201
+   },
+   "Ap": {
+    "checksum": "1dc090d8dd80dd5a",
+    "seed": 24202,
+    "seed_drive": 24201
+   },
+   "B": {
+    "checksum": "821879925c8c725b",
+    "seed": 24203,
+    "seed_drive": 24203
+   }
+  },
+  "21": {
+   "A": {
+    "checksum": "a66bb67eced8ce67",
+    "seed": 24211,
+    "seed_drive": 24211
+   },
+   "Ap": {
+    "checksum": "d1c752944c893309",
+    "seed": 24212,
+    "seed_drive": 24211
+   },
+   "B": {
+    "checksum": "79229e803ff28ce5",
+    "seed": 24213,
+    "seed_drive": 24213
+   }
+  },
+  "22": {
+   "A": {
+    "checksum": "390107373b4e4a6d",
+    "seed": 24221,
+    "seed_drive": 24221
+   },
+   "Ap": {
+    "checksum": "4393db6f20f6722a",
+    "seed": 24222,
+    "seed_drive": 24221
+   },
+   "B": {
+    "checksum": "fc8b8c1f93336888",
+    "seed": 24223,
+    "seed_drive": 24223
+   }
+  },
+  "23": {
+   "A": {
+    "checksum": "a761b0fa370073d5",
+    "seed": 24231,
+    "seed_drive": 24231
+   },
+   "Ap": {
+    "checksum": "f02ca9e5ab8d959d",
+    "seed": 24232,
+    "seed_drive": 24231
+   },
+   "B": {
+    "checksum": "28a866aa49cf5086",
+    "seed": 24233,
+    "seed_drive": 24233
+   }
+  },
+  "3": {
+   "A": {
+    "checksum": "5f614b65f3e4cd25",
+    "seed": 24031,
+    "seed_drive": 24031
+   },
+   "Ap": {
+    "checksum": "5fa95490ed6d32c1",
+    "seed": 24032,
+    "seed_drive": 24031
+   },
+   "B": {
+    "checksum": "528e6010b81a316f",
+    "seed": 24033,
+    "seed_drive": 24033
+   }
+  },
+  "4": {
+   "A": {
+    "checksum": "587411eeaa83d4c9",
+    "seed": 24041,
+    "seed_drive": 24041
+   },
+   "Ap": {
+    "checksum": "f3c2e7025a5b0418",
+    "seed": 24042,
+    "seed_drive": 24041
+   },
+   "B": {
+    "checksum": "d38a733205b6079b",
+    "seed": 24043,
+    "seed_drive": 24043
+   }
+  },
+  "5": {
+   "A": {
+    "checksum": "7bc0c11bf70694a1",
+    "seed": 24051,
+    "seed_drive": 24051
+   },
+   "Ap": {
+    "checksum": "cdd15607bc86501e",
+    "seed": 24052,
+    "seed_drive": 24051
+   },
+   "B": {
+    "checksum": "923d4a6716d2a914",
+    "seed": 24053,
+    "seed_drive": 24053
+   }
+  },
+  "6": {
+   "A": {
+    "checksum": "c30cdcf7d6932639",
+    "seed": 24061,
+    "seed_drive": 24061
+   },
+   "Ap": {
+    "checksum": "0d6d39bfae643382",
+    "seed": 24062,
+    "seed_drive": 24061
+   },
+   "B": {
+    "checksum": "c6a45bcf66ae59f9",
+    "seed": 24063,
+    "seed_drive": 24063
+   }
+  },
+  "7": {
+   "A": {
+    "checksum": "1dbe0de791739a67",
+    "seed": 24071,
+    "seed_drive": 24071
+   },
+   "Ap": {
+    "checksum": "ee16e2a5d16d20c1",
+    "seed": 24072,
+    "seed_drive": 24071
+   },
+   "B": {
+    "checksum": "9823ffdd4b86a35d",
+    "seed": 24073,
+    "seed_drive": 24073
+   }
+  },
+  "8": {
+   "A": {
+    "checksum": "2f1374f715857588",
+    "seed": 24081,
+    "seed_drive": 24081
+   },
+   "Ap": {
+    "checksum": "eda9fd060fc3e653",
+    "seed": 24082,
+    "seed_drive": 24081
+   },
+   "B": {
+    "checksum": "0ae34fdac33a6abf",
+    "seed": 24083,
+    "seed_drive": 24083
+   }
+  },
+  "9": {
+   "A": {
+    "checksum": "4c2a880e2cd6af8d",
+    "seed": 24091,
+    "seed_drive": 24091
+   },
+   "Ap": {
+    "checksum": "1ad4e7cdcd30c149",
+    "seed": 24092,
+    "seed_drive": 24091
+   },
+   "B": {
+    "checksum": "9582636736ee29ed",
+    "seed": 24093,
+    "seed_drive": 24093
+   }
+  }
+ },
+ "common": {
+  "Du": 1.0,
+  "Dv": 0.01,
+  "F_hi": 0.05,
+  "F_lo": 0.01,
+  "Lr": 125,
+  "N": 4000,
+  "dt": 0.1,
+  "dx": 0.2,
+  "kappa": 0.09,
+  "n_init": 16,
+  "sigma_u": 0.002,
+  "sigma_v": 0.02,
+  "t_switch": 100
+ },
+ "condition": {
+  "drive": 0,
+  "forks": [
+   {
+    "arms": [
+     "drive"
+    ],
+    "t": 2000
+   },
+   {
+    "arms": [
+     "drive"
+    ],
+    "t": 2600
+   }
+  ],
+  "n_hist": 24,
+  "p_stay": 0.9,
+  "seed0": 24000
+ },
+ "general": {
+  "T_comb": 400,
+  "T_cont": 600,
+  "comb_W": 125,
+  "comb_bins": [
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    50
+   ],
+   [
+    50,
+    100
+   ],
+   [
+    100,
+    200
+   ],
+   [
+    200,
+    300
+   ],
+   [
+    300,
+    400
+   ]
+  ],
+  "comb_zone": 50,
+  "horizons": [
+   100,
+   200,
+   400,
+   600
+  ],
+  "radii": [
+   -1,
+   0,
+   1,
+   2,
+   4,
+   8
+  ],
+  "t_out": 10,
+  "theta": 0.1
+ }
+}
