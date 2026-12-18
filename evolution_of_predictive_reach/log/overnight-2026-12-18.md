@@ -48,7 +48,7 @@ of 18 December.
 - [ ] Inventory A001 returns: read `INVENTORY.md` and `PROPOSED-LEDGER.md`,
       spot-check the most important claims against the archive files, then
       enter what holds into the ledgers. Merge.
-- [x] L002 (closest prior art): merged 18 Dec 00:05.
+- [x] L002 (closest prior art): merged.
 - [ ] L003 (Still's results, reference index)
       return: check the key claims, update `literature/alerts.md`, correct any
       ledger entry L003 finds inaccurate. Merge.
@@ -101,8 +101,9 @@ of 18 December.
 
 ## Progress notes
 
-Append dated lines below as each item completes.
+Append dated lines below as each item completes. Take the time from the
+system clock (`TZ=America/Toronto date`), not from memory.
 
-- 2026-12-17 23:30. I001 assessed (supported, narrowed) and merged. Programme
+- 2026-12-17, about 23:25 (Toronto). I001 assessed (supported, narrowed) and merged. Programme
   comparison A002 merged. A001, L002 and L003 running.
-- 2026-12-18 00:05. L002 merged. Main points: function has been shown in Gray-Scott spots only with designed memory (Bartlett and Louapre 2022) and in an undesigned multistable network without any information or energy measure (Rivoire and Bunin, now PNAS 2026). Lee, Flack and Krakauer 2024 derive that optimal memory grows as the square root of environmental persistence, and that feedback on the environment lengthens memory when returns are private and shortens it when they are shared. Both nearest models saturate. A001 and L003 still running.
+- 2026-12-17 23:31 (Toronto). L002 merged. Main points: function has been shown in Gray-Scott spots only with designed memory (Bartlett and Louapre 2022) and in an undesigned multistable network without any information or energy measure (Rivoire and Bunin, now PNAS 2026). Lee, Flack and Krakauer 2024 derive that optimal memory grows as the square root of environmental persistence, and that feedback on the environment lengthens memory when returns are private and shortens it when they are shared. Both nearest models saturate. A001 and L003 still running.
