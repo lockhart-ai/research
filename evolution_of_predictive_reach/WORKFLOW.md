@@ -141,5 +141,12 @@ permission prompt waits for the owner.
   work in this environment.
 - Astra posts through the owner's GitHub account and signs each review
   "Astra · Independent review" with the commit reviewed.
-- The coordinating session reads open threads at the start of each working
-  session and when the owner says a review is in, and replies in the thread.
+- **A watcher after every pull request.** As soon as the coordinating
+  session opens a pull request, or pushes a revision in answer to a review,
+  it sets a check that runs every five minutes: read the pull request's
+  reviews, line comments and conversation, and act on anything new (answer
+  in the threads, revise, and merge once accepted). The check renews itself
+  until the pull request is merged or closed. If three hours pass with
+  nothing new it stops and the session tells the owner.
+- The coordinating session also reads open threads at the start of each
+  working session and when the owner says a review is in.
