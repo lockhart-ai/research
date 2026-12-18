@@ -9,7 +9,10 @@ survives to horizon H if a member is present in the frame at H).
 Zones. Each region of Lr cells is split into the edge zone on its low-x
 side (the first `edge` cells), the middle (the cells between) and the edge
 zone on its high-x side (the last `edge` cells). A pulse is counted in the
-zone that holds the middle cell of its run.
+zone that holds the middle cell of its run. After the review the zone
+measure was moved to lib/zones.py, with tests against known answers
+(lib/test_zones.py); the numbers it gives are unchanged (one history of each
+stage regenerated and compared, see the report).
 """
 import os
 import sys
@@ -22,6 +25,7 @@ sys.path.insert(0, os.path.join(ROOT, "lib"))
 sys.path.insert(0, os.path.join(ROOT, "models", "M01-rd-spots"))
 import m01io  # noqa: E402
 import subsystems  # noqa: E402
+import zones  # noqa: E402
 
 
 def measures(prefix, theta, horizons, Lr, edge, bin_len, track_until):
@@ -47,7 +51,6 @@ def measures(prefix, theta, horizons, Lr, edge, bin_len, track_until):
     nf = len(t)
     cons_cell = u * v * v * dx
     out = dict(t=rel, n=np.zeros(nf), V=v.sum(axis=1) * dx, cons=cons_cell.sum(axis=1))
-    zone_of = np.full(Lr, 1); zone_of[:edge] = 0; zone_of[Lr - edge:] = 2
     cnt = np.zeros((nf, nreg, 3))
     tr = subsystems.Tracker(theta, N)
     roots, alive_roots = [], []
@@ -65,14 +68,8 @@ def measures(prefix, theta, horizons, Lr, edge, bin_len, track_until):
         else:
             seg = subsystems.segments(v[k], theta)
         out["n"][k] = len(seg)
-        if len(seg):
-            c = ((seg[:, 0] + seg[:, 1] // 2) % N).astype(int)       # middle cell of each run
-            np.add.at(cnt[k], (c // Lr, zone_of[c % Lr]), 1.0)
-
-    def zones(a):
-        a = a.reshape(nf, nreg, Lr)
-        return np.stack([a[:, :, :edge].sum(axis=2), a[:, :, edge:Lr - edge].sum(axis=2), a[:, :, Lr - edge:].sum(axis=2)], axis=2)
-    vz, cz = zones(v * dx), zones(cons_cell)
+        cnt[k] = zones.zone_counts(seg, N, Lr, edge)
+    vz, cz = zones.zone_sums(v * dx, Lr, edge), zones.zone_sums(cons_cell, Lr, edge)
     nb = int(round(rel[-1] / bin_len))
     zb = np.zeros((nb, nreg, 3, 3), dtype=np.float32)
     for b in range(nb):

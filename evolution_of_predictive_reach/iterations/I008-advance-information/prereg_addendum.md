@@ -109,3 +109,40 @@ Readings of each outcome and the three caveats as in `prereg.md`.
 **Cost.** About 30 minutes on two cores. The brief's stop rule allows it
 only if the first campaign ends in time; if it cannot be run, the failure
 is returned as a blocker with this design as the proposal.
+
+---
+
+## Note added on 2026-12-18 after the independent review
+
+The text above is as committed in 62496fd and has not been edited. Two of
+its statements are wrong, and one statement of `prereg.md` needs the same
+qualification. The review (`review.md`, "Order and integrity", "The failed
+calibration" and "Errors") found all three.
+
+1. **"Four of the twenty-four histories had finished."** Nine had. The
+   ninth (H3 history 4) finished three seconds before the commit and its
+   output file is in that commit. Only the first history of each condition
+   had been looked at.
+2. **"No arm returns a region to a level it held within the 700 time units
+   before."** False. The statement ignored the wrap of the ring of 32
+   regions (3 = 7 x 5 mod 32). Under a history with a jump of +7, arm -3
+   gives every region, in its first interval after the fork, the level it
+   held 500 time units before the fork. Arms -1, +1 and +3 make their first
+   return after 700 time units (in their third, fourth and sixth intervals;
+   arm -1 again in its seventh), and arm +7 makes none. The full list for
+   every arm of every condition is in `analysis/out_stage2/posthoc.md`
+   ("Returns to levels held before the fork") and in the report's
+   deviations. The consequence was looked for and not found: the second
+   stage's calibrations show nothing interval by interval, and the
+   reviewer's table of pulse count by a region's own sequence of levels
+   predicts +0.15%, -0.27% and -0.61% for them.
+3. **`prereg.md`, "the same law of the feed in time at every point"** (and
+   "the temporal law at a point up to three switches" under Ablation). True
+   between arms after the fork. Across the fork the sequence of levels at a
+   point mixes the history's jump with the arm's, and it differs between
+   arms. This is what broke the first stage.
+
+Also for the record: the second stage is a registered test for contrasts 1
+and 2 only. Contrast 3, which this addendum lists among "the contrasts" of
+the stage, is computed from the first stage's H1 histories and is not
+second-stage data; the report now says so.

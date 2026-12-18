@@ -7,6 +7,8 @@ Usage: posthoc.py <runs/out> <analysis/out_stage2>
    how fast it turns round when the jump is reversed in histories that have it (H1).
 2. Whole-ring pulse count of every arm by time bin, per cent of the mean over the arms of that fork: the course of
    "continuing against reversing" in H1.
+Added after the review: 3. returns to earlier levels by ring arithmetic; 4. the scatter between two arms of one
+history; 5. the first stage's third calibration against the pattern's runs of three equal levels.
 """
 import glob
 import os
@@ -56,6 +58,67 @@ for c in ("H7", "H1"):
         mean = np.mean([per[s] for s in arms], axis=0)
         L.append(f"| ({b * 100}, {(b + 1) * 100}] | " + " | ".join(ci(100 * (per[s] - mean) / mean) for s in arms) + f" | {mean.mean():.1f} |")
     L.append("")
+# ---- added after the review ------------------------------------------------------------------------------------
+# 3. Returns to levels held before the fork, by ring arithmetic. In interval i after the fork (i = 1 the first) arm s
+#    gives region j the level that region j - s i held in the last interval before the fork. Under a base jump b the
+#    region itself held, m intervals before that one, the level then at j + b m. So the arm returns a region to a level
+#    it held when -s i = b m (mod 32). The gap is the time from the end of the earlier holding to the start of the new.
+NREG = 32
+L.append("## Returns to levels held before the fork (ring arithmetic; added after the review)\n")
+L.append("Interval after the fork in which the arm gives every region a level it held before, with the time since that holding ended; earlier holdings up to 12 intervals back. Between arms the law of the feed at a point is the same only after the fork; across it, it is not.\n")
+L.append("| Histories under | Arm | Returns (interval after the fork: time units since the level was held) |")
+L.append("| --- | --- | --- |")
+for c, base, arms in (("H3", 3, (1, -1, 3, -3, 5)), ("H1", 1, (1, -1, 3, -3, 5)), ("H7", 7, (1, -1, 3, -3, 7))):
+    for s in arms:
+        hits = []
+        for i in range(1, 9):
+            for m in range(1, 13):
+                if (-s * i - base * m) % NREG == 0:
+                    hits.append(f"{i}: {(m - 1) * 100 + (i - 1) * 100 + 100}")
+        L.append(f"| {base:+d} ({c}) | {s:+d} | {'; '.join(hits) if hits else 'none'} |")
+L.append("")
+
+# 4. Scatter between two arms of one history: standard deviation over histories of the difference in whole-ring pulse
+#    count over (100, 800], per cent of the mean of the two arms.
+L.append("## Scatter between two arms of one history (added after the review)\n")
+L.append("Standard deviation over the 12 histories of the difference in whole-ring pulse count over (100, 800], per cent of the two arms' mean; forks averaged first.\n")
+L.append("| Histories | Arms | Mean difference | Standard deviation |")
+L.append("| --- | --- | --- | --- |")
+
+
+def armwin(H, s):
+    t = H["t"]; sel = (t > 100 + 1e-9) & (t <= 800 + 1e-9)
+    return np.mean([H["n"][i][sel].mean() for i in np.flatnonzero(H["arm_s"] == s)])
+
+
+for c, pairs in (("H3", ((1, -1), (3, -3), (3, 5), (1, 3))), ("H7", ((1, -1), (3, -3), (3, 7), (1, 3))), ("H1", ((1, -1), (3, -3), (3, 5)))):
+    hs = load(c)
+    for a_, b_ in pairs:
+        d = np.array([100 * (armwin(H, a_) - armwin(H, b_)) / (0.5 * (armwin(H, a_) + armwin(H, b_))) for H in hs])
+        L.append(f"| {c} | {a_:+d} minus {b_:+d} | {d.mean():+.2f} | {d.std(ddof=1):.2f} |")
+L.append("")
+
+# 5. The first stage's third calibration against the pattern's runs of three equal levels. Within an arm the number of
+#    regions whose level is the same in three consecutive intervals is fixed by the pair counts (8 of 32, high and low
+#    together) for every jump in the balanced set; how the 8 divide between high and low is not fixed.
+hs = load("H3")
+c3 = np.array([100 * (armwin(H, 3) - armwin(H, 5)) / (0.5 * (armwin(H, 3) + armwin(H, -3))) for H in hs])
+
+
+def triples(g, s, val):
+    return int(((g == val) & (np.roll(g, s) == val) & (np.roll(g, 2 * s) == val)).sum())
+
+
+hi3 = np.array([triples(H["pattern"], 3, 1) for H in hs]); lo3 = np.array([triples(H["pattern"], 3, 0) for H in hs])
+hi5 = np.array([triples(H["pattern"], 5, 1) for H in hs]); lo5 = np.array([triples(H["pattern"], 5, 0) for H in hs])
+x = (hi3 - hi5).astype(float)
+sl = stats.linregress(x, c3)
+L.append("## First-stage calibration 3 and the pattern's runs of three equal levels (added after the review)\n")
+L.append(f"Runs of three high levels under a jump of 3: {hi3.tolist()}; of three low: {lo3.tolist()} (sum {sorted(set((hi3 + lo3).tolist()))}).")
+L.append(f"Under a jump of 5: high {hi5.tolist()}; low {lo5.tolist()} (sum {sorted(set((hi5 + lo5).tolist()))}).")
+L.append(f"Regression of calibration 3 (arm +3 minus arm +5, per cent) on the difference in the number of high runs of three between the two jumps: "
+         f"slope {sl.slope:+.2f}% per run (se {sl.stderr:.2f}), r = {sl.rvalue:+.2f}, share of variance {sl.rvalue ** 2:.2f}.")
+L.append("")
 with open(os.path.join(outdir, "posthoc.md"), "w") as f:
     f.write("\n".join(L) + "\n")
 print("\n".join(L))

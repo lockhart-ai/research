@@ -52,3 +52,49 @@
 | (600, 700] | -0.4 [-3.6, +2.7] | +0.1 [-3.0, +3.2] | +1.9 [-1.8, +5.6] | +1.3 [-1.3, +3.9] | -2.9 [-5.3, -0.5] | 37.0 |
 | (700, 800] | -1.3 [-4.8, +2.2] | +1.1 [-1.5, +3.6] | +0.9 [-2.9, +4.6] | +0.8 [-2.0, +3.5] | -1.4 [-3.7, +0.9] | 37.3 |
 
+## Returns to levels held before the fork (ring arithmetic; added after the review)
+
+Interval after the fork in which the arm gives every region a level it held before, with the time since that holding ended; earlier holdings up to 12 intervals back. Between arms the law of the feed at a point is the same only after the fork; across it, it is not.
+
+| Histories under | Arm | Returns (interval after the fork: time units since the level was held) |
+| --- | --- | --- |
+| +3 (H3) | +1 | 2: 1100; 5: 1300; 8: 1500 |
+| +3 (H3) | -1 | 1: 1100; 3: 300; 4: 1500; 6: 700 |
+| +3 (H3) | +3 | none |
+| +3 (H3) | -3 | 1: 100; 2: 300; 3: 500; 4: 700; 5: 900; 6: 1100; 7: 1300; 8: 1500 |
+| +3 (H3) | +5 | 1: 900; 4: 700; 8: 1500 |
+| +1 (H1) | +1 | none |
+| +1 (H1) | -1 | 1: 100; 2: 300; 3: 500; 4: 700; 5: 900; 6: 1100; 7: 1300; 8: 1500 |
+| +1 (H1) | +3 | 7: 1700; 8: 1500 |
+| +1 (H1) | -3 | 1: 300; 2: 700; 3: 1100; 4: 1500 |
+| +1 (H1) | +5 | 4: 1500; 5: 1100; 6: 700 |
+| +7 (H7) | +1 | 1: 900; 4: 700; 8: 1500 |
+| +7 (H7) | -1 | 3: 700; 6: 1500; 7: 700 |
+| +7 (H7) | +3 | 4: 1500; 5: 1100; 6: 700 |
+| +7 (H7) | -3 | 1: 500; 2: 1100; 7: 900; 8: 1500 |
+| +7 (H7) | +7 | none |
+
+## Scatter between two arms of one history (added after the review)
+
+Standard deviation over the 12 histories of the difference in whole-ring pulse count over (100, 800], per cent of the two arms' mean; forks averaged first.
+
+| Histories | Arms | Mean difference | Standard deviation |
+| --- | --- | --- | --- |
+| H3 | +1 minus -1 | -0.91 | 2.35 |
+| H3 | +3 minus -3 | -2.99 | 2.51 |
+| H3 | +3 minus +5 | -2.58 | 6.69 |
+| H3 | +1 minus +3 | +4.58 | 3.87 |
+| H7 | +1 minus -1 | +0.03 | 1.61 |
+| H7 | +3 minus -3 | +0.29 | 2.90 |
+| H7 | +3 minus +7 | +0.70 | 6.30 |
+| H7 | +1 minus +3 | +1.67 | 4.10 |
+| H1 | +1 minus -1 | -3.34 | 3.13 |
+| H1 | +3 minus -3 | -0.13 | 5.27 |
+| H1 | +3 minus +5 | +2.38 | 6.38 |
+
+## First-stage calibration 3 and the pattern's runs of three equal levels (added after the review)
+
+Runs of three high levels under a jump of 3: [3, 5, 4, 5, 4, 5, 4, 4, 4, 4, 4, 4]; of three low: [5, 3, 4, 3, 4, 3, 4, 4, 4, 4, 4, 4] (sum [8]).
+Under a jump of 5: high [5, 5, 4, 3, 5, 3, 5, 5, 4, 4, 4, 4]; low [3, 3, 4, 5, 3, 5, 3, 3, 4, 4, 4, 4] (sum [8]).
+Regression of calibration 3 (arm +3 minus arm +5, per cent) on the difference in the number of high runs of three between the two jumps: slope +3.29% per run (se 1.51), r = +0.57, share of variance 0.32.
+

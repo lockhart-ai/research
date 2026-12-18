@@ -71,7 +71,9 @@ change).
   direction, exactly half of the regions change level at every switch, so a
   region's next level is unrelated to its present one, as under D3. With
   m = 2 and 3 the same holds between a region's level and the one it had two
-  and three switches earlier, whatever the jump. `jump_lags=1` gives the
+  and three switches earlier, whatever the jump. Between arms restarted
+  from one state this holds from the fork on and not across it (see the
+  second limit below). `jump_lags=1` gives the
   condition as the reviewer wrote it (separations 1, 3 and 5 only); under
   that condition the number of unequal pairs at separations 2, 6 and 10 is
   free and differs between them by 4 regions (standard deviation over
@@ -106,14 +108,49 @@ change).
   `jump_s`, `jump_lags` and `jump_draws` (the number of arrangements drawn
   before one was accepted).
 
-A second limit, found in I008: arms that differ in the sign of the jump are
-mirror images in the feed they receive after a fork and not in the fields
-they start from. In a history under a jump of s, the levels a region held
-before lie s, 2s, ... regions to one side, and a restart with the jump -s
-hands them back in reverse order while the pulse numbers still reflect
-them. A restart with a reversed jump of another size (for example -1 or
--3 from a history under +7) reaches the first such level only after 7
-switches.
+A second limit, found in I008 and corrected after its review: **the law
+of the feed in time at a point is the same between arms only after a
+fork.** Across the fork the sequence of levels at a point mixes the jump of
+the history with the jump of the arm, and it differs between arms. Arms that
+differ in the sign of the jump are mirror images in the feed they receive
+after the fork and not in the fields they start from. In a history under a
+jump of b, the level a region held m intervals earlier lies b m regions to
+one side. A restart with jump s gives a region, in its i-th interval, the
+level that stood s i regions away, so it returns the region to a level it
+held before whenever -s i = b m (mod nreg). With s = -b that happens in
+every interval, in reverse order of time, and the sequence at every point
+becomes a palindrome about the fork. On a ring of 32 regions the wrap adds
+further returns. Interval after the fork in which each arm returns every
+region to an earlier level, with the time since that level was held
+(I008 `analysis/out_stage2/posthoc.md`; earlier holdings up to 12 intervals
+back):
+
+| History under | Arm +1 | Arm -1 | Arm +3 | Arm -3 | Arm +5 or +7 |
+| --- | --- | --- | --- | --- | --- |
+| +3 | 2nd: 1100; 5th: 1300; 8th: 1500 | 1st: 1100; 3rd: 300; 4th: 1500; 6th: 700 | none | every interval: 100, 300, 500, ... | +5: 1st: 900; 4th: 700; 8th: 1500 |
+| +1 | none | every interval: 100, 300, 500, ... | 7th: 1700; 8th: 1500 | 1st: 300; 2nd: 700; 3rd: 1100; 4th: 1500 | +5: 4th: 1500; 5th: 1100; 6th: 700 |
+| +7 | 1st: 900; 4th: 700; 8th: 1500 | 3rd: 700; 6th: 1500; 7th: 700 | 4th: 1500; 5th: 1100; 6th: 700 | 1st: 500; 2nd: 1100; 7th: 900; 8th: 1500 | +7: none |
+
+This matters because the number of pulses a region carries depends on the
+sequence of levels it has held over several intervals (I008: a region high
+for 1 to 6 or more intervals holds 0.85 to 3.25 pulses). In I008 a reversed
+arm held 3% more pulses than a continuing one over 700 time units, and 6 to
+12% more in the first 300; a return after 300 time units cost about 3% in
+that interval and one after 700 was not visible. Calibrations that take two
+arms as mirror images are valid only where neither arm makes an early
+return.
+
+A third limit, from the same review: **the pattern law leaves the
+separations it does not name unbalanced.** With pair counts fixed at 16 for
+the separations reached in one to three switches, the number of unequal
+pairs at separation 4 averages about 19 of 32 (and about 19.5 at separation
+12, 15 at separation 8). Under a jump of 3 or 5, separation 4 relates a
+region's level to its neighbour's one interval earlier or later, weakly and
+with a sign that depends on the pattern. In I008 the difference between the
+two edge zones of regions in arms +3 and -3, which was meant as a zero for
+the edge contrast, followed each pattern's pair count at separation 4
+(r = +0.77 in both stages, +1.3 to +1.7% of the edge count per pair). A far
+arm is therefore not neutral for measures of position within a region.
 
 A known limit, stated by the reviewer who designed it: a neighbouring
 region that holds a region's next level also supplies substrate across the
@@ -309,3 +346,4 @@ dynamics will then diverge in detail while the statistics should not.
 | 2026-12-18 | I002, after review | No code change. Text added: the comb option also creates stationary boundaries; the ring's seam under D2 and the difference in spatial structure between D2 and D3; two cautions on using a same-drive run and a masked substitution as controls. |
 | 2026-12-18 | I008 | Drive 3, the jump rotation: a feed pattern on fixed regions that is rotated by `jump_s` regions at every switch. Keys `jump_s`, `jump_lags`. The equations, the update loop and every existing drive and option are unchanged (tested bit for bit against the source at commit 7789632). `m01io.Feed` reads the new log. |
 | 2026-12-18 | I008, second stage | Key `jump_set`: the set of jumps for which the pattern of drive 3 is balanced (default 1,3,5, bit-identical to the first version of the drive). Nothing else changed. |
+| 2026-12-18 | I008, after review | No code change. Text corrected and added: the law of the feed at a point is the same between arms only after a fork, with the table of returns to earlier levels for each arm (the earlier text said a reversed jump of another size reaches a held level only after 7 switches, which ignored the wrap of the ring); the unbalanced separation 4 and its effect on edge measures in far arms. |

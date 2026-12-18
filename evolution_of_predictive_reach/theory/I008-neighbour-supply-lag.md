@@ -87,43 +87,69 @@ uses one diffusion length for both levels.
 
 ## Comparison with the production runs
 
-Added after the runs. Numbers are from the second stage of I008 (histories
-under a jump of 7; the first stage's mirror calibration failed, see the
-report), brackets are 95% intervals over 12 histories.
+Added after the runs and revised after the independent review of I008
+(`iterations/I008-advance-information/review.md`). Numbers are from the
+second stage of I008 (histories under a jump of 7; the first stage's mirror
+calibration failed, see the report); brackets are 95% intervals over 12
+histories. The edges are named for what they are: the *ahead-side edge*
+faces the neighbour that runs one interval ahead of the region (called the
+advance edge above and in the script), the *behind-side edge* faces the one
+that runs behind (the retrospective edge above).
 
 | Quantity | Predicted here | Measured |
 | --- | --- | --- |
 | First contrast | +3.7% (+2.6 to +5.7) | +1.9% [-0.6, +4.4]; Bonferroni [-1.3, +5.1] |
 | Second contrast | +0.3% | +26.2% [+21.5, +30.9] |
-| Advance edge against far arms | +4.3% | +16.8% [+12.3, +21.2] |
-| Retrospective edge against far arms | +4.0% | -9.5% [-11.6, -7.4] |
+| Ahead-side edge against far arms | +4.3% | +16.8% [+12.3, +21.2] |
+| Behind-side edge against far arms | +4.0% | -9.5% [-11.6, -7.4] |
 | Middle zone against far arms | (not stated; positive in the calculation) | -8.0% [-11.1, -4.9] |
 
-The first contrast is neither confirmed nor excluded: the measurement
-resolves 2.5%, and its interval holds both zero and the lower part of the
-predicted range. The picture behind the prediction is wrong. The calculation
-has both edges gaining alike from a smoother supply; in the model one edge
-gains and the other edge and the middle lose, so the near arms differ from
-the far arms mainly in where pulses stand. The supply felt at the two edges
-is the same process read forwards and backwards, so no local response,
-whatever its rise and fall times, can give an asymmetry of this size (the
-calculation's own is +0.3%). The break is where "Where it is expected to
-break" put it: transport of pulses, or their consumption of substrate.
+**The first contrast is not decided.** The registered test resolves 2.5% and
+had 13% power against a true effect of 1% and 84% against the 3.7% predicted
+here (reviewer's computation); its interval holds zero and the lower part of
+the predicted range. The reviewer's exploratory estimate, after subtracting
+what each arm's own sequences of levels predict, is +2.7% [+0.8, +4.5]. If
+that is confirmed the size predicted here is about right, but not for the
+reason given here: the reviewer finds the near arms ahead already in the
+first 100 time units after a fork from fields that were not prepared, which
+points to a gain after the switch from fields next door that fit the new
+level, and not to a smoother supply at the edges.
 
-A second use of the same calculation, made after the first production
+**The picture behind the second prediction is wrong.** The calculation has
+both edges gaining alike from a smoother supply; in the model one edge gains
+and the other edge and the middle lose. The supply felt at the two edges is
+the same process read forwards and backwards, so no local response to the
+present supply, whatever its rise and fall times, can give an asymmetry of
+this size (the calculation's own is +0.3%). The review shows what does: the
+asymmetry is a trace of the pattern's past motion, present equally in far
+arms wherever a neighbour happened to run ahead of a region for two or more
+intervals, and a neighbour that now holds a high level lowers the count at
+the facing edge. So the break is where "Where it is expected to break" put
+it, in what the calculation leaves out about where the pattern came from;
+the mechanism (drift, division across the boundary, unequal death) is not
+identified.
+
+**A second use of the same calculation**, made after the first production
 histories and before any calibration was computed (`python3
 theory/I008_lag_model.py designs`; prereg addendum of I008). It asks whether
 an arm that reverses the history's jump is a fair mirror of one that
 continues it. It is not: the reversed arm returns each region to levels it
 held before, and the density still reflects them.
 
-| Quantity | Calculated | Measured |
-| --- | --- | --- |
-| Histories under +3: arm +3 minus arm -3 | -1.23% | -2.99% [-4.58, -1.39] |
-| Histories under +3: arm +1 minus arm -1 | -0.44% | -0.92% [-2.44, +0.59] |
-| Histories under +1: arm +1 minus arm -1 | -1.35% | -3.34% [-5.33, -1.35] |
-| Histories under +7: arm +1 minus -1; +3 minus -3; +3 minus +7 | +0.14, -0.27, -0.48% | +0.06, +0.29, +0.50%, all within their intervals |
+| Quantity | Calculated | Measured | Reviewer's table of count by a region's own sequence of levels |
+| --- | --- | --- | --- |
+| Histories under +3: arm +3 minus arm -3 | -1.23% | -2.99% [-4.58, -1.39] | -3.08% |
+| Histories under +3: arm +1 minus arm -1 | -0.44% | -0.92% [-2.44, +0.59] | -0.57% |
+| Histories under +1: arm +1 minus arm -1 (first-stage data) | -1.35% | -3.34% [-5.33, -1.35] | -2.76% |
+| Histories under +7: arm +1 minus -1; +3 minus -3; +3 minus +7 | +0.14, -0.27, -0.48% | +0.06, +0.29, +0.50%, all within their intervals | +0.15, -0.27, -0.61% |
 
 The sign is right each time and the size is a third to a half of what is
-measured. Memory in the calculation is in pulse density alone, with one rise
-time and one fall time; the model also has positions and substrate.
+measured. The reviewer's table says why: a region that has been high for 1,
+2, 3, 4, 5, 6 or more intervals holds 0.85, 1.49, 1.89, 2.27, 2.85, 3.25
+pulses, so the count is still rising after 500 time units, and assumption 2
+here gives it a single rise time of 326 towards 3.3. A response with a
+longer or a second rise time would be needed to get the size. The
+calculation of the +7 design also assumed, with the addendum, that no arm
+returns a region to a recent level; with the wrap of the ring arm -3 does
+so after 500 time units. The calculation itself includes the wrap (it
+rotates the pattern on the ring), so its numbers for that design stand.
