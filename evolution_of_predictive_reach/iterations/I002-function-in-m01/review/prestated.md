@@ -80,3 +80,37 @@ Intervals: Student t over the 12 histories, forks averaged first.
 Headline intervals are recomputed by resampling histories with replacement
 (20000 resamples, percentile intervals), from the committed per-arm outputs
 with my own code, not from `results.json`.
+
+## R5. The record specific to a run's own pulses (added before it was run)
+
+Added after R1 to R4 were run and after two descriptive checks that involve
+no outcome under intervention (`substrate_profile.py`, `twin_overlap.py`):
+under D1 the twin's pulses sit where the run's own pulses sit (78% of the
+run's pulse cells are pulse cells in the twin; substrate fields correlate at
+0.85), so twin minus untouched cannot test the part of the record that is
+specific to where a run's own pulses are. A probe, again with no outcome
+under intervention, showed that a run under the same drive realisation
+started from 13 initial pulses instead of 16, with another noise seed, has
+pulse positions about as unrelated to the run's as the density of its
+regions allows (58% of pulse cells shared, against 78% for the twin and 30%
+for the independent run; substrate correlation 0.63).
+
+Run: the 12 production histories of D1 (seeds as in `runs/configs.json`), the
+four inside-interval forks, continuation 200. For each: A, its twin, and a
+run C (drive seed of A, noise seed s0 + 5, 13 initial pulses). Arms:
+untouched; substrate replaced beyond r of A's pulses from the twin and from
+C, for r = -1 (whole ring), 0 and 2. The twin arms repeat stored production
+arms and must reproduce their stored pulse counts exactly.
+
+Contrast: C-donor minus twin-donor, pulse count over (0, 200], percent of the
+untouched run, Student t over the 12 histories. This is the value of the part
+of the record tied to the positions of a run's own pulses, with the drive
+history, the region densities and the kind of change held equal.
+
+Rule stated now. The report's sentence "the part of the record specific to a
+run's own pulses has no detectable value" is supported if all three intervals
+include zero. It fails if the interval at r = -1 or r = 0 excludes zero. I
+expect a non-zero value at r = -1 and r = 0, of a few tenths of a per cent to
+about one per cent, because an unrelated arrangement puts undepleted substrate
+next to the run's pulses (substrate profile); I do not predict the sign. At
+r = 2 I expect less.
