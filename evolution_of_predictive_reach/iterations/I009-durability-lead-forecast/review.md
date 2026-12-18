@@ -43,7 +43,9 @@ optimum**: the best build path given the whole future of the stock.
 | 4 | No loop; one step toward larger designs only if memory costs a fixed amount per unit | **Stands narrowed** | Reproduced; unchanged in sign at the pre-registered build rate (four scenarios rerun). The shadow test is applied as the library specifies. But in this class the ceiling already bounds any timing gain by lambda minus delta per unit time, which falls with size, so the negative is largely entailed by the one decision allowed. A second decision (which kind of capacity to build) has value beyond timing in 18 of 18 cells with perfect foresight (R3) |
 | 5 | The class: one well-mixed stock, uptake linear in the stock, timing of building the only decision; nothing excluded beyond it | **Stands** | Accurate and complete as a list. Three headline sentences (In brief 1, 3, and candidate principle 5) state results without the class in the sentence, and those are the sentences that fail outside it |
 
-Fourteen loop scenarios were run (A to N), not seventeen.
+Fourteen loop scenarios were run (A to N), not seventeen: eleven with a
+cost of memory per unit of capacity (the report says twelve) and three
+with a cost per unit (E, L, N).
 
 **The measure.** Neither matched removal nor advantage over no forecast is
 the right quantity. Both overstate; the programme should use the value of
@@ -55,7 +57,8 @@ their positive values are gross of the cost of modulation.
 
 Every script was rerun from a scratch copy of `checks/` and `runs/` (so
 that no committed file was touched) and compared with the committed output,
-ignoring only the printed run time.
+ignoring only the printed run time. The machine restarted once during the
+reruns; the interrupted scripts were run again from the start.
 
 | Script | Outcome |
 | --- | --- |
@@ -67,7 +70,11 @@ ignoring only the printed run time.
 | `check_C6_joint.py` | Identical |
 | `check_C7_oracle.py` | Identical |
 | `check_C8_joint_slow_reader.py` | Identical |
-| `check_C1_baseline.py` (rho = 5), `check_C2_value.py` L2 and L3, `check_C3_competition.py` L2 and L3, `check_C4_loop.py` A to K, M, N | REPRODUCTION_PENDING |
+| `check_C1_baseline.py` (rho = 5) | Identical |
+| `check_C2_value.py` L2, L3 | **One line differs in each.** The committed outputs were printed by re-analysing saved files that held no paired differences, so the count for expectation E2d used unpaired (larger) standard errors. A fresh run prints, for sizes where F or R beats no forecast, 36 (F above 1.2 times R in 4; R the larger in 32) under L2 against the committed 29 (1; 28), and 46 (8; 36) under L3 against 42 (6; 34). The report's "28 of 29" and "34 of 42" are the unpaired figures. E2d fails either way. The header and mass-budget lines also differ, as the committed files say |
+| `check_C3_competition.py` L2 | Identical except the two tables the report's deviation 4 names (printed for the wrong cell in the committed first run; lines 88 to 93 and 138 to 146) |
+| `check_C3_competition.py` L3; `check_C3b_who_keeps.py` from the fresh runs | Identical |
+| `check_C4_loop.py`, all fourteen scenarios | Every line of the nine committed outputs reproduced |
 
 The headline results were also reproduced from the reviewer's own code: in
 the theorist's C7 setting the reviewer's fixed rules rescue longer-lead
@@ -591,6 +598,17 @@ coexistence, the durable design has a use for a signal that timing does
 not give it, and neither of the two arguments that close the loop here
 applies as it stands.
 
+## What the reviewer did not do
+
+- The pre-registered scan at build rates 0.3 and 3.
+- Any loop simulation under saturating uptake or with a second decision.
+  R2 part C is one pair with one run per arm; R3 is a rare design with
+  simple causal rules and an oracle.
+- Rerun I003 or I005, or read I007's work.
+- Read the sources marked "not checked".
+- Vary the residents' own use of signals in the mass-action class, or the
+  time step of the theorist's runs.
+
 ## Required changes
 
 1. Put the class in the sentence in "In brief" 1 and 3 and in candidate
@@ -622,6 +640,8 @@ applies as it stands.
     stock, which a design can read from its own intake.
 12. Correct "the storage effect" to an unverified analogy until the
     source is read.
+13. Regenerate `out_C2_value_L2.txt` and `out_C2_value_L3.txt` from a
+    fresh run and quote the paired counts for E2d.
 
 ## Objections and resolution
 
@@ -636,6 +656,7 @@ applies as it stands.
 | Conditions missing from the two proofs | Low | Open: required change 2 |
 | Matched removal against advantage | Medium for the programme | Open: required change 8; no ledger entry changes sign |
 | Build rate and other departures | Low | Resolved: no conclusion depends on them |
+| Two committed outputs (C2, L2 and L3) are not what a fresh run prints, in one count each | Low | Open: regenerate them from a fresh run (rule 2) and quote the paired figures |
 | Scenario L's cost of memory | Low | Open: required change 11 |
 
 ## The reviewer's checks
