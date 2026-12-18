@@ -1,0 +1,36 @@
+
+===== N=200 mu=0.05 (N mu=10), R=300
+ null t=100 (t/N=0.5): F mean 3.56, mean capacity 1.34 (E[Y_t]=1.33); record high / current max = 1.21; sustained minimum > 0 in 0.01; at least 5 individuals at capacity 0 throughout the window in 0.99; F >= 3 and those 5 at capacity 0 together in 0.83
+ null t=200 (t/N=1): F mean 4.87, mean capacity 2.06 (E[Y_t]=2.06); record high / current max = 1.25; sustained minimum > 0 in 0.05; at least 5 individuals at capacity 0 throughout the window in 0.95; F >= 3 and those 5 at capacity 0 together in 0.90
+ null t=400 (t/N=2): F mean 6.47, mean capacity 3.24 (E[Y_t]=3.09); record high / current max = 1.30; sustained minimum > 0 in 0.29; at least 5 individuals at capacity 0 throughout the window in 0.71; F >= 3 and those 5 at capacity 0 together in 0.70
+ null t=1000 (t/N=5): F mean 8.96, mean capacity 5.20 (E[Y_t]=5.16); record high / current max = 1.40; sustained minimum > 0 in 0.47; at least 5 individuals at capacity 0 throughout the window in 0.53; F >= 3 and those 5 at capacity 0 together in 0.53
+ null t=2000 (t/N=10): F mean 11.65, mean capacity 7.62 (E[Y_t]=7.49); record high / current max = 1.44; sustained minimum > 0 in 0.63; at least 5 individuals at capacity 0 throughout the window in 0.37; F >= 3 and those 5 at capacity 0 together in 0.36
+ null t=4000 (t/N=20): F mean 15.06, mean capacity 10.76 (E[Y_t]=10.79); record high / current max = 1.47; sustained minimum > 0 in 0.73; at least 5 individuals at capacity 0 throughout the window in 0.27; F >= 3 and those 5 at capacity 0 together in 0.27
+ null t=10000 (t/N=50): F mean 21.83, mean capacity 17.61 (E[Y_t]=17.35); record high / current max = 1.53; sustained minimum > 0 in 0.83; at least 5 individuals at capacity 0 throughout the window in 0.17; F >= 3 and those 5 at capacity 0 together in 0.17
+ null growth exponent of F, 10N to 50N: median 0.35, 5% -0.43, 95% 1.25
+ driven N s=1: growth exponent median 0.98; power of the exponent 0.01
+   t=2000: F mean 54.5 (null 11.7); power: frontier position 1.00, mean capacity (against simulated null) 1.00, range 0.12; range mean 7.07 (null 7.72); sustained min > 0 in 1.00 (null 0.63)
+   t=4000: F mean 107.1 (null 15.1); power: frontier position 1.00, mean capacity (against simulated null) 1.00, range 0.11; range mean 6.98 (null 8.26); sustained min > 0 in 1.00 (null 0.73)
+   t=10000: F mean 266.6 (null 21.8); power: frontier position 1.00, mean capacity (against simulated null) 1.00, range 0.12; range mean 7.05 (null 8.49); sustained min > 0 in 1.00 (null 0.83)
+ driven N s=5: growth exponent median 1.00; power of the exponent 0.00
+   t=2000: F mean 131.0 (null 11.7); power: frontier position 1.00, mean capacity (against simulated null) 1.00, range 0.06; range mean 4.91 (null 7.72); sustained min > 0 in 1.00 (null 0.63)
+   t=4000: F mean 261.1 (null 15.1); power: frontier position 1.00, mean capacity (against simulated null) 1.00, range 0.08; range mean 4.88 (null 8.26); sustained min > 0 in 1.00 (null 0.73)
+   t=10000: F mean 653.6 (null 21.8); power: frontier position 1.00, mean capacity (against simulated null) 1.00, range 0.08; range mean 4.84 (null 8.49); sustained min > 0 in 1.00 (null 0.83)
+
+===== N=200 mu=0.0005 (N mu=0.1), R=300
+ null t=100 (t/N=0.5): F mean 0.18, mean capacity 0.03 (E[Y_t]=0.02); record high / current max = 2.72; sustained minimum > 0 in 0.00; at least 5 individuals at capacity 0 throughout the window in 1.00; F >= 3 and those 5 at capacity 0 together in 0.00
+ null t=200 (t/N=1): F mean 0.20, mean capacity 0.05 (E[Y_t]=0.05); record high / current max = 3.01; sustained minimum > 0 in 0.00; at least 5 individuals at capacity 0 throughout the window in 1.00; F >= 3 and those 5 at capacity 0 together in 0.00
+ null t=400 (t/N=2): F mean 0.26, mean capacity 0.11 (E[Y_t]=0.10); record high / current max = 2.86; sustained minimum > 0 in 0.03; at least 5 individuals at capacity 0 throughout the window in 0.97; F >= 3 and those 5 at capacity 0 together in 0.00
+ null t=1000 (t/N=5): F mean 0.40, mean capacity 0.21 (E[Y_t]=0.22); record high / current max = 2.82; sustained minimum > 0 in 0.10; at least 5 individuals at capacity 0 throughout the window in 0.90; F >= 3 and those 5 at capacity 0 together in 0.01
+ null t=2000 (t/N=10): F mean 0.64, mean capacity 0.45 (E[Y_t]=0.41); record high / current max = 2.69; sustained minimum > 0 in 0.26; at least 5 individuals at capacity 0 throughout the window in 0.74; F >= 3 and those 5 at capacity 0 together in 0.01
+ null t=4000 (t/N=20): F mean 0.96, mean capacity 0.75 (E[Y_t]=0.70); record high / current max = 2.42; sustained minimum > 0 in 0.38; at least 5 individuals at capacity 0 throughout the window in 0.62; F >= 3 and those 5 at capacity 0 together in 0.06
+ null t=10000 (t/N=50): F mean 1.59, mean capacity 1.37 (E[Y_t]=1.33); record high / current max = 2.09; sustained minimum > 0 in 0.59; at least 5 individuals at capacity 0 throughout the window in 0.41; F >= 3 and those 5 at capacity 0 together in 0.10
+ null growth exponent of F, 10N to 50N: median 0.43, 5% -0.43, 95% 1.11
+ driven N s=1: growth exponent median 0.86; power of the exponent 0.25
+   t=2000: F mean 1.2 (null 0.6); power: frontier position 0.11, mean capacity (against simulated null) 0.20, range 0.06; range mean 0.42 (null 0.32); sustained min > 0 in 0.50 (null 0.26)
+   t=4000: F mean 2.2 (null 1.0); power: frontier position 0.18, mean capacity (against simulated null) 0.26, range 0.06; range mean 0.48 (null 0.36); sustained min > 0 in 0.80 (null 0.38)
+   t=10000: F mean 5.0 (null 1.6); power: frontier position 0.55, mean capacity (against simulated null) 0.59, range 0.11; range mean 0.49 (null 0.41); sustained min > 0 in 0.97 (null 0.59)
+ driven N s=5: growth exponent median 1.00; power of the exponent 0.33
+   t=2000: F mean 4.1 (null 0.6); power: frontier position 0.79, mean capacity (against simulated null) 0.90, range 0.21; range mean 0.42 (null 0.32); sustained min > 0 in 0.98 (null 0.26)
+   t=4000: F mean 8.2 (null 1.0); power: frontier position 0.98, mean capacity (against simulated null) 0.99, range 0.19; range mean 0.43 (null 0.36); sustained min > 0 in 1.00 (null 0.38)
+   t=10000: F mean 20.3 (null 1.6); power: frontier position 1.00, mean capacity (against simulated null) 1.00, range 0.22; range mean 0.42 (null 0.41); sustained min > 0 in 1.00 (null 0.59)
