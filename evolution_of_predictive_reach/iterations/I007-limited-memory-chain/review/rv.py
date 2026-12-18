@@ -339,7 +339,9 @@ def sim_crowd(Fin, e, r0, g, Uref, b=None, rho=None, w=None, cn=0.0, damp=None, 
     b = np.nan_to_num(b); w = np.nan_to_num(w); rho = np.nan_to_num(rho)
     hist = np.tile(Uref, (max(k, 1), 1)); y = np.zeros((max(m, 1), C)); sdy = np.zeros((max(m, 1), C))
     damp = np.zeros(C) if damp is None else np.asarray(damp, float)
-    adapting = until > 0 and np.any(damp > 0)
+    until = np.broadcast_to(np.asarray(until), (C,)).copy()
+    adapting = np.any((until > 0) & (damp > 0)); umax = int(until.max())
+    cn = np.broadcast_to(np.asarray(cn, float), (C,)); anycn = bool(np.any(cn > 0))
     Yb = np.zeros((block, max(m, 1), C)) if adapting and m else None
     log = []
     fullmask = None if full_known is None else ~np.isnan(full_known[0])
@@ -349,13 +351,13 @@ def sim_crowd(Fin, e, r0, g, Uref, b=None, rho=None, w=None, cn=0.0, damp=None, 
         if k:
             p += (b * (hist - Uref)).sum(0)
         if m:
-            p += (w * (y + cn * sdy * rng.normal(size=(m, C)))).sum(0) if cn else (w * y).sum(0)
+            p += (w * (y + cn * sdy * rng.normal(size=(m, C)))).sum(0) if anycn else (w * y).sum(0)
         if fullmask is not None:
             p = np.where(fullmask, r0 * x + np.nan_to_num(full_known[t]) - Uref, p)
         ee = np.maximum(Ebar + g * p / Uref, 0.0)
         hh = u * -np.expm1(-ee); x = u - hh
         U[t] = u; E[t] = ee; H[t] = hh
-        if adapting and m and t < until:
+        if adapting and m and t < umax:
             Yb[t % block] = y
         if k:
             if k > 1:
@@ -363,16 +365,16 @@ def sim_crowd(Fin, e, r0, g, Uref, b=None, rho=None, w=None, cn=0.0, damp=None, 
             hist[0] = u
         if m:
             y = rho * y + (1 - rho) * (u - Uref)
-        if adapting and t < until and (t + 1) % block == 0:
-            seg = U[t + 1 - block:t + 1]; mu = seg.mean(0)
-            for q in np.nonzero(damp > 0)[0]:
+        if adapting and t < umax and (t + 1) % block == 0:
+            seg = U[t + 1 - block:t + 1]; mu = seg.mean(0); act = (damp > 0) & (t < until)
+            for q in np.nonzero(act)[0]:
                 yc = seg[:, q] - mu[q]; cols = []
                 kq = int(bmask[:, q].sum()); mq = int(wmask[:, q].sum()); o = max(kq, 1)
                 for i in range(kq):
                     cols.append(yc[o - 1 - i:block - 1 - i])
                 tgt = yc[o:]
                 if mq:
-                    Yq = Yb[o:, :mq, q] + (Uref[q] - mu[q]) * 0.0
+                    Yq = Yb[o:, :mq, q]
                     Yq = Yq - Yq.mean(0)
                     sdy[:mq, q] = Yq.std(0)
                     for i in range(mq):
@@ -380,11 +382,11 @@ def sim_crowd(Fin, e, r0, g, Uref, b=None, rho=None, w=None, cn=0.0, damp=None, 
                 if not cols:
                     continue
                 X = np.column_stack(cols); A = X.T @ X
-                if cn and mq:
-                    dd = np.zeros(kq + mq); dd[kq:] = cn ** 2 * np.diag(A)[kq:]; A = A + np.diag(dd)
+                if cn[q] and mq:
+                    dd = np.zeros(kq + mq); dd[kq:] = cn[q] ** 2 * np.diag(A)[kq:]; A = A + np.diag(dd)
                 sol = np.linalg.lstsq(A, X.T @ tgt, rcond=None)[0]
                 b[:kq, q] += damp[q] * (sol[:kq] - b[:kq, q]); w[:mq, q] += damp[q] * (sol[kq:] - w[:mq, q])
-            dm = np.minimum(damp, 0.3)
+            dm = np.where(act, np.minimum(damp, 0.3), 0.0)
             Uref = Uref + dm * (mu - Uref)
             log.append((b.copy(), w.copy(), Uref.copy()))
     return U, E, H, dict(Uref=Uref, b=np.where(bmask, b, np.nan), w=np.where(wmask, w, np.nan)), log
@@ -463,44 +465,48 @@ def feat_poles(alphas):
     return [1 / (1 - al * G.Z) for al in alphas]
 
 
-def best_poles(S, m, starts=None):
+def best_poles(S, m, starts=None, quick=False):
     """Best forecast of the next value by m exponential averages whose retentions (real poles) are
     FREE: the optimal recursive filter with m real poles and fitted read-out.  Numerical optimum from
-    several starts (a lower bound on what m recursively kept numbers can forecast)."""
+    several starts (a lower bound on what m recursively kept numbers with real poles can forecast).
+    quick: polish from the given start only."""
     from scipy.optimize import minimize
     def neg(x):
         al = np.tanh(x)
         if m > 1 and np.min(np.abs(np.subtract.outer(al, al))[~np.eye(m, dtype=bool)]) < 1e-3:
             return 0.0
         return -fit(S, feat_poles(al))[1]
-    cands = [np.linspace(-0.5, 0.8, m), np.linspace(-0.9, 0.3, m), np.linspace(0.0, 0.95, m), np.linspace(-0.3, 0.6, m)]
+    cands = [] if (quick and starts is not None) else [np.linspace(-0.5, 0.8, m), np.linspace(-0.9, 0.3, m), np.linspace(0.0, 0.95, m)]
     if starts is not None:
         cands = [np.array(starts, float)] + cands
     best = None
     for c in cands:
-        r = minimize(neg, np.arctanh(np.clip(c, -0.995, 0.995)), method='Nelder-Mead', options=dict(xatol=1e-6, fatol=1e-14, maxiter=2000))
+        r = minimize(neg, np.arctanh(np.clip(c, -0.995, 0.995)), method='Nelder-Mead', options=dict(xatol=1e-5, fatol=1e-13, maxiter=400 * m))
         if best is None or r.fun < best.fun:
             best = r
     return np.tanh(best.x), -best.fun
 
 
-def tuned_crowd(f, var, e, r0, g, m, al0=None, iters=150, damp=0.3, tol=2e-4):
+def tuned_crowd(f, var, e, r0, g, m, al0=None, iters=80, damp=0.3, tol=3e-4):
     """Self-consistent crowd whose m real poles AND read-out are both the best for the loop the
     crowd itself creates (the theorist's assumption 15, restricted to real poles), by damped
     iteration on the poles.  Returns dict(al, w, u, h, ok)."""
-    al = np.linspace(0.0, 0.5, m) if al0 is None else np.array(al0, float)
+    if al0 is None:
+        u0, _, _ = stage(f, e, r0, 0.0)
+        al0, _ = best_poles(spec(u0, var), m)
+    al = np.sort(np.array(al0, float))
     ok = False; u = h = None; w = None
     for it in range(iters):
         feats = feat_poles(al)
-        sc = self_consistent(f, var, e, r0, g, feats)
+        sc = self_consistent(f, var, e, r0, g, feats, w0=w)
         if not sc['ok']:
             break
         w = sc['w']
         u, h, st = stage(f, e, r0, crowd_kernel(g, w, feats))
         if not st:
             break
-        aln, _ = best_poles(spec(u, var), m, starts=al)
-        aln = np.sort(aln); al = np.sort(al)
+        aln, _ = best_poles(spec(u, var), m, starts=al, quick=(it % 10 != 0))
+        aln = np.sort(aln)
         if np.max(np.abs(aln - al)) < tol:
             ok = True; break
         al = al + damp * (aln - al)

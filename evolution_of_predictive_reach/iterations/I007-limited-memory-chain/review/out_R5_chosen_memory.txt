@@ -1,0 +1,13 @@
+== (a) reference set a=0.5 e=0.3 r0=0.9, sigma 0.1, cost 1e-4 per symbol, sole owner at g = 1: chosen window at positions 1..6
+   cap  6: [2, 3, 6, 6, 6, 6]   (1 s)
+   cap 12: [2, 3, 6, 7, 11, 12]   (8 s)
+   cap 16: [2, 3, 6, 7, 11, 12]   (30 s)
+   passive chain (lone reader), cap 12: [2, 2, 1, 1, 1, 1];  fixed-residual chain: [1, 1, 1, 1, 1, 1]
+
+== (b) other sets, cap 8, cost 1e-4, sigma 0.1: sole owner | passive | fixed residual
+   inside the 36: a=0.0 e=0.3 r0=0.9: [1, 2, 3, 5, 6, 7] | [1, 1, 1, 1, 1, 1] | [0, 0, 0, 0, 0, 0]
+   inside the 36: a=0.9 e=0.3 r0=0.9: [2, 2, 2, 2, 2, 2] | [2, 2, 2, 2, 2, 2] | [1, 1, 1, 1, 1, 1]
+   inside the 36: a=0.5 e=0.7 r0=0.9: [2, 4, 6, 7, 8, 8] | [1, 2, 2, 2, 2, 2] | [1, 1, 1, 1, 1, 1]
+   inside the 36: a=0.5 e=0.5 r0=0.5: [2, 5, 8, 8, 8, 8] | [1, 2, 2, 2, 2, 2] | [1, 1, 1, 1, 1, 1]
+   inside the 36: a=0.0 e=0.1 r0=0.99: [0, 0, 0, 0, 0, 0] | [1, 1, 1, 1, 1, 1] | [0, 0, 0, 0, 0, 0]
+   inside the 36: a=0.9 e=0.7 r0=0.5: [2, 4, 7, 8, 8, 8] | [2, 2, 2, 2, 2, 2] | [1, 1, 1, 1, 1, 2]
