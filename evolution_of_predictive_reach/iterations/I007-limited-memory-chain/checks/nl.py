@@ -35,18 +35,20 @@ def run_stage(Fin, e, r0, mode, g, b=None, Uref=None, Fknown=None, Xbar=None, T=
     x = Uref * (1 - e) if Uref is not None else Fin[:T].mean(0) * (1 - e) / (1 - r0 * (1 - e))
     if mode == 'win':
         K = b.shape[0]                       # b has shape (K, C); unused rows are zero
-        hist = np.tile(Uref, (max(K, 1), 1)); ptr = 0
+        hist = np.tile(Uref, (max(K, 1), 1))  # hist[i] = stock i+1 steps back
         gb = g * b / Uref
+        cst = (gb * Uref).sum(0) if K else 0.0
+        one_m_exp = np.empty(C)
         for t in range(T):
             u = r0 * x + Fin[t]
-            m = np.zeros(C)
-            for i in range(K):
-                m += gb[i] * (hist[(ptr - 1 - i) % K] - Uref)
-            ee = np.maximum(0.0, Ebar + m)
-            h = u * (1 - np.exp(-ee)); x = u - h
+            ee = Ebar + (gb * hist).sum(0) - cst if K else Ebar + 0.0
+            np.maximum(ee, 0.0, out=ee)
+            h = u * -np.expm1(-ee); x = u - h
             U[t] = u; E[t] = ee; H[t] = h
+            if K > 1:
+                hist[1:] = hist[:-1]
             if K:
-                hist[ptr % K] = u; ptr = (ptr + 1) % K
+                hist[0] = u
     elif mode == 'slope':
         gs = g / Uref
         for t in range(T):
@@ -140,7 +142,7 @@ def reader_stats(U, E, Uref, ks=(1, 2, 3, 4, 6, 8, 12), burn=5000, mi=False):
         G = np.mean(m * uu * ph) - np.mean(np.roll(m, len(m) // 2) * uu * ph)
         out['G'][k] = G / uu.mean()
         out['v'][k] = (G / (ph.mean() * uu.mean())) ** 2 / max(m.var(), 1e-300)
-        if mi:
+        if mi and k in (1, 4, 12):
             out['held'][k] = mi_hist(q, uu)
     for k in ks:
         out['share'][k] = out['r2'][k] / out['r2'][kmax]

@@ -227,7 +227,7 @@ def window_shares(gam, ks, whole=200, lead=1):
     return np.array([win_fit(gam, k, lead)[1] for k in ks]) / full, full
 
 
-def recursive_fit(S, m, gam, tries=6, seed=0):
+def recursive_fit(S, m, gam, tries=6, seed=0, x0=None, polish=True):
     """Best linear recursive reader with m numbers: forecast q_{t+1} = [Nm(z)/D(z)] u_t with
     deg Nm <= m-1, D monic of degree m, D's zeros outside the unit circle.  Minimises the one-step
     error variance mean_w S |1 - z Nm/D|^2.  Returns the least error found (an upper bound on the
@@ -255,7 +255,7 @@ def recursive_fit(S, m, gam, tries=6, seed=0):
     bw = win_fit(gam, m)[0]
     best = (J(np.concatenate([bw, np.zeros(m)])), np.concatenate([bw, np.zeros(m)]))
     rng = np.random.default_rng(seed)
-    starts = [np.concatenate([bw, np.zeros(m)])]
+    starts = [np.concatenate([bw, np.zeros(m)])] if x0 is None else [np.array(x0, float)]
     # start from a long window predictor reduced by Prony's method (denominator from the tail)
     L = 60
     pi = win_fit(gam, L)[0]
@@ -279,7 +279,7 @@ def recursive_fit(S, m, gam, tries=6, seed=0):
     for x0 in starts:
         if not stable(x0):
             continue
-        for method in ('BFGS', 'Nelder-Mead'):
+        for method in (('BFGS', 'Nelder-Mead') if polish else ('BFGS',)):
             try:
                 r = minimize(J, x0, method=method, options=dict(maxiter=4000) if method == 'BFGS' else dict(maxiter=6000, xatol=1e-10, fatol=1e-16))
                 if r.fun < best[0]:
