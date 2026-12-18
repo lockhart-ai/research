@@ -22,6 +22,7 @@ evolution_of_predictive_reach/
     principles.md   candidate principles and their standing
     dead-ends.md    what failed and why
     decisions.md    changes to the programme or the method, and what prompted them
+    proposals.md    ideas and candidate iterations awaiting assessment
   iterations/
     I001-short-name/
       brief.md        what the iteration was asked to do
@@ -49,6 +50,8 @@ evolution_of_predictive_reach/
 | Dead end | `X01`, `X02`, ... | `log/dead-ends.md` |
 | Decision | `D001`, `D002`, ... | `log/decisions.md` |
 | Literature request | `L001`, `L002`, ... | `literature/requests/L001-short-name/` |
+| Known result | `K01`, `K02`, ... | `log/known-results.md` |
+| Proposal | `N001`, `N002`, ... | `log/proposals.md` |
 | Question | `Q1.3` and so on | the programme's question tree |
 
 Records refer to each other by ID.

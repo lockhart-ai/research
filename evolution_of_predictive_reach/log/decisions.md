@@ -4,6 +4,7 @@ Changes to the programme or to the method, newest first, each with what prompted
 
 | ID | Date | Decision | Prompted by |
 | --- | --- | --- | --- |
+| D010 | 2026-12-17 | Ideas that arrive between assessments are logged in `log/proposals.md` and resolved at the next assessment or synthesis. | Proposals N001 to N004 arrived from a separate pass while an iteration was under review |
 | D009 | 2026-12-17 | The reference guide of 17 December (101 works) is the bibliography of record, kept in `literature/sources/`. The first literature pass is merged. | The guide already pairs each work with a use and a check |
 | D008 | 2026-12-17 | Results established before these iterations are listed in `log/known-results.md`, starting with the July 2026 manuscript (K01 to K13). Briefs, reports and reviews must state how new work relates to them (rule 8). | The first iteration was briefed without the July manuscript and re-derived two of its propositions |
 | D007 | 2026-12-17 | Earlier models are not backfilled as iterations. They stay in `legacy/`, with their findings in the principles and dead-ends ledgers. Iteration records start at I001. | They had no pre-registration or independent review, and their sequence of opportunities was prescribed, so iteration records would misstate how they were produced |

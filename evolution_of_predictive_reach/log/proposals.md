@@ -1,0 +1,14 @@
+# Proposals awaiting assessment
+
+Ideas, reframings and candidate iterations that arrive between assessments,
+from any source. Nothing here is part of the programme until a decision in
+`decisions.md` adopts it. Each entry is resolved at an assessment or a
+synthesis: adopted (with the decision ID), scheduled as an iteration, sent to
+literature, or dropped with a reason.
+
+| ID | Date | Source | Proposal | Bears on | Status |
+| --- | --- | --- | --- | --- | --- |
+| N001 | 2026-12-17 | Programme owner, from a separate pass | Exploiting a gradient has three consequences, not two. Energetic: the means to acquire further capability. Ecological: the structure of the opportunities further prediction could exploit. Informational: the evidence left for later systems to build predictions from. Prediction enables work, work modifies the environment, and the modifications can supply both new opportunities and some of the information needed to exploit them. | Section 3 (3.1 means, 3.2 demand); D004 already admits records in the environment | Open. The third consequence is partly covered by D004. Making the three-way split explicit in section 3 is undecided. |
+| N002 | 2026-12-17 | Programme owner, from a separate pass | Distinguish three frontiers that can move differently: predictive capability (how much a system can predict), internal informational complexity (what it must acquire and hold itself), and distributed informational complexity (what is held across the interacting system and its environment). An individual can become simpler while taking part in a more capable collective. | Section 4 (what accumulates); leaf 0.1 (both sides of the partition); the definition of sustained accumulation | Open. Would change what the frontier in 4.1 measures. |
+| N003 | 2026-12-17 | Programme owner, from a separate pass | Candidate iteration: when does remembering become preferable to looking again? Give the medium a finite renewal time, so that repeated readings of an environmental trace are correlated and not independent, and ask whether a simple reader that re-measures can still match a reader that retains history. General form: when does the physical cost of repeatedly accessing information in the environment exceed the cost of maintaining an internal representation of it? | Leaf 1.3 (cost of holding, and of offloading to the environment); D004 | Open. Proposed against a model from the separate pass that is not in this repository. |
+| N004 | 2026-12-17 | Programme owner, from a separate pass | Literature leads: external memory substituting for internal memory (a reinforcement-learning preprint); complementing it (Czaczkes and colleagues on ants); organisms modifying the memory their environment rewards (Lee, Flack and Krakauer 2024); correlated measurements in cellular sensing. | Leaves 1.3, 2.2, 3.2 | Sent to literature request L002 for verification and full reads. |
