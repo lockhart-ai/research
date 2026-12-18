@@ -21,7 +21,27 @@ sequence comes from, and none meets the self-organisation standard.
 | `coord.c`, `coord_sweep.py` | Coordination among coders under eavesdropping | Sustained depth is the least of a power, a coordination and an opacity ceiling, within 2% in 23 of 25 settings. Source of P04. | Loss avoidance over a fixed prize. See X04. |
 | `side_info.py` | Value of a partner's information in a two-channel environment | Coordination ceiling derived from the environment's statistics and matched by simulation. | Supporting calculation |
 
-Apart from the two small JSON files, outputs are not stored. Each script regenerates its own.
+Final outputs of each script are in `results/`. Each script regenerates its own.
 
 To build the C programs: `gcc -O3 -march=native -o core_ladder core_ladder.c -lm`,
 and likewise for `coevolve.c` and `coord.c`.
+
+## Notes and independent checks from the same sessions
+
+Written by the programme owner while these models were being built. The
+project IDs are those used in the reference guide
+(`literature/sources/`).
+
+| Files in `notes/` | Guide ID | What it establishes |
+| --- | --- | --- |
+| `ladder_of_gradients.pdf`, `ladder_checks.py` | p04 | An independent exact solution of the nested ladder by pooling. Derives invasion and coexistence. All checks in the script pass. Agrees with P01 to P03. |
+| `priced_ladder_review.pdf`, `priced_relay.py`, `probe_relay.py` | p05 | A relay model that prices added history by conditional entropy. Reproduces its stated thresholds. The probe shows the relay model caps at depth 3. |
+| `coevolution_review.pdf`, `coevolution_checks.py`, `coevolution_runs.csv` | p06 | Exact equilibrium of the host and parasite model, and a leak floor that caps depth at one plus the inverse of the leak. Per-seed values match the simulation in `coevolve.c`. Also the corrections recorded as X01 and X02. |
+| `predictive_information_thesis.pdf` | | A two-page statement of the thesis from the morning of 17 December, before the programme was restructured. |
+
+The 27-page research plan that the current programme replaced is in
+`programme/history/`.
+
+Not in this repository: the earlier drafts of the July manuscript and its code
+archive (guide IDs p03 and p11 to p17), and the documents the guide lists as
+p08 to p10.

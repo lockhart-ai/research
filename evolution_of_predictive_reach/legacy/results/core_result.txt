@@ -1,0 +1,52 @@
+ONE LANDSCAPE IN DETAIL (60 sources, landscape seed 3)
+  sources above break-even on their own: 36 of 60
+  exact equilibrium: 12 surviving types at depths [1, 10, 11, 12, 13, 19, 22, 23, 27, 30, 34, 36]
+  deepest type reachable by single steps: 30;  with jumps of up to 3: 36
+  simulation (mutation 0.0001 per birth, each extra unit of jump 0.2 times rarer):
+    t=       0  frontier   1  mean depth  1.00  median  1  type-1 density  135.1  power harvested  25% of supply
+    t=     150  frontier  26  mean depth  3.55  median  1  type-1 density  107.3  power harvested  88% of supply
+    t=    1050  frontier  33  mean depth  3.69  median  1  type-1 density  107.3  power harvested  91% of supply
+    t=    5850  frontier  36  mean depth  3.69  median  1  type-1 density  107.2  power harvested  92% of supply
+    t=   17850  frontier  36  mean depth  3.69  median  1  type-1 density  107.5  power harvested  92% of supply
+    t=   59850  frontier  36  mean depth  3.70  median  1  type-1 density  107.3  power harvested  92% of supply
+  PROPERTY 1  after relaxation the surviving types are [1, 10, 11, 12, 13, 19, 22, 23, 27, 30, 36]
+              exact equilibrium for a ladder cut at depth 36: [1, 10, 11, 12, 13, 19, 22, 23, 27, 30, 34, 36]
+              every simulated survivor is an exact survivor: True; exact survivors absent from the simulation: [34] (exact densities [0.254])
+              final mean depth 3.67; share of individuals at depth 1: 80%; at depth <= 3: 80%
+  PROPERTY 2  types that ever established: 39; eliminated by the end: 28 (72%)
+              growth rate of the one-step-shallower type next to each survivor (exact):
+              9: -0.330, 10: +0.000, 11: +0.000, 12: +0.000, 18: -0.024, 21: -0.028, 22: +0.000, 26: -0.033, 29: -0.015, 33: -0.003, 35: -0.003
+  PROPERTY 3  realized return number averaged over each claimed block (simulation, after relaxation):
+              [1-1] 1.001, [2-10] 1.005, [11-11] 0.986, [12-12] 1.040, [13-13] 1.019, [14-19] 1.010, [20-22] 0.986, [23-23] 1.038, [24-27] 1.003, [28-30] 1.033, [31-36] 1.003
+              untouched return number of the sources unlocked at each step up (exact path, jumps <= 3):
+              1: 136.11, 28: 1.98, 29: 1.81, 30: 3.44, 32: 1.14, 33: 2.33, 34: 1.75, 35: 1.18, 36: 1.50
+              the three sources beyond the last step: [0.17, 1.5, 0.41]  (means of the next 1, 2, 3: 0.17, 0.83, 0.69)
+
+MANY LANDSCAPES, EXACT (500 random landscapes of 60 sources)
+  PROPERTY 1  deepest surviving type: mean 36.5 (range 30-45); density-weighted mean depth 8.6; median depth 5
+              the simplest type survives in 42% of landscapes; share of individuals at depth <= 3: 32%
+              power harvested: 10% of supply with the simplest type alone, 90% at the full equilibrium
+  PROPERTY 2  surviving types: 11.8 of 36.5 depths climbed, so 68% of types were displaced by a deeper one
+              one-way displacement held in every landscape and at every depth: True
+  PROPERTY 3  smallest untouched return number at any step up, all landscapes: 1.000
+              largest deviation of a claimed block's mean realized return from 1: 4.4e-16
+  REACH       single steps: depth 30.1; jumps up to 3: 35.1; all types available: 36.5
+              single steps reach the deepest type in 15% of landscapes; jumps up to 3 in 78%
+
+SCATTER IN SOURCE SIZE (exact, 300 landscapes each): properties 1 and 2 trade off
+  scatter | deepest | median depth | simplest type survives | types displaced by a deeper one | single steps reach the top
+     0.00 |    36.0 |            7 |                   100% |                              0% |                       100%
+     0.15 |    35.6 |            7 |                    65% |                             36% |                        83%
+     0.30 |    35.8 |            6 |                    50% |                             53% |                        53%
+     0.60 |    36.6 |            5 |                    39% |                             68% |                        15%
+     1.00 |    38.8 |            5 |                    32% |                             76% |                         3%
+     1.50 |    43.0 |            5 |                    26% |                             82% |                         0%
+
+DYNAMICS (12 landscapes, stochastic simulation, then mutation switched off)
+  deepest surviving type: mean 35.2 (all types available: 36.8); final mean depth 8.1; share at depth <= 3: 39%
+  every simulated survivor is an exact survivor in 12 of 12 runs; survivors per run 9.4 against 11.2 exact
+  exact survivors absent from the simulation: 22 in total; largest exact density among them 0.420
+  depths that ever held fifty individuals: 472; not surviving at the end: 359 (76%)
+  largest deviation of a claimed block's mean realized return from 1: 0.052
+  power harvested: 11% of supply at the start, 91% at the end
+  time for the frontier to reach half its final depth: median 150; 90%: median 450 (of 60000)

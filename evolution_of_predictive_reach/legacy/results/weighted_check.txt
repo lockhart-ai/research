@@ -1,0 +1,4 @@
+weighted pooling against direct integration, 40 random cases: largest error 2.3e-05
+pinning: largest deviation of a claimed block's realized return from 1: 5.6e-16
+one-way displacement held at every depth of 300 ladders: True
+invasion condition equals 'untouched return above 1' in every case: True

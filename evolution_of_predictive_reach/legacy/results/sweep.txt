@@ -1,0 +1,9 @@
+ supply  host frontier  parasite frontier  host mean  upkeep/supply  crude ceiling  hosts-alone mean
+     20    2.26 ± 0.00        1.99            1.50        0.685             1           1.002
+     80    4.92 ± 0.02        4.09            2.52        0.684             3           1.002
+    320    9.66 ± 0.06        8.80            4.95        0.733             8           1.002
+   1280   18.93 ± 0.04       18.19            9.51        0.739            17           1.002
+   5120   37.51 ± 0.07       36.84           18.64        0.742            36           1.002
+  20480   74.45 ± 0.08       73.48           37.13        0.747            72           1.002
+
+scaling exponent of host frontier with supply: 0.499
