@@ -1,0 +1,19 @@
+ok   1. drives 0, 1 (p_stay 0.7 and 0.5), 2: HEAD and 7789632 byte-identical in fields, series, drive log and states, base run and restart with substitution ([True, True, True, True])
+ok   2. drive 3, default set: HEAD, HEAD with jump_set=1,3,5 and 837c654 byte-identical; arms restarted with jumps +1,-1,+3,-3,+5 identical ([True, True, True, True, True])
+ok   3a. logged level of region j in interval k equals g[(j - s k) mod 32] for s = -7..7 over 70 switches; same pattern for every s
+ok   3b. for s in +-1, +-3, +-7 (set 1,3,7): exactly 16 regions differ from their level 1, 2 and 3 switches earlier, at every switch
+ok   3c. s = +1: the next level of region j is the present level of region j - 1 (its neighbour on the low-x side)
+ok   3d. restart at a switch instant with jump +1,-1,+3,-3,+7: levels in force before the fork rotated by the new jump from the fork on; own jump reproduces the base run's log
+ok   4. set 1,3,5: 40 patterns, 16 high regions, exactly 16 unequal cyclic pairs at separations [1, 2, 3, 5, 6, 9, 10, 15]
+     set 1,3,5: mean number of unequal pairs at the unconstrained separations 4: 19.1, 7: 16.5, 8: 14.5, 11: 16.4, 12: 19.8, 13: 17.1, 14: 16.9, 16: 15.3
+     distinct patterns among 40 seeds: 40; high regions by position, min and max frequency: 0.38, 0.60
+     regions with three equal consecutive levels under each jump of the set (identity gives 8): 1: [8], 3: [8], 5: [8]
+ok   4. set 1,3,7: 40 patterns, 16 high regions, exactly 16 unequal cyclic pairs at separations [1, 2, 3, 6, 7, 9, 11, 14]
+     set 1,3,7: mean number of unequal pairs at the unconstrained separations 4: 18.9, 5: 16.5, 8: 15.2, 10: 17.4, 12: 19.4, 13: 16.6, 15: 16.6, 16: 14.7
+     distinct patterns among 40 seeds: 40; high regions by position, min and max frequency: 0.35, 0.65
+     regions with three equal consecutive levels under each jump of the set (identity gives 8): 1: [8], 3: [8], 7: [8]
+ok   5a. passive medium, no diffusion: the feed read back from u cell by cell and step by step equals F(g[(j - s floor(step / 25)) mod 32]); largest deviation 1.3e-05 (float32 frames) over 900 steps, s = +1,-1,+3,-3,+7
+ok   5b. the drive log is byte-identical when autocatalyst, noise, noise seed, reaction and diffusion parameters, feed levels, output cadence and state saving change ([True, True, True, True])
+6. lines added to rd1d.c since 7789632: 86 (comments included)
+ok   6. the only assignment that changes levels during a run is jump_tmp[r] = state[(r - jump_s) mod nreg]; the added code reads neither field
+ALL CHECKS PASSED

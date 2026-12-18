@@ -1,0 +1,64 @@
+
+=== far condition H3 (12 histories), near condition H1; window (100, 800] ===
+far arms: ring count 38.09; low-x edges 15.94, high-x edges 16.29, middles 5.86
+calibration 1: arm +1 minus arm -1                           -0.92 t95 [ -2.44,  +0.59] boot [ -2.23,  +0.34] boot-t [ -2.59,  +0.51] sign-flip p 0.2090 ratio of means  -0.92 positive 6/12
+calibration 2: arm +3 minus arm -3                           -2.99 t95 [ -4.58,  -1.39] boot [ -4.31,  -1.60] boot-t [ -4.46,  -1.28] sign-flip p 0.0024 ratio of means  -2.91 positive 1/12
+calibration 3: arm +3 minus arm +5                           -2.75 t95 [ -7.05,  +1.54] boot [ -6.48,  +0.88] boot-t [ -7.40,  +1.40] sign-flip p 0.1880 ratio of means  -2.58 positive 4/12
+zone zero: mirror of contrast 2 in the far arms              -0.47 t95 [ -5.10,  +4.16] boot [ -4.61,  +3.27] boot-t [ -7.05,  +3.40] sign-flip p 0.8315 ratio of means  -0.55 positive 6/12
+contrast 1: near arms minus far arms, ring count             +3.64 t95 [ +1.53,  +5.76] boot [ +1.85,  +5.45] boot-t [ +1.49,  +5.81] sign-flip p 0.0049 ratio of means  +3.55 positive 9/12 | Bonferroni t [ +0.93,  +6.36] boot [ +1.47,  +5.83]
+contrast 2: advance edge minus retrospective edge           +27.46 t95 [+24.12, +30.80] boot [+24.65, +30.30] boot-t [+24.16, +30.92] sign-flip p 0.0005 ratio of means +27.42 positive 12/12 | Bonferroni t [+23.18, +31.74] boot [+24.05, +30.92]
+  advance edge minus far arms                               +19.20 t95 [+15.46, +22.95] boot [+16.06, +22.41] boot-t [+15.44, +23.07] sign-flip p 0.0005 ratio of means +18.96 positive 12/12
+  retrospective edge minus far arms                          -8.26 t95 [-10.97,  -5.54] boot [-10.66,  -6.02] boot-t [-11.23,  -5.80] sign-flip p 0.0005 ratio of means  -8.46 positive 0/12
+  middle zone, near minus far                                -4.59 t95 [-11.32,  +2.14] boot [ -9.70,  +1.64] boot-t [ -9.60,  +4.81] sign-flip p 0.1641 ratio of means  -5.82 positive 3/12
+  pulses per ring: advance +3.06, retrospective -1.36, middle -0.34, net +1.35 of 38.1
+contrast 3: arm +1 minus arm -1, near-condition histories    -3.34 t95 [ -5.33,  -1.35] boot [ -4.96,  -1.58] boot-t [ -5.11,  -0.90] sign-flip p 0.0059 ratio of means  -3.27 positive 2/12 | Bonferroni t [ -5.89,  -0.79] boot [ -5.28,  -1.19]
+time course by 100-unit bin (per cent of the window's reference; t95):
+  (  0, 100]  contrast 1 -1.80 [-3.08, -0.51]   calibration 2 -6.44 [-7.64, -5.24]   calibration 1 -0.12 [-2.26, +2.01]   contrast 2 +0.67 [-0.94, +2.27]   contrast 3 -7.33 [-8.30, -6.36]
+  (100, 200]  contrast 1 -2.78 [-5.19, -0.38]   calibration 2 -12.02 [-13.47, -10.57]   calibration 1 -0.58 [-2.56, +1.40]   contrast 2 +7.69 [+4.76, +10.61]   contrast 3 -12.63 [-14.28, -10.98]
+  (200, 300]  contrast 1 +2.08 [-0.22, +4.38]   calibration 2 -7.89 [-9.49, -6.29]   calibration 1 -3.71 [-5.35, -2.07]   contrast 2 +14.05 [+10.28, +17.82]   contrast 3 -7.47 [-9.55, -5.39]
+  (300, 400]  contrast 1 +5.07 [+2.24, +7.91]   calibration 2 -0.96 [-2.51, +0.60]   calibration 1 -3.13 [-4.70, -1.56]   contrast 2 +23.26 [+19.14, +27.39]   contrast 3 -0.95 [-3.23, +1.32]
+  (400, 500]  contrast 1 +6.08 [+3.33, +8.83]   calibration 2 +1.19 [-1.14, +3.52]   calibration 1 -0.63 [-2.20, +0.94]   contrast 2 +29.26 [+25.57, +32.94]   contrast 3 +0.79 [-1.33, +2.91]
+  (500, 600]  contrast 1 +5.08 [+3.03, +7.13]   calibration 2 +0.69 [-2.05, +3.44]   calibration 1 +0.79 [-1.46, +3.04]   contrast 2 +33.74 [+29.49, +37.99]   contrast 3 -0.00 [-1.99, +1.99]
+  (600, 700]  contrast 1 +5.25 [+2.20, +8.29]   calibration 2 -0.37 [-3.44, +2.70]   calibration 1 +0.15 [-3.87, +4.17]   contrast 2 +39.90 [+33.11, +46.68]   contrast 3 -0.60 [-3.98, +2.79]
+  (700, 800]  contrast 1 +4.73 [+1.19, +8.27]   calibration 2 -1.56 [-5.98, +2.86]   calibration 1 +0.64 [-4.34, +5.61]   contrast 2 +44.33 [+36.07, +52.59]   contrast 3 -2.51 [-6.13, +1.11]
+
+=== far condition H7 (12 histories), near condition H1; window (100, 800] ===
+far arms: ring count 38.72; low-x edges 15.97, high-x edges 16.85, middles 5.90
+calibration 1: arm +1 minus arm -1                           +0.06 t95 [ -0.97,  +1.08] boot [ -0.85,  +0.89] boot-t [ -1.25,  +0.96] sign-flip p 0.8979 ratio of means  +0.03 positive 8/12
+calibration 2: arm +3 minus arm -3                           +0.29 t95 [ -1.55,  +2.14] boot [ -1.28,  +1.84] boot-t [ -1.55,  +2.16] sign-flip p 0.7256 ratio of means  +0.22 positive 6/12
+calibration 3: arm +3 minus arm +7                           +0.50 t95 [ -3.55,  +4.55] boot [ -3.03,  +3.83] boot-t [ -4.25,  +4.21] sign-flip p 0.7832 ratio of means  +0.47 positive 8/12
+zone zero: mirror of contrast 2 in the far arms              +3.50 t95 [ -0.60,  +7.59] boot [ -0.11,  +6.87] boot-t [ -1.66,  +7.15] sign-flip p 0.0879 ratio of means  +3.40 positive 9/12
+contrast 1: near arms minus far arms, ring count             +1.87 t95 [ -0.63,  +4.38] boot [ -0.13,  +4.14] boot-t [ -0.22,  +4.75] sign-flip p 0.1167 ratio of means  +1.83 positive 9/12 | Bonferroni t [ -1.33,  +5.08] boot [ -0.53,  +4.70]
+contrast 2: advance edge minus retrospective edge           +26.22 t95 [+21.51, +30.93] boot [+22.30, +30.28] boot-t [+21.74, +31.43] sign-flip p 0.0005 ratio of means +26.22 positive 12/12 | Bonferroni t [+20.18, +32.25] boot [+21.53, +31.16]
+  advance edge minus far arms                               +16.75 t95 [+12.32, +21.19] boot [+13.14, +20.67] boot-t [+12.79, +21.93] sign-flip p 0.0005 ratio of means +16.73 positive 12/12
+  retrospective edge minus far arms                          -9.46 t95 [-11.58,  -7.35] boot [-11.28,  -7.68] boot-t [-11.69,  -7.36] sign-flip p 0.0005 ratio of means  -9.49 positive 0/12
+  middle zone, near minus far                                -7.99 t95 [-11.09,  -4.89] boot [-10.51,  -5.25] boot-t [-10.66,  -3.77] sign-flip p 0.0015 ratio of means  -8.11 positive 1/12
+  pulses per ring: advance +2.75, retrospective -1.56, middle -0.48, net +0.71 of 38.7
+contrast 3: arm +1 minus arm -1, near-condition histories    -3.34 t95 [ -5.33,  -1.35] boot [ -4.97,  -1.59] boot-t [ -5.10,  -0.91] sign-flip p 0.0059 ratio of means  -3.27 positive 2/12 | Bonferroni t [ -5.89,  -0.79] boot [ -5.29,  -1.18]
+time course by 100-unit bin (per cent of the window's reference; t95):
+  (  0, 100]  contrast 1 +1.28 [-0.01, +2.56]   calibration 2 -0.16 [-2.36, +2.05]   calibration 1 -0.83 [-2.66, +1.01]   contrast 2 +1.25 [-0.04, +2.53]   contrast 3 -7.33 [-8.30, -6.36]
+  (100, 200]  contrast 1 +1.80 [-0.56, +4.16]   calibration 2 +0.72 [-1.70, +3.13]   calibration 1 -1.43 [-3.99, +1.13]   contrast 2 +5.50 [+2.82, +8.18]   contrast 3 -12.63 [-14.28, -10.98]
+  (200, 300]  contrast 1 +1.02 [-0.45, +2.49]   calibration 2 +1.67 [-1.15, +4.49]   calibration 1 +1.63 [-0.85, +4.11]   contrast 2 +13.57 [+10.11, +17.04]   contrast 3 -7.47 [-9.55, -5.39]
+  (300, 400]  contrast 1 +0.68 [-1.57, +2.92]   calibration 2 +0.58 [-1.83, +2.99]   calibration 1 +1.46 [-0.90, +3.82]   contrast 2 +23.32 [+17.57, +29.08]   contrast 3 -0.95 [-3.23, +1.32]
+  (400, 500]  contrast 1 +2.36 [-0.92, +5.64]   calibration 2 -0.82 [-3.71, +2.06]   calibration 1 -1.43 [-3.48, +0.62]   contrast 2 +29.87 [+24.37, +35.37]   contrast 3 +0.79 [-1.33, +2.91]
+  (500, 600]  contrast 1 +2.65 [-1.77, +7.07]   calibration 2 -0.26 [-3.26, +2.73]   calibration 1 -0.93 [-2.49, +0.64]   contrast 2 +33.75 [+27.31, +40.19]   contrast 3 -0.00 [-1.99, +1.99]
+  (600, 700]  contrast 1 +2.54 [-1.99, +7.06]   calibration 2 -0.63 [-3.39, +2.13]   calibration 1 +0.60 [-1.10, +2.29]   contrast 2 +37.54 [+31.32, +43.77]   contrast 3 -0.60 [-3.98, +2.79]
+  (700, 800]  contrast 1 +2.08 [-2.88, +7.04]   calibration 2 +0.81 [-2.01, +3.62]   calibration 1 +0.50 [-1.11, +2.11]   contrast 2 +39.96 [+32.97, +46.95]   contrast 3 -2.51 [-6.13, +1.11]
+
+=== displacement arms (H1 histories), pulse count over (0, 200], per cent of the untouched arm (arm +1 of the same fork) ===
+d = +6 length units (leading)                                +3.79 t95 [ +3.05,  +4.52] boot [ +3.15,  +4.40] boot-t [ +3.00,  +4.49] sign-flip p 0.0005 ratio of means  +3.79 positive 12/12
+d = +10 length units (leading)                               +5.92 t95 [ +5.11,  +6.74] boot [ +5.23,  +6.63] boot-t [ +5.11,  +6.78] sign-flip p 0.0005 ratio of means  +5.90 positive 12/12
+d = +25 length units (leading)                              +11.04 t95 [+10.05, +12.03] boot [+10.18, +11.89] boot-t [+10.02, +12.03] sign-flip p 0.0005 ratio of means +10.95 positive 12/12
+d = -6 length units (lagging)                                -0.25 t95 [ -0.87,  +0.37] boot [ -0.75,  +0.31] boot-t [ -0.78,  +0.55] sign-flip p 0.3916 ratio of means  -0.22 positive 4/12
+d = -10 length units (lagging)                               -0.16 t95 [ -1.38,  +1.06] boot [ -1.19,  +0.89] boot-t [ -1.38,  +1.08] sign-flip p 0.7744 ratio of means  -0.09 positive 6/12
+  leading minus lagging, d = 6: +4.03 [+3.02, +5.05]
+  leading minus lagging, d = 10: +6.08 [+4.55, +7.62]
+  gain at d = 6 and 10 as a fraction of the gain at d = 25: 0.34, 0.54 (d / 25 = 0.24, 0.40)
+
+=== power of the whole-ring contrast (second stage, 12 per-history values) ===
+per-history values: [-0.47999998927116394, 1.4600000381469727, 3.440000057220459, -4.409999847412109, 3.3499999046325684, 11.350000381469727, -2.509999990463257, 1.1399999856948853, 2.549999952316284, 4.75, 0.36000001430511475, 1.5]
+standard deviation over histories 3.94%; standard error 1.14%
+95%: half-width 2.50%; power against a true effect of 1% 0.13, 2% 0.36, 3.7% 0.84, 5% 0.98; effect detected with 80% power 3.50%
+   histories needed (same design, same scatter) for a half-width of 1.0%: 62; for 80% power against a true effect of 1.0%: 124
+Bonferroni 98.33%: half-width 3.21%; power against a true effect of 1% 0.05, 2% 0.20, 3.7% 0.67, 5% 0.92; effect detected with 80% power 4.25%
+   histories needed (same design, same scatter) for a half-width of 1.0%: 93; for 80% power against a true effect of 1.0%: 166

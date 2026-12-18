@@ -1,0 +1,3 @@
+36 files, 10.7 MB
+pairs of histories whose patterns are equal up to rotation, reflection or exchange of levels: none
+ALL CHECKS PASSED
