@@ -3,6 +3,8 @@
 Models built on 16 and 17 December 2026, before the programme was fixed. They
 are kept for reference and are not part of the current line of work.
 
+A fuller account of these results is in the document "Information ladder models: status and overnight results": https://claude.ai/artifact/E5PbYx3naVgcnGMi3dcvrZ
+
 **Standing.** In every model here the sequence of opportunities was arranged
 by hand, so that each further source needed one more unit of memory. They show
 how a population moves through a given sequence. They do not show where such a

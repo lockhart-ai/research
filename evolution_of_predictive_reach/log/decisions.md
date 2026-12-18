@@ -4,6 +4,7 @@ Changes to the programme or to the method, newest first, each with what prompted
 
 | ID | Date | Decision | Prompted by |
 | --- | --- | --- | --- |
+| D007 | 2026-12-17 | Earlier models are not backfilled as iterations. They stay in `legacy/`, with their findings in the principles and dead-ends ledgers. Iteration records start at I001. | They had no pre-registration or independent review, and their sequence of opportunities was prescribed, so iteration records would misstate how they were produced |
 | D006 | 2026-12-17 | Records live in this repository under `evolution_of_predictive_reach/`, with the layout and rules in `README.md`. | Need to keep structured records as the work proceeds |
 | D005 | 2026-12-17 | Work proceeds in iterations: choose, pre-register, build, run, report, independent review, assess. A finding needs a second independent model before it is called a principle. Each report attempts a derivation. A synthesis is held every few iterations. | Aim is an analytical framework, not a tuned demonstration |
 | D004 | 2026-12-17 | Information held in the environment is part of the programme: traces as an external record, as a route to retention without heredity, and as a source of further opportunities. | Observation that a subsystem's activity alters its environment and that the alteration encodes the remaining supply |
