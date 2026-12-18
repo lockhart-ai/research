@@ -1,0 +1,5 @@
+175 (r0, Ebar, a) sets, g on [0, 1/theta]:
+  sets where A(g) exceeds A(0) somewhere: 40; largest excess 0.1978 nats at (r0, Ebar, a, g, A(0)) = (1.0, 0.01, 0.0, 2.0033, 1.961)
+  largest value of return coefficient relative to undisturbed, minus 1: 0.00e+00 (never above the undisturbed value)
+  A(g) <= A(0) is proved for g <= 2; above 2 (possible only when 1/theta > 2) the excess is as reported.
+RANGE CHECK: PASS
