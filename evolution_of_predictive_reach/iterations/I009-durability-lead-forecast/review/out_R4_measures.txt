@@ -1,0 +1,18 @@
+R4: measures of value on the same runs; law L2, rho = 5.0, sigma 0.6; 9702 (design, rule) entries; 693 designs; 32 s
+
+(1) per (design, rule) entry, beyond 3 standard errors:
+    MR > 0 and ADV > 0 (the measures agree the rule gains): 7748 (0.80)
+    (a) MR > 0 while ADV < 0 (matched removal credits a rule worse than no forecast): 746 (0.08)
+    (b) ADV > 0 while MR not > 0 (advantage credits a rule that gains nothing from the signal's relation to the stock): 362 (0.04)
+        theorist's rule (g = 1, 4): (a) 69 of 2772 (0.02);  (b) 113 of 2772 (0.04)
+        threshold: (a) 677 of 6930 (0.10);  (b) 249 of 6930 (0.04)
+
+(2) per design (rare size x cell): value of information (best rule with the signal minus best information-free rule) positive: 656 of 693
+    some rule has MR > 0 but the value of information is not positive: 26
+    some rule has ADV > 0 but the value of information is not positive: 28
+    value of information positive but no rule has MR > 0: 0
+
+(3) an action LINEAR in the return (uptake = effort x stock, effort modulated by 0.5 z, z clipped at 2): per turnover,
+    matched removal: mean +0.1798, range +0.0686 to +0.5104;  advantage over no signal net of the mean effort: mean +0.1758;
+    their difference (= what the lagged signal 'earns'; zero in expectation): mean -0.00390, largest magnitude 0.04355
+    so for a linear action the two measures are the same number up to sampling error, and the pitfalls (a) and (b) cannot arise for a rare consumer.

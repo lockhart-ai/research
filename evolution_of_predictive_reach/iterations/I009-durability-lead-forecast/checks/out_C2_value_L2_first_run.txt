@@ -1,0 +1,169 @@
+C2 value, law L2: 5 supplies x 7 sizes x 42 cells (leak rule, sigma, beta); build rate rho = 5.0; step 0.5; 60000 time units; 137 s; seed 9201
+mass-budget residuals (stock, reserve, capacity ledgers): 4.5e-14, 4.7e-14, 2.0e-14
+growth rate of the rare no-forecast copy of the resident (must be zero): largest |r| = 7.7e-05
+turnover times T: 5.0, 10.0, 20.0, 40.0, 80.0, 160.0, 320.0
+
+== exact information at each design's own lead (nats): available from the feed's full state / held by the present value ==
+   S1 tau=10  : 0.549/0.549  0.347/0.347  0.203/0.203  0.112/0.112  0.059/0.059  0.030/0.030  0.015/0.015
+   S1 tau=100 : 1.522/1.522  1.199/1.199  0.896/0.896  0.626/0.626  0.405/0.405  0.243/0.243  0.136/0.136
+   S2 (3,100) : 0.779/0.545  0.739/0.422  0.670/0.329  0.535/0.249  0.371/0.175  0.229/0.113  0.130/0.066
+   S3 d=0.2   : 0.393/0.230  0.336/0.153  0.291/0.100  0.252/0.065  0.212/0.041  0.169/0.025  0.124/0.015
+   S3 d=0.4   : 0.650/0.404  0.577/0.301  0.508/0.221  0.437/0.160  0.360/0.112  0.277/0.075  0.194/0.047
+
+== (b) the proved case: capacity at least as durable as the reserve (lam <= delta) ==
+   Statement: no rule beats building at once. The no-forecast design here builds at the finite rate rho, which costs it lam x delta / rho
+   against building at once (to first order), so the test is: advantage of any signal rule over the no-forecast design <= lam delta / rho.
+   (Matched removal is NOT the test: with a true signal a rule that withholds loses less than with an independent one, and both lose.)
+   entries (supply, size, cell, rule, strength) with lam <= delta: 2880; advantage above the bound by more than three standard errors: 0; largest (advantage - bound) / lam: -1.93e-03
+   of the same entries, matched-removal value above three standard errors: 996 (a rule that loses to no forecast can still show value by matched removal)
+
+== (c) value per turnover (value / lam), by size; reserve leaks through the surface, eps = 0.1; beta = 0.25; forecasting rule F at its best strength ==
+   (value/lam is, to first order, the fraction by which the design's break-even stock is lowered)
+   sigma 0.1 S1 tau=10   matched removal: +0.0015(0.0001)  +0.0012(0.0001)  +0.0040(0.0002)  +0.0029(0.0001)  +0.0030(0.0002)  +0.0022(0.0001)  +0.0011(0.0001)   best g: 0.5,0.5,1,1,2,4,4
+                         over no forecast: +0.0002          +0.0007          +0.0008          +0.0008          +0.0006          +0.0004          +0.0003        
+   sigma 0.1 S1 tau=100  matched removal: +0.0008(0.0007)  +0.0014(0.0006)  +0.0015(0.0004)  +0.0010(0.0003)  +0.0011(0.0003)  +0.0004(0.0001)  +0.0020(0.0003)   best g: 0.5,0.5,0.5,0.5,0.5,0.5,1
+                         over no forecast: -0.0020          -0.0012          -0.0005          -0.0002          +0.0001          +0.0001          +0.0002        
+   sigma 0.1 S2 (3,100)  matched removal: +0.0017(0.0005)  +0.0008(0.0003)  +0.0006(0.0005)  +0.0002(0.0003)  +0.0007(0.0002)  +0.0002(0.0001)  +0.0002(0.0000)   best g: 0.5,0.5,0.5,0.5,0.5,0.5,0.5
+                         over no forecast: -0.0005          -0.0006          -0.0013          -0.0004          -0.0000          +0.0000          +0.0001        
+   sigma 0.1 S3 d=0.2    matched removal: +0.0012(0.0003)  +0.0009(0.0001)  +0.0005(0.0001)  +0.0006(0.0002)  +0.0006(0.0004)  +0.0000(0.0001)  +0.0001(0.0001)   best g: 0.5,0.5,0.5,0.5,0.5,0.5,0.5
+                         over no forecast: +0.0003          +0.0001          -0.0000          -0.0001          -0.0003          -0.0002          -0.0001        
+   sigma 0.1 S3 d=0.4    matched removal: +0.0014(0.0004)  +0.0007(0.0003)  +0.0010(0.0002)  +0.0009(0.0004)  +0.0010(0.0006)  +0.0003(0.0002)  +0.0002(0.0001)   best g: 0.5,0.5,0.5,0.5,0.5,0.5,0.5
+                         over no forecast: -0.0006          -0.0007          -0.0002          -0.0001          -0.0005          -0.0002          -0.0001        
+   sigma 0.3 S1 tau=10   matched removal: +0.0275(0.0010)  +0.0300(0.0008)  +0.0239(0.0008)  +0.0174(0.0008)  +0.0101(0.0005)  +0.0055(0.0003)  +0.0028(0.0002)   best g: 2,4,4,4,4,4,4
+                         over no forecast: +0.0086          +0.0133          +0.0126          +0.0095          +0.0056          +0.0031          +0.0017        
+   sigma 0.3 S1 tau=100  matched removal: +0.0026(0.0007)  +0.0028(0.0004)  +0.0029(0.0005)  +0.0116(0.0018)  +0.0203(0.0018)  +0.0175(0.0022)  +0.0168(0.0015)   best g: 0.5,0.5,0.5,1,2,4,4
+                         over no forecast: -0.0003          +0.0002          +0.0008          +0.0015          +0.0060          +0.0060          +0.0072        
+   sigma 0.3 S2 (3,100)  matched removal: +0.0033(0.0005)  +0.0022(0.0003)  +0.0023(0.0005)  +0.0014(0.0003)  +0.0083(0.0007)  +0.0098(0.0017)  +0.0116(0.0018)   best g: 0.5,0.5,0.5,0.5,1,2,4
+                         over no forecast: +0.0008          +0.0007          +0.0002          +0.0007          +0.0025          +0.0030          +0.0041        
+   sigma 0.3 S3 d=0.2    matched removal: +0.0119(0.0008)  +0.0025(0.0002)  +0.0077(0.0005)  +0.0014(0.0003)  +0.0013(0.0004)  +0.0004(0.0001)  +0.0004(0.0001)   best g: 1,0.5,1,0.5,0.5,0.5,0.5
+                         over no forecast: +0.0031          +0.0016          +0.0012          +0.0005          +0.0003          +0.0002          +0.0002        
+   sigma 0.3 S3 d=0.4    matched removal: +0.0033(0.0003)  +0.0029(0.0003)  +0.0021(0.0003)  +0.0018(0.0004)  +0.0024(0.0008)  +0.0062(0.0019)  +0.0037(0.0008)   best g: 0.5,0.5,0.5,0.5,0.5,1,1
+                         over no forecast: +0.0012          +0.0013          +0.0009          +0.0006          +0.0006          +0.0003          +0.0009        
+   sigma 0.6 S1 tau=10   matched removal: +0.0663(0.0021)  +0.0576(0.0018)  +0.0437(0.0014)  +0.0310(0.0016)  +0.0173(0.0010)  +0.0097(0.0006)  +0.0050(0.0004)   best g: 4,4,4,4,4,4,4
+                         over no forecast: +0.0372          +0.0361          +0.0274          +0.0175          +0.0091          +0.0047          +0.0024        
+   sigma 0.6 S1 tau=100  matched removal: +0.0370(0.0041)  +0.0301(0.0022)  +0.0280(0.0019)  +0.0521(0.0065)  +0.0468(0.0037)  +0.0322(0.0035)  +0.0298(0.0028)   best g: 1,1,1,4,4,4,4
+                         over no forecast: +0.0176          +0.0124          +0.0130          +0.0176          +0.0223          +0.0174          +0.0149        
+   sigma 0.6 S2 (3,100)  matched removal: +0.0247(0.0014)  +0.0190(0.0022)  +0.0178(0.0020)  +0.0283(0.0028)  +0.0317(0.0027)  +0.0239(0.0039)  +0.0215(0.0034)   best g: 1,1,1,2,4,4,4
+                         over no forecast: +0.0071          +0.0063          +0.0055          +0.0076          +0.0121          +0.0128          +0.0102        
+   sigma 0.6 S3 d=0.2    matched removal: +0.0402(0.0020)  +0.0279(0.0015)  +0.0234(0.0014)  +0.0188(0.0014)  +0.0124(0.0020)  +0.0069(0.0011)  +0.0049(0.0012)   best g: 4,2,2,2,2,1,1
+                         over no forecast: +0.0162          +0.0123          +0.0082          +0.0041          +0.0028          +0.0026          +0.0013        
+   sigma 0.6 S3 d=0.4    matched removal: +0.0387(0.0028)  +0.0208(0.0014)  +0.0302(0.0024)  +0.0153(0.0019)  +0.0137(0.0022)  +0.0205(0.0043)  +0.0163(0.0027)   best g: 2,1,2,1,1,2,2
+                         over no forecast: +0.0108          +0.0101          +0.0091          +0.0053          +0.0046          +0.0051          +0.0065        
+
+== (c) value per turnover (value / lam), by size; reserve leak fixed at 0.01; beta = 0.25; forecasting rule F at its best strength ==
+   (value/lam is, to first order, the fraction by which the design's break-even stock is lowered)
+   sigma 0.1 S1 tau=10   matched removal: +0.0057(0.0002)  +0.0012(0.0001)  +0.0010(0.0001)  +0.0008(0.0001)  +0.0007(0.0002)  +0.0006(0.0002)  +0.0004(0.0001)   best g: 1,0.5,0.5,0.5,0.5,0.5,0.5
+                         over no forecast: +0.0019          +0.0007          -0.0002          -0.0009          -0.0011          -0.0013          -0.0014        
+   sigma 0.1 S1 tau=100  matched removal: +0.0011(0.0006)  +0.0014(0.0006)  +0.0029(0.0010)  +0.0022(0.0015)  +0.0040(0.0025)  +0.0026(0.0014)  +0.0002(0.0013)   best g: 0.5,0.5,0.5,0.5,0.5,0.5,0.5
+                         over no forecast: -0.0003          -0.0012          -0.0016          -0.0028          -0.0035          -0.0034          -0.0053        
+   sigma 0.1 S2 (3,100)  matched removal: +0.0008(0.0005)  +0.0008(0.0003)  +0.0006(0.0011)  -0.0007(0.0012)  +0.0021(0.0016)  -0.0019(0.0020)  -0.0010(0.0019)   best g: 0.5,0.5,0.5,0.5,0.5,0.5,0.5
+                         over no forecast: +0.0005          -0.0006          -0.0033          -0.0035          -0.0032          -0.0062          -0.0047        
+   sigma 0.1 S3 d=0.2    matched removal: +0.0010(0.0003)  +0.0009(0.0001)  +0.0005(0.0002)  +0.0013(0.0011)  +0.0022(0.0038)  -0.0029(0.0023)  -0.0017(0.0028)   best g: 0.5,0.5,0.5,0.5,0.5,0.5,0.5
+                         over no forecast: +0.0015          +0.0001          -0.0010          -0.0021          -0.0055          -0.0067          -0.0065        
+   sigma 0.1 S3 d=0.4    matched removal: +0.0007(0.0005)  +0.0007(0.0003)  +0.0016(0.0005)  +0.0024(0.0014)  +0.0026(0.0045)  -0.0004(0.0032)  -0.0022(0.0037)   best g: 0.5,0.5,0.5,0.5,0.5,0.5,0.5
+                         over no forecast: +0.0007          -0.0007          -0.0012          -0.0022          -0.0082          -0.0077          -0.0100        
+   sigma 0.3 S1 tau=10   matched removal: +0.0319(0.0011)  +0.0300(0.0008)  +0.0111(0.0005)  +0.0019(0.0001)  +0.0015(0.0002)  +0.0013(0.0002)  +0.0010(0.0001)   best g: 4,4,1,0.5,0.5,0.5,0.5
+                         over no forecast: +0.0194          +0.0133          +0.0031          +0.0001          -0.0004          -0.0007          -0.0008        
+   sigma 0.3 S1 tau=100  matched removal: +0.0029(0.0007)  +0.0028(0.0004)  +0.0044(0.0009)  +0.0040(0.0014)  +0.0056(0.0023)  +0.0037(0.0012)  +0.0025(0.0013)   best g: 0.5,0.5,0.5,0.5,0.5,0.5,0.5
+                         over no forecast: +0.0014          +0.0002          -0.0003          -0.0015          -0.0020          -0.0021          -0.0033        
+   sigma 0.3 S2 (3,100)  matched removal: +0.0105(0.0008)  +0.0022(0.0003)  +0.0023(0.0010)  +0.0007(0.0011)  +0.0033(0.0014)  -0.0004(0.0015)  +0.0005(0.0016)   best g: 1,0.5,0.5,0.5,0.5,0.5,0.5
+                         over no forecast: +0.0028          +0.0007          -0.0018          -0.0021          -0.0021          -0.0044          -0.0033        
+   sigma 0.3 S3 d=0.2    matched removal: +0.0200(0.0009)  +0.0025(0.0002)  +0.0015(0.0002)  +0.0022(0.0011)  +0.0031(0.0036)  -0.0020(0.0021)  -0.0007(0.0026)   best g: 4,0.5,0.5,0.5,0.5,0.5,0.5
+                         over no forecast: +0.0105          +0.0016          -0.0001          -0.0014          -0.0046          -0.0057          -0.0057        
+   sigma 0.3 S3 d=0.4    matched removal: +0.0115(0.0008)  +0.0029(0.0003)  +0.0028(0.0005)  +0.0034(0.0014)  +0.0044(0.0044)  +0.0009(0.0031)  -0.0009(0.0033)   best g: 1,0.5,0.5,0.5,0.5,0.5,0.5
+                         over no forecast: +0.0049          +0.0013          -0.0001          -0.0014          -0.0066          -0.0064          -0.0085        
+   sigma 0.6 S1 tau=10   matched removal: +0.0664(0.0023)  +0.0576(0.0018)  +0.0444(0.0015)  +0.0277(0.0015)  +0.0023(0.0002)  +0.0021(0.0002)  +0.0017(0.0001)   best g: 4,4,4,2,0.5,0.5,0.5
+                         over no forecast: +0.0484          +0.0361          +0.0173          +0.0025          +0.0001          -0.0001          -0.0001        
+   sigma 0.6 S1 tau=100  matched removal: +0.0375(0.0045)  +0.0301(0.0022)  +0.0325(0.0030)  +0.0069(0.0016)  +0.0075(0.0024)  +0.0049(0.0012)  +0.0050(0.0016)   best g: 1,1,1,0.5,0.5,0.5,0.5
+                         over no forecast: +0.0252          +0.0124          +0.0045          +0.0003          -0.0005          -0.0009          -0.0014        
+   sigma 0.6 S2 (3,100)  matched removal: +0.0326(0.0017)  +0.0190(0.0022)  +0.0060(0.0010)  +0.0028(0.0010)  +0.0047(0.0014)  +0.0013(0.0011)  +0.0022(0.0013)   best g: 2,1,0.5,0.5,0.5,0.5,0.5
+                         over no forecast: +0.0152          +0.0063          +0.0012          -0.0003          -0.0009          -0.0025          -0.0018        
+   sigma 0.6 S3 d=0.2    matched removal: +0.0399(0.0016)  +0.0279(0.0015)  +0.0029(0.0002)  +0.0034(0.0011)  +0.0043(0.0035)  -0.0008(0.0018)  +0.0006(0.0024)   best g: 4,2,0.5,0.5,0.5,0.5,0.5
+                         over no forecast: +0.0279          +0.0123          +0.0008          -0.0006          -0.0036          -0.0046          -0.0046        
+   sigma 0.6 S3 d=0.4    matched removal: +0.0411(0.0025)  +0.0208(0.0014)  +0.0043(0.0006)  +0.0050(0.0014)  +0.0070(0.0043)  +0.0028(0.0030)  +0.0005(0.0029)   best g: 4,1,0.5,0.5,0.5,0.5,0.5
+                         over no forecast: +0.0224          +0.0101          +0.0011          -0.0004          -0.0046          -0.0049          -0.0066        
+
+== (c) test: under S1 with leak = eps x lam, value per unit of capacity (not per turnover) at T >= 16 tau_c over value at T ~ tau_c/2 ==
+   ('eps', 0.03), sigma 0.1, beta 0.25, S1 tau=10: value at T = 5: 2.07e-03; at T = 160: 1.22e-05; ratio 0.006
+   ('eps', 0.03), sigma 0.1, beta 0.0, S1 tau=10: value at T = 5: 2.07e-03; at T = 160: 1.14e-05; ratio 0.005
+   ('eps', 0.03), sigma 0.3, beta 0.25, S1 tau=10: value at T = 5: 6.38e-03; at T = 160: 3.19e-05; ratio 0.005
+   ('eps', 0.03), sigma 0.3, beta 0.0, S1 tau=10: value at T = 5: 6.38e-03; at T = 160: 2.95e-05; ratio 0.005
+   ('eps', 0.03), sigma 0.6, beta 0.25, S1 tau=10: value at T = 5: 1.33e-02; at T = 160: 5.61e-05; ratio 0.004
+   ('eps', 0.03), sigma 0.6, beta 0.0, S1 tau=10: value at T = 5: 1.33e-02; at T = 160: 5.12e-05; ratio 0.004
+   ('eps', 0.1), sigma 0.1, beta 0.25, S1 tau=10: value at T = 5: 3.07e-04; at T = 160: 1.36e-05; ratio 0.044
+   ('eps', 0.1), sigma 0.1, beta 0.0, S1 tau=10: value at T = 5: 3.07e-04; at T = 160: 1.01e-05; ratio 0.033
+   ('eps', 0.1), sigma 0.3, beta 0.25, S1 tau=10: value at T = 5: 5.49e-03; at T = 160: 3.46e-05; ratio 0.006
+   ('eps', 0.1), sigma 0.3, beta 0.0, S1 tau=10: value at T = 5: 5.49e-03; at T = 160: 3.24e-05; ratio 0.006
+   ('eps', 0.1), sigma 0.6, beta 0.25, S1 tau=10: value at T = 5: 1.33e-02; at T = 160: 6.04e-05; ratio 0.005
+   ('eps', 0.1), sigma 0.6, beta 0.0, S1 tau=10: value at T = 5: 1.33e-02; at T = 160: 5.59e-05; ratio 0.004
+   ('eps', 0.3), sigma 0.1, beta 0.25, S1 tau=10: value at T = 5: 2.69e-04; at T = 160: 1.35e-06; ratio 0.005
+   ('eps', 0.3), sigma 0.1, beta 0.0, S1 tau=10: value at T = 5: 2.69e-04; at T = 160: 1.36e-06; ratio 0.005
+   ('eps', 0.3), sigma 0.3, beta 0.25, S1 tau=10: value at T = 5: 9.76e-04; at T = 160: 1.65e-05; ratio 0.017
+   ('eps', 0.3), sigma 0.3, beta 0.0, S1 tau=10: value at T = 5: 9.76e-04; at T = 160: 1.61e-05; ratio 0.017
+   ('eps', 0.3), sigma 0.6, beta 0.25, S1 tau=10: value at T = 5: 7.06e-03; at T = 160: 7.23e-05; ratio 0.010
+   ('eps', 0.3), sigma 0.6, beta 0.0, S1 tau=10: value at T = 5: 7.06e-03; at T = 160: 6.93e-05; ratio 0.010
+   ratio below 0.1 in 18 of 18 cells that have a size with T >= 16 tau_c; cells where value per unit of capacity rises with size across the whole range: 0
+
+== (d) forecasting against reacting under S2 (timescales 3 and 100): value of F over value of R, each at its own best strength ==
+   ('fixed', 0.003) sigma 0.1: F/R value per turnover by size: +0.0029/+0.0062  +0.0007/+0.0061  +0.0006/+0.0021  +0.0001/+0.0002  +0.0010/+0.0002  -0.0004/+0.0001  -0.0002/+0.0000
+   ('fixed', 0.003) sigma 0.3: F/R value per turnover by size: +0.0155/+0.0184  +0.0083/+0.0174  +0.0023/+0.0130  +0.0013/+0.0097  +0.0018/+0.0029  +0.0004/+0.0003  +0.0005/+0.0002
+   ('fixed', 0.003) sigma 0.6: F/R value per turnover by size: +0.0341/+0.0376  +0.0308/+0.0343  +0.0244/+0.0271  +0.0185/+0.0194  +0.0166/+0.0142  +0.0012/+0.0030  +0.0012/+0.0005
+   ('fixed', 0.01)  sigma 0.1: F/R value per turnover by size: +0.0008/+0.0037  +0.0008/+0.0007  +0.0006/+0.0005  -0.0007/+0.0002  +0.0021/+0.0003  -0.0019/+0.0001  -0.0010/+0.0000
+   ('fixed', 0.01)  sigma 0.3: F/R value per turnover by size: +0.0105/+0.0197  +0.0022/+0.0179  +0.0023/+0.0016  +0.0007/+0.0009  +0.0033/+0.0009  -0.0004/+0.0006  +0.0005/+0.0005
+   ('fixed', 0.01)  sigma 0.6: F/R value per turnover by size: +0.0326/+0.0389  +0.0190/+0.0347  +0.0060/+0.0279  +0.0028/+0.0017  +0.0047/+0.0015  +0.0013/+0.0012  +0.0022/+0.0011
+   ('fixed', 0.03)  sigma 0.1: F/R value per turnover by size: +0.0027/+0.0015  +0.0013/+0.0010  +0.0004/+0.0007  -0.0021/+0.0002  +0.0042/+0.0006  -0.0040/+0.0002  -0.0019/-0.0000
+   ('fixed', 0.03)  sigma 0.3: F/R value per turnover by size: +0.0043/+0.0031  +0.0027/+0.0023  +0.0023/+0.0020  -0.0002/+0.0013  +0.0063/+0.0017  -0.0011/+0.0014  +0.0013/+0.0013
+   ('fixed', 0.03)  sigma 0.6: F/R value per turnover by size: +0.0075/+0.0358  +0.0053/+0.0040  +0.0063/+0.0038  +0.0027/+0.0028  +0.0089/+0.0031  +0.0025/+0.0028  +0.0051/+0.0029
+   ('fixed', 0.1)   sigma 0.1: F/R value per turnover by size: +0.0089/+0.0046  +0.0025/+0.0019  +0.0015/+0.0013  -0.0020/+0.0006  +0.0067/+0.0015  -0.0051/+0.0008  -0.0018/+0.0002
+   ('fixed', 0.1)   sigma 0.3: F/R value per turnover by size: +0.0108/+0.0065  +0.0043/+0.0038  +0.0042/+0.0036  +0.0013/+0.0031  +0.0107/+0.0044  +0.0005/+0.0041  +0.0044/+0.0041
+   ('fixed', 0.1)   sigma 0.6: F/R value per turnover by size: +0.0142/+0.0093  +0.0073/+0.0063  +0.0095/+0.0069  +0.0062/+0.0063  +0.0158/+0.0080  +0.0073/+0.0081  +0.0119/+0.0087
+   ('eps', 0.03)    sigma 0.1: F/R value per turnover by size: +0.0004/+0.0068  +0.0007/+0.0061  +0.0006/+0.0042  +0.0004/+0.0031  +0.0028/+0.0025  +0.0033/+0.0014  +0.0040/+0.0011
+   ('eps', 0.03)    sigma 0.3: F/R value per turnover by size: +0.0095/+0.0190  +0.0083/+0.0174  +0.0101/+0.0128  +0.0129/+0.0096  +0.0156/+0.0069  +0.0123/+0.0039  +0.0117/+0.0027
+   ('eps', 0.03)    sigma 0.6: F/R value per turnover by size: +0.0350/+0.0381  +0.0308/+0.0343  +0.0286/+0.0269  +0.0302/+0.0190  +0.0306/+0.0123  +0.0230/+0.0066  +0.0212/+0.0045
+   ('eps', 0.1)     sigma 0.1: F/R value per turnover by size: +0.0017/+0.0010  +0.0008/+0.0007  +0.0006/+0.0005  +0.0002/+0.0002  +0.0007/+0.0010  +0.0002/+0.0005  +0.0002/+0.0010
+   ('eps', 0.1)     sigma 0.3: F/R value per turnover by size: +0.0033/+0.0113  +0.0022/+0.0179  +0.0023/+0.0131  +0.0014/+0.0097  +0.0083/+0.0073  +0.0098/+0.0040  +0.0116/+0.0028
+   ('eps', 0.1)     sigma 0.6: F/R value per turnover by size: +0.0247/+0.0407  +0.0190/+0.0347  +0.0178/+0.0273  +0.0283/+0.0193  +0.0317/+0.0129  +0.0239/+0.0069  +0.0215/+0.0048
+   ('eps', 0.3)     sigma 0.1: F/R value per turnover by size: +0.0055/+0.0029  +0.0013/+0.0010  +0.0005/+0.0006  -0.0004/+0.0002  +0.0011/+0.0002  -0.0002/+0.0001  +0.0001/+0.0001
+   ('eps', 0.3)     sigma 0.3: F/R value per turnover by size: +0.0072/+0.0046  +0.0027/+0.0023  +0.0023/+0.0017  +0.0009/+0.0009  +0.0020/+0.0006  +0.0006/+0.0016  +0.0005/+0.0009
+   ('eps', 0.3)     sigma 0.6: F/R value per turnover by size: +0.0105/+0.0071  +0.0053/+0.0040  +0.0061/+0.0132  +0.0029/+0.0158  +0.0030/+0.0147  +0.0113/+0.0078  +0.0188/+0.0054
+   sizes with turnover time strictly between 3 and 100 and F's value above five standard errors: 37; ratio F/R above 1.2 in 9; below 1.05 in 24
+   code check (identity, not evidence): under S1 the columns F and R must agree: largest |difference| in growth rate = 0.0e+00
+
+== (e) decline with size under long memory against one timescale: value per turnover at the largest size over its greatest value over sizes ==
+   ('eps', 0.03), sigma 0.3: S1 tau=10: 0.083;  S1 tau=100: 0.752;  S2 (3,100): 0.749;  S3 d=0.2: 0.128;  S3 d=0.4: 0.632
+   ('eps', 0.03), sigma 0.6: S1 tau=10: 0.070;  S1 tau=100: 0.580;  S2 (3,100): 0.605;  S3 d=0.2: 0.224;  S3 d=0.4: 0.522
+   ('eps', 0.1), sigma 0.3: S1 tau=10: 0.094;  S1 tau=100: 0.828;  S2 (3,100): 1.000;  S3 d=0.2: 0.035;  S3 d=0.4: 0.606
+   ('eps', 0.1), sigma 0.6: S1 tau=10: 0.076;  S1 tau=100: 0.573;  S2 (3,100): 0.679;  S3 d=0.2: 0.121;  S3 d=0.4: 0.421
+   ('eps', 0.3), sigma 0.3: S1 tau=10: 0.298;  S1 tau=100: 0.156;  S2 (3,100): 0.070;  S3 d=0.2: 0.076;  S3 d=0.4: 0.066
+   ('eps', 0.3), sigma 0.6: S1 tau=10: 0.123;  S1 tau=100: 1.000;  S2 (3,100): 1.000;  S3 d=0.2: 0.112;  S3 d=0.4: 0.087
+
+== value per unit of capacity and the largest cost of memory a design can bear, by size (leak eps = 0.1, sigma 0.3, beta 0.25) ==
+   cost of memory kappa(s) = c_m s^(xi - 1) added to the loss rate; the forecast pays (to first order) while kappa < value, so the
+   largest bearable c_m is value x s^(1 - xi). xi = 0: a cost per unit that does not scale with size; xi = 1: a cost per unit of capacity.
+   S1 tau=10   value/capacity:  5.49e-03  3.00e-03  1.19e-03  4.35e-04  1.26e-04  3.46e-05  8.84e-06
+               c_m max, xi=0.00:  5.49e-03  2.40e-02  7.63e-02  2.23e-01  5.18e-01  1.13e+00  2.32e+00
+               c_m max, xi=0.67:  5.49e-03  6.00e-03  4.77e-03  3.48e-03  2.02e-03  1.11e-03  5.66e-04
+               c_m max, xi=1.00:  5.49e-03  3.00e-03  1.19e-03  4.35e-04  1.26e-04  3.46e-05  8.84e-06
+   S1 tau=100  value/capacity:  5.25e-04  2.81e-04  1.47e-04  2.89e-04  2.54e-04  1.09e-04  5.25e-05
+               c_m max, xi=0.00:  5.25e-04  2.25e-03  9.39e-03  1.48e-01  1.04e+00  3.58e+00  1.38e+01
+               c_m max, xi=0.67:  5.25e-04  5.62e-04  5.87e-04  2.31e-03  4.06e-03  3.49e-03  3.36e-03
+               c_m max, xi=1.00:  5.25e-04  2.81e-04  1.47e-04  2.89e-04  2.54e-04  1.09e-04  5.25e-05
+   S2 (3,100)  value/capacity:  6.65e-04  2.18e-04  1.16e-04  3.41e-05  1.03e-04  6.14e-05  3.62e-05
+               c_m max, xi=0.00:  6.65e-04  1.74e-03  7.40e-03  1.75e-02  4.23e-01  2.01e+00  9.48e+00
+               c_m max, xi=0.67:  6.65e-04  4.35e-04  4.62e-04  2.73e-04  1.65e-03  1.96e-03  2.31e-03
+               c_m max, xi=1.00:  6.65e-04  2.18e-04  1.16e-04  3.41e-05  1.03e-04  6.14e-05  3.62e-05
+   S3 d=0.2    value/capacity:  2.38e-03  2.49e-04  3.84e-04  3.42e-05  1.60e-05  2.75e-06  1.31e-06
+               c_m max, xi=0.00:  2.38e-03  1.99e-03  2.46e-02  1.75e-02  6.57e-02  9.02e-02  3.43e-01
+               c_m max, xi=0.67:  2.38e-03  4.99e-04  1.53e-03  2.73e-04  2.57e-04  8.81e-05  8.36e-05
+               c_m max, xi=1.00:  2.38e-03  2.49e-04  3.84e-04  3.42e-05  1.60e-05  2.75e-06  1.31e-06
+   S3 d=0.4    value/capacity:  6.61e-04  2.86e-04  1.03e-04  4.61e-05  3.01e-05  3.85e-05  1.17e-05
+               c_m max, xi=0.00:  6.61e-04  2.29e-03  6.58e-03  2.36e-02  1.23e-01  1.26e+00  3.06e+00
+               c_m max, xi=0.67:  6.61e-04  5.72e-04  4.11e-04  3.69e-04  4.82e-04  1.23e-03  7.46e-04
+               c_m max, xi=1.00:  6.61e-04  2.86e-04  1.03e-04  4.61e-05  3.01e-05  3.85e-05  1.17e-05
+
+== scale times forecastable fraction against lead, in this model's own terms (exact): T x P(T), P from the feed's full state ==
+   S1 tau=10  :     3.33      5.00      6.67      8.00      8.89      9.41      9.70
+   S1 tau=100 :     4.76      9.09     16.67     28.57     44.44     61.54     76.19
+   S2 (3,100) :     3.95      7.72     14.76     26.28     41.91     58.86     73.44
+   S3 d=0.2   :     2.72      4.89      8.83     15.83     27.67     45.98     70.40
+   S3 d=0.4   :     3.64      6.85     12.77     23.32     41.04     68.01    103.11

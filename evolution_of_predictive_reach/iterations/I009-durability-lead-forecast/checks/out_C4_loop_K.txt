@@ -1,0 +1,19 @@
+C4 loop: lineages with heritable size and forecast strength; rho = 5.0; step 0.5; replacement of 10 of 200 lineages every 10 time units; variation 0.05 up and 0.05 down per trait per birth
+
+-- K  as J, feed forecast at own lead: law L2, beta 0.35, leak ('eps', 0.1), sigma 0.6, cost of memory c_m = 0.0002 with xi = 1, start class 3; 12 runs x 200 lineages; 60000 time units = 300 generations (births / lineages); seed 9411
+   mass-budget residuals (stock, reserve, capacity ledgers): +7.0e-15, -7.6e-15, +2.6e-15; wealth of replaced lineages passed to their successors, as a fraction of uptake: 1.53e-02
+   turnover time by size class: 5, 10, 20, 40, 80, 160, 320; exact nats at own lead by class: 0.779, 0.739, 0.670, 0.535, 0.371, 0.229, 0.130
+   mean size class (lineages)        : forecast   0.058 (sd over runs 0.004)   ablation   0.066 (0.004)   paired difference -0.007 (se 0.001)
+   mean size class (by wealth)       : forecast   0.060 (sd over runs 0.005)   ablation   0.075 (0.005)   paired difference -0.014 (se 0.002)
+   mean strength class               : forecast   0.899 (sd over runs 0.053)   ablation   0.088 (0.008)   paired difference +0.811 (se 0.016)
+   share of wealth that forecasts    : forecast   0.714 (sd over runs 0.050)   ablation   0.078 (0.008)   paired difference +0.635 (se 0.014)
+   nats held at own lead (by wealth) : forecast   0.554 (sd over runs 0.039)   ablation   0.061 (0.006)   paired difference +0.493 (se 0.011)
+   turnover time (by wealth)         : forecast   5.314 (sd over runs 0.029)   ablation   5.398 (0.029)   paired difference -0.085 (se 0.010)
+   shadow rank test, size class    , forecast: ranks [np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1)] of 20; sum 12; P(sum >= observed | neutral) = 1.0000; P(sum <= observed) = 0.0000
+   shadow rank test, size class    , ablation: ranks [np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1)] of 20; sum 12; P(sum >= observed | neutral) = 1.0000; P(sum <= observed) = 0.0000
+   shadow rank test, strength class, forecast: ranks [np.int64(7), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(3), np.int64(3), np.int64(1), np.int64(1), np.int64(1), np.int64(9), np.int64(1)] of 20; sum 30; P(sum >= observed | neutral) = 1.0000; P(sum <= observed) = 0.0000
+   shadow rank test, strength class, ablation: ranks [np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1)] of 20; sum 12; P(sum >= observed | neutral) = 1.0000; P(sum <= observed) = 0.0000
+   sustained maximum of size class (held by at least 5 lineages through the last 20 censuses): forecast [np.int64(1), np.int64(0), np.int64(1), np.int64(0), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1), np.int64(1)], ablation [np.int64(1), np.int64(1), np.int64(0), np.int64(0), np.int64(1), np.int64(1), np.int64(1), np.int64(0), np.int64(1), np.int64(0), np.int64(1), np.int64(0)]
+
+summary (64 s)
+   K  as J, feed forecast at own lead: size class (by wealth), forecast minus ablation -0.014 (se 0.002); strength above shadows p = 1.0000; share of wealth forecasting 0.714; nats held 0.554  ->  criterion not met

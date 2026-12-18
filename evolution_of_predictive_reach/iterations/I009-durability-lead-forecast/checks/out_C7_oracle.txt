@@ -1,0 +1,75 @@
+C7 oracle, law L2, rho = 5.0, leak eps = 0.1, sigma 0.6: 3 supplies x 27 cells (beta, resident) x 7 rare sizes x 19 rules; 60000 time units; 16 s; seed 9701; residents' shares of the feed 0.44 to 0.72
+standard error of a growth rate per turnover, raw / with the resident's wobble removed: T = 5: 0.0033 / 0.0026; T = 320: 0.0066 / 0.0046; largest |mean of the control| per turnover of the resident 0.0036
+
+(1) the ceiling of Result 2a, with NO tolerance (the first version allowed 2 per cent of the loss rate, which the review showed could have hidden
+    the one way a two-half-build step can exceed the bound): growth rate minus ceiling, paired block by block, above three standard errors in 0 of 10773; positive at all in 0; largest (r - C)/lam = -0.00155
+
+(2) per turnover, by rare size (columns T = 5, 10, 20, 40, 80, 160, 320): VALUE OF INFORMATION of the present stock / of the oracle (best of the two
+    strengths minus best of the eleven information-free rules) / room under the ceiling above the best information-free rule
+   S1 tau=100  beta 0.30 resident T=10: +0.058/+0.060/0.094  +0.042/+0.043/0.070  +0.020/+0.016/0.046  +0.008/+0.006/0.029  +0.003/-0.002/0.017  +0.001/-0.007/0.009  +0.000/-0.006/0.002
+   S1 tau=100  beta 0.30 resident T=40: +0.105/+0.109/0.158  +0.108/+0.115/0.151  +0.084/+0.093/0.128  +0.052/+0.059/0.102  +0.027/+0.024/0.078  +0.011/+0.003/0.059  +0.004/-0.002/0.041
+   S1 tau=100  beta 0.30 resident T=160: +0.122/+0.128/0.198  +0.126/+0.137/0.194  +0.121/+0.140/0.193  +0.106/+0.132/0.190  +0.065/+0.091/0.163  +0.035/+0.050/0.137  +0.017/+0.017/0.113
+   S1 tau=100  beta 0.33 resident T=10: +0.048/+0.049/0.087  +0.046/+0.046/0.074  +0.037/+0.037/0.065  +0.026/+0.024/0.060  +0.016/+0.011/0.057  +0.009/+0.002/0.055  +0.005/+0.000/0.051
+   S1 tau=100  beta 0.33 resident T=40: +0.097/+0.098/0.139  +0.092/+0.094/0.123  +0.079/+0.083/0.113  +0.059/+0.066/0.108  +0.038/+0.044/0.105  +0.022/+0.024/0.102  +0.012/+0.011/0.099
+   S1 tau=100  beta 0.33 resident T=160: +0.136/+0.137/0.183  +0.130/+0.133/0.164  +0.117/+0.124/0.153  +0.093/+0.107/0.148  +0.064/+0.082/0.144  +0.038/+0.055/0.141  +0.021/+0.032/0.138
+   S1 tau=100  beta 0.36 resident T=10: +0.038/+0.038/0.084  +0.049/+0.050/0.077  +0.049/+0.052/0.083  +0.041/+0.048/0.099  +0.022/+0.034/0.115  +0.007/+0.020/0.135  -0.002/+0.010/0.159
+   S1 tau=100  beta 0.36 resident T=40: +0.053/+0.053/0.121  +0.068/+0.068/0.104  +0.074/+0.075/0.104  +0.066/+0.073/0.114  +0.048/+0.061/0.129  +0.030/+0.046/0.147  +0.015/+0.030/0.164
+   S1 tau=100  beta 0.36 resident T=160: +0.053/+0.052/0.152  +0.072/+0.069/0.122  +0.083/+0.082/0.115  +0.081/+0.084/0.120  +0.066/+0.076/0.131  +0.044/+0.061/0.146  +0.025/+0.046/0.161
+   S2 (3,100)  beta 0.30 resident T=10: +0.059/+0.065/0.115  +0.039/+0.041/0.090  +0.017/+0.012/0.064  +0.005/+0.001/0.044  +0.002/-0.006/0.029  +0.001/-0.008/0.017  +0.000/-0.008/0.007
+   S2 (3,100)  beta 0.30 resident T=40: +0.080/+0.095/0.161  +0.071/+0.092/0.151  +0.048/+0.069/0.128  +0.025/+0.038/0.102  +0.012/+0.010/0.079  +0.005/+0.000/0.060  +0.001/-0.003/0.042
+   S2 (3,100)  beta 0.30 resident T=160: +0.079/+0.100/0.194  +0.065/+0.100/0.184  +0.049/+0.095/0.175  +0.037/+0.086/0.166  +0.024/+0.061/0.146  +0.012/+0.030/0.121  +0.005/+0.004/0.097
+   S2 (3,100)  beta 0.33 resident T=10: +0.050/+0.053/0.103  +0.040/+0.042/0.089  +0.026/+0.027/0.080  +0.015/+0.014/0.075  +0.008/+0.005/0.072  +0.004/+0.001/0.070  +0.002/-0.000/0.066
+   S2 (3,100)  beta 0.33 resident T=40: +0.076/+0.081/0.130  +0.064/+0.071/0.115  +0.046/+0.057/0.105  +0.028/+0.041/0.100  +0.016/+0.026/0.097  +0.008/+0.013/0.094  +0.004/+0.005/0.091
+   S2 (3,100)  beta 0.33 resident T=160: +0.100/+0.105/0.156  +0.086/+0.096/0.138  +0.066/+0.084/0.128  +0.044/+0.068/0.122  +0.026/+0.051/0.119  +0.014/+0.033/0.117  +0.007/+0.017/0.113
+   S2 (3,100)  beta 0.36 resident T=10: +0.040/+0.041/0.096  +0.040/+0.043/0.089  +0.031/+0.039/0.095  +0.020/+0.032/0.110  +0.008/+0.021/0.126  -0.002/+0.012/0.145  -0.006/+0.006/0.167
+   S2 (3,100)  beta 0.36 resident T=40: +0.037/+0.036/0.107  +0.045/+0.043/0.090  +0.042/+0.046/0.090  +0.032/+0.045/0.099  +0.020/+0.039/0.114  +0.011/+0.031/0.132  +0.000/+0.017/0.145
+   S2 (3,100)  beta 0.36 resident T=160: +0.032/+0.035/0.121  +0.039/+0.033/0.092  +0.044/+0.041/0.085  +0.039/+0.044/0.089  +0.028/+0.042/0.100  +0.017/+0.036/0.114  +0.009/+0.029/0.129
+   S3 d=0.4    beta 0.30 resident T=10: +0.061/+0.069/0.120  +0.040/+0.044/0.095  +0.018/+0.014/0.068  +0.006/+0.001/0.048  +0.002/-0.005/0.033  +0.001/-0.006/0.021  +0.000/-0.001/0.010
+   S3 d=0.4    beta 0.30 resident T=40: +0.082/+0.097/0.165  +0.072/+0.094/0.156  +0.046/+0.067/0.131  +0.024/+0.035/0.105  +0.011/+0.007/0.081  +0.004/-0.001/0.061  +0.001/-0.004/0.043
+   S3 d=0.4    beta 0.30 resident T=160: +0.074/+0.099/0.194  +0.060/+0.098/0.186  +0.044/+0.091/0.176  +0.034/+0.079/0.167  +0.019/+0.053/0.143  +0.009/+0.025/0.117  +0.004/+0.004/0.093
+   S3 d=0.4    beta 0.33 resident T=10: +0.054/+0.057/0.109  +0.041/+0.045/0.094  +0.026/+0.029/0.085  +0.015/+0.015/0.080  +0.008/+0.005/0.077  +0.004/+0.001/0.074  +0.002/+0.000/0.071
+   S3 d=0.4    beta 0.33 resident T=40: +0.077/+0.081/0.132  +0.063/+0.071/0.116  +0.044/+0.054/0.107  +0.026/+0.037/0.102  +0.014/+0.021/0.099  +0.008/+0.010/0.096  +0.004/+0.003/0.093
+   S3 d=0.4    beta 0.33 resident T=160: +0.094/+0.099/0.151  +0.080/+0.089/0.133  +0.059/+0.075/0.123  +0.038/+0.059/0.118  +0.022/+0.043/0.115  +0.012/+0.027/0.112  +0.006/+0.015/0.109
+   S3 d=0.4    beta 0.36 resident T=10: +0.044/+0.045/0.101  +0.042/+0.046/0.094  +0.032/+0.040/0.100  +0.020/+0.031/0.115  +0.005/+0.017/0.128  -0.007/+0.005/0.143  -0.012/-0.003/0.164
+   S3 d=0.4    beta 0.36 resident T=40: +0.037/+0.034/0.107  +0.044/+0.042/0.090  +0.040/+0.043/0.090  +0.029/+0.039/0.100  +0.018/+0.033/0.115  +0.010/+0.026/0.132  -0.000/+0.015/0.146
+   S3 d=0.4    beta 0.36 resident T=160: +0.030/+0.033/0.116  +0.033/+0.031/0.087  +0.038/+0.033/0.080  +0.033/+0.035/0.084  +0.023/+0.034/0.095  +0.014/+0.031/0.108  +0.008/+0.027/0.123
+   value of information of the present feed : positive in 544 of 567; median +0.0138, largest +0.1194 per turnover; share of the room under the ceiling: median +0.137, largest +0.616
+   value of information of the feed forecast: positive in 495 of 567; median +0.0154, largest +0.1194 per turnover; share of the room under the ceiling: median +0.149, largest +0.616
+   value of information of the present stock: positive in 559 of 567; median +0.0328, largest +0.1531 per turnover; share of the room under the ceiling: median +0.318, largest +0.795
+   value of information of the oracle       : positive in 530 of 567; median +0.0420, largest +0.1591 per turnover; share of the room under the ceiling: median +0.413, largest +0.822
+   an information-free rule (constant build rate, or a rule fed the lagged signal) beats no forecast by up to +0.0867 per turnover (the constant rules alone by up to +0.0188); advantage over no forecast would have credited that to the signal
+
+(3) does INFORMATION turn failure into persistence? Criterion (value of information, both sides optimised): no information-free rule invades
+    (no forecast; the eight rules fed the signal as it was half the run earlier; two constant build rates), and a rule that uses the signal does.
+    'Invades' = growth rate above three standard errors and above 1e-5. Printed twice: with standard errors from which the resident's own wobble
+    has been removed (equal power for slow and fast designs), and with the raw ones used in the first version.
+    Cases are (rare size, resident size, supply, cost of durability) in which the rare design is INFERIOR at the mean: its break-even stock
+    exceeds the resident's by the stated fraction. Compared at equal gaps: shorter-lead rare designs against longer-lead ones.
+
+    -- standard errors with the resident's wobble removed (equal power) --
+    rescued by: present feed (R) / feed forecast at own lead (F) / present stock / oracle of the stock at own lead
+    gap in break-even stock | rare design has the SHORTER lead than the resident | rare design has the LONGER lead
+    0.00 to 0.02            |   9 cases:  2 (0.22) /  2 (0.22) /  8 (0.89) /  9 (1.00) |   9 cases:  4 (0.44) /  2 (0.22) /  6 (0.67) /  7 (0.78)
+    0.02 to 0.04            |  15 cases:  4 (0.27) /  4 (0.27) / 11 (0.73) / 15 (1.00) |  24 cases:  0 (0.00) /  0 (0.00) / 11 (0.46) / 14 (0.58)
+    0.04 to 0.06            |  21 cases:  1 (0.05) /  1 (0.05) / 12 (0.57) / 18 (0.86) |  24 cases:  0 (0.00) /  0 (0.00) /  0 (0.00) /  0 (0.00)
+    0.06 to 0.10            |  21 cases:  1 (0.05) /  1 (0.05) /  6 (0.29) /  9 (0.43) |  15 cases:  0 (0.00) /  0 (0.00) /  0 (0.00) /  0 (0.00)
+    0.10 to 0.20            |  24 cases:  0 (0.00) /  0 (0.00) /  1 (0.04) /  3 (0.12) |  30 cases:  0 (0.00) /  0 (0.00) /  0 (0.00) /  0 (0.00)
+    0.20 to 1.00            |  18 cases:  0 (0.00) /  0 (0.00) /  0 (0.00) /  0 (0.00) |   6 cases:  0 (0.00) /  0 (0.00) /  0 (0.00) /  0 (0.00)
+    all gaps                | 108 cases: 8 / 8 / 38 / 54 | 108 cases: 4 / 2 / 17 / 21
+    largest gap at which a design is rescued, shorter / longer lead: present feed: 0.072 / 0.014; feed forecast: 0.072 / 0.014; present stock: 0.117 / 0.035; oracle: 0.117 / 0.035
+    tracking against anticipation, shorter lead: rescued by the oracle 54; by the present stock 38; by both 38; so of what the oracle rescues the present stock already rescues 0.70, and anticipation adds 16 case(s)
+    tracking against anticipation, longer lead: rescued by the oracle 21; by the present stock 17; by both 17; so of what the oracle rescues the present stock already rescues 0.81, and anticipation adds 4 case(s)
+
+    -- raw standard errors (as in the first version) --
+    rescued by: present feed (R) / feed forecast at own lead (F) / present stock / oracle of the stock at own lead
+    gap in break-even stock | rare design has the SHORTER lead than the resident | rare design has the LONGER lead
+    0.00 to 0.02            |   9 cases:  1 (0.11) /  1 (0.11) /  7 (0.78) /  9 (1.00) |   9 cases:  3 (0.33) /  1 (0.11) /  4 (0.44) /  6 (0.67)
+    0.02 to 0.04            |  15 cases:  3 (0.20) /  3 (0.20) / 11 (0.73) / 15 (1.00) |  24 cases:  0 (0.00) /  0 (0.00) /  9 (0.38) / 11 (0.46)
+    0.04 to 0.06            |  21 cases:  1 (0.05) /  1 (0.05) /  8 (0.38) / 18 (0.86) |  24 cases:  0 (0.00) /  0 (0.00) /  0 (0.00) /  0 (0.00)
+    0.06 to 0.10            |  21 cases:  1 (0.05) /  1 (0.05) /  5 (0.24) /  8 (0.38) |  15 cases:  0 (0.00) /  0 (0.00) /  0 (0.00) /  0 (0.00)
+    0.10 to 0.20            |  24 cases:  0 (0.00) /  0 (0.00) /  1 (0.04) /  2 (0.08) |  30 cases:  0 (0.00) /  0 (0.00) /  0 (0.00) /  0 (0.00)
+    0.20 to 1.00            |  18 cases:  0 (0.00) /  0 (0.00) /  0 (0.00) /  0 (0.00) |   6 cases:  0 (0.00) /  0 (0.00) /  0 (0.00) /  0 (0.00)
+    all gaps                | 108 cases: 6 / 6 / 32 / 52 | 108 cases: 3 / 1 / 13 / 17
+    largest gap at which a design is rescued, shorter / longer lead: present feed: 0.072 / 0.014; feed forecast: 0.072 / 0.014; present stock: 0.117 / 0.035; oracle: 0.117 / 0.035
+    tracking against anticipation, shorter lead: rescued by the oracle 52; by the present stock 32; by both 32; so of what the oracle rescues the present stock already rescues 0.62, and anticipation adds 20 case(s)
+    tracking against anticipation, longer lead: rescued by the oracle 17; by the present stock 13; by both 13; so of what the oracle rescues the present stock already rescues 0.76, and anticipation adds 4 case(s)
