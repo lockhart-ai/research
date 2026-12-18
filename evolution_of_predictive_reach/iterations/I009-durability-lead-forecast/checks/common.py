@@ -14,9 +14,13 @@ m_i = max(0, 1 + g_i z_i(t)) is the design's only decision (how fast it builds).
 z_i is a standardised linear function of the feed's Gaussian state (true signal) or of an
 independent copy of that state (matched removal).
 
-Integrator (step h): the stock is relaxed exactly with capacities held over the step
-(uptake = phi K x integral of U), then reserve and capacity are updated by exact
-exponentials in sequence (add uptake, build the fraction 1 - exp(-rho m h), leak, lose).
+Integrator (step h), a symmetric splitting: half a step of loss and leak (exact
+exponentials); the stock relaxed exactly over the step with capacities held (uptake =
+phi K x integral of U) and the uptake added to the reserve, between two half steps of
+building (each builds the fraction 1 - exp(-rho m h / 2) of the reserve); half a step of
+loss and leak again. Each sub-step is the exact flow of one term, so the composition is
+second order in h, keeps every amount non-negative and conserves mass to rounding. The
+signal and the feed are held over the step.
 Every amount stays non-negative and the mass budget closes to rounding by construction;
 `Batch.budget()` returns the residual so that a coding error would show.
 
@@ -122,14 +126,14 @@ class Batch:
             self.tau[p, :len(t)] = t; self.sw[p, :len(t)] = np.sqrt(w)
         self.a = np.exp(-h / self.tau); self.b = np.sqrt(1 - self.a ** 2)
         self.x = self.rng.standard_normal((P, J)); self.xi = self.rng.standard_normal((P, J))
-        lam_sig = np.asarray(lam_sig, float)
+        lam_sig = np.broadcast_to(np.asarray(lam_sig, float), (P, n))      # may differ between supplies
         A = np.zeros((P, n, J))
         for p in range(P):
             for i in range(n):
                 if sig[i] == 1:
                     A[p, i] = self.sw[p]
                 elif sig[i] == 2:
-                    c = lam_sig[i] / (lam_sig[i] + 1.0 / self.tau[p])
+                    c = lam_sig[p, i] / (lam_sig[p, i] + 1.0 / self.tau[p])
                     v = self.sw[p] * c
                     A[p, i] = v / np.sqrt(np.sum(v * v))
         self.A = A
@@ -142,7 +146,7 @@ class Batch:
         self.cpl = np.broadcast_to(cpl, shape).astype(float)
         self.rare = self.cpl == 0.0
         self.sigma = np.broadcast_to(sigma, (P, W)).astype(float)
-        self.el = np.exp(-self.lam * h); self.ed = np.exp(-self.delta * h)
+        self.el2 = np.exp(-self.lam * h / 2); self.ed2 = np.exp(-self.delta * h / 2)
         self.cphi = self.cpl * self.phi
         # start: residents near their break-even state, rare designs normalised
         Us = breakeven(self.lam, self.phi, self.delta, rho, eta)
@@ -187,6 +191,22 @@ class Batch:
             self.xi = self.a * self.xi + self.b * r[1]
             lf = np.einsum("pj,pj->p", self.x, self.sw)
             F = self.fbar * np.exp(self.sigma * lf[:, None] - 0.5 * self.sigma ** 2)       # (P, W)
+            # symmetric splitting: half a step of loss and leak, uptake and building, half a step again
+            loss = self.K * (1 - self.el2)
+            self.K -= loss
+            leak = self.S * (1 - self.ed2)
+            self.S -= leak
+            if self.anysig:
+                zt = np.einsum("pnj,pj->pn", self.A, self.x)
+                zi = np.einsum("pnj,pj->pn", self.A, self.xi)
+                z = np.where(self.abl, zi, zt)
+                m = np.maximum(0.0, 1.0 + self.g * z)
+                bf = (1.0 - np.exp(-0.5 * rho * h * m))[:, None, :]
+            else:
+                bf = 1.0 - np.exp(-0.5 * rho * h)
+            b = self.S * bf
+            self.S -= b
+            self.K += eta * b
             E = (self.cphi * self.K).sum(-1)
             rr = mu + E
             Ueq = F / rr
@@ -195,20 +215,15 @@ class Batch:
             Unew = Ueq + (self.U - Ueq) * ex
             up = self.phi * self.K * intU[..., None]
             self.S += up
-            if self.anysig:
-                zt = np.einsum("pnj,pj->pn", self.A, self.x)
-                zi = np.einsum("pnj,pj->pn", self.A, self.xi)
-                z = np.where(self.abl, zi, zt)
-                m = np.maximum(0.0, 1.0 + self.g * z)
-                bf = (1.0 - np.exp(-rho * h * m))[:, None, :]
-            else:
-                bf = 1.0 - np.exp(-rho * h)
-            b = self.S * bf
-            self.S -= b
-            leak = self.S * (1 - self.ed)
-            self.S -= leak
-            loss = self.K * (1 - self.el)
-            self.K += eta * b - loss
+            b2 = self.S * bf
+            self.S -= b2
+            self.K += eta * b2
+            b = b + b2
+            loss2 = self.K * (1 - self.el2)
+            self.K -= loss2
+            leak2 = self.S * (1 - self.ed2)
+            self.S -= leak2
+            loss = loss + loss2; leak = leak + leak2
             if stats:
                 self.nst += 1
                 self.sU += intU / h; self.sU2 += (intU / h) ** 2; self.sF += F
