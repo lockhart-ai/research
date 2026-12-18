@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+*.o
+*.out
+# compiled legacy programs
+legacy/core_ladder
+legacy/coevolve
+legacy/coord

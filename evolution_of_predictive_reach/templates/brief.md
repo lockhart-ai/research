@@ -1,0 +1,39 @@
+---
+id: I000
+date: YYYY-MM-DD
+question: Q0.0
+scope: physics-alone
+standard: existence
+models: []
+seeds: []
+status: planned
+verdict: pending
+---
+
+# Brief: <short name>
+
+## Question
+
+The one question this iteration answers, with its number in the question tree.
+
+## Why this one now
+
+What the answer would change in the programme, whichever way it comes out.
+
+## Context given
+
+- Programme snapshot: `programme/YYYY-MM-DD-programme.md`
+- Log entries to read first: 
+- Models to start from: 
+
+## What to deliver
+
+- `prereg.md`, committed before any run
+- model changes, with `SPEC.md` updated
+- `runs/` and `analysis/`
+- `report.md`
+
+## Budget and stop rule
+
+How much effort this iteration gets. Return with a result or a blocker. Do not
+widen the question.

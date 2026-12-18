@@ -1,0 +1,101 @@
+# The evolution of predictive reach
+
+A research programme on one question:
+
+> Can a system held out of equilibrium by a sustained supply of free energy
+> spontaneously give rise to persistent subsystems that acquire information
+> about the future of their environment, use it to capture free energy, and
+> go on acquiring more?
+
+The programme itself (root question, question tree, terms, standards, order of
+inquiry) is described in `programme/`. Everything else in this folder is the
+record of working on it.
+
+## Layout
+
+```
+evolution_of_predictive_reach/
+  programme/        where the research programme lives, and dated snapshots of it
+  log/
+    index.md        one line per iteration: ID, question, verdict
+    principles.md   candidate principles and their standing
+    dead-ends.md    what failed and why
+    decisions.md    changes to the programme or the method, and what prompted them
+  iterations/
+    I001-short-name/
+      brief.md        what the iteration was asked to do
+      prereg.md       prediction, observable, ablation, what counts against
+      runs/           configs, seeds, raw outputs
+      analysis/       scripts that produce every figure and table
+      report.md       result, candidate principle, attempted derivation
+      review.md       independent reviewer's objections and their resolution
+      assessment.md   verdict and what it changes
+  models/           one folder per independent implementation, each with SPEC.md
+  lib/              shared measurement code, with tests
+  theory/           derivations, tied to principle IDs
+  templates/        blank versions of every record
+  legacy/           models built before the programme was fixed
+```
+
+## IDs
+
+| Thing | ID | Where |
+| --- | --- | --- |
+| Iteration | `I001`, `I002`, ... | `iterations/I001-short-name/` |
+| Candidate principle | `P01`, `P02`, ... | `log/principles.md` |
+| Model | `M01`, `M02`, ... | `models/M01-short-name/` |
+| Dead end | `X01`, `X02`, ... | `log/dead-ends.md` |
+| Decision | `D001`, `D002`, ... | `log/decisions.md` |
+| Question | `Q1.3` and so on | the programme's question tree |
+
+Records refer to each other by ID.
+
+## The loop
+
+1. **Choose.** Pick the next question from the order of inquiry. Write `brief.md`.
+2. **Pre-register.** Write `prereg.md` and commit it before any run.
+3. **Build.** Extend a model or add one. Update its `SPEC.md`.
+4. **Run and analyse.** Outputs go in `runs/`, scripts in `analysis/`.
+5. **Report.** Write `report.md`, including an attempt to state the finding
+   without reference to the model, and to derive it.
+6. **Review.** A reviewer who did not build the work tries to break it and
+   writes `review.md`.
+7. **Assess.** Record the verdict in `assessment.md`, then update `log/`.
+
+Every few iterations there is a synthesis: read across `log/` for patterns,
+and decide whether the hypotheses need reframing. Each such decision gets a
+line in `log/decisions.md`.
+
+## Rules
+
+1. `prereg.md` is committed before any run of that iteration. The commit
+   history is the proof of order.
+2. Raw outputs are never edited. Every figure and table can be regenerated from
+   a script, a config and a seed.
+3. Measurement code lives in `lib/` and is tested against cases with known
+   answers before it is used on a model.
+4. Failures are recorded in the same format as successes.
+5. The programme changes only at assessment or synthesis, with a line in
+   `log/decisions.md` naming the record that prompted it.
+6. A finding is called a principle only after it has been reproduced in a
+   second, independently constructed model. Until then it is a candidate.
+7. Nothing in a model's rules may refer to prediction or reward it. Predictive
+   information is measured by an observer whose removal changes nothing.
+
+## Record header
+
+Every record in `iterations/` starts with this header.
+
+```yaml
+---
+id: I001
+date: 2026-12-18
+question: Q2.1
+scope: physics-alone        # or heredity-assumed
+standard: existence         # or self-organisation, robustness, explanation
+models: [M01@<commit>]
+seeds: []
+status: planned             # planned, preregistered, run, reviewed, assessed
+verdict: pending            # pending, supported, not-supported, inconclusive, withdrawn
+---
+```
