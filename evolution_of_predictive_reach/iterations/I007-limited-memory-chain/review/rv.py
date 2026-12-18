@@ -310,98 +310,84 @@ def sim_feed(a, sigma, T, rng):
     return F
 
 
-def sim_stage(Fin, e, r0, g, mode, par, Uref, adapt=None):
-    """One position, C chains in parallel (Fin shape (T, C)), nothing linearised.
+def sim_crowd(Fin, e, r0, g, Uref, b=None, rho=None, w=None, cn=0.0, damp=None, block=5000, until=0,
+              full_known=None, rng=None):
+    """One position, C chains in parallel (Fin of shape (T, C)); nothing is linearised:
         U_t = r0 X_{t-1} + F_t;  E_t = max(0, Ebar + g p_t / Uref);  H_t = U_t (1 - exp(-E_t));  X_t = U_t - H_t.
-    mode 'win': p_t = sum_i b_i (U_{t-i} - Uref), par = b of shape (k, C).
-    mode 'exp': the crowd keeps m exponential averages of its own stock with fixed retentions
-        rho (shape (m, C)); y_i,t = rho_i y_i,t-1 + (1 - rho_i)(U_t - Uref); p_t = sum_i w_i (y_i,t-1 + xi_i,t),
-        par = dict(rho, w, cn) with cn the standard deviation of read-out noise common to the crowd.
-    mode 'lag': p_t = beta (U_{t-d} - Uref), par = (beta (C,), d).
-    mode 'slope': E_t = max(0, Ebar + s (U_t - Uref)/Uref) (responds to the stock met), par = s (C,).
-    mode 'full': p_t = r0 X_{t-1} + known part of F_t - Uref, par = Fknown (T, C).
-    adapt: None, or dict(block, damp, until): slow continual adjustment of the crowd's weights and
-        reference mean during the first `until` steps: every `block` steps the weights move a
-        fraction `damp` of the way to the regression fitted on that block, and Uref a fraction `damp`
-        of the way to the block's mean.  (Modes 'win' and 'exp'.)
-    Returns U, E, H (T, C), the final parameters and the history of the adjusted quantities."""
+    The crowd's forecast (or, for a lagged responder, simply its response) is
+        p_t = sum_i b_i (U_{t-i} - Uref) + sum_i w_i (y_i,t-1 + xi_i,t),
+        y_i,t = rho_i y_i,t-1 + (1 - rho_i)(U_t - Uref)      (exponential averages with FIXED retentions rho_i),
+    b of shape (kmax, C), rho and w of shape (mmax, C); entries equal to NaN are not held by that
+    chain (and are never fitted).  xi: read-out noise common to the crowd, sd = cn x the running
+    sd of that average.  g = 0 with all weights absent is the passive chain.
+    full_known (T, C): if given, chains flagged in it (not NaN) are full-information forecasters,
+        p_t = r0 X_{t-1} + known part of F_t - Uref.
+    damp (C,): adjustment during the first `until` steps.  Every `block` steps each chain with
+        damp > 0 moves its held weights a fraction damp of the way to the least-squares weights
+        fitted on that block (damp = 1 is batch replacement, small damp is slow continual
+        adjustment), and its reference mean a fraction min(damp, 0.3) of the way to the block mean.
+    Returns U, E, H (T, C), dict(Uref, b, w) at the end, and the history of weights after each block."""
     T, C = Fin.shape
     Ebar = -np.log(1 - e)
     U = np.empty((T, C)); E = np.empty((T, C)); H = np.empty((T, C))
-    Uref = np.array(Uref, float).copy()
-    x = Uref * (1 - e)
-    hist_log = []
-    if mode == 'win':
-        b = np.array(par, float).copy(); k = b.shape[0]
-        hist = np.tile(Uref, (max(k, 1), 1))
-    elif mode == 'exp':
-        rho = par['rho']; w = np.array(par['w'], float).copy(); m = rho.shape[0]
-        cn = par.get('cn', 0.0); rng = par.get('rng')
-        y = np.zeros((m, C)); Y = np.empty((T, m, C)) if adapt else None
-        sdy = np.ones((m, C))
-    elif mode == 'lag':
-        beta, d = par; hist = np.tile(Uref, (d, 1))
+    Uref = np.array(Uref, float).copy(); x = Uref * (1 - e)
+    b = np.zeros((0, C)) if b is None else np.array(b, float).copy()
+    rho = np.zeros((0, C)) if rho is None else np.array(rho, float)
+    w = np.zeros((0, C)) if w is None else np.array(w, float).copy()
+    k, m = b.shape[0], w.shape[0]
+    bmask, wmask = ~np.isnan(b), ~np.isnan(w)
+    b = np.nan_to_num(b); w = np.nan_to_num(w); rho = np.nan_to_num(rho)
+    hist = np.tile(Uref, (max(k, 1), 1)); y = np.zeros((max(m, 1), C)); sdy = np.zeros((max(m, 1), C))
+    damp = np.zeros(C) if damp is None else np.asarray(damp, float)
+    adapting = until > 0 and np.any(damp > 0)
+    Yb = np.zeros((block, max(m, 1), C)) if adapting and m else None
+    log = []
+    fullmask = None if full_known is None else ~np.isnan(full_known[0])
     for t in range(T):
         u = r0 * x + Fin[t]
-        if mode == 'win':
-            p = (b * (hist - Uref)).sum(0) if k else 0.0
-            ee = Ebar + g * p / Uref
-        elif mode == 'exp':
-            if cn:
-                p = (w * (y + cn * sdy * rng.normal(size=(m, C)))).sum(0)
-            else:
-                p = (w * y).sum(0)
-            ee = Ebar + g * p / Uref
-        elif mode == 'lag':
-            ee = Ebar + beta * (hist[d - 1] - Uref) / Uref
-        elif mode == 'slope':
-            ee = Ebar + par * (u - Uref) / Uref
-        elif mode == 'full':
-            ee = Ebar + g * (r0 * x + par[t] - Uref) / Uref
-        else:
-            ee = Ebar + np.zeros(C)
-        ee = np.maximum(ee, 0.0)
+        p = np.zeros(C)
+        if k:
+            p += (b * (hist - Uref)).sum(0)
+        if m:
+            p += (w * (y + cn * sdy * rng.normal(size=(m, C)))).sum(0) if cn else (w * y).sum(0)
+        if fullmask is not None:
+            p = np.where(fullmask, r0 * x + np.nan_to_num(full_known[t]) - Uref, p)
+        ee = np.maximum(Ebar + g * p / Uref, 0.0)
         hh = u * -np.expm1(-ee); x = u - hh
         U[t] = u; E[t] = ee; H[t] = hh
-        if mode == 'win' and k:
+        if adapting and m and t < until:
+            Yb[t % block] = y
+        if k:
             if k > 1:
                 hist[1:] = hist[:-1]
             hist[0] = u
-        elif mode == 'lag':
-            if d > 1:
-                hist[1:] = hist[:-1]
-            hist[0] = u
-        elif mode == 'exp':
-            if adapt:
-                Y[t] = y
+        if m:
             y = rho * y + (1 - rho) * (u - Uref)
-        if adapt and t < adapt['until'] and (t + 1) % adapt['block'] == 0:
-            B = adapt['block']; seg = U[t + 1 - B:t + 1]; mu = seg.mean(0)
-            if mode == 'win' and k:
-                for q in range(C):
-                    yc = seg[:, q] - mu[q]
-                    X = np.column_stack([yc[k - 1 - i:B - 1 - i] for i in range(k)])
-                    bn = np.linalg.lstsq(X, yc[k:], rcond=None)[0]
-                    b[:, q] += adapt['damp'] * (bn - b[:, q])
-                hist_log.append(b.copy())
-            elif mode == 'exp':
-                for q in range(C):
-                    yc = seg[:, q] - mu[q]
-                    X = Y[t + 1 - B:t + 1, :, q] - Y[t + 1 - B:t + 1, :, q].mean(0)
-                    A = X.T @ X
-                    if cn:
-                        A = A + np.diag(cn ** 2 * np.diag(A))
-                    wn = np.linalg.lstsq(A, X.T @ yc, rcond=None)[0]
-                    w[:, q] += adapt['damp'] * (wn - w[:, q])
-                    sdy[:, q] = X.std(0)
-                hist_log.append(w.copy())
-            Uref = Uref + adapt['damp'] * (mu - Uref)
-    final = dict(Uref=Uref)
-    if mode == 'win':
-        final['b'] = b
-    if mode == 'exp':
-        final['w'] = w
-    return U, E, H, final, hist_log
+        if adapting and t < until and (t + 1) % block == 0:
+            seg = U[t + 1 - block:t + 1]; mu = seg.mean(0)
+            for q in np.nonzero(damp > 0)[0]:
+                yc = seg[:, q] - mu[q]; cols = []
+                kq = int(bmask[:, q].sum()); mq = int(wmask[:, q].sum()); o = max(kq, 1)
+                for i in range(kq):
+                    cols.append(yc[o - 1 - i:block - 1 - i])
+                tgt = yc[o:]
+                if mq:
+                    Yq = Yb[o:, :mq, q] + (Uref[q] - mu[q]) * 0.0
+                    Yq = Yq - Yq.mean(0)
+                    sdy[:mq, q] = Yq.std(0)
+                    for i in range(mq):
+                        cols.append(Yq[:, i])
+                if not cols:
+                    continue
+                X = np.column_stack(cols); A = X.T @ X
+                if cn and mq:
+                    dd = np.zeros(kq + mq); dd[kq:] = cn ** 2 * np.diag(A)[kq:]; A = A + np.diag(dd)
+                sol = np.linalg.lstsq(A, X.T @ tgt, rcond=None)[0]
+                b[:kq, q] += damp[q] * (sol[:kq] - b[:kq, q]); w[:mq, q] += damp[q] * (sol[kq:] - w[:mq, q])
+            dm = np.minimum(damp, 0.3)
+            Uref = Uref + dm * (mu - Uref)
+            log.append((b.copy(), w.copy(), Uref.copy()))
+    return U, E, H, dict(Uref=Uref, b=np.where(bmask, b, np.nan), w=np.where(wmask, w, np.nan)), log
 
 
 def sim_next_feed(H, kappa, nu_abs, rng, pool=1.0):
@@ -470,3 +456,80 @@ def reader_value(U, E, kind, par, burn, lead=1, noise=0.0, rng=None, mi=False):
     if mi:
         out['mi'] = mi_hist(q, uu)
     return out
+
+
+# ---------------------------------------------------------------- tuned recursive memory (free real poles)
+def feat_poles(alphas):
+    return [1 / (1 - al * G.Z) for al in alphas]
+
+
+def best_poles(S, m, starts=None):
+    """Best forecast of the next value by m exponential averages whose retentions (real poles) are
+    FREE: the optimal recursive filter with m real poles and fitted read-out.  Numerical optimum from
+    several starts (a lower bound on what m recursively kept numbers can forecast)."""
+    from scipy.optimize import minimize
+    def neg(x):
+        al = np.tanh(x)
+        if m > 1 and np.min(np.abs(np.subtract.outer(al, al))[~np.eye(m, dtype=bool)]) < 1e-3:
+            return 0.0
+        return -fit(S, feat_poles(al))[1]
+    cands = [np.linspace(-0.5, 0.8, m), np.linspace(-0.9, 0.3, m), np.linspace(0.0, 0.95, m), np.linspace(-0.3, 0.6, m)]
+    if starts is not None:
+        cands = [np.array(starts, float)] + cands
+    best = None
+    for c in cands:
+        r = minimize(neg, np.arctanh(np.clip(c, -0.995, 0.995)), method='Nelder-Mead', options=dict(xatol=1e-6, fatol=1e-14, maxiter=2000))
+        if best is None or r.fun < best.fun:
+            best = r
+    return np.tanh(best.x), -best.fun
+
+
+def tuned_crowd(f, var, e, r0, g, m, al0=None, iters=150, damp=0.3, tol=2e-4):
+    """Self-consistent crowd whose m real poles AND read-out are both the best for the loop the
+    crowd itself creates (the theorist's assumption 15, restricted to real poles), by damped
+    iteration on the poles.  Returns dict(al, w, u, h, ok)."""
+    al = np.linspace(0.0, 0.5, m) if al0 is None else np.array(al0, float)
+    ok = False; u = h = None; w = None
+    for it in range(iters):
+        feats = feat_poles(al)
+        sc = self_consistent(f, var, e, r0, g, feats)
+        if not sc['ok']:
+            break
+        w = sc['w']
+        u, h, st = stage(f, e, r0, crowd_kernel(g, w, feats))
+        if not st:
+            break
+        aln, _ = best_poles(spec(u, var), m, starts=al)
+        aln = np.sort(aln); al = np.sort(al)
+        if np.max(np.abs(aln - al)) < tol:
+            ok = True; break
+        al = al + damp * (aln - al)
+    return dict(al=al, w=w, u=u, h=h, ok=ok)
+
+
+def window_readers(U, E, kmax=12, burn=0, lead=1, mi_ks=()):
+    """Lone window readers with 1..kmax symbols on one series, fitted on the first half and valued
+    on the second.  Returns arrays r2[k-1], G[k-1] (value by matched removal per unit of forecast
+    sd and mean stock), v[k-1] = (G / mean catch factor)^2, and a dict of mutual information."""
+    y = U[burn:]; Ec = E[burn:]; n = len(y) // 2; mean = y[:n].mean()
+    X = design(y, 'win', kmax, mean); tgt = y - mean
+    X1, t1 = X[kmax:n - lead], tgt[kmax + lead:n]
+    A = X1.T @ X1; c = X1.T @ t1
+    X2 = X[n:-lead]; uu = y[n + lead:]; ph_E = Ec[n + lead:]
+    ph = np.where(ph_E > 1e-9, -np.expm1(-ph_E) / np.maximum(ph_E, 1e-9), 1.0)
+    r2 = np.zeros(kmax); Gv = np.zeros(kmax); mi = {}
+    for k in range(1, kmax + 1):
+        wk = np.linalg.solve(A[:k, :k], c[:k]); q = X2[:, :k] @ wk
+        r2[k - 1] = 1 - np.var(uu - mean - q) / np.var(uu)
+        Gv[k - 1] = (np.mean(q * uu * ph) - np.mean(np.roll(q, len(q) // 2) * uu * ph)) / (q.std() * uu.mean())
+        if k in mi_ks:
+            mi[k] = mi_hist(q, uu)
+    return dict(r2=r2, G=Gv, v=(Gv / ph.mean()) ** 2, mi=mi)
+
+
+def least(v, level=0.95, ref=None):
+    ref = v[-1] if ref is None else ref
+    for k, x in enumerate(v, start=1):
+        if x >= level * ref:
+            return k
+    return len(v) + 1
