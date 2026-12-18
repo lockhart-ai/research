@@ -109,6 +109,17 @@ following from the assessment before it.
 - **One permission prompt** (an agent's web fetch). Web access through the
   search and fetch tools was then tested with you and reopened.
 
+## After the checkpoint: the root restated (D018)
+
+On reading this the programme owner asked how the core result had been
+stated in earlier versions. Every one shared a premise the 17 December root
+had dropped: free energy that is out of reach without predicting more. The
+root is restated accordingly, with spontaneous origin as a second question.
+Question 1 below is therefore answered: the root means access. The models of
+the night all offered their whole supply to any consumer, so none posed the
+premise; their results stand as constraints on financing and recurrence and
+do not test the root. `knowledge/gaps.md` is re-ranked.
+
 ## Questions for you
 
 1. **What does "go on acquiring more" require?** Every return found is a

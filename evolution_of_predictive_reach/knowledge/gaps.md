@@ -1,5 +1,41 @@
 # Gaps, ranked
 
+**Current ranking: against the root as restated on 18 December (D018).** The
+earlier rankings below are kept as the record of what was chosen and why.
+
+## Ranking against the restated root
+
+The root: where free energy is out of reach without predicting more about
+the environment, can prediction pay for itself and for further prediction,
+and does exploiting one such opportunity create the next? Second question:
+can subsystems that do this arise without design?
+
+| Part | What bears on it so far | What is missing |
+| --- | --- | --- |
+| Access | Designed devices (K12, K16). The condition for prediction to beat reaction (P27). A return tied to a delay (K30, K33). What reacting loses against committing ahead, as a formula (I006). | A setting in which part of the supply is out of reach without a forecast for a physical reason, and a measure of how much. Every model of 18 December offered its whole supply to any consumer. |
+| Financing | Threshold and ceiling (K09). No net gain at one temperature (KL01, KL07, D015). Returns must be private (K10, P22); two sources of privacy, memory and timing (P25, P29). A ceiling on the value of timing (P32). | Whether a forecast pays for itself where supply is gated, measured as value of information with both sides optimised (X31). |
+| Recurrence | Depleting a shared supply erases the pattern used (P21 to P23). A lagged response writes structure one step beyond the exploiter's reach (P30); limited exploiters leave readers below needing more (P25); mixing removes it. Choosing what to build beats choosing when (I009 review). | Whether capturing a gated opportunity produces a new gated one. P30 is the candidate: the fluctuations a late responder writes are exactly what a reactor cannot secure. Untested in space and with gated supply. |
+| Frontier | A null and a test (P24). | A population with heritable capacity in a gated setting. |
+| Origin (second question) | Function in its weakest form (P26); dependence on history (P31). | A model in which anticipation can be told from delivery (I002, I008). |
+
+| Rank | Next step | Part | Kind |
+| --- | --- | --- | --- |
+| 1 | **Pose the premise.** The simplest physical setting in which part of the supply cannot be secured by reacting: a supply with a component that is lost before a reactor can respond, so that only capacity committed ahead secures it. Derive the access curve (what can be secured against information held) and the gated fraction. Leaf 1.1 and 1.2. | Access | Derivation, then simulation |
+| 2 | **Financing in that setting.** Does the forecast pay for itself, privately, with costs stated? | Financing | Same iteration or the next |
+| 3 | **Recurrence through delay.** Does a consumer that captures the gated component, responding late, write a new gated component into what it passes on (P30), and does a sharp transport preserve it? | Recurrence | Derivation and simulation; then one dimension |
+| 4 | **The frontier test** with heritable capacity in the gated setting, against the ablation and the shadow traits. | Frontier | Simulation |
+| 5 | **Origin.** A model with a cue distinct from the supply. A design decision with the owner. | Second question | Decision, then model |
+| 6 | The literature pass (economics of information; minority game; prediction with delay; consumer-resource theory). | All | Reading |
+| 7 | A second independent model for P26. | Second question | Model |
+
+What the restatement does to the night's results: P21 to P23, P25, P28 to
+P30 and P32 were obtained with the whole supply on offer. They stand as
+results about dividing a common supply and as constraints on recurrence and
+financing. None of them tests access, and none of their "no loop" findings
+bears on the root as restated.
+
+## The ranking of 18 December, before any iteration
+
 Written 18 December 2026, after every leaf page had been checked against its
 sources (`CHECK-C1.md`, `CHECK-C2.md`). This page ranks what is not known by
 how much it bears on the root question and by what it costs to find out. It

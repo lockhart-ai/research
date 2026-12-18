@@ -29,3 +29,5 @@ energy, and go on acquiring more?
 Standards a result can claim: existence, self-organisation, robustness, explanation.
 
 Scopes a result can claim: physics alone, or heredity assumed.
+
+18 December 2026, later: the root question was restated with the programme owner (decision D018). Current snapshot: `2026-12-18-programme-rev2.md` (document revision 45). `2026-12-18-programme.md` is the snapshot before the restatement.

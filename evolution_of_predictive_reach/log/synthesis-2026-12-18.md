@@ -1,5 +1,10 @@
 # Synthesis after iterations I002 to I006
 
+> Note added after D018 (18 December): the item this synthesis calls missing,
+> access, is the premise of the root as restated. The working picture below
+> describes consumers dividing a common supply, which is not the setting the
+> root asks about.
+
 Written 18 December 2026 at about 04:20 Toronto time by the coordinating
 session, while I007, I008 and I009 were running. It draws only on assessed
 iterations. It is a working picture for discussion, not a result, and where
