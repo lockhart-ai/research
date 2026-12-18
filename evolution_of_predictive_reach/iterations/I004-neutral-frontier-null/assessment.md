@@ -55,6 +55,14 @@ changes by small steps, with a lower bound at the simplest viable form.
    advantage comes from forecasting. Only the ablation of leaf 6.4 shows
    that.
 
+After the review the theorist resolved every objection (commit 65131d1)
+and disputed nothing. Added by the revision: when only a minority climbs,
+the frontier rejects in 71 to 89 per cent of runs against 19 to 72 per cent
+for the mean, which is the reason to keep the frontier as the statistic;
+with a ceiling on capacity the height test loses power once shadows reach
+it and ranking first-passage times keeps it. The statistic, the test and a
+reference null are in `lib/frontier_null.py` with twelve tests.
+
 ## What was wrong with the process
 
 - A pre-registered failure criterion was exceeded in some rows and not

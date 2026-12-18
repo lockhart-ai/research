@@ -1,0 +1,32 @@
+
+== steps of 1 and 2, symmetric: N=500, variation rate 0.1, drift per birth +0.000, step variance per birth 0.250
+ identity E[count >= x] = N P(Y_t >= x): max |z| = 2.93 over 163 (t, x) cells; tail bound (w=10, k=5): 0 violations in 280 cells
+ t=100 (t/N=0.2): E[Y]=3.42; M mean 12.93 +- 0.17, sd 2.35; E[Y]+1.9 sqrt(N v2) = 24.67; implied h = 0.85; sd formula 8.46; F(w=10,k=5) mean 10.20; minimum > 0 in 0.00 of runs
+ t=500 (t/N=1): E[Y]=8.39; M mean 23.12 +- 0.43, sd 6.09; E[Y]+1.9 sqrt(N v2) = 29.64; implied h = 1.32; sd formula 10.38; F(w=10,k=5) mean 20.25; minimum > 0 in 0.04 of runs
+ t=2500 (t/N=5): E[Y]=19.43; M mean 38.52 +- 1.12, sd 15.91; E[Y]+1.9 sqrt(N v2) = 40.68; implied h = 1.71; sd formula 17.01; F(w=10,k=5) mean 35.48; minimum > 0 in 0.40 of runs
+ t=5000 (t/N=10): E[Y]=27.70; M mean 49.05 +- 1.53, sd 21.62; E[Y]+1.9 sqrt(N v2) = 48.94; implied h = 1.91; sd formula 22.73; F(w=10,k=5) mean 46.08; minimum > 0 in 0.58 of runs
+ log-log slope of F between t=N and 10N under this null: median 0.35, 5% -0.06, 95% 0.68
+
+== steps of 1, up 60% / down 40%: N=500, variation rate 0.1, drift per birth +0.020, step variance per birth 0.100
+ identity E[count >= x] = N P(Y_t >= x): max |z| = 1.66 over 169 (t, x) cells; tail bound (w=10, k=5): 0 violations in 324 cells
+ t=100 (t/N=0.2): E[Y]=3.22; M mean 9.97 +- 0.12, sd 1.71; E[Y]+1.9 sqrt(N v2) = 16.62; implied h = 0.96; sd formula 5.52; F(w=10,k=5) mean 8.12; minimum > 0 in 0.00 of runs
+ t=500 (t/N=1): E[Y]=11.86; M mean 23.48 +- 0.34, sd 4.75; E[Y]+1.9 sqrt(N v2) = 25.27; implied h = 1.65; sd formula 7.86; F(w=10,k=5) mean 21.32; minimum > 0 in 0.65 of runs
+ t=2500 (t/N=5): E[Y]=52.00; M mean 65.25 +- 0.96, sd 13.59; E[Y]+1.9 sqrt(N v2) = 65.41; implied h = 1.88; sd formula 16.00; F(w=10,k=5) mean 63.07; minimum > 0 in 0.99 of runs
+ t=5000 (t/N=10): E[Y]=102.00; M mean 115.83 +- 1.53, sd 21.70; E[Y]+1.9 sqrt(N v2) = 115.41; implied h = 1.96; sd formula 22.47; F(w=10,k=5) mean 113.82; minimum > 0 in 1.00 of runs
+ log-log slope of F between t=N and 10N under this null: median 0.74, 5% 0.53, 95% 0.89
+
+== steps of 1, up 40% / down 60%: N=500, variation rate 0.1, drift per birth -0.020, step variance per birth 0.100
+ identity E[count >= x] = N P(Y_t >= x): max |z| = 2.64 over 28 (t, x) cells; tail bound (w=10, k=5): 0 violations in 70 cells
+ t=100 (t/N=0.2): E[Y]=1.22; M mean 6.20 +- 0.09, sd 1.24; E[Y]+1.9 sqrt(N v2) = 14.62; implied h = 0.71; sd formula 5.19; F(w=10,k=5) mean 4.75; minimum > 0 in 0.00 of runs
+ t=500 (t/N=1): E[Y]=1.86; M mean 8.27 +- 0.17, sd 2.45; E[Y]+1.9 sqrt(N v2) = 15.27; implied h = 0.91; sd formula 5.46; F(w=10,k=5) mean 6.75; minimum > 0 in 0.00 of runs
+ t=2500 (t/N=5): E[Y]=2.00; M mean 8.78 +- 0.22, sd 3.11; E[Y]+1.9 sqrt(N v2) = 15.41; implied h = 0.96; sd formula 5.56; F(w=10,k=5) mean 7.33; minimum > 0 in 0.00 of runs
+ t=5000 (t/N=10): E[Y]=2.00; M mean 8.66 +- 0.19, sd 2.65; E[Y]+1.9 sqrt(N v2) = 15.41; implied h = 0.94; sd formula 5.56; F(w=10,k=5) mean 7.09; minimum > 0 in 0.00 of runs
+ log-log slope of F between t=N and 10N under this null: median 0.00, 5% -0.35, 95% 0.37
+
+== rare large jumps (+-5 at mu/10) plus +-1: N=500, variation rate 0.1, drift per birth +0.000, step variance per birth 0.340
+ identity E[count >= x] = N P(Y_t >= x): max |z| = 1.78 over 190 (t, x) cells; tail bound (w=10, k=5): 0 violations in 310 cells
+ t=100 (t/N=0.2): E[Y]=3.70; M mean 15.88 +- 0.24, sd 3.41; E[Y]+1.9 sqrt(N v2) = 28.47; implied h = 0.93; sd formula 9.89; F(w=10,k=5) mean 12.06; minimum > 0 in 0.00 of runs
+ t=500 (t/N=1): E[Y]=9.69; M mean 27.77 +- 0.50, sd 7.01; E[Y]+1.9 sqrt(N v2) = 34.47; implied h = 1.39; sd formula 12.10; F(w=10,k=5) mean 23.84; minimum > 0 in 0.08 of runs
+ t=2500 (t/N=5): E[Y]=22.67; M mean 45.51 +- 1.23, sd 17.37; E[Y]+1.9 sqrt(N v2) = 47.44; implied h = 1.75; sd formula 19.83; F(w=10,k=5) mean 41.55; minimum > 0 in 0.42 of runs
+ t=5000 (t/N=10): E[Y]=32.33; M mean 54.48 +- 1.69, sd 23.86; E[Y]+1.9 sqrt(N v2) = 57.11; implied h = 1.70; sd formula 26.49; F(w=10,k=5) mean 50.99; minimum > 0 in 0.55 of runs
+ log-log slope of F between t=N and 10N under this null: median 0.29, 5% -0.06, 95% 0.69

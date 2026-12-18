@@ -1,0 +1,2 @@
+reviewer's simulator, 1000 runs: reject 0.924 (s.e. 0.008)
+theorist's run() from check8_shadow.py, seed 4015, 500 runs: reject 0.928 (s.e. 0.012)

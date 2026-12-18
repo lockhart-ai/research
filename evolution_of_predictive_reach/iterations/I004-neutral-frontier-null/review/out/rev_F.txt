@@ -1,0 +1,23 @@
+(i) frontier level (largest x with N * tail >= 1): exact balance / Airy profile / leading order mean + l (1.5 ln N)^(2/3)
+mu=0.1 c=0.01 (mu/c=10, l=1.71): mean exact 1.263, Airy 1.242, pre-registered Poisson form 5.000; N=1e3: 8/8/9.4  N=1e6: 13/12/14.2  N=1e10: 18/18/19.4  N=1e15: 25/24/25.0  N=1e20: 30/29/30.1  N=1e30: 40/38/39.0  
+mu=0.1 c=0.05 (mu/c=2, l=1.00): mean exact 0.559, Airy 0.519, pre-registered Poisson form 1.000; N=1e3: 4/4/5.3  N=1e6: 7/7/8.1  N=1e10: 11/10/11.2  N=1e15: 15/13/14.5  N=1e20: 18/16/17.4  N=1e30: 25/22/22.6  
+mu=0.02 c=0.05 (mu/c=0.4, l=0.58): mean exact 0.173, Airy 0.096, pre-registered Poisson form 0.200; N=1e3: 2/2/3.0  N=1e6: 5/4/4.6  N=1e10: 7/6/6.4  N=1e15: 10/8/8.3  N=1e20: 13/9/10.0  N=1e30: 17/12/13.1  
+mu=0.001 c=0.01 (mu/c=0.1, l=0.37): mean exact 0.048, Airy -0.125, pre-registered Poisson form 0.050; N=1e3: 2/1/1.8  N=1e6: 3/2/2.8  N=1e10: 5/3/4.0  N=1e15: 7/4/5.2  N=1e20: 10/6/6.3  N=1e30: 14/7/8.2  
+mu=0.1 c=0.5 (mu/c=0.2, l=0.46): mean exact 0.120, Airy -0.027, pre-registered Poisson form 0.100; N=1e3: 2/2/2.3  N=1e6: 4/3/3.6  N=1e10: 5/4/5.0  N=1e15: 7/6/6.6  N=1e20: 9/7/7.9  N=1e30: 12/10/10.4  
+mu=0.5 c=0.002 (mu/c=250, l=5.00): mean exact 4.622, Airy 4.594, pre-registered Poisson form 125.000; N=1e3: 23/23/28.4  N=1e6: 38/38/42.3  N=1e10: 53/53/57.7  N=1e15: 70/70/74.1  N=1e20: 85/85/88.8  N=1e30: 111/111/114.9  
+
+(ii) local tail ratio p_x/p_(x-1) for mu=0.1, c=0.01: exact / Airy / (mu/2)/(mu + c(x-mean)) / (mu/2) exp(-c(x-1))/lambda
+  x=5: 0.4240 / 0.4473 / 0.3640 / 0.0486   (p_x = 1.89e-02)
+  x=10: 0.2833 / 0.2771 / 0.2669 / 0.0463   (p_x = 7.22e-05)
+  x=15: 0.2128 / 0.1965 / 0.2106 / 0.0440   (p_x = 5.41e-08)
+  x=20: 0.1694 / 0.1481 / 0.1740 / 0.0419   (p_x = 1.17e-11)
+  x=30: 0.1182 / 0.0929 / 0.1291 / 0.0379   (p_x = 2.90e-20)
+  x=50: 0.0697 / 0.0448 / 0.0851 / 0.0310   (p_x = 2.37e-41)
+  x=80: 0.0390 / 0.0191 / 0.0563 / 0.0230   (p_x = 3.79e-80)
+  x=120: 0.0212 / 0.0077 / 0.0388 / 0.0154   (p_x = 4.19e-142)
+  x=200: 0.0079 / 0.0018 / 0.0240 / 0.0069   (p_x = 7.10e-294)
+
+(iii) exact fixation probabilities, Wright-Fisher, N=30, one mutant with weight exp(-c) or exp(+c) against residents of weight 1
+  N c=0.1: P(up fixes)/P(down fixes) = 0.8242; exp(-2(N-1)c) = 0.8242; exp(-2Nc) = 0.8187; geometric mean with the exact ratio 4.69
+  N c=0.5: P(up fixes)/P(down fixes) = 0.3803; exp(-2(N-1)c) = 0.3803; exp(-2Nc) = 0.3679; geometric mean with the exact ratio 0.61
+  N c=2.0: P(up fixes)/P(down fixes) = 0.0209; exp(-2(N-1)c) = 0.0209; exp(-2Nc) = 0.0183; geometric mean with the exact ratio 0.02

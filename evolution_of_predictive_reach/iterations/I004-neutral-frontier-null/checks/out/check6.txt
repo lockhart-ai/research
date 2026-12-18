@@ -1,0 +1,35 @@
+mu=0.1: v=0.4415, theta*=2.668, sqrt(2 mu ln 2)=0.3723, 3/(2 theta*)=0.562
+   t=10: median M=3.0 mean=3.17 sd=0.69;  v t=4.42;  v t - (3/(2 theta*)) ln t=3.12
+   t=20: median M=7.0 mean=7.17 sd=0.71;  v t=8.83;  v t - (3/(2 theta*)) ln t=7.15
+   t=30: median M=11.0 mean=11.36 sd=0.68;  v t=13.25;  v t - (3/(2 theta*)) ln t=11.33
+   t=40: median M=16.0 mean=15.67 sd=0.72;  v t=17.66;  v t - (3/(2 theta*)) ln t=15.59
+   t=55: median M=22.0 mean=22.11 sd=0.76;  v t=24.29;  v t - (3/(2 theta*)) ln t=22.03
+   advance from t=30 to 55: 10.75; v*25=11.04; with log correction 10.70
+   identity at t=20: mean count(>=x) against 2^t P(Y_t>=x) over 14 levels: max |z| = 1.93, max rel. dev. where the predicted count >= 100: 0.0957
+mu=0.5: v=0.7799, theta*=2.090, sqrt(2 mu ln 2)=0.8326, 3/(2 theta*)=0.718
+   t=10: median M=6.0 mean=6.09 sd=1.11;  v t=7.80;  v t - (3/(2 theta*)) ln t=6.15
+   t=20: median M=13.0 mean=13.35 sd=1.13;  v t=15.60;  v t - (3/(2 theta*)) ln t=13.45
+   t=30: median M=21.0 mean=20.87 sd=1.14;  v t=23.40;  v t - (3/(2 theta*)) ln t=20.96
+   t=40: median M=29.0 mean=28.53 sd=1.13;  v t=31.20;  v t - (3/(2 theta*)) ln t=28.55
+   t=55: median M=40.0 mean=40.01 sd=1.18;  v t=42.90;  v t - (3/(2 theta*)) ln t=40.02
+   advance from t=30 to 55: 19.14; v*25=19.50; with log correction 19.06
+   identity at t=20: mean count(>=x) against 2^t P(Y_t>=x) over 26 levels: max |z| = 1.77, max rel. dev. where the predicted count >= 100: 0.0229
+
+Growth to ceiling K then fixed size (mu=0.1): mean M at times after the start; compared with fixed size N=K from the start
+   K=1000 t=10: grown 3.04   fixed-from-start 3.46
+   K=1000 t=30: grown 5.33   fixed-from-start 5.34
+   K=1000 t=100: grown 9.02   fixed-from-start 8.89
+   K=1000 t=300: grown 13.99   fixed-from-start 13.52
+   K=1000 t=1000: grown 21.73   fixed-from-start 21.32
+   K=1000 t=3000: grown 29.20   fixed-from-start 29.48
+   K=100000 t=17: grown 5.73   fixed-from-start 6.39
+   K=100000 t=51: grown 10.02   fixed-from-start 10.14
+   K=100000 t=100: grown 13.56   fixed-from-start 13.52
+   K=100000 t=300: grown 22.20   fixed-from-start 21.77
+   K=100000 t=1000: grown 37.36   fixed-from-start 37.24
+   K=100000 t=3000: grown 60.34   fixed-from-start 59.92
+
+Poisson offspring, start from one individual, runs that survive: mean M minus (v t - (3/(2 theta*)) ln t), and s.d.
+mu=0.1 m=2.0: v=0.4415, theta*=2.668; survived 0.81; t=15: -0.26 (s.d. 0.93); t=30: -0.30 (s.d. 0.99); t=45: -0.29 (s.d. 0.99)
+mu=0.5 m=2.0: v=0.7799, theta*=2.090; survived 0.80; t=15: -0.67 (s.d. 1.57); t=30: -0.73 (s.d. 1.65); t=45: -0.70 (s.d. 1.71)
+mu=0.1 m=1.3: v=0.2519, theta*=1.845; survived 0.42; t=33: +0.42 (s.d. 1.51); t=66: +0.42 (s.d. 1.70); t=100: +0.31 (s.d. 1.65)

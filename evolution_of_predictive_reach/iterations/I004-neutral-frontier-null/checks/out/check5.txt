@@ -1,0 +1,27 @@
+(i),(ii) N mu >> 1
+N mu c | u/c | det mean | sim pop mean | level N*tail>=1 | M mean sd at T/4,T/2,T | F(w=100,k=1) mean | F(w=100,k=5) mean | level N*tail>=5 | Poisson(u/c) level N*tail>=1
+1000 0.1 0.01 | 5 | 1.26 | 1.29 | 8 | 7.15 1.30  6.99 1.13  7.12 1.26 | 5.32 | 4.71 | 6 | 13
+1000 0.1 0.05 | 1 | 0.56 | 0.56 | 4 | 4.25 0.63  4.37 0.74  4.39 0.73 | 3.02 | 2.91 | 3 | 5
+10000 0.1 0.01 | 5 | 1.26 | 1.28 | 9 | 9.00 1.04  8.97 1.19  9.28 1.00 | 7.52 | 6.93 | 8 | 15
+   class frequencies, sim / deterministic, x = 0..11: 0.99 1.00 1.00 1.01 1.01 1.02 1.05 1.08 1.15 1.49 1.27 1.20
+   deterministic p_x: 3.72e-01 2.82e-01 1.76e-01 9.44e-02 4.46e-02 1.89e-02 7.29e-03 2.57e-03 8.40e-04 2.55e-04 7.22e-05 1.92e-05 4.80e-06 1.14e-06 2.54e-07 5.41e-08
+   tail ratio p_x/p_(x-1): exact / Bessel-order form u/(mu + c (x - mean)) / Poisson form u/(c x): 0.473/0.393/1.250 0.385/0.339/0.833 0.326/0.299/0.625 0.283/0.267/0.500 0.250/0.241/0.417 0.224/0.220/0.357 0.169/0.174/0.250 0.118/0.129/0.167
+   relaxation: mean M reaches 90% of its stationary value at t = 74 (1/c = 100)
+10000 0.1 0.002 | 25 | 2.49 | 2.47 | 16 | 14.82 1.55  14.57 1.80  14.53 1.82 | 12.53 | 11.77 | 14 | 46
+100000 0.1 0.01 | 5 | 1.26 | 1.26 | 11 | 10.92 0.93  10.90 0.89  10.81 0.93 | 9.39 | 8.95 | 10 | 17
+1000 0.5 0.05 | 5 | 1.32 | 1.33 | 8 | 7.79 1.08  7.72 1.06  7.80 1.02 | 5.97 | 5.08 | 6 | 13
+
+(v) deterministic balance against the Airy form: scale l = (mu/(2c))^(1/3); mean = 1.0188 l - 1/2; frontier level N*tail>=1 against mean + l (1.5 ln N)^(2/3)
+mu=0.1 c=0.05: l=1.00; mean exact 0.559, Airy 0.519; sd exact 0.792, Airy profile 0.774; N=1000: exact 4, Airy profile 4, leading order 5.3;  N=100000: exact 6, Airy profile 6, leading order 7.2;  N=1e+07: exact 8, Airy profile 8, leading order 8.9;  
+mu=0.1 c=0.01: l=1.71; mean exact 1.263, Airy 1.242; sd exact 1.379, Airy profile 1.370; N=1000: exact 8, Airy profile 8, leading order 9.4;  N=100000: exact 11, Airy profile 11, leading order 12.7;  N=1e+07: exact 14, Airy profile 14, leading order 15.6;  
+mu=0.1 c=0.002: l=2.92; mean exact 2.491, Airy 2.479; sd exact 2.372, Airy profile 2.367; N=1000: exact 13, Airy profile 13, leading order 16.4;  N=100000: exact 19, Airy profile 19, leading order 22.0;  N=1e+07: exact 24, Airy profile 24, leading order 26.9;  
+mu=0.1 c=0.0004: l=5.00; mean exact 4.601, Airy 4.594; sd exact 4.064, Airy profile 4.061; N=1000: exact 23, Airy profile 23, leading order 28.4;  N=100000: exact 33, Airy profile 33, leading order 38.0;  N=1e+07: exact 42, Airy profile 42, leading order 46.4;  
+mu=0.5 c=0.01: l=2.92; mean exact 2.527, Airy 2.479; sd exact 2.387, Airy profile 2.367; N=1000: exact 13, Airy profile 13, leading order 16.4;  N=100000: exact 19, Airy profile 19, leading order 22.1;  N=1e+07: exact 24, Airy profile 24, leading order 27.0;  
+mu=0.01 c=0.0002: l=2.92; mean exact 2.483, Airy 2.479; sd exact 2.369, Airy profile 2.367; N=1000: exact 13, Airy profile 13, leading order 16.4;  N=100000: exact 19, Airy profile 19, leading order 22.0;  N=1e+07: exact 24, Airy profile 24, leading order 26.9;  
+mu=0.01 c=1e-05: l=7.94; mean exact 7.587, Airy 7.586; sd exact 6.454, Airy profile 6.454; N=1000: exact 37, Airy profile 37, leading order 45.3;  N=100000: exact 53, Airy profile 53, leading order 60.6;  N=1e+07: exact 67, Airy profile 67, leading order 74.0;  
+
+(iii) N mu << 1: law of the most common type, time-averaged over the second half
+N=30 mu=0.003 N c=0.1: predicted ratio r=0.824, mean r/(1-r)=4.69; simulated mean of modal class 4.06; mean instantaneous M 4.35
+   P(modal = x) sim/geometric, x=0..7: 0.188/0.176 0.157/0.145 0.133/0.119 0.100/0.098 0.079/0.081 0.066/0.067 0.058/0.055 0.043/0.045
+N=30 mu=0.003 N c=0.5: predicted ratio r=0.380, mean r/(1-r)=0.61; simulated mean of modal class 0.61; mean instantaneous M 0.88
+   P(modal = x) sim/geometric, x=0..7: 0.619/0.620 0.242/0.236 0.087/0.090 0.031/0.034 0.011/0.013 0.005/0.005 0.002/0.002 0.002/0.001
