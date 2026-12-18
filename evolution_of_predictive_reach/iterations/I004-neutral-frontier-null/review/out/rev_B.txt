@@ -1,0 +1,14 @@
+
+== Moran N=100 mu=0.1 (N mu=10) R=400
+ identity at t=5000 generations: max |z| over 59 levels = 1.19, mean z = +0.21
+ cloud variance, mean over the second half: 4.62; mu (N-1) = 9.90; mu N / 2 = 5.00
+ t=1000 (t/N=10): E[Y']=7.49; population mean 7.42 +- 0.29; M mean 11.11 +- 0.31; formula with census N: 13.50; with N/2: 11.74; implied h (census N) 1.15; sd 6.26 (formula census N 6.44); capacity 0 present in 0.39
+ t=2500 (t/N=25): E[Y']=12.12; population mean 12.58 +- 0.46; M mean 16.45 +- 0.48; formula with census N: 18.13; with N/2: 16.37; implied h (census N) 1.37; sd 9.62 (formula census N 9.79); capacity 0 present in 0.22
+ t=5000 (t/N=50): E[Y']=17.35; population mean 17.49 +- 0.69; M mean 21.26 +- 0.70; formula with census N: 23.35; with N/2: 21.59; implied h (census N) 1.24; sd 13.91 (formula census N 13.67); capacity 0 present in 0.18
+
+== Moran N=300 mu=0.1 (N mu=30) R=200
+ identity at t=4500 generations: max |z| over 59 levels = 2.49, mean z = +0.29
+ cloud variance, mean over the second half: 12.50; mu (N-1) = 29.90; mu N / 2 = 15.00
+ t=900 (t/N=3): E[Y']=7.08; population mean 6.89 +- 0.33; M mean 13.16 +- 0.40; formula with census N: 17.49; with N/2: 14.44; implied h (census N) 1.11; sd 5.59 (formula census N 6.91); capacity 0 present in 0.59
+ t=2250 (t/N=7.5): E[Y']=11.47; population mean 11.44 +- 0.57; M mean 18.13 +- 0.62; formula with census N: 21.88; with N/2: 18.83; implied h (census N) 1.22; sd 8.84 (formula census N 9.84); capacity 0 present in 0.43
+ t=4500 (t/N=15): E[Y']=16.43; population mean 16.89 +- 0.86; M mean 23.86 +- 0.89; formula with census N: 26.84; with N/2: 23.79; implied h (census N) 1.36; sd 12.57 (formula census N 13.36); capacity 0 present in 0.26

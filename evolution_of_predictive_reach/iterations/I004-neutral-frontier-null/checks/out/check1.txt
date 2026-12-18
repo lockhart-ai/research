@@ -1,0 +1,6 @@
+N=200 mu=0.1 T=1000 R=4000: identity E[count>=x] = N P(Y_T>=x): max |z| over 36 levels = 2.24; mean z = +0.77; max rel. dev. where N P >= 5: 0.0529
+   bound P(F>=x) <= (N/k) P(Y_(t-w)>=x): 0 violations beyond 3 s.e. in 767 (t, w, k, x) cells; ratio empirical/bound where bound<1: median 0.087, max 1.571
+N=1000 mu=0.02 T=400 R=2000: identity E[count>=x] = N P(Y_T>=x): max |z| over 12 levels = 1.63; mean z = +0.15; max rel. dev. where N P >= 5: 0.0425
+   bound P(F>=x) <= (N/k) P(Y_(t-w)>=x): 0 violations beyond 3 s.e. in 238 (t, w, k, x) cells; ratio empirical/bound where bound<1: median 0.117, max 0.561
+N=50 mu=0.5 T=300 R=4000: identity E[count>=x] = N P(Y_T>=x): max |z| over 40 levels = 2.32; mean z = -0.91; max rel. dev. where N P >= 5: 0.0563
+   bound P(F>=x) <= (N/k) P(Y_(t-w)>=x): 0 violations beyond 3 s.e. in 800 (t, w, k, x) cells; ratio empirical/bound where bound<1: median 0.145, max 1.375

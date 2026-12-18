@@ -1,0 +1,30 @@
+(i) null (a) with ceiling 12: share of runs with F at the ceiling; bound (N/k) P(Y_(t-w) >= C); first t with bound >= 0.05
+N=100 mu=0.1: first t with bound >= 0.05: 170 generations (1.7 N)
+   t=100 (1 N): F mean 4.24; share at ceiling 0.000; bound 0.00227; mean capacity 2.08 (uniform limit 6.0)
+   t=250 (2.5 N): F mean 6.13; share at ceiling 0.027; bound 0.207; mean capacity 3.37 (uniform limit 6.0)
+   t=500 (5 N): F mean 7.75; share at ceiling 0.177; bound 0.82; mean capacity 4.92 (uniform limit 6.0)
+   t=1000 (10 N): F mean 8.71; share at ceiling 0.253; bound 1; mean capacity 5.79 (uniform limit 6.0)
+   t=2500 (25 N): F mean 8.93; share at ceiling 0.303; bound 1; mean capacity 6.00 (uniform limit 6.0)
+   t=5000 (50 N): F mean 8.65; share at ceiling 0.277; bound 1; mean capacity 5.91 (uniform limit 6.0)
+N=10000 mu=0.1: first t with bound >= 0.05: 83 generations (0.0083 N)
+   t=12 (0.0012 N): F mean 2.00; share at ceiling 0.000; bound 0; mean capacity 0.48 (uniform limit 6.0)
+   t=30 (0.003 N): F mean 4.96; share at ceiling 0.000; bound 2.87e-08; mean capacity 0.94 (uniform limit 6.0)
+   t=60 (0.006 N): F mean 7.42; share at ceiling 0.000; bound 0.002; mean capacity 1.50 (uniform limit 6.0)
+   t=120 (0.012 N): F mean 10.51; share at ceiling 0.140; bound 0.787; mean capacity 2.31 (uniform limit 6.0)
+   t=300 (0.03 N): F mean 12.00; share at ceiling 1.000; bound 1; mean capacity 3.86 (uniform limit 6.0)
+   t=600 (0.06 N): F mean 12.00; share at ceiling 1.000; bound 1; mean capacity 5.07 (uniform limit 6.0)
+N=100 mu=0.001: first t with bound >= 0.05: 15890 generations (159 N)
+   t=400 (4 N): F mean 0.31; share at ceiling 0.000; bound 7.52e-17; mean capacity 0.18 (uniform limit 6.0)
+   t=1000 (10 N): F mean 0.60; share at ceiling 0.000; bound 3.48e-12; mean capacity 0.44 (uniform limit 6.0)
+   t=2000 (20 N): F mean 0.89; share at ceiling 0.000; bound 6.55e-09; mean capacity 0.75 (uniform limit 6.0)
+   t=4000 (40 N): F mean 1.38; share at ceiling 0.000; bound 5.45e-06; mean capacity 1.17 (uniform limit 6.0)
+   t=10000 (100 N): F mean 2.19; share at ceiling 0.000; bound 0.00504; mean capacity 2.03 (uniform limit 6.0)
+   t=20000 (200 N): F mean 3.27; share at ceiling 0.020; bound 0.119; mean capacity 3.10 (uniform limit 6.0)
+
+(ii) driven frontier under a ceiling of 12, N = 100, 19 shadows, 200 runs: reject when the real trait beats every shadow
+N mu=10, null (a): height test at t/N = 0.5: 0.01, 1: 0.04, 2: 0.03, 5: 0.01, 10: 0.00, 20: 0.00 | first-passage test within 20 N: 0.04; real reaches the ceiling in 0.97 of runs (median t 542); a shadow does in 0.97
+N mu=10, uniform drive, N s=1: height test at t/N = 0.5: 0.05, 1: 0.23, 2: 0.36, 5: 0.04, 10: 0.00, 20: 0.00 | first-passage test within 20 N: 0.49; real reaches the ceiling in 1.00 of runs (median t 202); a shadow does in 0.96
+N mu=10, uniform drive, N s=5: height test at t/N = 0.5: 0.47, 1: 0.92, 2: 0.69, 5: 0.04, 10: 0.00, 20: 0.00 | first-passage test within 20 N: 0.99; real reaches the ceiling in 1.00 of runs (median t 100); a shadow does in 0.96
+N mu=0.1, null (a): height test at t/N = 0.5: 0.01, 1: 0.01, 2: 0.02, 5: 0.03, 10: 0.03, 20: 0.03 | first-passage test within 20 N: 0.00; real reaches the ceiling in 0.00 of runs (median t 2001); a shadow does in 0.00
+N mu=0.1, uniform drive, N s=1: height test at t/N = 0.5: 0.02, 1: 0.01, 2: 0.03, 5: 0.06, 10: 0.11, 20: 0.21 | first-passage test within 20 N: 0.00; real reaches the ceiling in 0.00 of runs (median t 2001); a shadow does in 0.00
+N mu=0.1, uniform drive, N s=5: height test at t/N = 0.5: 0.05, 1: 0.05, 2: 0.14, 5: 0.40, 10: 0.74, 20: 0.98 | first-passage test within 20 N: 0.09; real reaches the ceiling in 0.09 of runs (median t 2001); a shadow does in 0.00

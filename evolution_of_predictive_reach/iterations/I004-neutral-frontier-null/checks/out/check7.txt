@@ -1,0 +1,50 @@
+
+===== N=100 mu=0.001 (N mu = 0.1); R=300; record times [1000, 2000, 5000]
+-- null (a) again: sel = 0
+   t=1000: F mean 0.6 (null 0.6, null q95 2) power 0.01 | up-fraction 0.500, steps/line 0.2, binomial-test power 0.00 | range mean 0.3 (null q95 1) power 0.02 | skew power 0.05 | sustained min > 0 in 0.25 (null 0.26) | line of the frontier holder instead: up-fraction 0.745, binomial test rejects in 0.00
+   t=2000: F mean 0.9 (null 0.8, null q95 2) power 0.06 | up-fraction 0.509, steps/line 0.6, binomial-test power 0.00 | range mean 0.3 (null q95 1) power 0.02 | skew power 0.04 | sustained min > 0 in 0.41 (null 0.40) | line of the frontier holder instead: up-fraction 0.656, binomial test rejects in 0.00
+   t=5000: F mean 1.4 (null 1.5, null q95 5) power 0.01 | up-fraction 0.501, steps/line 2.3, binomial-test power 0.00 | range mean 0.3 (null q95 1) power 0.02 | skew power 0.03 | sustained min > 0 in 0.58 (null 0.60) | line of the frontier holder instead: up-fraction 0.547, binomial test rejects in 0.00
+   growth exponent of F between t=1000 and 5000: median 0.43 (null median 0.43, q05 -0.43, q95 1.11); power 0.03
+-- driven N s=1: sel = 0.01
+   t=1000: F mean 1.2 (null 0.6, null q95 2) power 0.11 | up-fraction 0.804, steps/line 0.5, binomial-test power 0.00 | range mean 0.4 (null q95 1) power 0.05 | skew power 0.03 | sustained min > 0 in 0.55 (null 0.26) | line of the frontier holder instead: up-fraction 0.908, binomial test rejects in 0.00
+   t=2000: F mean 2.2 (null 0.8, null q95 2) power 0.36 | up-fraction 0.848, steps/line 1.5, binomial-test power 0.01 | range mean 0.4 (null q95 1) power 0.03 | skew power 0.03 | sustained min > 0 in 0.85 (null 0.40) | line of the frontier holder instead: up-fraction 0.886, binomial test rejects in 0.02
+   t=5000: F mean 5.2 (null 1.5, null q95 5) power 0.41 | up-fraction 0.855, steps/line 5.4, binomial-test power 0.31 | range mean 0.4 (null q95 1) power 0.05 | skew power 0.04 | sustained min > 0 in 0.97 (null 0.60) | line of the frontier holder instead: up-fraction 0.872, binomial test rejects in 0.37
+   growth exponent of F between t=1000 and 5000: median 0.86 (null median 0.43, q05 -0.43, q95 1.11); power 0.30
+-- driven N s=5: sel = 0.05
+   t=1000: F mean 4.1 (null 0.6, null q95 2) power 0.81 | up-fraction 0.992, steps/line 3.0, binomial-test power 0.20 | range mean 0.3 (null q95 1) power 0.01 | skew power 0.03 | sustained min > 0 in 0.99 (null 0.26) | line of the frontier holder instead: up-fraction 0.999, binomial test rejects in 0.28
+   t=2000: F mean 8.0 (null 0.8, null q95 2) power 1.00 | up-fraction 0.995, steps/line 6.9, binomial-test power 0.84 | range mean 0.4 (null q95 1) power 0.03 | skew power 0.05 | sustained min > 0 in 1.00 (null 0.40) | line of the frontier holder instead: up-fraction 0.996, binomial test rejects in 0.86
+   t=5000: F mean 20.6 (null 1.5, null q95 5) power 1.00 | up-fraction 0.997, steps/line 19.6, binomial-test power 1.00 | range mean 0.4 (null q95 1) power 0.02 | skew power 0.00 | sustained min > 0 in 1.00 (null 0.60) | line of the frontier holder instead: up-fraction 0.997, binomial test rejects in 1.00
+   growth exponent of F between t=1000 and 5000: median 1.04 (null median 0.43, q05 -0.43, q95 1.11); power 0.32
+-- cost only N c=1 (null b): sel = -0.01
+   t=1000: F mean 0.2 (null 0.6, null q95 2) power 0.00 | up-fraction 0.050, steps/line 0.1, binomial-test power 0.00 | range mean 0.1 (null q95 1) power 0.00 | skew power 0.06 | sustained min > 0 in 0.06 (null 0.26) | line of the frontier holder instead: up-fraction 0.227, binomial test rejects in 0.00
+   t=2000: F mean 0.3 (null 0.8, null q95 2) power 0.00 | up-fraction 0.121, steps/line 0.2, binomial-test power 0.00 | range mean 0.2 (null q95 1) power 0.00 | skew power 0.05 | sustained min > 0 in 0.08 (null 0.40) | line of the frontier holder instead: up-fraction 0.324, binomial test rejects in 0.00
+   t=5000: F mean 0.3 (null 1.5, null q95 5) power 0.00 | up-fraction 0.114, steps/line 0.8, binomial-test power 0.00 | range mean 0.2 (null q95 1) power 0.01 | skew power 0.03 | sustained min > 0 in 0.09 (null 0.60) | line of the frontier holder instead: up-fraction 0.169, binomial test rejects in 0.00
+   growth exponent of F between t=1000 and 5000: median 0.00 (null median 0.43, q05 -0.43, q95 1.11); power 0.00
+-- net advantage 1/N with cost 1/N, tested against null (b): t=1000: null (b) F mean 0.21, q95 1; power 0.33
+-- net advantage 1/N with cost 1/N, tested against null (b): t=2000: null (b) F mean 0.26, q95 1; power 0.68
+-- net advantage 1/N with cost 1/N, tested against null (b): t=5000: null (b) F mean 0.28, q95 1; power 0.95
+
+===== N=100 mu=0.1 (N mu = 10); R=300; record times [1000, 2000, 5000]
+-- null (a) again: sel = 0
+   t=1000: F mean 11.2 (null 11.0, null q95 22) power 0.04 | up-fraction 0.504, steps/line 85.8, binomial-test power 0.03 | range mean 6.6 (null q95 12) power 0.06 | skew power 0.05 | sustained min > 0 in 0.77 (null 0.73) | line of the frontier holder instead: up-fraction 0.535, binomial test rejects in 0.11
+   t=2000: F mean 14.5 (null 13.4, null q95 30) power 0.04 | up-fraction 0.503, steps/line 180.3, binomial-test power 0.04 | range mean 7.1 (null q95 13) power 0.06 | skew power 0.05 | sustained min > 0 in 0.78 (null 0.77) | line of the frontier holder instead: up-fraction 0.518, binomial test rejects in 0.08
+   t=5000: F mean 19.9 (null 21.8, null q95 47) power 0.05 | up-fraction 0.500, steps/line 467.3, binomial-test power 0.05 | range mean 6.8 (null q95 13) power 0.05 | skew power 0.04 | sustained min > 0 in 0.86 (null 0.89) | line of the frontier holder instead: up-fraction 0.505, binomial test rejects in 0.08
+   growth exponent of F between t=1000 and 5000: median 0.32 (null median 0.41, q05 -0.43, q95 1.25); power 0.04
+-- driven N s=1: sel = 0.01
+   t=1000: F mean 52.9 (null 11.0, null q95 22) power 1.00 | up-fraction 0.730, steps/line 106.9, binomial-test power 1.00 | range mean 5.8 (null q95 12) power 0.00 | skew power 0.00 | sustained min > 0 in 1.00 (null 0.73) | line of the frontier holder instead: up-fraction 0.744, binomial test rejects in 1.00
+   t=2000: F mean 105.3 (null 13.4, null q95 30) power 1.00 | up-fraction 0.734, steps/line 216.6, binomial-test power 1.00 | range mean 5.6 (null q95 13) power 0.00 | skew power 0.00 | sustained min > 0 in 1.00 (null 0.77) | line of the frontier holder instead: up-fraction 0.742, binomial test rejects in 1.00
+   t=5000: F mean 263.8 (null 21.8, null q95 47) power 1.00 | up-fraction 0.738, steps/line 546.3, binomial-test power 1.00 | range mean 5.7 (null q95 13) power 0.00 | skew power 0.01 | sustained min > 0 in 1.00 (null 0.89) | line of the frontier holder instead: up-fraction 0.741, binomial test rejects in 1.00
+   growth exponent of F between t=1000 and 5000: median 1.00 (null median 0.41, q05 -0.43, q95 1.25); power 0.01
+-- driven N s=5: sel = 0.05
+   t=1000: F mean 126.2 (null 11.0, null q95 22) power 1.00 | up-fraction 0.914, steps/line 149.8, binomial-test power 1.00 | range mean 3.5 (null q95 12) power 0.00 | skew power 0.00 | sustained min > 0 in 1.00 (null 0.73) | line of the frontier holder instead: up-fraction 0.919, binomial test rejects in 1.00
+   t=2000: F mean 253.6 (null 13.4, null q95 30) power 1.00 | up-fraction 0.916, steps/line 302.2, binomial-test power 1.00 | range mean 3.5 (null q95 13) power 0.00 | skew power 0.00 | sustained min > 0 in 1.00 (null 0.77) | line of the frontier holder instead: up-fraction 0.919, binomial test rejects in 1.00
+   t=5000: F mean 637.4 (null 21.8, null q95 47) power 1.00 | up-fraction 0.917, steps/line 761.4, binomial-test power 1.00 | range mean 3.4 (null q95 13) power 0.00 | skew power 0.00 | sustained min > 0 in 1.00 (null 0.89) | line of the frontier holder instead: up-fraction 0.918, binomial test rejects in 1.00
+   growth exponent of F between t=1000 and 5000: median 1.01 (null median 0.41, q05 -0.43, q95 1.25); power 0.00
+-- cost only N c=1 (null b): sel = -0.01
+   t=1000: F mean 3.3 (null 11.0, null q95 22) power 0.00 | up-fraction 0.322, steps/line 50.6, binomial-test power 0.00 | range mean 3.2 (null q95 12) power 0.00 | skew power 0.18 | sustained min > 0 in 0.03 (null 0.73) | line of the frontier holder instead: up-fraction 0.367, binomial test rejects in 0.00
+   t=2000: F mean 3.4 (null 13.4, null q95 30) power 0.00 | up-fraction 0.321, steps/line 103.5, binomial-test power 0.00 | range mean 3.3 (null q95 13) power 0.00 | skew power 0.13 | sustained min > 0 in 0.06 (null 0.77) | line of the frontier holder instead: up-fraction 0.345, binomial test rejects in 0.00
+   t=5000: F mean 3.2 (null 21.8, null q95 47) power 0.00 | up-fraction 0.320, steps/line 261.2, binomial-test power 0.00 | range mean 3.2 (null q95 13) power 0.00 | skew power 0.18 | sustained min > 0 in 0.03 (null 0.89) | line of the frontier holder instead: up-fraction 0.330, binomial test rejects in 0.00
+   growth exponent of F between t=1000 and 5000: median 0.00 (null median 0.41, q05 -0.43, q95 1.25); power 0.00
+-- net advantage 1/N with cost 1/N, tested against null (b): t=1000: null (b) F mean 3.28, q95 6; power 1.00
+-- net advantage 1/N with cost 1/N, tested against null (b): t=2000: null (b) F mean 3.39, q95 6; power 1.00
+-- net advantage 1/N with cost 1/N, tested against null (b): t=5000: null (b) F mean 3.25, q95 5; power 1.00
