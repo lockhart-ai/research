@@ -1,16 +1,18 @@
 # The evolution of predictive reach
 
-**Start here: `programme/FUNDAMENTAL-QUESTION.md`.** It is the programme owner's own statement of what is to be shown and it governs every other file. Rule 10 below.
+**Start here: `programme/FUNDAMENTAL-QUESTION.md`.** It is the programme owner's own statement of what is to be shown and it governs every other file. Rule 10 below. Reviewers and contributors: see `REVIEWING.md`.
 
-A research programme on one question:
+A research programme on one question, in the programme owner's words:
 
-> Can a system held out of equilibrium by a sustained supply of free energy
-> spontaneously give rise to persistent subsystems that acquire information
-> about the future of their environment, use it to capture free energy, and
-> go on acquiring more?
+> Under what conditions does the dissipation of free energy give rise to the
+> progressive accumulation of predictive information within localized
+> physical structures?
 
-The programme itself (root question, question tree, terms, standards, order of
-inquiry) is described in `programme/`. Everything else in this folder is the
+The full statement is `programme/FUNDAMENTAL-QUESTION.md`. It is quoted and
+never restated (rule 10).
+
+The programme itself (how each part of that statement is pursued: question
+tree, terms, standards, order of inquiry) is `programme/programme.md`. Everything else in this folder is the
 record of working on it.
 
 ## Layout
