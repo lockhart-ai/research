@@ -46,7 +46,7 @@ the model names them: the program integrates two fields and writes them out.
 | D0 constant | 0 | F = (F_lo + F_hi)/2 everywhere |
 | D1 local switching | 1, p_stay = 0.9 | every t_switch each region of Lr cells keeps its level with probability p_stay, else flips; regions independent; fair two-state Markov chain |
 | D3 unstructured | 1, p_stay = 0.5 | as D1, but the level is redrawn independently at each switch |
-| D2 travelling | 2 | F(x, t) = g(floor((x - c t)/(Lr dx))), g an i.i.d. fair binary sequence, c = Lr dx / t_switch. At a fixed point the feed is redrawn independently every t_switch, exactly as in D3; the difference is that the level that will arrive is already present upstream. The pattern is not periodic: new random regions enter at x = 0, so F(x, t + tau) = F(x - c tau, t) holds only for x >= c tau. |
+| D2 travelling | 2 | F(x, t) = g(floor((x - c t)/(Lr dx))), g an i.i.d. fair binary sequence, c = Lr dx / t_switch. At a fixed point the feed is redrawn independently every t_switch, exactly as in D3; the difference is that the level that will arrive is already present upstream. The pattern is not periodic: new random regions enter at x = 0, so F(x, t + tau) = F(x - c tau, t) holds only for x >= c tau. The ring therefore has a seam at x = 0 across which the feed is unrelated, a stationary boundary that the rest of the pattern lacks; pulse numbers next to it are higher than elsewhere (I002). D2 and D3 are also not matched in spatial structure: D3 has a stationary boundary at every region edge and holds about a quarter more pulses than D2 (I001 and I002 base counts). |
 
 ### Thermodynamic status (known limitation)
 
@@ -103,6 +103,18 @@ The comb option of the travelling drive does remove, on purpose, the relation
 between the feed in one stretch of the ring and the future feed of the
 stretch downstream of it. That is the intervention of I002, declared here so
 that it is not mistaken for part of the model.
+
+The comb option does a second thing, which I002's design did not intend and
+its review brought out. Each edge of a comb stretch becomes a stationary
+boundary between two stretches whose feed levels are independent of each
+other at all times. The unbroken travelling pattern has no such boundary
+except at the ring's own seam at x = 0, where the pattern enters. In the
+untouched runs the windows next to that seam hold 25 to 32% more pulses than
+interior windows, and about half as many again in the 10 length units next
+to it (I002 report, result 4). The option therefore changes the present
+spatial structure of the feed as well as the relation between a stretch and
+its neighbour's future, and it cannot be used to isolate advance
+information.
 
 ## Parameters
 
@@ -171,11 +183,22 @@ the future realisation of the drive, never the update rule.
 | `reseed_drive=1` | the drive stream is started afresh from `seed_drive`. Drive 1: the levels in force are kept, later switches are drawn from the new stream. Drive 2: the part of the sequence already inside the domain is kept, everything that has not yet entered at x = 0 is redrawn. |
 | `sub_u=<state file>`, `sub_v=<state file>` | u and/or v are replaced by the field stored in another state file of the same N |
 | `sub_mask=<file>` | N bytes; the replacement is made only on cells whose byte is non-zero. Without it the whole ring is replaced. `n_sub` in the meta file is the number of cells replaced. |
-| `alt_seed, alt_W, alt_class, alt_nclass` | drive 2 only. On the cells i with (i / alt_W) mod alt_nclass = alt_class the feed is g'(floor((x - c t)/(Lr dx))) with g' an independent sequence of the same law drawn from `alt_seed`; elsewhere the feed is unchanged. The log then holds g followed by g'. Off when alt_W = 0. |
+| `alt_seed, alt_W, alt_class, alt_nclass` | drive 2 only. On the cells i with (i / alt_W) mod alt_nclass = alt_class the feed is g'(floor((x - c t)/(Lr dx))) with g' an independent sequence of the same law drawn from `alt_seed`; elsewhere the feed is unchanged. The log then holds g followed by g'. Off when alt_W = 0. Each edge of such a stretch is a stationary boundary between unrelated feeds (see "What is not in the model"). |
 | `T_drive` | first run under drive 2: draw the sequence for times up to max(T, T_drive), so that a restart may run beyond the first run's T. |
 
 To continue fields under the drive of another history, restart from that
 history's state and substitute both fields.
+
+Two cautions for anyone who uses these options as controls (from I002 and
+its review). A run under the same drive realisation with another noise seed
+is close to a copy of the original: under D1, 78% of pulse cells coincide
+and the substrate fields correlate at 0.85, because all runs start from the
+same pulse positions and the noise is weak. It is a sham for the size of a
+noise perturbation and for nothing that depends on where pulses are. And a
+substitution over a mask that keeps the surroundings of pulses does not keep
+the amount of substrate on the ring: cells far from a run's pulses are where
+its substrate is high, and a field from an unrelated run is at the ring's
+average there (14 to 23% less substrate under D1).
 
 Seeds: the run is a deterministic function of its arguments. The compiled
 binary is not committed. `-march=native` means results are bit-reproducible on
@@ -201,3 +224,4 @@ dynamics will then diverge in detail while the statistics should not.
 | --- | --- | --- |
 | 2026-12-17 | I001 | Created. |
 | 2026-12-18 | I002 | Restart facility: state files, restart, fresh noise or drive stream, field substitution over a mask, initial frame, comb option for the travelling drive, `T_drive`. The equations and every existing code path are unchanged: runs without the new keys give the same checksums as before (I001's stored checksum for a production run is reproduced, see I002 report). |
+| 2026-12-18 | I002, after review | No code change. Text added: the comb option also creates stationary boundaries; the ring's seam under D2 and the difference in spatial structure between D2 and D3; two cautions on using a same-drive run and a masked substitution as controls. |
