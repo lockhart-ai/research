@@ -4,7 +4,10 @@ Bears on: Q3.2 (can exploitation make prediction more valuable for a later
 system), Q3.1 (what could supply a sequence of opportunities), Q3.3. Written
 for iteration I007 on 2026-12-18, after its pre-registration (commit
 9fa2e2d). It tests candidate principle P25, which came from one reviewer's
-computation in the review of I005. No principle IDs are assigned here.
+computation in the review of I005. **Revised after the independent review
+of I007** (`iterations/I007-limited-memory-chain/review.md`); results
+marked "reviewer's" are from its `review/` scripts and were not computed
+by me, except where `check_08` is named. No principle IDs are assigned here.
 
 Each statement carries one of five words. **Proved**: follows from the
 numbered assumptions by the argument given. **Derived under an
@@ -73,8 +76,10 @@ one-step lag.
 14. **Commitment one step ahead.**
 15. **Exploiters with recursive memory** (added after the pre-registration,
     section 4): the consumers' forecast is p_t = [Nm(L)/D(L)] u_{t-1}, a
-    filter with m numbers of state, the best such filter for the closed loop
-    they create.
+    filter with m numbers of state whose coefficients are fitted to the
+    closed loop they create at their own position. This is memory tuned
+    to the loop. Nothing in this note uses a memory with time constants of
+    its own, and recursive writers are examined at g = 1 only.
 
 Three quantities are kept apart: **available** (what the chain's whole state
 holds about the next stock), **held** (by a reader of a stated class),
@@ -111,9 +116,13 @@ partial autocorrelation at lag k + 1 is -c0 g b_k. This is the rule the
 archive's relay assigned by hand (X11, K22: record length k writes lag
 k + 1) and the form of the minority game's result (KL13: memory m leaves
 structure at m + 1). Here it is a consequence of a window plus a one-step
-commitment delay. It is a statement about where structure sits, not about
-its value. With an autoregressive feed the order is k + 2. Check
-(`check_07`): the partial autocorrelation at lag k + 1 equals -c0 g b_k to
+commitment delay. It is two lines of substitution from assumptions
+6 and 14, which supply the window and the delay: the archive's rule is
+reproduced from a supplied window and a supplied one-step delay, not
+derived from anything more primitive. It needs a non-zero last weight; the
+coefficient is first order in fluctuations. It is a statement about where
+structure sits, not about its value. With an autoregressive feed the order is k + 2. `check_07` tests the code and could not have failed (the stock is built
+as that autoregression): the partial autocorrelation at lag k + 1 equals -c0 g b_k to
 1e-15 for k = 1, 2, 3, 4, 6 and vanishes beyond the stated order.
 
 **1c. Exact order below (proved by counting degrees, nu = 0, a > 0).** A
@@ -131,9 +140,10 @@ stock with coefficients g b_i give the same stage, whether or not the
 coefficients are regression weights. For k = 1 an exploiter is physically a
 consumer that responds to last step's stock with coefficient g times the
 lag-one autocorrelation of the closed loop. Self-consistency (assumption 7)
-selects the coefficients and nothing else. So "limited-memory forecasting"
-can be distinguished from "delayed response with a k-lag kernel" only by the
-values of the coefficients, never by the kind of pattern left.
+selects the coefficients and nothing else. For one lag this is an identity of the rule, not a
+finding. For longer responses the values of the coefficients decide
+everything (section 3): hand-set kernels of the same length as a
+forecaster's window do not leave what the forecaster leaves.
 
 **1e. Reach (proved; the model's own recursion, not a check).**
 u^J_{t+1} = c0 u^J_t + kappa [e u^(J-1)_t + (1 - e) g sum_i b_i u^(J-1)_{t-i}]
@@ -150,7 +160,12 @@ feed is f_t = u_t - c0 (u_{t-1} - g p_{t-1}), so
 
 A consumer that keeps two numbers (for instance its last forecast and the
 feed it infers) holds everything the whole chain's state holds about the
-next stock. The filter is stable exactly when c0 g (1 + a) < 1. Its poles
+next stock. The filter is stable exactly when c0 g (1 + a) < 1. The statement
+needs a feed with one mode (n modes need n + 1 numbers; reviewer's: a
+four-mode feed costs two fitted numbers 0.1 per cent), exact reading
+(untested by anyone) and an activity for which the condition holds: at
+g = 1/theta it fails at the reference set (the product is 2.0) and in
+most sets. Its poles
 are the roots of lambda^2 + c0 g lambda - a c0 g = 0. Two consequences.
 
 - *A window is a poor container for this.* A window of the own stock
@@ -189,6 +204,20 @@ autoregressive side and M(L) of degree k to the moving-average side; the
 reader's own stage adds one more lag. I have no closed form for the valued
 part.
 
+**2e. Three conditions (added after review; `check_08`, agreeing with the
+reviewer's `R8`, `R4`, `R4b`).** Median least window at position 8 over
+six base sets, k = 1, 2, 4, 8: activity 0.25: 1, 1, 1, 1; 0.5: 2, 2.5, 2,
+2; 0.75: 3, 4, 6, 9; 1: 3, 4, 8, 10; 1.5: 2.5, 5, 8.5, 17. By-product
+through a pool releasing a fraction d per step (k = 1, 2, 4): d = 1: 3, 4,
+8; 0.7: 3, 3, 5.5; 0.5: 1.5, 1, 1.5; 0.3: 1, 1, 1. Reviewer's: noise in the
+writers' read-out, common to the crowd, leaves the need unchanged at 0.1
+and gives 2, 3, 3 at 0.3. So 2a needs a sharp one-step conversion,
+activity of about 0.75 or more and read-out noise of about a tenth or
+less. The model fixes a sharp one-step delay twice by hand: in the
+writers' commitment (assumption 14), which gives the lag k + 1, and in the
+conversion (assumption 4), which the survival of the pattern down the
+chain needs.
+
 **2c. Recursive readers (computed; `check_04`; numerical optima, so lower
 bounds on the share).** Three recursively kept numbers capture at least 95
 per cent in every case with k = 1 (72 of 72) and in 71 of 72 with k = 2. So
@@ -216,29 +245,38 @@ chain and 1.5 below full information.
   It is not the uptake slope.
 - **C2 (computed; from simulation).** Full-information exploiters leave
   n95 = 1 at the median (up to 7 in a few sets with e = 0.7 or large r0).
-- **C3 (proved for k = 1, theory 1d; computed; from simulation).** Lagged
-  responders with a hand-set coefficient of 0.5 to 1 leave n95 = 3 at the
-  median, as one-symbol exploiters do. A numerical-response pool leaves 1
-  or 2.
+- **C3 (an identity for k = 1, theory 1d; computed; from simulation).**
+  Lagged responders with a hand-set coefficient of 0.5 to 1 leave n95 = 3
+  at the median, as one-symbol exploiters do; with 0.25 they leave 1 or 2
+  and a one-symbol share inside the passive range. A numerical-response
+  pool leaves 1 or 2.
+- **Longer hand-set responses (reviewer's `R3`, `R3b`).** Median least
+  window at position 8 for response lengths 2, 4, 8: uniform moving
+  average 2, 2, 2; pure delay with gain 0.5: 2, 2, 2; the forecaster's
+  weights halved: 1, 1.5, 2; a sign-alternating kernel of total gain one:
+  2.5, 8, 9; self-consistent forecasters: 4, 8, 10.
 
-So the pattern needs a response through a finite window of lags applied
-after a delay. It needs neither a forecast nor a particular slope.
+So a response lag gives one step with no forecast. The graded need was
+found only for sign-alternating kernels of total gain near one, which
+here only regression on a window at activity near one produces. It is not
+the slope.
 
 ## 4. Writers with recursive memory (question 3, turned on the writers)
 
 - **Proved (1f):** two recursive numbers are full information at position
   1 when c0 g (1 + a) < 1. Checked: the stage equals C2 to 1e-15 in the
   five sets of seven where the condition holds (`check_05` part A).
-- **Computed (`check_05` part B; linear; seven sets; m = 1, 2, 3).** The
-  self-consistent filter is found by damped iteration on the kernel. The
-  iteration reaches a state in which the crowd's forecast is within 0.02
-  of the variance that the whole own record forecasts in 13 of 21 cases;
-  only those are used. In them the reader below needs n95 = 1 or 2 (eleven
-  cases, four parameter sets) or 3 to 4 (two cases, in the set where the
-  full-information chain itself leaves 4). At the 99 per cent level the
-  need is 2 to 5 in nine of the thirteen and 8 to 13 in four. The other
-  eight cases, which include every case in the two sets with
-  c0 (1 + a) >= 1, did not reach a self-consistent state and say nothing.
+- **Not established by `check_05` part B.** By the script's own flag the
+  iteration for the self-consistent filter converged at every stage in 2
+  of 21 cases. A looser criterion applied afterwards (forecast within
+  0.02 of the whole own record's) kept 13; it was chosen after the output
+  and is withdrawn.
+- **Reviewer's.** One fitted number, linear, converged in all six sets:
+  need 1 to 3, not rising. Fixed time constants (only read-out weights
+  fitted): 2 to 4 and levelling off when spaced by a factor 2; creeping to
+  5 to 7 over six filters when spaced by 1.41. At g = 1/theta one fitted
+  number leaves a need rising to 5 or 6 in four sets of four (pole on the
+  bound of the search in three: an indication only).
 - **From simulation (`sim_06`; six sets, sigma = 0.1; filters fitted by
   least squares in the running chain; probe reader).** Below exploiters
   who keep one number, or a two-pole filter, the least window for 95 per
@@ -274,35 +312,44 @@ after a delay. It needs neither a forecast nor a particular slope.
 
 ## 6. Memory chosen against a cost (questions 1 and 6; heredity assumed)
 
-**Computed (`check_01`; assumptions 11, 12; window designs 0..6, positions
-1..6, four costs, 36 sets; cap 12 at the reference set).**
+**Computed (`check_01`, `check_08`; assumptions 11, 12; window designs;
+positions 1..6; corrected after review).**
 
-- With window designs there is no equilibrium among lone designs at g = 1
-  in 33 to 36 of 36 sets at each cost: against a crowd holding k a lone
-  design holding more does better, up to the cap. This is 1f seen from the
-  other side: no finite window is the best response to itself because a
-  window never reaches what two recursive numbers hold.
-- A sole owner's chosen window rises down the chain and reaches the cap:
-  at the reference set and a cost of 1e-4 per symbol it is 2, 3, 6, 7, 11,
-  12 at positions 1 to 6 (cap 12), against 2, 2, 1, 1, 1, 1 in the passive
-  chain and 1 at every position of the fixed-residual chain. Over the 36
-  sets the chosen window at position 6 exceeds the passive chain's in 18 to
-  29 sets and the fixed-residual chain's in 23 to 35, depending on cost.
+- A sole owner's chosen window rises down the chain: at the reference set
+  and a cost of 1e-4 per symbol it is 2, 3, 6, 7, 11, 12 at positions 1 to
+  6 with the cap at 12 and, reviewer's, the same with the cap at 16. It is
+  an interior optimum set by the cost, not a run to the cap. Passive chain:
+  2, 2, 1, 1, 1, 1; fixed-residual chain: 1 throughout.
+- Among lone designs no window is a best response to itself, but near the
+  feed that is a cycle and not an escalation: at position 1 and cost 1e-4
+  the best responses to crowds holding 0, 1, 2, 3, 4, ... are 2, 2, 3, 1,
+  1, ... (`check_08`; reviewer's `R5b`), so long windows are invaded by
+  short ones. Reviewer's: cycles at positions 2 and 3 as well; from
+  position 4 every window up to 16 is invaded by a longer one. The first
+  version's reason (no window reaches what two recursive numbers hold)
+  does not explain a cycle and is withdrawn for positions 1 to 3.
+- The direction depends on the valuation (X23; reviewer's `R5`): under
+  absolute valuation the sole owner's sequence falls down the chain (10,
+  6, 6, 3, 3, 0). With each symbol costed as a fraction of the stock's own
+  variance the rise remains (2, 3, 4, 5, 6, 6), so it is shape and not
+  only size. Under relative valuation what matters is cost over sigma
+  squared: at sigma = 0.03 the choice is 1 at every position.
 - At g = 1/theta shared information is worth nothing, so no window held by
-  all is an equilibrium at positive cost (P22; Grossman and Stiglitz). The
-  least window that no longer one invades is at the cap in 18 to 35 of 36
-  sets.
-
-The rise is real within the class of window designs and has no bound short
-of the cap in that class. It says nothing about designs that hold memory
-recursively.
+  all is an equilibrium at positive cost (P22; Grossman and Stiglitz).
 
 ## 7. Where the derivation stops
 
-1. No closed form for the valued part several positions down (2b).
-2. Recursive writers: proved at position 1 only; below it computed, with
-   an iteration that fails in half the cases.
-3. The nonlinear chain beyond the point where the reference-mean
+1. No closed form for the valued part several positions down (2b). The
+   explanation standard is met for the lag at the writers' own position
+   and not for the need below.
+2. The graded need rests on a sharp one-step conversion, high activity and
+   exact reading (2e). With mixing on the scale of two steps nothing is
+   left for any window.
+3. Recursive writers: proved at position 1 for one feed mode at
+   sole-owner activity; below it simulated for memory fitted to the loop.
+   Not shown for memories with fixed time constants or at competitive
+   activity; the reviewer's results there point the other way.
+4. The nonlinear chain beyond the point where the reference-mean
    adjustment fails.
-4. No return path, no space. What form of memory a consumer would hold is
-   not derived, and section 4 shows the answer to the question turns on it.
+5. No return path, no space. In the review's words, which I accept: one
+   robust step and no demonstrated sequence.
