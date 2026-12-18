@@ -40,6 +40,24 @@ gaps go to the top of the queue, below the function test:
 | 2a | Does a chain of by-products supply a sequence of opportunities, with memory needed growing along it and value surviving the shrinking supply? | 3.1, 3.2, 4.1 | Depletion erases structure; a by-product adds it. The first candidate mechanism for a sequence not placed by hand. | Derivation in I003's framework. Hours. | I005, started |
 | 2b | When a supply pattern is carried past consumers at different places, what each can know depends on where it is. Does crowding still remove the value of a forecast? | 3.3, 3.1 | P22 makes privacy of information the condition for value. Space is the obvious source of privacy. Replaces rank 5. | Derivation, then a check in M01. | After I002 reports |
 
+## Revision at the end of the night (18 December)
+
+Iterations I002 to I009 are assessed. Ranks 1 and 2 are done; 2a (I005,
+I007) and 2b's neighbour (I006, I009) are done. Rank 4 is done (I004). What
+is now open, in order of bearing on the root:
+
+| Rank | Gap | Leaf | Why | Kind |
+| --- | --- | --- | --- | --- |
+| A | What does "go on acquiring more" require: more information within a bounded supply, or access to supply not on offer? Every return found is a share of a fixed supply (P09, now eight instances and one derivation). | Root; 1.2; 3.1 | Decides what a positive result would even look like. | A decision for the programme owner |
+| B | A model in which anticipation can be told from delivery: a cue distinct from the supply, a response slow enough to need a head start, a future the local present does not fix. | 2.2; 0.2 | M01 as built cannot test anticipation (I002, I008). Each fix is a choice about what counts as arising without design. | A decision, then a model |
+| C | Does a lagged response write structure that a later consumer can use, in space, with no predictor supplied (P30), and does advection preserve it where diffusion erases it? | 3.1; 3.2 | The one mechanism found that needs no supplied predictor. | Model, one dimension |
+| D | What form does a subsystem's memory take when nothing designs it: a few fixed timescales, or something tuned? | 1.3; 4.2 | Decides whether P25 is one step or more. Same question as B. | Derivation and model |
+| E | The loop test under saturating uptake with a second decision, what kind of capacity to build. | 3.3 | I009's negative is largely entailed by allowing only timing. | Derivation and simulation |
+| F | A second independent model for P26 (function in its weakest form). | 2.2 | Rule 6. | Model |
+| G | The literature pass listed in the checkpoint. | all | Most novelty claims rest on tool summaries. | Reading, with fetches approved |
+
+Ranks 3, 6, 7 and 8 of the first table are unchanged and queued behind these.
+
 ## Needs a person
 
 - Full texts of Mitchell et al. 2009 and Tagkopoulos et al. 2008, which no

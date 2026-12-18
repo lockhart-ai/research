@@ -1,13 +1,13 @@
 # Checkpoint, morning of 18 December 2026
 
-Status: complete except for I009, whose independent review was still running
-when this was written. Its row below says so. Everything else here has been
-through review.
+Status: complete. All eight iterations have been through independent review
+and assessment. I009's revision after review was being merged as this was
+finalised.
 
 ## In one paragraph
 
-The groundwork is finished and eight iterations were run on top of it. Seven
-are reviewed, revised, assessed and merged. Function, the second part of the
+The groundwork is finished and eight iterations were run on top of it. All
+eight are reviewed and assessed. Function, the second part of the
 root, is now shown once with nothing designed, in its weakest form. On
 self-reinforcement, one route is closed for a stated class of models and one
 robust mechanism was found: a consumer that responds late leaves, in what it
@@ -23,7 +23,7 @@ reviewers.
 | --- | --- | --- |
 | Acquisition | Unchanged from I001. Where a subsystem alters its environment, the known ceiling gains one term: information about its own imprint, worth nothing by itself. | P20 |
 | Function | Shown once, physics alone: the number of pulses in M01 depends on their relationship to the feed (20 per cent over 200 time units), as a forecast by persistence that equals reaction. Pulse numbers also depend on a region's history of feed levels (3 per cent). No response before a change was detected, and in M01 as built it cannot be tested, because the only thing that travels is the supply. Prediction beyond tracking needs a supply with more than one mode and a lead between commitment and use that lies between them. | P26, P27, P31 |
-| Self-reinforcement | Closed for a fixed, well-mixed supply with shared forecasts: using a forecast erases it and removes its value, and every branch saturates. Open: a lagged response writes structure one step beyond its own lag, and limited exploiters leave readers below needing more memory, with value, if the by-product arrives sharp and unmixed; this is one step, not a sequence. Open: larger consumers commit further ahead if loss scales as a surface; whether a forecast is what lets them persist is I009's question. | P21 to P23, P25, P28 to P30 |
+| Self-reinforcement | Closed for a fixed, well-mixed supply with shared forecasts: using a forecast erases it and removes its value, and every branch saturates. Open: a lagged response writes structure one step beyond its own lag, and limited exploiters leave readers below needing more memory, with value, if the by-product arrives sharp and unmixed; this is one step, not a sequence. Open, and less promising than it looked: larger consumers commit further ahead if loss scales as a surface, but timing signals are worth more to fast consumers than to slow ones, and no loop toward larger designs appears where timing is the only decision. | P21 to P23, P25, P28 to P30, P32 |
 | Generalisation | A null and a test for a moving frontier. A rising frontier that leaves the simplest in place is what neutrality produces. | P24 |
 
 ## Iterations
@@ -36,7 +36,7 @@ reviewers.
 | I005 | Does a chain of by-products supply a sequence of opportunities? | Inconclusive | A passive chain grades positions by hidden state, with almost no value at short lead. The theorist's exclusion of by-products was overturned in review: forecasters with limited memory write a pattern into their by-product that deeper readers can use, with value (one reviewer's computation). P25; X22, X23. |
 | I006 | The commitment lead | Inconclusive | Prediction beyond tracking has value only when the lead lies between modes of the supply. The theorist's exclusion of a loop through scale and lead was overturned in review: with loss through a surface, or under heredity, larger consumers commit further ahead. A crowd bound to a lead leaves shorter structure to a later committer. P27 to P29; X26, X27. |
 | I008 | A clean test of advance information in M01 | Inconclusive | No pulse is shown to respond before a change. The registered test lacked the resolution to decide the value of an announcing neighbour. A calibration that failed shows that pulse numbers depend on a region's history of feed levels, by 3 per cent: the first evidence in M01 that the past matters. P31; X29, X30. |
-| I009 | Durability, lead and forecasting under competition | under review | pending |
+| I009 | Durability, lead and forecasting under competition | Supported, narrowed | A timing signal can rescue a design that is a few per cent too costly, and helps fast designs about twice as much as slow ones; most of it is tracking the present. No loop toward larger designs, in a class where timing is the only decision, which largely entails the result. P32; X31, X32. |
 | I007 | Do exploiters with limited memory create demand for more? | Supported, narrowed | One robust step: a consumer that responds late writes structure one step beyond its own lag, with no forecast. A window of k symbols writes lag k + 1 and readers below need more, with value, if the by-product arrives sharp and not mixed. It is not a sequence in memory as such. P25, P30; X28. |
 
 Each has `brief.md`, `prereg.md`, `report.md`, `review.md` and
@@ -56,7 +56,13 @@ I007 and I008 sharpen it in three ways.
 2. **Transport decides whether that structure survives.** Passed on as a
    sharp, delayed copy it survives; through a pool that mixes it does not.
    In space that is advection against diffusion.
-3. **The form of memory decides whether there is more than one step.** A
+3. **Forecasts favour the fast, and what to build matters more than
+   when.** A shared forecast is worth most to whoever acts soonest (P29,
+   P32). The one decision that beat timing everywhere in I009's review was
+   the choice of what kind of capacity to build, which the designs could
+   not make. If large, slow subsystems come to hold more predictive
+   information, it will be through decisions about structure.
+4. **The form of memory decides whether there is more than one step.** A
    memory tuned to the system needs little. A memory made of a few fixed
    timescales needs more. What form a subsystem's memory takes when nothing
    designs it is now a question the programme has to answer, and it is the
@@ -136,7 +142,9 @@ new:
 - Prediction with delay: Becker, Mugler and ten Wolde 2015; Kussell and
   Leibler 2005; minimum-variance control.
 - Consumer-resource theory: the minimum-resource rule; relative
-  nonlinearity and the storage effect; scaling of turnover with size.
+  nonlinearity and the storage effect (Chesson, not verified); scaling of
+  turnover with size; the value of a cue in a fluctuating environment
+  (Donaldson-Matasci and colleagues).
 - Supply chains: the bullwhip effect and information sharing.
 - Information ratchets: Boyd, Mandal and Crutchfield 2017, the two thirds
   not yet read.
@@ -150,5 +158,7 @@ In order, for discussion:
 2. The lagged-response mechanism (P30) in one dimension with physical
    transport, advection against diffusion, with no predictor supplied. It is
    the natural bridge from tonight's derivations to a physics-alone model.
-3. A second independent model for P26 (rule 6).
-4. The literature pass.
+3. The loop test under saturating uptake with a second decision, what kind
+   of capacity to build (from I009's review).
+4. A second independent model for P26 (rule 6).
+5. The literature pass.
