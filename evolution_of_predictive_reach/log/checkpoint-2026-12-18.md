@@ -54,7 +54,7 @@ about the programme:
 | I006 | The commitment lead | Inconclusive | Prediction beyond tracking has value only when the lead lies between modes of the supply. The theorist's exclusion of a loop through scale and lead was overturned in review: with loss through a surface, or under heredity, larger consumers commit further ahead. A crowd bound to a lead leaves shorter structure to a later committer. P27 to P29; X26, X27. |
 | I008 | A clean test of advance information in M01 | running | pending |
 | I009 | Durability, lead and forecasting under competition | under review | pending |
-| I007 | Do exploiters with limited memory create demand for more? | under review | pending |
+| I007 | Do exploiters with limited memory create demand for more? | Supported, narrowed | One robust step: a consumer that responds late writes structure one step beyond its own lag, with no forecast. A window of k symbols writes lag k + 1 and readers below need more, with value, if the by-product arrives sharp and not mixed. It is not a sequence in memory as such. P25, P30; X28. |
 
 ## Decisions made alone, for review
 
