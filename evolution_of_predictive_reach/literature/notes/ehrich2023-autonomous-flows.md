@@ -3,9 +3,9 @@ key: ehrich2023-autonomous-flows
 citation: Ehrich J., Sivak D. A. "Energy and information flows in autonomous systems." Frontiers in Physics 11, 1108357 (2023).
 link: https://doi.org/10.3389/fphy.2023.1108357
 type: peer-reviewed review
-read: not read in full. Sections I, V (sensors) and VI A (external against autonomous control) of the arXiv version, arXiv:2209.10644v2 (6 April 2023). Sections II to IV and the rest of VI were not read.
-checked: 2026-12-17
-bears_on: [Q1.2, Q1.3, K04, alert C2]
+read: arXiv version, arXiv:2209.10644v2 (6 April 2023). L003 read Sections I, V (sensors) and VI A. L004 read Sections II to IV, VI B, VI C and VII from the PDF text (equations partly lost in extraction; Eq. 46 was recovered and checked). Appendices not read. The journal text was not opened.
+checked: 2026-12-17 (L003); 2026-12-18 (L004)
+bears_on: [Q1.2, Q1.3, Q1.4, K04, KL01, alert C2, alert C10]
 ---
 
 This is the work under the guide's key `ehrich2023`. L001 cited it from
@@ -48,9 +48,55 @@ What the review states, in the sections read.
   learning rate and the static mutual information can behave differently,
   so that maximising the first can give a poor sensor.
 
+## Added in L004: the sections on energy, entropy and engines
+
+What the review states, in the sections read in L004.
+
+- **Setting.** The systems considered are isothermal and are driven by
+  chemical reactions and external loads; they do not obey detailed balance
+  and settle into nonequilibrium steady states. Chemical and work
+  reservoirs are treated as large and weakly coupled, like the heat bath.
+  Work has a chemical part (energy entering from chemical reservoirs) and
+  a mechanical part.
+- **Transduced work (Section III C).** The power one subsystem delivers to
+  the other is defined by treating the first as if it were an external
+  control parameter acting on the second.
+- **Subsystem second laws (Section IV).** Each subsystem's entropy
+  production is non-negative only when an information flow is included.
+  When the flow due to Y is positive, the usual expression for X's entropy
+  production can be negative: the Maxwell-demon case.
+- **Two modes of one machine (Section VI B).** A two-component machine such
+  as ATP synthase is a transducer of chemical work: a stronger upstream
+  chemical gradient drives a downstream reaction against its natural
+  direction. It can do so by doing work on the downstream part, or by
+  building correlations that the downstream part uses to rectify its own
+  thermal fluctuations, or by a mixture.
+- **Transduced capacity (Section VI C, Eq. 46).** At steady state: input
+  power into the upstream subsystem, at least the transduced power plus kT
+  times the information flow, at least the output power from the
+  downstream subsystem. The middle quantity is called the transduced
+  capacity. The review attributes the bound to Lathouwers and Sivak 2022
+  and to Barato and Seifert 2017.
+- **Open problems it lists.** More than two subsystems (information flow
+  can be defined; transduced work between a pair cannot, in general);
+  which of the two pathways efficient machines use; application to
+  measured machines. It points to an analysis of a synthetic chemically
+  fuelled motor (Amano et al. 2022) and to information thermodynamics for
+  deterministic chemical networks (Penocchio et al. 2022).
+
+Our reading of these sections:
+
+- **This is the statement of KL01 for an isothermal, chemically driven
+  pair**, and it is already in the literature. There is no net output:
+  output is bounded by input. Information flow is one of two channels
+  through which the driven part can power the other, and is not required.
+- The two reservoirs in such a machine are two chemical ones: the upstream
+  gradient and the downstream one.
+
 ## What it leaves open
 
-Not established from the sections read.
+Spatially extended systems; systems that are not bipartite; subsystems that
+are themselves patterns and not components of a molecule.
 
 ## What it means for us
 
