@@ -12,6 +12,8 @@ Per replicate and record time t:
   range  F - G
   U, D   up and down steps on the line of descent of one individual drawn at
          random at time t, counting only steps taken from capacity >= 1
+  Uf, Df the same counts on the line of descent of a holder of the greatest
+         capacity at t (to show the bias from choosing the line by its capacity)
   skew   skewness of the population at t
   expo   log-log slope of F between the first and last record time
 Tests are one-sided at 5%, with critical values from the simulated null,
@@ -45,7 +47,9 @@ def run(N, mu, sel, times, R, w=10, k=5):
             m = x.mean(1); d = x - m[:, None]; v = (d ** 2).mean(1)
             with np.errstate(divide='ignore', invalid='ignore'):
                 sk = np.where(v > 0, (d ** 3).mean(1) / v ** 1.5, 0.0)
-            res[t] = dict(F=F, G=G, U=U[:, 0].copy(), D=D[:, 0].copy(), skew=sk, mean=m, min=x.min(1), max=x.max(1))
+            top = x.argmax(1)[:, None]                 # a holder of the greatest capacity
+            res[t] = dict(F=F, G=G, U=U[:, 0].copy(), D=D[:, 0].copy(), skew=sk, mean=m, min=x.min(1), max=x.max(1),
+                          Uf=np.take_along_axis(U, top, 1)[:, 0], Df=np.take_along_axis(D, top, 1)[:, 0])
         if t == T:
             break
         if sel == 0.0:
@@ -89,10 +93,12 @@ for (N, mu) in [(100, 0.001), (100, 0.1)]:
             pU = (pv <= 0.05).mean()
             upfrac = a['U'].sum() / max(1, nst.sum())
             pMin = (a['G'] > 0).mean()
+            nf = a['Uf'] + a['Df']; pUf = (binom.sf(a['Uf'] - 1, nf, 0.5) <= 0.05).mean()
             say(f"   t={t}: F mean {a['F'].mean():.1f} (null {n0['F'].mean():.1f}, null q95 {cF:.0f}) power {pF:.2f} | "
                 f"up-fraction {upfrac:.3f}, steps/line {nst.mean():.1f}, binomial-test power {pU:.2f} | "
                 f"range mean {(a['F']-a['G']).mean():.1f} (null q95 {cR:.0f}) power {pR:.2f} | "
-                f"skew power {pS:.2f} | sustained min > 0 in {pMin:.2f} (null {(n0['G']>0).mean():.2f})")
+                f"skew power {pS:.2f} | sustained min > 0 in {pMin:.2f} (null {(n0['G']>0).mean():.2f}) | "
+                f"line of the frontier holder instead: up-fraction {a['Uf'].sum()/max(1, nf.sum()):.3f}, binomial test rejects in {pUf:.2f}")
         # growth exponent between first and last record time
         def expo(r_):
             f1 = np.maximum(r_[times[0]]['F'], 0.5); f2 = np.maximum(r_[times[-1]]['F'], 0.5)
