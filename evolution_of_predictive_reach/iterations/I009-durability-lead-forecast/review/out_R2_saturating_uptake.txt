@@ -1,0 +1,56 @@
+R2 part A: two NO-FORECAST designs, slow (T = 80) and fast (T = 5), one of them with saturating uptake; rho = 5, leak 0.1 x loss
+  mutual invasibility: each design, rare, has a positive growth rate (more than 3 standard errors and 1e-5) on the stock the other leaves; 40,000 time units
+  entries per gap: C = both invade (mutually invasible), S = only the saturating design invades, L = only the linear one, - = neither
+    sigma 0.3  S1 tau=100  SLOW saturates: H=inf  SSSSSSS   H=20   SSSSSSS   H=8    SSSSSSS   H=4    CSSSSSS   H=2    CCSSSSS
+    sigma 0.3  S1 tau=100  FAST saturates: H=inf  CSSSSSS   H=20   LSSSSSS   H=8    LSSSSSS   H=4    LCSSSSS   H=2    LLSSSSS
+    sigma 0.3  S1 tau=10   SLOW saturates: H=inf  SSSSSSS   H=20   SSSSSSS   H=8    SSSSSSS   H=4    CSSSSSS   H=2    CCSSSSS
+    sigma 0.3  S1 tau=10   FAST saturates: H=inf  CSSSSSS   H=20   CSSSSSS   H=8    LCSSSSS   H=4    LCSSSSS   H=2    LCCSSSS
+    sigma 0.3  S2 (3,100)  SLOW saturates: H=inf  SSSSSSS   H=20   SSSSSSS   H=8    SSSSSSS   H=4    CSSSSSS   H=2    CSSSSSS
+    sigma 0.3  S2 (3,100)  FAST saturates: H=inf  CSSSSSS   H=20   CSSSSSS   H=8    LCSSSSS   H=4    LCSSSSS   H=2    LCCSSSS
+    sigma 0.3  S3 d=0.4    SLOW saturates: H=inf  SSSSSSS   H=20   SSSSSSS   H=8    SSSSSSS   H=4    CSSSSSS   H=2    CSSSSSS
+    sigma 0.3  S3 d=0.4    FAST saturates: H=inf  CSSSSSS   H=20   CSSSSSS   H=8    LCSSSSS   H=4    LCSSSSS   H=2    LCCSSSS
+    sigma 0.6  S1 tau=100  SLOW saturates: H=inf  SSSSSSS   H=20   SSSSSSS   H=8    CCSSSSS   H=4    LCCSSSS   H=2    LCCCSSS
+    sigma 0.6  S1 tau=100  FAST saturates: H=inf  -SSSSSS   H=20   L-SSSSS   H=8    L--SSSS   H=4    LL-SSSS   H=2    LLLSSSS
+    sigma 0.6  S1 tau=10   SLOW saturates: H=inf  SSSSSSS   H=20   CSSSSSS   H=8    LCSSSSS   H=4    LCCSSSS   H=2    LLCCSSS
+    sigma 0.6  S1 tau=10   FAST saturates: H=inf  LSSSSSS   H=20   LLSSSSS   H=8    LLCSSSS   H=4    LLLSSSS   H=2    LLLCSSS
+    sigma 0.6  S2 (3,100)  SLOW saturates: H=inf  SSSSSSS   H=20   SSSSSSS   H=8    CSSSSSS   H=4    LCCSSSS   H=2    LCCSSSS
+    sigma 0.6  S2 (3,100)  FAST saturates: H=inf  LSSSSSS   H=20   L-SSSSS   H=8    LLSSSSS   H=4    LLLSSSS   H=2    LLLCSSS
+    sigma 0.6  S3 d=0.4    SLOW saturates: H=inf  SSSSSSS   H=20   SSSSSSS   H=8    CSSSSSS   H=4    CCSSSSS   H=2    LCCSSSS
+    sigma 0.6  S3 d=0.4    FAST saturates: H=inf  LSSSSSS   H=20   LLSSSSS   H=8    LLSSSSS   H=4    LLLSSSS   H=2    LLLCSSS
+    gaps, left to right: 0.02, 0.05, 0.10, 0.20, 0.35, 0.50, 0.80
+
+  mutually invasible pairs: slow saturating 33; fast saturating 24; with mass action (H infinite, control) 4
+  widest gap in break-even stock with mutual invasibility and NO signal: 0.20  (the report's widest band WITH a signal: 0.04 to 0.06 for a long-lead reader, 0.10 to 0.20 for a short-lead one)
+
+  joint runs (both designs act on the stock; 200,000 time units; each starts with half the capacity needed to hold the stock); share of uptake capacity phi K held by the SLOW design
+    slow-sat, sigma 0.6, S1 tau=100, H = 4, gap 0.20: slow share over five windows 0.9751, 1.0000, 1.0000, 1.0000, 1.0000; smaller design's least share in the second half 0.0000; budget residual 9e-15   -> one excluded (or heading there)
+    slow-sat, sigma 0.6, S1 tau=100, H = 4, gap 0.50: slow share over five windows 0.9754, 1.0000, 1.0000, 1.0000, 1.0000; smaller design's least share in the second half 0.0000; budget residual 9e-15   -> one excluded (or heading there)
+    slow-sat, sigma 0.6, S2 (3,100), H = 8, gap 0.10: slow share over five windows 0.9573, 1.0000, 1.0000, 1.0000, 1.0000; smaller design's least share in the second half 0.0000; budget residual 2e-14   -> one excluded (or heading there)
+    slow-sat, sigma 0.3, S1 tau=100, H = 2, gap 0.10: slow share over five windows 0.9732, 1.0000, 1.0000, 1.0000, 1.0000; smaller design's least share in the second half 0.0000; budget residual 9e-15   -> one excluded (or heading there)
+    slow-sat, sigma 0.6, S1 tau=100, H = inf, gap 0.20: slow share over five windows 0.9751, 1.0000, 1.0000, 1.0000, 1.0000; smaller design's least share in the second half 0.0000; budget residual 2e-14   -> one excluded (or heading there)
+    slow-sat, sigma 0.6, S1 tau=100, H = inf, gap 0.02: slow share over five windows 0.9743, 1.0000, 1.0000, 1.0000, 1.0000; smaller design's least share in the second half 0.0000; budget residual 2e-14   -> one excluded (or heading there)
+    fast-sat, sigma 0.6, S1 tau=100, H = 4, gap 0.20: slow share over five windows 0.0484, 0.0000, 0.0000, 0.0000, 0.0000; smaller design's least share in the second half 0.0000; budget residual 2e-15   -> one excluded (or heading there)
+
+R2 part B: the stock's log-variance as a fraction of the log-feed's under a no-forecast resident: simulated / formula T'/(T'+tau), T' = T/share  (S1; 60,000 time units)
+  tau = 100, resident mass action; columns: resident T = 5, 20, 80, 320 (beta 1/3: equal break-even stocks)
+    sigma 0.1: 0.085 / 0.079 (1.08)   0.264 / 0.251 (1.05)   0.616 / 0.572 (1.08)   0.884 / 0.842 (1.05)     shares 0.59 to 0.60
+    sigma 0.3: 0.093 / 0.079 (1.18)   0.277 / 0.251 (1.10)   0.627 / 0.572 (1.09)   0.889 / 0.843 (1.05)     shares 0.59 to 0.60
+    sigma 0.6: 0.171 / 0.079 (2.18)   0.335 / 0.251 (1.33)   0.654 / 0.572 (1.14)   0.901 / 0.843 (1.07)     shares 0.59 to 0.60
+    sigma 1.0: 0.368 / 0.080 (4.61)   0.456 / 0.252 (1.81)   0.707 / 0.572 (1.24)   0.923 / 0.842 (1.10)     shares 0.58 to 0.60
+  tau = 100, resident saturating, H = 4; columns: resident T = 5, 20, 80, 320 (beta 1/3: equal break-even stocks)
+    sigma 0.1: 0.238 / 0.080 (2.96)   0.689 / 0.253 (2.73)   1.407 / 0.574 (2.45)   1.846 / 0.843 (2.19)     shares 0.57 to 0.59
+    sigma 0.3: 0.252 / 0.081 (3.12)   0.706 / 0.257 (2.75)   1.399 / 0.584 (2.40)   1.800 / 0.851 (2.12)     shares 0.56 to 0.58
+    sigma 0.6: 0.389 / 0.085 (4.56)   0.778 / 0.276 (2.82)   1.352 / 0.624 (2.17)   1.637 / 0.876 (1.87)     shares 0.45 to 0.54
+    sigma 1.0: 0.745 / 0.133 (5.61)   0.914 / 0.378 (2.41)   1.210 / 0.758 (1.60)   1.318 / 0.934 (1.41)     shares 0.22 to 0.33
+  tau = 10, resident mass action; columns: resident T = 5, 20, 80, 320 (beta 1/3: equal break-even stocks)
+    sigma 0.1: 0.401 / 0.460 (0.87)   0.586 / 0.770 (0.76)   0.681 / 0.930 (0.73)   0.710 / 0.982 (0.72)     shares 0.59 to 0.60
+    sigma 0.3: 0.402 / 0.460 (0.87)   0.587 / 0.770 (0.76)   0.682 / 0.930 (0.73)   0.710 / 0.982 (0.72)     shares 0.59 to 0.60
+    sigma 0.6: 0.405 / 0.462 (0.88)   0.586 / 0.771 (0.76)   0.683 / 0.931 (0.73)   0.709 / 0.982 (0.72)     shares 0.58 to 0.60
+    sigma 1.0: 0.413 / 0.465 (0.89)   0.582 / 0.772 (0.75)   0.681 / 0.931 (0.73)   0.705 / 0.982 (0.72)     shares 0.57 to 0.60
+  tau = 10, resident saturating, H = 4; columns: resident T = 5, 20, 80, 320 (beta 1/3: equal break-even stocks)
+    sigma 0.1: 0.833 / 0.466 (1.79)   1.118 / 0.772 (1.45)   1.253 / 0.931 (1.35)   1.289 / 0.982 (1.31)     shares 0.57 to 0.60
+    sigma 0.3: 0.820 / 0.473 (1.73)   1.097 / 0.778 (1.41)   1.224 / 0.933 (1.31)   1.257 / 0.982 (1.28)     shares 0.56 to 0.57
+    sigma 0.6: 0.782 / 0.498 (1.57)   1.028 / 0.797 (1.29)   1.131 / 0.941 (1.20)   1.154 / 0.984 (1.17)     shares 0.50 to 0.51
+    sigma 1.0: 0.701 / 0.569 (1.23)   0.884 / 0.844 (1.05)   0.946 / 0.957 (0.99)   0.953 / 0.989 (0.96)     shares 0.35 to 0.38
+
+R2 part C: a pair coexisting with no signal (slow saturating H = 4, gap 0.20, S1 tau = 100, sigma 0.6); the present-stock signal (g = 2) given to one or both; 200,000 time units

@@ -64,9 +64,12 @@ def breakeven_sat(lam, phi, delta, rho, H):
 
 
 def residents(sup, sigma, lam, phi, delta, rho, h, total, burn, seed, H=None, K0=None, S0=None,
-              keep_K=0, x0=None):
-    """C independent worlds on ONE feed realisation, each with n coupled no-signal
-    designs (m = 1). lam, phi, delta, H: arrays (C, n). Returns a dict with the stock
+              keep_K=0, x0=None, g=None, lagsteps=0):
+    """C independent worlds on ONE feed realisation, each with n coupled designs.
+    g is None: no signal (m = 1). g (C, n): design i builds at m = max(0, 1 + g_i z),
+    z = (ln U - a slow running mean of ln U, time constant 1000) / 0.3, the present
+    stock (the theorist's stock signal of C4 and C8); lagsteps > 0 feeds the signal as
+    it was that many steps earlier (matched removal). lam, phi, delta, H: arrays (C, n). Returns a dict with the stock
     integrated over each step (IU, shape (nst, C)), the stock at each step's start (U0),
     the feed's Gaussian state (X), mean capacities, the share of the feed taken up, the
     mass-budget residual, and (keep_K > 0) capacities sampled every keep_K steps."""
@@ -91,10 +94,20 @@ def residents(sup, sigma, lam, phi, delta, rho, h, total, burn, seed, H=None, K0
     IU = np.empty((nst, C)); U0 = np.empty((nst, C)); X = np.empty((nst, len(taus)))
     Kh = [] ; sK = np.zeros((C, n)); feed = np.zeros(C); dec = np.zeros(C); upt = np.zeros((C, n))
     Ustart = None
+    if g is not None:
+        g = np.broadcast_to(g, (C, n)).astype(float); lref = np.log(U).copy()
+        ring = np.zeros((max(lagsteps, 1), C)); bf0 = bf
     for t in range(-nb, nst):
         x = a * x + b * rng.standard_normal(len(taus))
         F = FBAR * np.exp(sigma * (x @ sw) - 0.5 * sigma ** 2)
         K = K * el2; S = S * ed2
+        if g is not None:
+            lref += (h / 1000.0) * (np.log(U) - lref)
+            z = (np.log(U) - lref) / 0.3
+            if lagsteps:
+                k_ = (t + nb) % lagsteps
+                z, ring[k_] = ring[k_].copy(), z
+            bf = 1 - np.exp(-0.5 * rho * h * np.maximum(0.0, 1.0 + g * z[:, None]))
         bb = S * bf; S = S - bb; K = K + ETA * bb
         sat = phi / (1 + U[:, None] / H)                         # per unit capacity and unit stock, frozen
         c = MU + (sat * K).sum(1)
@@ -166,6 +179,16 @@ def rare_growth(IU, U0, lam, phi, delta, rho, h, rules, H=None, zU=None, zJ=None
     Returns r, se with shape (C, D, R + len(opt_caps)), and the ceiling of the
     theorist's Result 2a, < max(eta phi g(U) - lam, -delta) >, shape (C, D).
 
+    Step for a rare design (symmetric): half a step of loss and leak; half the step's
+    uptake; ONE build (fraction 1 - exp(-rho m h)); the other half of the uptake; half a
+    step of loss and leak. A first version built twice per step around the whole step's
+    uptake, as the theorist's integrator does; with a bang-bang control that lets a unit
+    built at the first half step collect the whole step's uptake against half a step of
+    loss, and the 'optimum' exceeded the proved ceiling by up to 3.4 per cent of the
+    loss rate for the fastest design (an artefact of order (lam - delta) h / 2, found by
+    the consistency check). With one build in the middle each half step is accounted
+    exactly and no discrete rule can exceed the ceiling.
+
     opt_caps: for each cap m_max the PERFECT-FORESIGHT OPTIMUM is appended as a further
     rule: the build path, with m in [0, m_max] at every half step, that maximises final
     wealth given the whole future of the stock. Because the equations are linear in
@@ -188,25 +211,25 @@ def rare_growth(IU, U0, lam, phi, delta, rho, h, rules, H=None, zU=None, zJ=None
     # ---- perfect-foresight optimum: backward pass for the controls
     ctrl = []
     for cap in opt_caps:
-        bmax = 1 - np.exp(-0.5 * rho * h * cap)
+        bmax = 1 - np.exp(-rho * h * cap)
         vS = np.ones((C, D)); vK = np.ones((C, D)) / ETA
-        c1 = np.zeros((nend, C, D), bool); c2 = np.zeros((nend, C, D), bool)
+        c1 = np.zeros((nend, C, D), bool)
         e2 = el2[..., 0]; d2 = ed2[..., 0]
         for t in range(nend - 1, -1, -1):
+            eh = 0.5 * eff(t)
             vK = vK * e2; vS = vS * d2
-            on = ETA * vK > vS; c2[t] = on
-            vS = np.where(on, vS * (1 - bmax) + ETA * vK * bmax, vS)
-            vK = vK + vS * eff(t)
+            vK = vK + vS * eh
             on = ETA * vK > vS; c1[t] = on
             vS = np.where(on, vS * (1 - bmax) + ETA * vK * bmax, vS)
+            vK = vK + vS * eh
             vK = vK * e2; vS = vS * d2
             if t % 50 == 0:
                 s_ = vS + vK; vS = vS / s_; vK = vK / s_
-        ctrl.append((bmax, c1, c2))
+        ctrl.append((bmax, c1))
     RT = R + len(opt_caps)
     shp = (C, D, RT)
     S = np.full(shp, 0.5); K = np.ones(shp); logw = np.zeros(shp)
-    Z = np.zeros((C, D, R)); bf1 = np.empty(shp); bf2 = np.empty(shp)
+    Z = np.zeros((C, D, R)); bf1 = np.empty(shp)
     blocks = np.empty((nblocks + 1,) + shp); ceil = np.zeros((C, D)); cnt = 0
     assert nb0 % 20 == 0 and per % 20 == 0
     thr, g, base, cc, mhi = A["thr"], A["g"], A["base"], A["c"], A["mhi"]
@@ -223,15 +246,14 @@ def rare_growth(IU, U0, lam, phi, delta, rho, h, rules, H=None, zU=None, zJ=None
         if len(A["iJl"]):
             Z[..., A["iJl"]] = zJ[tl][..., None]
         m = np.where(thr, mhi * (Z > cc), np.maximum(0.0, base + g * Z))
-        bf = 1 - np.exp(-0.5 * rho * h * m)
-        bf1[..., :R] = bf; bf2[..., :R] = bf
-        for q, (bmax, c1, c2) in enumerate(ctrl):
-            bf1[..., R + q] = bmax * c1[t]; bf2[..., R + q] = bmax * c2[t]
-        e = eff(t)
+        bf1[..., :R] = 1 - np.exp(-rho * h * m)
+        for q, (bmax, c1) in enumerate(ctrl):
+            bf1[..., R + q] = bmax * c1[t]
+        e = eff(t); eh = 0.5 * e[..., None]
         K *= el2; S *= ed2
+        S += K * eh
         b = S * bf1; S -= b; K += ETA * b
-        S += K * e[..., None]
-        b = S * bf2; S -= b; K += ETA * b
+        S += K * eh
         K *= el2; S *= ed2
         if t >= nb0:
             ceil += np.maximum(ETA * e / h - lam, -delta); cnt += 1

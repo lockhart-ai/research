@@ -88,7 +88,7 @@ def config(label, law, lam_h, betas, res, rho, sigma, leak, seed):
         # the perfect-foresight optimum must not be below any other rule at the same cap, nor above the ceiling
         cap4 = [idx["N"]] + idx["const"] + idx["U_thr"] + idx["J_thr"]
         nviol += int(((r[..., cap4].max(-1) - r[..., idx["opt4"]]) > 3 * np.sqrt(se[..., cap4].max(-1) ** 2 + se[..., idx["opt4"]] ** 2) + 1e-6).sum())
-        nviol += int((r[..., idx["opt4"]] - ceil > 3 * se[..., idx["opt4"]] + 0.02 * lamr).sum()); ntot += 2 * r[..., 0].size
+        nviol += int((r[..., idx["opt4"]] - ceil > 3 * se[..., idx["opt4"]] + 1e-6).sum()); ntot += 2 * r[..., 0].size
         for c, (ib, j) in enumerate(cells):
             for i in range(ns):
                 gap = us[c, i] / us[c, j] - 1
