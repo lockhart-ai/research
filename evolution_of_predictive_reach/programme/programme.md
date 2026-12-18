@@ -97,15 +97,19 @@ In the owner’s words:
 So the programme has one target and one explanation to test.
 
 - **The target is a curve.** Take a driven system whose parts can hold a record. Run it forward. Measure the predictive information that persistent structures hold about their environment, over time. The curve rises.
-- **The explanation is the central hypothesis.** Free energy and predictive information constrain each other, and where more information opens free energy that was out of reach, at a return above its cost, the rise sustains itself. The central challenge is why that should recur.
+- **The explanation is the central hypothesis.** Free energy and predictive information constrain each other. Where more information opens free energy that was out of reach, at a return above its cost, the capability can persist. One profitable forecast does not make the rise continue: the same apparatus can simply replace itself. Sustained growth needs the opportunity to recur and the means to be retained, and why that should happen is the central challenge.
+
+Three things can succeed or fail separately, and the document keeps them apart: observing a rise, establishing that the information is used, and explaining what causes the rise.
 
 What the demonstration needs, stated before any model is chosen:
 
-1. A system specified by its sources of free energy, its interactions and its rates, with a stated capacity of its parts to hold and copy a record. No rule refers to prediction or rewards it.
+1. A system specified by its sources of free energy, its interactions and its rates, with a stated capacity of its parts to hold a record. Whether records are also copied, varied and selected is stated separately: a persistent structure can accumulate a record during its own lifetime without copying it. No rule refers to prediction or rewards it.
 2. An environment with more structure to be known than the parts hold at the start.
-3. The observable of leaf 0.1, reported for the frontier and for the typical structure.
+3. The observable of leaf 0.1, for a unit fixed in advance. Mutual information needs a distribution, so the unit is something reproducible, such as a type of structure tested over repeated histories, estimated on held-out histories. The frontier is the sustained maximum across qualifying units, reported with the typical unit beside it. Two curves are reported: the native curve, in the environment as it is at each time, and the common-task curve, with early and late structures scored on the same held-out histories. An unchanged reader can gain information simply because its environment became more predictable, and the pair of curves shows which changed.
 4. A rise that is not relaxation to an immediate ceiling.
-5. Three checks: the rise weakens or stops when the advantage of forecasting is removed with supply, costs and variation held fixed (leaf 6.4); it exceeds what a population in which the record affects nothing would show (the neutral null, leaf 4.1); and the estimator is calibrated where the answer is known.
+5. Checks that belong with the curve: it exceeds what a fixed reader that does not adapt would show, and what a matched population in which the record affects nothing would show (the neutral null, leaf 4.1); and the estimator is calibrated where the answer is known.
+
+Whether the rise weakens when the advantage of forecasting is removed is a later and separate test, of the proposed cause (leaf 6.3, step 4). A sustained rise beyond both controls is a result whatever that test shows. If the rise survived it, the search for a mechanism would be redirected.
 
 The models built so far do not meet items 1 and 2. In the reaction-diffusion model of December 2026 the curve rises and flattens almost at once: the feed has little to know and a pulse has almost nowhere to keep it.
 
@@ -115,7 +119,7 @@ In the owner’s words:
 
 > The transition from no memory to memory tackles the abiogenesis problem which maybe is difficult. I asked initially that we understand the limits around where that could or could not occur.
 
-The claim is about accumulation in a system whose parts can encode. How record-holding first arises is a boundary of the process. Section 5 asks where it can and cannot occur. No result is required to derive it first, and every result says whether the capacity to hold and copy a record was supplied or arose (leaf 0.2).
+The claim is about accumulation in a system whose parts can encode. How record-holding first arises is a boundary of the process. Section 5 asks where it can and cannot occur. No result is required to derive it first, and every result says which capacities were supplied and which arose (leaf 0.2).
 
 ### Where each part stands
 
@@ -123,12 +127,12 @@ The six things the statement asks to explain, with the section that pursues each
 
 | To explain | Section | Standing |
 | --- | --- | --- |
-| Emergence | 2 | Correlation with a drive arises in driven matter without design, in simulation. In a reaction-diffusion model it is held by the medium as well as by pulses and sits under known ceilings (I001). The number of pulses depends on their relationship to the feed, as a forecast by persistence that equals reaction (P26), and on a region’s history (P31). No structure has been shown to act ahead of a change. |
-| Localization | 2.3 | Not yet addressed. The evidence so far runs against it: in the reaction-diffusion model the information belongs to the medium and to the population of pulses in a region, not to a pulse. |
+| Emergence | 2 | Correlation with a drive arises in driven matter without design, in simulation. In a reaction-diffusion model it sits under known ceilings; with the first descriptors the medium between pulses held a comparable amount, a comparison made at the ceiling and unresolved away from it (I001). The number of pulses depends on their relationship to the feed, as a forecast by persistence that equals reaction (P26), and on a region’s history (P31). No structure has been shown to act ahead of a change. |
+| Localization | 2.3 | Not yet addressed. In the reaction-diffusion model the information that mattered to persistence was held in how many pulses a region carried (P26). Whether a pulse holds more than the medium around it is unresolved (I001). |
 | Directionality | 4.1 | Not shown. A population in which capacity brings no advantage also shows a rising maximum with the simplest left in place, so a rise alone is not evidence. A null and a test exist (P24). |
 | Recurrence | 3 | Open, and the central challenge. Depleting a shared, well-mixed supply erases the pattern used and saturates (P21 to P23). A consumer that responds late leaves structure just beyond its own reach, which gives one further step when what it passes on is not mixed (P25, P30). In earlier models the steps of the ladder were placed by hand (X11). |
 | Compression and reach | 4.2 | Compression is derived only as the minimiser of a dissipation bound, for one relevant variable fixed in advance (KL02). Extent per bit is computed for two prescribed laws of motion (K26). Nothing shows dynamics that raise reach. |
-| Limits | 5 | Without feedback, what a structure can hold about its environment’s future is capped by its memory and by the environment’s own predictability (K01, K02). At one temperature information cannot return more than it costs (KL01, KL07). Prediction beats reaction only when the supply has more than one mode and the lead between commitment and use lies between them (P27). Where record-holding can first arise is open. |
+| Limits | 5 | Without feedback, what a structure can hold about its environment’s future is capped by its memory and by the environment’s own predictability (K01, K02). At one temperature an engine as a whole cannot deliver more than its fuel supplies, with information flow as an intermediary (KL01, KL07); that bounds the whole engine and not the return on sensing that directs access to separate fuel. Prediction beats reaction only when the supply has more than one mode and the lead between commitment and use lies between them (P27). Where record-holding can first arise is open. |
 
 And the hypothesis itself, section 1: shown for designed devices (K09, K10, K12, K16). **No model of this programme has yet posed its premise.** Every model of 18 December offered its whole supply to any consumer, so no free energy was out of reach without information.
 
@@ -139,7 +143,7 @@ The terms follow the literature on stochastic thermodynamics, information theory
 | Term | Meaning here | Related usage |
 | --- | --- | --- |
 | Driven nonequilibrium system | An open system with a sustained flux of free energy, specified by its sources, local interactions and rates. Anything further is declared as an assumption. | Nonequilibrium steady state; driven dissipative system |
-| Supports encoding | The system’s parts have physical states that can hold a record and pass it on. The capacity is part of the specification. What the record comes to say about the environment is not. | Memory; template copying; heredity |
+| Supports encoding | The system’s parts have physical states that can hold a record. The capacity is part of the specification. What the record comes to say about the environment is not. Copying, variation and selection are further capacities, each declared separately. | Memory; where declared, template copying and heredity |
 | Self-organisation | The behaviour arises from the dynamics. No rule or objective refers to prediction, and removing the observer changes nothing that happens. | Spontaneous order; dissipative adaptation |
 | Localized structure (subsystem) and environment | A persistent part identified by a rule fixed in advance, and everything it interacts with. The body of this document uses “subsystem” for the same thing. | System and environment partition; Markov blanket |
 | Predictive information | The mutual information between a structure’s present state and the future of its environment. | Predictive information (Still et al. 2012, whose definition this is; in Bialek et al. 2001 both sides are the past and future of one series) |
@@ -149,8 +153,8 @@ The terms follow the literature on stochastic thermodynamics, information theory
 
 ### What is not claimed
 
-- No principle of maximum entropy production is assumed. The hypothesis is that information opens free energy that would otherwise go unused. Using it raises total dissipation, which the second law permits. What would make the rise more than permitted, “inevitable in some way”, has to be derived from the kinetics, and that derivation is the work of sections 1 and 3.
-- Predictors are not claimed to run more efficiently or less. Still and colleagues show that the part of a record which is not predictive sets a floor on wasted work, so prediction is what efficiency requires; that is a result the programme uses (leaf 1.3), not its claim.
+- No principle of maximum entropy production is assumed. The hypothesis is that information opens free energy that would otherwise go unused. Prediction may increase throughput. Whether total entropy production increases depends on the boundary, the timescale and the fate of the captured work: at a fixed input, sending more work to a load lowers dissipation inside that boundary. What would make the rise more than permitted, “inevitable in some way”, has to be derived from the kinetics, and that derivation is the work of sections 1 and 3.
+- Predictors are not claimed to run more efficiently or less. Still and colleagues show that, under external driving, the part of a record which is not predictive sets a floor on wasted work. The programme uses that result (leaf 1.3). By itself it gives no direction for the change in total dissipation here.
 - Nothing is assumed without being declared: reproduction, heredity, variation, and whether a predictor was supplied or arose.
 
 ## The question tree
@@ -192,7 +196,7 @@ A result counts only if the system and the observation were specified separately
 ### 0.1 What is specified and what is measured?
 
 - **The system.** Describe the sources of free energy, the local interactions, the rates and the physical constraints. State what is assumed about memory, reproduction and variation.
-- **The observation.** Fix a rule for identifying a subsystem and its environment, the future to be predicted and the time over which a gain must persist. Choosing these after seeing which records look impressive could manufacture a trend.
+- **The observation.** Fix a rule for identifying a subsystem and its environment, the future to be predicted and the time over which a gain must persist. Mutual information needs a distribution, so fix also the unit it is estimated over, such as a type of structure tested over repeated histories, and estimate on held-out histories. Choosing these after seeing which records look impressive could manufacture a trend.
 - **The partition.** When the states inside and outside a boundary are conditionally independent given the boundary states, the boundary forms a Markov blanket. That gives one way to define a subsystem. It does not by itself give inference, useful work or growth.
 - **Both sides of the partition.** Mutual information is a joint property of a subsystem and its environment. A subsystem also alters its environment, and those alterations are a record of past interactions and of the supply that remains. Measure what the subsystem holds, what its traces hold and the flow of information in each direction. A measure of internal state alone undercounts a subsystem that relies on external records. Report separately what a subsystem holds, what the subsystem together with its record holds, and capability scored on a common task. Extent per bit is given per bit held inside the subsystem and per bit held across subsystem and record, with shared storage counted once.
 - **The check.** Would we have chosen the same rules if we had never been interested in the evolution of intelligence?
@@ -210,14 +214,14 @@ The standard for an explanation is in the statement above: environments specifie
 
 Two rules apply to every result.
 
-- **Scope.** A result states what it assumed about the capacity to hold and copy a record, alongside the standard it claims. Either the capacity was supplied in the specification, which is the programme’s starting point, or it arose from the physics, which is the stronger claim and bears on the boundary in section 5. A result that supplies a predictor, and not only the capacity to become one, says so.
+- **Scope.** A result states what it assumed, alongside the standard it claims. Four capacities are listed separately: holding a record, copying it, variation, and selection. Each was either supplied in the specification or arose from the physics. The programme starts from a supplied capacity to hold a record. Anything further that is supplied is named, and anything that arose is the stronger claim and bears on the boundary in section 5. A result that supplies a predictor, and not only the capacity to become one, says so.
 - **Three separate claims.** What an environment could support, what can develop from a given beginning and what is likely in the time available are different questions.
 
 The strongest result would identify which features follow from thermodynamic constraints, which depend on particular dynamics and which still have to be assumed.
 
 ## 1 How are free energy and predictive information coupled?
 
-This section is the central hypothesis. Accumulation driven by dissipation requires that information and free energy constrain each other. Without that coupling, predictive information in a driven system is incidental correlation, and nothing makes it accumulate. The hypothesis has a premise that a model must actually pose: some free energy is out of reach without the information (leaves 1.1 and 1.2).
+This section is the central hypothesis. Accumulation driven by dissipation requires that information and free energy constrain each other. Without that coupling the hypothesis gives no reason for predictive information to accumulate. Accumulation by another mechanism is not ruled out in advance; leaf 6.4 says what would show it. The hypothesis has a premise that a model must actually pose: some free energy is out of reach without the information (leaves 1.1 and 1.2).
 
 The coupling has two directions. Leaves 1.1 and 1.2 ask what information does for access to work. Leaf 1.3 asks what work does for information. Leaf 1.4 asks what is left over.
 
@@ -276,7 +280,7 @@ Three sources of advantage have different consequences.
 - **Loss avoidance** protects an existing return against a competitor. Both parties could become more sophisticated while the total harvest stays constant.
 - **Efficiency** can release resources for investment. It can also favour a smaller, cheaper record. A saving finances growth only when a mechanism makes it available for another use.
 
-At one temperature under chemical driving, information cannot return more than it costs. There, “use it to capture free energy” means one of two things, and every model says which: free energy passed from a driving reservoir to a driven one with information flow as an intermediary, or free energy held in a subsystem’s own structure kept away from equilibrium. It does not mean net gain.
+At one temperature under chemical driving, an engine as a whole cannot deliver more than its fuel supplies. That is a bound on the whole. It does not bound the incremental return on sensing that directs access to separate fuel, which can exceed what the sensing costs (leaf 1.2, when the information points to fuel). In this setting, “use it to capture free energy” means one of two things, and every model says which: free energy passed from a driving reservoir to a driven one with information flow as an intermediary, or free energy held in a subsystem’s own structure kept away from equilibrium. It does not mean that the whole delivers more than it takes in.
 
 The self-financing hypothesis has two parts. Replacement depends on the work a capability returns to its bearer over its useful lifetime, after operating expenses, relative to the work required to renew it. Expansion depends on how much of that return can be committed to something further before it is lost or spent.
 
@@ -317,7 +321,7 @@ Retention is the second requirement. Something has to preserve useful difference
 
 | Scope | What the result must show |
 | --- | --- |
-| Capacity supplied | That the capacity to hold and copy a record was part of the specification, so the explanation begins there. This is the programme’s starting point. |
+| Capacity supplied | Which of holding a record, copying, variation and selection were part of the specification, so the explanation begins there. A supplied capacity to hold a record is the programme’s starting point. |
 | Capacity arising | Which physical processes first preserve, reproduce and vary the useful relationship. This is the stronger claim. |
 
 A trace left in the environment is a further possibility. It can outlast the subsystem that made it, and later subsystems meet the altered environment without inheriting anything internal. Niche construction theory calls this ecological inheritance. It is a candidate route to retention where no internal record is supplied.
@@ -332,13 +336,15 @@ Literature: Kauffman (1986); Eigen (1971); Vasas et al. (2010).
 
 Localization asks why information about an extended environment becomes concentrated within particular persistent structures, when it could as well be spread through a medium or a population.
 
-The evidence so far is against taking it for granted. In the reaction-diffusion model, passive medium held as much information about the feed as the pulses did, and the information that mattered to persistence was held in how many pulses a region carried, not in any pulse.
+It cannot be taken for granted. In the reaction-diffusion model the information that mattered to persistence was held in how many pulses a region carried. Whether a pulse holds more about the feed than the medium around it is unresolved: the first comparison was made at the ceiling, where both hold everything there is, and with lag, noise or pulse age counted pulses can hold more (I001).
 
 Three candidate reasons, none yet tested here.
 
 - **The return has to stay with whoever paid.** Information that every user of a supply shares loses its value as it is used. Information held inside a bounded structure is private to it. Localization may be the condition for a forecast to pay for itself (leaf 1.4).
 - **A structure that acts as a unit has to hold what it acts on.** A record spread across a medium cannot be combined in time for one decision (section 5, time).
 - **Holding has a cost that a boundary lowers.** A record kept in the environment is exposed to disturbance and readable by others (leaf 1.3).
+
+A test varies three things independently: who can read a record, the delay between a record’s delivery and the commitment it informs, and decay together with the cost of upkeep. Each comparison is set up so that a cheap shared record can win.
 
 The opposite case is also real: a record left in the environment can do work no single structure does (leaf 3.2). The question is what decides between them, and what should be measured is both: what a structure holds, and what the structure together with its record holds (leaf 0.1).
 
@@ -393,7 +399,7 @@ Literature: Komarova and Levin (2010); Seoane and Solé (2023).
 
 ## 4 What accumulates?
 
-Accumulation needs a quantity. Two questions are distinct. Has the greatest amount of predictive information sustained by any system increased? Has the extent predictable from each bit increased as well? The second could have a different answer from the first.
+Accumulation needs a quantity, and a place: where the information is held is reported with the quantities below, per structure, per structure with its record, and across the medium (leaf 2.3). Two questions are distinct. Has the greatest amount of predictive information sustained by any system increased? Has the extent predictable from each bit increased as well? The second could have a different answer from the first.
 
 Three quantities can move independently.
 
@@ -450,7 +456,7 @@ A plateau in predictive capability can have three explanations. A system may hav
 - **Power.** A finite supply bounds a capability if the least ongoing cost of sustaining it eventually exceeds that supply. Whether it does depends on the cost curve of leaf 1.3.
 - **Transport and heat.** A system can lower its power needs by operating more slowly and then miss the events that make prediction valuable. At larger scales, transport and the rejection of waste heat also constrain the use of energy.
 
-- **The boundary of memory.** Accumulation needs parts that can hold a record and pass it on. Where can such parts first appear, and where can they not? Candidate conditions are a supply that persists longer than the record takes to form, states stable against noise for the lead a forecast needs, and a way for a useful record to be copied faster than it is lost. The programme asks for the location of this boundary in terms of the environment. It does not require a derivation of the origin of heredity.
+- **The boundary of memory.** Accumulation needs parts that can hold a record. Accumulation beyond one structure’s lifetime needs, in addition, that a record be passed on. Where can each first appear, and where can it not? Candidate conditions are a supply that persists longer than the record takes to form, states stable against noise for the lead a forecast needs, and, where records are copied, copying faster than loss. The programme asks for the location of this boundary in terms of the environment. It does not require a derivation of the origin of heredity.
 
 Passing many local ceilings is compatible with an eventual limit. As usable gradients decline, the capacities to maintain a record, revise it, transmit it and act on it could disappear at different times.
 
@@ -477,6 +483,7 @@ These theories position the programme. None of them is a question the programme 
 | Thermodynamic learning ([Boyd, Crutchfield and Gu 2022](https://arxiv.org/abs/2006.15416)) | Which model an agent holds when it is selected for maximum work production | Where the agent and the selection for work come from, and why its capacity would grow |
 | Thermodynamics of prediction (Still et al. 2012) | How the predictive content of a record relates to dissipation | When the work gained pays for a change in the predictor |
 | Requisite variety (Boyd et al. 2017) | What memory an engine needs to exploit correlations in its input | Where a sequence of increasingly correlated inputs comes from |
+| Digital evolution ([Adami, Ofria and Collier 2000](https://arxiv.org/abs/physics/0005074)) | Whether information about the environment stored in genomes rises under selection in digital organisms | Predictive information about a specified future, and how its change relates to an independently measured work budget |
 | Fitness value of information (Donaldson-Matasci et al. 2010) | The benefit of a cue in a given setting | Why a predictive capability would change again |
 | Niche construction (Laland et al. 2016) | How activity changes the selective environment | The direction of that change for the return to a further forecast |
 | Free energy principle (Friston 2013; Biehl et al. 2021; Da Costa et al. 2021) | When a persistent system can be described as inferring its surroundings | Why the scope of the representation would increase, and how a statistical objective connects to extractable work |
@@ -503,10 +510,10 @@ Literature: Mattingly et al. (2021, 2026); Ni et al. (2020); Woelfle et al. (200
 
 The order starts from the one thing to show and adds one claim at a time. Each step can stand if every later one fails.
 
-1. **Specify the system and the observation separately.** Describe the supply, interactions, rates and constraints, and the capacity of the parts to hold and copy a record. The observed score plays no part in deciding what persists.
-2. **Produce the curve.** Run the system forward and measure the predictive information held within persistent structures over time, at the frontier and for the typical structure. Establish whether it rises, and whether the rise is more than relaxation to an immediate ceiling.
-3. **Show the use is consequential.** Remove the advantage of forecasting while keeping the supply, the costs and the variation. The persistence of the structures that hold the information should depend on it.
-4. **Test the hypothesis as the cause of the rise.** Is there free energy in the system that is out of reach without the information? Does what the information secures exceed what it costs? Remove each and see whether the curve still rises. Compare with a population in which the record affects nothing.
+1. **Specify the system and the observation separately.** Describe the supply, interactions, rates and constraints, and which capacities the parts are given (leaf 0.2). Fix in advance the unit, the future to be predicted, the lead, the boundary rule and the timescale of ordinary equilibration. The observed score plays no part in deciding what persists.
+2. **Produce the curve.** Run the system forward with the external supply law held fixed. Estimate on held-out histories the predictive information each unit holds, and take the sustained frontier across qualifying units, with the typical unit beside it. Report the native curve and the common-task curve. Compare with a fixed reader that does not adapt and with a matched population in which the record affects nothing. A sustained increase beyond both, and beyond relaxation to an immediate ceiling, is a result whatever its cause.
+3. **Show the use is consequential.** Break the statistical relationship between structures and their environment while each keeps its own statistics, against a sham that makes the same kind of change without breaking it. The persistence of the structures that hold the information should depend on it.
+4. **Test the hypothesis as the cause of the rise.** Is there free energy in the system that is out of reach without the information? Does what the information secures exceed what it costs? Remove the advantage of forecasting while keeping the supply, the costs and the variation, and see whether the curve still rises. If it does, the rise stands and its cause lies elsewhere.
 5. **Explain where the next opportunity comes from.** Let a capability exhaust its opportunity. What makes another forecast worth acquiring, and does the earlier success help produce it? Does enough of the return stay with a potential successor?
 6. **Determine what accumulates and where.** Does the frontier rise beyond what increasing diversity alone would produce, continuously or in steps? Is the information held within particular structures? Does the extent predicted per bit also rise?
 
@@ -563,4 +570,4 @@ The nineteen leaves in six sections became a root question, a terms section, fou
 | None | Terms; 0.1; 1.3; 2.2; 3.2; 4; 6.1 | New material on information held in the environment: traces as an external record, as a route to retention and as a source of further opportunities. An open question on how semantic and functional information relate. |
 | Revision of 18 December 2026 | Root table; terms; 0.1; 1.3; 1.4; 2; 3; 3.2; 4.1; 4.2; 6.1; 6.2; 6.4 | Citations corrected after a check of 19 statements against their sources. The meaning of capturing free energy at one temperature stated in 1.4. Three consequences of exploiting a gradient named in section 3. Reporting rules for what is held and for a common task added to 0.1 and 6.4, with a reinvestment-removal test. No leaf and no part of the root changed. Decisions D015 and D017 in the repository. |
 | Root restated, 18 December 2026 (superseded the same day by the next row) | Root question; root table; what is claimed first; what is not claimed | The root returns to the form every earlier statement shared: free energy out of reach without prediction, a return that pays for the capability and for the next, an opportunity that recurs, a maximum that rises. Spontaneous origin, which the revised root had placed first, becomes a second question. The first target changes from function to the premise of access. Sections and leaves are unchanged. Decision D018, made with the programme owner. |
-| Aligned to the fundamental question, 18 December 2026 | Front matter; question tree; 0.2; 1; 2; new 2.3; 3; 4.1; 5; 6.3 | The front matter is replaced by the programme owner’s statement, verbatim, with the one thing to show, the standing of each of its six items, and the boundary of memory. The earlier root, its table of parts, and the paragraphs restating the thesis, the central problem, the conjecture about reach and the motivation are removed in favour of the statement. Localization gains a leaf (2.3). The scope rule now starts from a system whose parts can hold a record. The origin of record-holding moves from section 2 to the limits. The order of inquiry starts from the curve. Leaf numbers are otherwise unchanged. Decision D019; audit in `programme/ALIGNMENT-AUDIT.md`. |
+| Aligned to the fundamental question, 18 December 2026 | Front matter; question tree; 0.2; 1; 2; new 2.3; 3; 4.1; 5; 6.3 | The front matter is replaced by the programme owner’s statement, verbatim, with the one thing to show, the standing of each of its six items, and the boundary of memory. The earlier root, its table of parts, and the paragraphs restating the thesis, the central problem, the conjecture about reach and the motivation are removed in favour of the statement. Localization gains a leaf (2.3). The scope rule now starts from a system whose parts can hold a record. The origin of record-holding moves from section 2 to the limits. The order of inquiry starts from the curve. Leaf numbers are otherwise unchanged. Decision D019; audit in `programme/ALIGNMENT-AUDIT.md`. Revised after independent review on pull request 1: the observation, its use and its cause are kept apart throughout; holding a record is separated from copying, variation and selection; the unit behind the frontier and the two curves are specified; the statements about dissipation and about returns at one temperature are corrected. |

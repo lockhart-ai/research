@@ -117,3 +117,40 @@ what they are evidence for:
    needs and does not choose a model. That choice is the next pull request.
 5. **Whether anything else in the body still serves another objective.** A
    reader who did not write it should look.
+
+## Changes after independent review (pull request 1)
+
+An independent review of commit 6cad034 recommended revising before merge.
+All of its points were accepted.
+
+| Point | Change |
+| --- | --- |
+| Keep observing a rise, establishing its use and explaining its cause separate throughout, as leaf 6.3 does | Stated in "The one thing to show". The forecasting intervention moved out of the demonstration's checks and into the causal test (6.3, step 4). The opening of section 1 no longer rules out accumulation by another mechanism. A rise beyond the controls is a result whatever its cause. |
+| A single profitable forecast does not establish recurrence | The statement of the explanation is now conditional on the opportunity recurring and the means being retained. |
+| Holding a record is not copying it | Holding, copying, variation and selection are listed as separate capacities in the terms, the scope rule (0.2), the scope table (2.2), the demonstration's requirements and the boundary of memory (5). |
+| Greater capture leaves the direction of total dissipation open | The non-claim now says prediction may increase throughput and that whether total entropy production rises depends on the boundary, the timescale and the fate of the captured work. Still's bound is described as a bound on wasted work under external driving that gives no direction here. |
+| The one-temperature bound is on the whole engine | Section 5's standing and leaf 1.4 now distinguish the whole-engine bound from the incremental return on sensing that directs access to separate fuel. |
+| The comparison of pulses with the medium is unresolved | Softened in the standing table and in leaf 2.3, citing I001. Leaf 2.3 gains the three things to vary independently, each set up so that a cheap shared record can win. |
+| What the frontier is taken over | A unit fixed in advance, estimated on held-out histories; the frontier is the sustained maximum across qualifying units; native and common-task curves reported together. In 0.1, the demonstration and 6.3. |
+| Prior art | Adami, Ofria and Collier (2000) added to leaf 6.1, with what a distinctive test would measure. Cited by the reviewer; not yet read by the coordinating session. |
+| The READMEs and the gap ranking still presented superseded roots | Both READMEs now point to the governing text. The gap rankings are labelled historical. |
+| Report localization measurements in section 4 | Section 4's opening says where the information is held is reported with its quantities. |
+
+Owed outside this pull request:
+
+- The ledgers carry the wording this review corrected: decision D015 and
+  entries KL01 and KL07 say that at one temperature information cannot
+  return more than it costs. They need the whole-engine reading. To be done
+  as a correction once section 6 of Ehrich and Sivak (2023) has been read
+  directly; this session confirmed the paper and its framework and did not
+  reach that section.
+- The reviewer's proposal for the first demonstration (a fluctuating flow,
+  local interactions with finite response times, initially uninformative
+  writable states, a fixed supply law, and comparison of early and late
+  structures on the same held-out histories against a fixed reader and a
+  matched neutral population) is the starting point for the next pull
+  request.
+
+Open points 1 and 3 above are answered by the review. Points 2, 4 and 5
+remain open to the owner.
+

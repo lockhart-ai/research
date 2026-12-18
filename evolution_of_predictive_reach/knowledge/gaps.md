@@ -1,9 +1,13 @@
 # Gaps, ranked
 
-**Current ranking: against the root as restated on 18 December (D018).** The
-earlier rankings below are kept as the record of what was chosen and why.
+**There is no current ranking.** The two rankings below are historical. The
+first was made against a restatement of the root (D018) that the owner's
+statement replaced the same day (D019); the second predates the iterations
+of 18 December. Until a ranking is made against
+`programme/FUNDAMENTAL-QUESTION.md`, the order of work is leaf 6.3 of
+`programme/programme.md`.
 
-## Ranking against the restated root
+## Historical: ranking against the D018 restatement (withdrawn)
 
 The root: where free energy is out of reach without predicting more about
 the environment, can prediction pay for itself and for further prediction,
