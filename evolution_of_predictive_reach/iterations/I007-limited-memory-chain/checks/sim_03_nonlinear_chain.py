@@ -14,12 +14,15 @@ fluctuations are not small.  What would contradict E5: relative variance still g
 position 10 at all three amplitudes.  What would contradict "it is forecasting" (outcome 3):
 C1 or C3 showing the same ratio and the same low one-symbol share as the exploiters.
 Writes out_03_nonlinear_chain.json; report_03.py prints the tables.
-Usage: python3 sim_03_nonlinear_chain.py SEED
+Usage: python3 sim_03_nonlinear_chain.py SEED [SIGMAS, comma-separated; default 0.1,0.03,0.3]
+(one output file per call: out_03_nonlinear_chain_seed<SEED>_s<SIGMAS>.json)
 """
 import sys, json, time
 import numpy as np
 from nl import *
 seed = int(sys.argv[1]) if len(sys.argv) > 1 else 20261218
+SIGMAS = [float(x) for x in sys.argv[2].split(',')] if len(sys.argv) > 2 else [0.1, 0.03, 0.3]
+OUTNAME = f"out_03_nonlinear_chain_seed{seed}" + (f"_s{sys.argv[2]}" if len(sys.argv) > 2 else "") + ".json"
 BASE = [(0.5, 0.3, 0.9), (0.0, 0.3, 0.9), (0.9, 0.3, 0.9), (0.5, 0.7, 0.9), (0.5, 0.1, 0.95), (0.5, 0.5, 0.5)]
 kap, NU, J, T, KMAX = 0.5, 0.02, 10, 300_000, 4
 KS = (1, 2, 3, 4, 6, 8, 12)
@@ -99,7 +102,7 @@ def run_batch(cfgs, seed, tag):
     return rows
 
 out = []
-for sigma in (0.1, 0.03, 0.3):
+for sigma in SIGMAS:
     cfgs = []
     for (a, e, r0) in BASE:
         cfgs.append(dict(a=a, e=e, r0=r0, sigma=sigma, mode='win', g=0.0, k=0, kind='C0'))
@@ -119,5 +122,5 @@ for sigma in (0.1, 0.03, 0.3):
     rows = run_batch(cfgs, seed, f"sigma {sigma}")
     for c, r in zip(cfgs, rows):
         out.append(dict(cfg=c, rows=r))
-    json.dump(dict(seed=seed, out=out), open(f'out_03_nonlinear_chain_seed{seed}.json', 'w'))
+    json.dump(dict(seed=seed, out=out), open(OUTNAME, 'w'))
 print(f"time {time.time()-t0:.0f} s", file=sys.stderr)
