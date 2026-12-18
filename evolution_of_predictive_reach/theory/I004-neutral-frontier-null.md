@@ -129,9 +129,14 @@ population: a coherent cloud that wanders (Ohta and Kimura 1973, Moran
 variance and divergence rate as in Lynch and Hill 1986 (from memory), and
 with bounded support in the large-N limit (Dawson and Hochberg, as
 credited by Liu and Zhou 2013). The numerical law of H for the finite
-model is the part measured here. Check 2; the exactness of the centre's
-rate was confirmed with 6,000 replicates in check 2b (0.998 +- 0.019 of
-mu).
+model is the part measured here. Check 2 and check 2b. In check 2b the
+centre's rate is 0.998 +- 0.019 and 0.988 +- 0.012 of mu in two runs. The
+settled variance was 2 to 4 standard errors below mu (N - 1) in the first
+run (6,000 replicates) and within 1.5 standard errors of the exact curve
+at every time in a second, larger run (14,000 replicates); a cross-check
+against an individual-based simulator at N = 20 agreed. I read the first
+run as a fluctuation shared across its correlated time points, and say so
+because the statement is labelled proved.
 
 ## 4. Case (a): fixed size, no cost, reflecting bound
 
@@ -372,8 +377,9 @@ also draws on Gregory 2008, through a tool's account.)
   genealogy and of which line was drawn). Under null (b) the up-fraction
   is below 1/2 (0.05 to 0.32 in check 7), so the test against 1/2 stays
   valid. The line must not be chosen by its capacity: on the line of a
-  holder of the greatest capacity the same test rejects under the null
-  (figures in check 7 and the report).
+  holder of the greatest capacity the up-fraction under null (a) is 0.51
+  to 0.54 at N mu = 10 and 0.55 to 0.75 at N mu = 0.1, and the test
+  rejects in 8 to 11% of null runs at N mu = 10 instead of 5% (check 7).
 - **Subclade test.** Becomes skewness of the population once it is clear
   of the bound. Mean 0 under the null by symmetry (proved), but one
   population is one lumpy sample (7.1). It needs many independent
