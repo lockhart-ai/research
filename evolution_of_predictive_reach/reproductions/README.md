@@ -32,7 +32,11 @@ Several published models pose the same premise with full energy accounting.
 3. **Match, then take one step beyond.** Once the target is matched, make
    one registered measurement of the programme's own quantity on that
    system. One step, stated in the brief, tied to a part of the fundamental
-   question. Not an open-ended exploration.
+   question. Not an open-ended exploration. To keep it to one step the
+   brief registers: the version of the paper; the range of parameters; the
+   tolerances; and the one outcome that would change the next decision. An
+   unexplained mismatch with a published target stops the step beyond and
+   leaves the ledger entry open.
 4. **Say what the model does not show.** Each paper answers its own
    question. The brief says which part of ours it bears on and which parts
    it leaves untouched.
@@ -74,7 +78,15 @@ reviewed as in `WORKFLOW.md`.
 | --- | --- | --- | --- | --- |
 | R001 | Still et al. 2012; Quenneville and Sivak 2018 | A driven two-state system with heat accounting: the equality between wasted work and memory that does not predict | Why prediction is efficient (the owner's point 2); the cost of a record | Proposed |
 | R002 | Boyd, Mandal and Crutchfield 2017 (two papers) | An engine that extracts work from temporal correlations only if it has memory | Free energy that is out of reach without information: the first half of the central hypothesis, with thermodynamics | Proposed |
-| R003 | Marzen and Crutchfield 2018 | A growing population whose best growth rate rises by the predictive information its memory holds | Information paying for persistence: the second half of the central hypothesis | Proposed |
+| R003 | Marzen and Crutchfield 2018 | A growing population whose best growth rate rises by the predictive information its memory holds | The growth benefit of a memory before any cost of memory is charged: one side of the second half of the central hypothesis | Proposed |
+
+**Order.** R002 first: it tests access to work from correlations directly.
+R001 isolates a loss. R003 measures a gross benefit.
+
+**What none of the three shows.** In each, the response to the environment
+is supplied by us or optimised from outside. None shows progressive
+accumulation, and none contains a mechanism that would select for it. Both
+remain open after all three.
 
 ### Queued, not yet proposed
 
@@ -83,6 +95,7 @@ there, and each is read in full before it is proposed.
 
 | Candidate | Why |
 | --- | --- |
+| Net work with and without a record in the same apparatus (source to be chosen) | Proposed by the independent review as the next step for leaf 1.3: the same engine at matched input, cycle time and load, with writing, retention, reset and external drive all accounted for. The margin is what a record is worth net of what it costs; I010 can then ask what that margin buys in persistence. |
 | Kolchinsky and Wolpert 2018, with Sowinski et al. 2023 | A test of whether information is used: scramble it and measure viability. Step 3 of the order of inquiry. |
 | Kachman, Owen and England 2017; Chvykov et al. 2021 | Driven matter settling into states matched to its drive, with no heredity. The boundary of memory. |
 | Tagkopoulos et al. 2008; Adami, Ofria and Collier 2000 | Anticipation and stored information rising under selection. The nearest published rising curves. |

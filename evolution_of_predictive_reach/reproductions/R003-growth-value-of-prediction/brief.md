@@ -7,7 +7,7 @@ language: Python (exact calculation and optimisation on small chains); Rust only
 status: proposed
 ---
 
-# R003: growth rate gained equals predictive information held
+# R003: growth rate gained equals predictive information held, before any cost of memory
 
 ## The fundamental question (verbatim)
 
@@ -54,59 +54,90 @@ log growth rate.
 | Target | Statement | Where |
 | --- | --- | --- |
 | T1 | Expected log growth rate r = Σ over (y_t, x_t) of Pr(y_t, x_t) log Σ_p Pr(p \| y_t) f(p, x_t). | Their equation 1 |
-| T2 | When the matrix W of reproduction rates is invertible and the best strategy lies inside the simplex of probabilities, the best strategy has a closed form and the best rate is r* = −H[X_t \| Y_t] − Σ_x Pr(x) log Σ_p (W⁻¹)_{p,x}. The second term does not depend on the memory. | Their equations 2 and 3 |
+| T2 | When the matrix W of reproduction rates is invertible and the best strategy lies inside the simplex of probabilities, the best strategy has a closed form and the best rate is r* = −H[X_t \| Y_t] − Σ_x Pr(x) log (W⁻¹1)_x, with W[p, x] = f(p, x). The second term does not depend on the memory. **The paper prints the wrong index in this term; see below.** | Their equations 2 and 3 |
 | T3 | Hence the gain in best growth rate from having the memory is the mutual information between memory state and environment at the time of action, I[Y_t; X_t], which the paper calls the instantaneous predictive information. | Their equation 4 |
 | T4 | That information is at most what the sensed past holds about the present, which is at most the environment's entropy minus its entropy rate. Among memories that reach the bound, the smallest are the causal states of the environment; under limits on size the paper expects lossy versions of them. | Their equation 5 and the argument after it |
+
+**An index error in the printed formula**, found by the independent review
+and checked by us. With W[p, x] = f(p, x), the growth factors are Wᵀ
+applied to the strategy, and the normalisation in their equation 2 gives
+(W⁻¹1)_x, the sum of **row** x of the inverse. Their equation 3, and the
+journal's Appendix A according to the review, print the sum of column x.
+A symmetric W hides the difference, and so does T3, where the term
+cancels.
 
 The account read shows no worked numerical example in the paper. The
 reproduction is therefore of the theorem, on environments we choose.
 
 ## What counts as a match
 
+Version: arXiv:1802.03105 and the journal text; the builder records which
+was used for each formula.
+
+- **An absolute-rate test that tells the two formulas apart.** Two
+  equally likely environments, no cue, W = [[4, 1], [2, 3]]. Direct
+  optimisation gives a strategy of (1/4, 3/4), both growth factors 2.5,
+  and a best rate of ln 2.5 = 0.916291. The row-sum form gives the same.
+  The printed column-sum form gives 1.060132. Both outcomes are
+  documented in the report.
+
 For each of the programme's four fuel sources as the environment
 (`iterations/I010-rising-curve/design/`), and for memories given by finite
 tables with one to four states:
 
 - T1 and T2: the growth rate found by numerical optimisation of the
-  strategy agrees with the closed form to within 1e-8 whenever the
-  paper's two conditions hold, and the optimiser's strategy agrees with
-  the closed-form strategy.
+  strategy agrees with the row-sum closed form to within 1e-8 whenever
+  the paper's two conditions hold, and the optimiser's strategy agrees
+  with the closed-form strategy.
 - T3: the gain in best growth rate over a population with no memory
-  equals the predictive information of the memory, in the same units,
-  to the same tolerance, whenever the conditions hold.
+  equals the predictive information of the memory, in the same units, to
+  the same tolerance, whenever the closed-form strategies are feasible.
 - T4: no memory exceeds the bound, and the bound is reached by the
   smallest memory the source allows (one remembered form for `one_step`,
   two for `two_step_delay`).
 - Where the conditions fail (the best strategy sits on the edge of the
-  simplex), report by how much T3 fails and in which direction. The
-  paper states the conditions; it does not say how large the gap is.
+  simplex), report by how much T3 fails and in which direction.
 
 ## The step beyond (one, registered here)
 
-In the paper each generation's offspring number multiplies the last, so
-the population's growth is governed by the average of a logarithm, and
-the best policy spreads its bets in proportion to the forecast. In I010 a
-structure stores charge over about forty epochs before it copies, so what
-governs is closer to a plain average, and the best policy always prepares
-for the likelier form. These give different answers about what a memory
-is worth.
+Why does I010's benchmark differ from this theorem, and which applies?
 
-Take the gate of I010 as the reproduction matrix (a structure reproduces
-only when prepared for the form that arrives) and vary one thing: how
-many captures must be stored before a copy is made, from one to forty.
-Compute the best policy and the growth gained from a memory at each
-value.
+The first version of this brief put the difference down to stored
+charge. The independent review showed that is not the first cause. With
+one capture per copy and a shared forecast of 0.62, the best fraction of
+a lineage to prepare for the likelier form is 0.62 if a parent is
+replaced by its copy (multipliers 1 and 0), and 0.86 if the parent
+survives either outcome (multipliers 2 and 1). Parent survival alone
+moves the best policy most of the way from proportional betting toward
+always preparing for the likelier form. We have checked both numbers.
 
-This tells us where I010's benchmark sits between the two regimes, which
-relation between predictive information and return applies to which kind
-of structure, and whether storing energy changes what information is
-worth. It can be done exactly for small numbers of stored captures and by
-a short population run for larger ones.
+So the step isolates one thing at a time.
+
+- *Held fixed and declared:* the parent survives; charge left after a
+  copy, for parent and for copy; the forecast is shared by the lineage;
+  the policy does not see the stored charge; the population is uncrowded
+  (no competition for sites).
+- *Varied:* the number of captures stored before a copy, at two values, 1
+  and 40.
+- *Compared against* a population with no memory, at each value.
+- *Control:* at one capture per copy, replacement against survival of the
+  parent, which must give 0.62 and 0.86.
+- *The outcome that changes the next decision.* If at 40 captures the
+  growth gained from a memory follows the gain in prepared fraction and
+  not the predictive information held, I010's benchmark is the right
+  form for structures that store before copying, and the theorem
+  applies to structures that do not. If it follows the information, the
+  benchmark is wrong and is replaced before I010 resumes.
+
+I010's competition for a fixed number of sites is a further difference.
+It is left for a separate comparison using growth of an invader, and is
+not part of this step.
 
 ## What it does not show
 
 The population does not affect its environment. Memory is free: no cost
-of states appears, so return is not set against cost. Memories and
+of states appears, so this is a gross benefit and return is not set
+against cost. Memories and
 strategies are optimised by us, not arrived at by the population. There
 is no thermodynamic accounting; reproduction rates are given numbers.
 

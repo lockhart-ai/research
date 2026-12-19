@@ -72,24 +72,58 @@ equation 13; 2017b equation 1).
   zero for every p and q.
 - T6: the value of c at which the best work reaches zero is 1/(1 + e)
   within 1e-6.
-- Energy bookkeeping: work, heat and the change in the symbols' entropy
-  satisfy the first law exactly and the paper's bound (work at most kT ln 2
-  times the rise in entropy rate from input to output) in every case.
+- **Energy, tested by itself.** Over a cycle the change in internal energy
+  equals heat in minus work out, exactly. The brief's SPEC states which
+  costs of advancing the tape are outside the accounting.
+- **Entropy, tested separately.** Work is at most kT ln 2 times the rise
+  in entropy rate from input to output. For the synchronised case the
+  paper's Appendix B gives the output's entropy rate. With phase slips the
+  output can hide the engine's next state, so the entropy of one output
+  symbol given the hidden state is not the output's entropy rate. The rate
+  is bracketed from output histories with and without the initial joint
+  state of source and engine known. If the bracket straddles the value the
+  inequality needs, at the history length used, the check is reported as
+  unresolved and not as passed.
+
+Versions: 2017a from the owner's PDF (arXiv:1609.05353, 11 March 2017);
+2017b as the latest arXiv version of 1606.08506, recorded by the builder,
+with the journal text beside it.
 
 ## The step beyond (one, registered here)
 
-For the three-state engine across δ, γ and c, compute the predictive
-information its internal state holds about the next input symbol (the
-programme's quantity, with a lead of one symbol) and set it beside the
-work it extracts.
+Is the predictive information an engine holds a ceiling on the work it
+can extract?
 
-The papers argue in terms of the engine's memory matching the input's.
-They do not report the predictive information the engine holds. This step
-gives the first relation between the programme's quantity and work
-extracted in a system with full thermodynamic accounting: how much work
-per bit, whether work is zero whenever the predictive information is zero,
-and where the relation bends as input errors rise. It is the first clause
-of the central hypothesis turned into a curve.
+- *The quantity.* The mutual information between the engine's internal
+  state and the next input symbol, immediately before they meet.
+- *Why not "work per bit".* Three control points, from the independent
+  review, with γ = 1. The work values follow from the paper's equation 12
+  and we have checked them; the information values are the reviewer's
+  calculation and are reproduced by the builder.
+
+  | Phase-slip rate c | δ | Information held | Work, kT per symbol |
+  | --- | --- | --- | --- |
+  | 0 | 0.25 | 1 bit | 0.27591 |
+  | 0 | 0.75 | 1 bit | 0.09197 |
+  | 0.5 | 0.5 | 0 | −0.12642 |
+
+  The same information goes with different work, and zero information
+  goes with a loss. Work is not a function of information held.
+- *What is tested.* For unbiased input and a stationary engine, work out
+  is at most kT ln 2 times that information, in bits, under the same
+  accounting. The reviewer derives this from the local work bound of
+  [Boyd et al. 2018](https://doi.org/10.1103/PhysRevX.8.031036) (not read
+  in full), their equation 14; the builder reads it and confirms the
+  conditions before the test is run.
+- *What is plotted.* At each fixed phase-slip rate, the best attainable
+  work over δ and γ under each budget of information held, with idling
+  (no work, no information) always allowed.
+- *The outcome that changes the next decision.* If the ceiling holds and
+  the best attainable work rises from zero as the budget rises, the first
+  clause of the central hypothesis has a quantitative form in a system
+  with full accounting: information held bounds work extracted, and more
+  of it opens more. If the ceiling fails, the accounting differs from the
+  paper's somewhere; that is a mismatch, and it stops the step.
 
 ## What it does not show
 

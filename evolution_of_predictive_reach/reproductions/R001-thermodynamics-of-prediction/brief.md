@@ -56,32 +56,59 @@ driven by a two-state Markov signal at steady state.
 
 ## What counts as a match
 
-- T1 to T3: exact. Both sides are computed from the joint distribution of
-  system and signal for a finite protocol. They must agree to rounding
-  (relative difference below 1e-9) for every system kernel and signal
-  tested, including signals that are not stationary and not Markov, since
-  the paper claims the result for any signal.
-- T4: the computed share approaches the formula as driving strength and
-  time step are reduced, with the difference shrinking at each halving.
-- T5: no point in a stated grid of parameters falls outside the range. A
-  violation would be reported as a finding, since the paper proposes the
-  range from numerical evidence and does not prove it.
+Versions: Still et al. as arXiv:1203.3271v3; Quenneville and Sivak as the
+journal text, with arXiv:1807.00116v1 beside it.
+
+- **T1 and T2 are identities.** Both sides are computed from the joint
+  distribution of system and signal for a finite protocol and must agree
+  to an absolute tolerance of 1e-9 kT, for every system kernel and signal
+  tested, including signals that are not stationary and not Markov.
+- **T3 is two inequalities, and each is tested as one.** The slack of each
+  must be at least −1e-9 kT. The lower one needs relaxation steps that
+  preserve the Gibbs distribution for the current signal. The upper one
+  needs the system to start in equilibrium with the first signal. A test
+  that demanded equality would reject a correct implementation.
+- **A case where the bound is strict**, supplied by the independent review
+  and checked by us: a two-state system with an energy gap of kT ln 3
+  favouring the state that matches the signal, started in equilibrium; the
+  signal is redrawn fair and independent, and the system relaxes fully.
+  Memory minus predictive information is 0.130812 nats and total
+  dissipation is (ln 3)/4 = 0.274653 kT. The implementation must report
+  this gap, not close it.
+- **T4 and T5.** The paper gives an expression at finite time step (their
+  equations 9 and 10) and its continuous-time limit. Each grid point is
+  compared first with the finite-step expression. Convergence to the limit
+  is shown separately, by halving the time step. A point is called a
+  violation of T5 only against the expression that applies to it.
 
 ## The step beyond (one, registered here)
 
-Hold the size of the system's memory fixed and vary how it responds to the
-signal. For the two-state system and each of the programme's four fuel
-sources used as the signal (`iterations/I010-rising-curve/design/`), find
-the response that dissipates least and the response that holds the most
-predictive information, and report whether they are the same.
+Does lower total dissipation point toward prediction?
 
-This is the paper's own closing conjecture, that a system keeping memory
-must be predictive to approach the least dissipation, tested on sources
-with nothing to know, something to know in the last form, and more to know
-beyond it. It tells us whether lower dissipation points toward prediction
-in the simplest case, and by how much: a number in kT per bit that later
-models can use as a physically derived cost of a record that does not
-predict, in place of a cost set by hand.
+- *What is held fixed.* The system has two states. The family searched is
+  declared before any result is seen: a grid of energy gaps between the
+  two states for each signal value, a grid of relaxation rates, and one
+  cycle duration.
+- *What is compared.* Total dissipation over a cycle, including the
+  relaxation step. At fixed memory the work-step part is settled already:
+  by T1, the response that wastes least in the work step is the one that
+  predicts most, so comparing those two would test nothing.
+- *What is reported*, for each of the programme's four fuel sources used
+  as the signal: the range of predictive information over the family; the
+  global minimum of total dissipation; and the excess total dissipation of
+  the least dissipative response among those that predict most, over that
+  minimum.
+- *The outcome that changes the next decision.* An excess beyond
+  tolerance on a source with something to know means the least wasteful
+  response and the most predictive one are different responses: lower
+  dissipation does not by itself favour prediction, and the case for
+  prediction has to rest on return (R002, R003). No excess means that in
+  this family it does. A flat range of predictive information, as on
+  `no_structure`, is uninformative and is reported as such.
+
+This does not price a record. The saving in the work step is not the cost
+of maintaining a memory, and no cost per bit for later models is drawn
+from it.
 
 ## What it does not show
 
