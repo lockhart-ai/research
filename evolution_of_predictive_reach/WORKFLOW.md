@@ -66,6 +66,17 @@ or a result cannot be tied to it, the work is not done.
 - **Disagreements stay visible.** The author answers a review in the thread
   or in a "Response to review" section and does not edit the review.
 
+## Reproductions
+
+Alongside iterations there is a track of reproductions: published models
+rebuilt, matched to the numbers their papers report, then probed with one
+registered measurement of our own (`reproductions/README.md`, decision
+D022). They go through the same two steps. A proposal names the paper, the
+exact equation, figure or number to match, how close counts as a match,
+and the one step beyond; one proposal pull request may cover several
+reproductions. Each reproduction then has its own results pull request.
+Branches are `reproductions/<slug>`.
+
 ## Accepted
 
 A pull request is accepted when Astra's most recent review, made on the
@@ -102,7 +113,7 @@ owner set them on 18 December 2026 after finding earlier models unreadable.
 
 - **Languages.** Python for analysis, measurement, plotting and anything that
   is not a hot loop. Rust for simulation cores and other heavy computation.
-  No other language for new work. (The reaction-diffusion model
+  No other language for new work, and no C. (The reaction-diffusion model
   `models/M01-rd-spots` is in C and stays as the record of what was run.)
 - **Meaningful names for everything.** Variables, functions, fields,
   parameters, files and command-line options are named for what they are:
@@ -111,6 +122,10 @@ owner set them on 18 December 2026 after finding earlier models unreadable.
   formula quoted in a comment beside it. Where a note or paper uses a symbol,
   the code uses the name and the model's `SPEC.md` gives the symbol in a
   table.
+- **Flat, named steps.** No deeply nested loops. A loop body that needs
+  more than a few lines becomes a function with a name that says what it
+  does. Data that belongs together lives in a named structure, not in
+  parallel arrays indexed by number.
 - **Readable by a person who was not there.** Each file opens with what it
   does and the vocabulary it uses. Each model has a `SPEC.md` that states the
   rules of the system in sentences, in the order the code applies them, so
