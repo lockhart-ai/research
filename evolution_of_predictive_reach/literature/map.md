@@ -244,13 +244,15 @@ concavity premise in Q3.1.
 
 ### Cost
 
-The cost of sensing, memory and prediction is the most developed area, for
-given architectures. Learning about an external signal requires breaking
-detailed balance and costs energy that rises with accuracy
-([Mehta and Schwab 2012](https://doi.org/10.1073/pnas.1207814109) (not read
-in full); [Lang et al. 2014](https://doi.org/10.1103/PhysRevLett.113.148103)
-(not read in full)); the rate at which an internal process learns about an
-external one is bounded by entropy production
+The cost of sensing, memory and prediction depends on the task and the
+architecture. An equilibrium trajectory can carry information about a signal
+even when any single observation is uninformative
+([Barato et al. 2013, §V](notes/barato2013-information-vs-entropy.md)).
+Energy costs for particular biochemical sensing tasks are discussed by
+[Mehta and Schwab 2012](https://doi.org/10.1073/pnas.1207814109) (not read in full) and
+[Lang et al. 2014](https://doi.org/10.1103/PhysRevLett.113.148103)
+(not read in full). The thermodynamic learning rate in a bipartite
+sensor at steady state is bounded by entropy production
 ([Barato et al. 2014](https://doi.org/10.1088/1367-2630/16/10/103024) (not
 read in full)), though the physical meaning of that learning rate has been questioned
 ([Brittain et al. 2017](https://doi.org/10.1088/1742-5468/aa71d4) (not read
@@ -274,10 +276,11 @@ read in full)), and the bits of the past that are most informative about
 the future are also the most expensive, so the optimum under a resource
 budget is not at the information bound
 ([Tjalma et al. 2023, preprint](https://arxiv.org/abs/2301.03964) (not read
-in full)). For learning, the information a network acquires is bounded by
-the thermodynamic cost of learning
-([Goldt and Seifert 2017](https://doi.org/10.1103/PhysRevLett.118.010601)
-(not read in full)). The non-predictive part of memory lower-bounds
+in full)). For static labels, [Goldt and Seifert 2017](https://doi.org/10.1103/PhysRevLett.118.010601)
+bound a sum of changes in information held by individual weights
+([supplement S29–S30](https://arxiv.org/pdf/1611.09428#page=8), read in part).
+An observer with access to the initial weights has a different information
+budget ([C27](alerts.md)). The non-predictive part of memory lower-bounds
 dissipation (Still et al. 2012, in the brief), a bound that is saturated
 under quasi-static driving ([Quenneville and Sivak 2018](https://doi.org/10.3390/e20090707)
 (not read in full)); minimising the generalised bound yields a compression

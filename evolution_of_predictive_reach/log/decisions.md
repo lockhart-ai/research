@@ -26,3 +26,16 @@ Changes to the programme or to the method, newest first, each with what prompted
 | D003 | 2026-12-17 | Terms follow the literature: self-organisation, subsystem and environment, semantic information, sustained accumulation. The four standards are existence, self-organisation, robustness and explanation. | Loose terms in earlier drafts were not meant as specifications |
 | D002 | 2026-12-17 | The root splits into acquisition, function, self-reinforcement and generalisation. Acquisition has precedents in driven matter, so the first new target is function. | Restating the root in the literature's terms |
 | D001 | 2026-12-17 | The programme hangs from one root question. Limits collapse to one question, a leaf on the cost of prediction is added, standards move to the front, and prevalence, intelligence and the holographic analogy become implications. | Audit of the 27-page question tree against the central hypotheses |
+
+## Pending synthesis
+
+- **2026-12-19 · Proposed for review.** Following the owner’s clarification
+  during review of [PR #4](https://github.com/lockhart-ai/research/pull/4), compare how
+  much the structure, its environmental traces and the two together predict
+  over time (Q0.1, Q2.3 and section 4). A gain may depend on their relation.
+  Separate records physically present from an observer’s history, and
+  distinguish information expressed in a preparation from the return it
+  earns. Match thermodynamic bounds to their stated variable and boundary
+  (Q1.3). See the [analytic checks](../theory/retained-information.md)
+  and [C27](../literature/alerts.md). The I010 patch awaits review when
+  that proposal resumes. The owner’s statement and order of inquiry stand.

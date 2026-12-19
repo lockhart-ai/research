@@ -5,6 +5,22 @@ programme plans. Newest request first. Each entry separates what the source
 reports from our reading and names what it bears on. Nothing here changes
 the programme; that happens only through `log/decisions.md`.
 
+## What a sensor retains (2026-12-19)
+
+**C27. Conditioning on an earlier state can credit an observer’s memory to the sensor.**
+
+- Source reports. [Takahashi and Hayashi, Lemma 1](notes/takahashi2026-physical-intelligence.md)
+  bound information conditional on the initial state using the learner’s marginal
+  entropy change and heat. [Goldt and Seifert, supplement S29–S30](https://arxiv.org/pdf/1611.09428#page=8)
+  integrate a learning rate for static labels. [Barato et al., §V](notes/barato2013-information-vs-entropy.md)
+  show that trajectories can share information at equilibrium.
+- Our reading. [The finite calculation](../theory/retained-information.md)
+  challenges the first inequality under its stated assumptions. Keep the
+  separate warning about uncharged memory in Proposition 1.
+- Bears on Q0.1, Q1.3 and Q2.3. In I010 use the present internal state for
+  the main score. A previous fuel form may be supplied separately in the
+  diagnostic. Neither score measures dissipation.
+
 ## From L005 (2026-12-18)
 
 Request L005 checked the programme's own statements against the works it

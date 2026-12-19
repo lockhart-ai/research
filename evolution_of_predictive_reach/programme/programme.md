@@ -96,7 +96,7 @@ In the owner’s words:
 
 So the programme has one target and one explanation to test.
 
-- **The target is a curve.** Take a driven system whose parts can hold a record. Run it forward. Measure the predictive information that persistent structures hold about their environment, over time. The curve rises. Accumulation is a rise in a statistic declared in advance, for the typical structure or for the sustained maximum. A rising maximum is the further claim about the frontier (leaf 4.1), and the two are reported side by side.
+- **The target is a rise over time.** In a driven system whose parts can hold records, does the present state of those parts come to predict more of the environment’s future? A structure may carry the record internally, leave a trace in its surroundings, or hold one part of a record whose other part persists outside it. Follow what each predicts alone and what they predict together. The information in the pair could grow even if neither part becomes more informative on its own.
 - **The explanation is the central hypothesis.** Free energy and predictive information constrain each other. Where more information opens free energy that was out of reach, at a return above its cost, the capability can persist. One profitable forecast does not make the rise continue: the same apparatus can simply replace itself. Sustained growth needs the opportunity to recur and the means to be retained, and why that should happen is the central challenge.
 
 Three things can succeed or fail separately, and the document keeps them apart: observing a rise, establishing that the information is used, and explaining what causes the rise.
@@ -105,7 +105,7 @@ What the demonstration needs, stated before any model is chosen:
 
 1. A system specified by its sources of free energy, its interactions and its rates, with a stated capacity of its parts to hold a record. Whether records are also copied, varied and selected is stated separately: a persistent structure can accumulate a record during its own lifetime without copying it. No rule refers to prediction or rewards it.
 2. An environment with more structure to be known than the parts hold at the start.
-3. The observable of leaf 0.1, for a unit fixed in advance. Mutual information needs a distribution, so the unit is something reproducible, such as a type of structure tested over repeated histories, estimated on held-out histories. The frontier is the sustained maximum across qualifying units, reported with the typical unit beside it. Two curves are reported: the native curve, in the environment as it is at each time, and the common-task curve, with early and late structures scored on the same held-out histories. An unchanged reader can gain information simply because its environment became more predictable, and the pair of curves shows which changed.
+3. The observable of leaf 0.1, for a unit fixed in advance. At each age estimate the scores over repeated histories. Report the typical value and the sustained frontier across qualifying units (leaf 4.1). The native curves follow the environment as it changes. The common-task curves compare early and late systems on the same held-out challenges. An unchanged reader can gain information simply because its environment became more predictable.
 4. A rise that is not relaxation to an immediate ceiling.
 5. Checks that belong with the curve: it exceeds what a fixed reader that does not adapt would show, and what a matched population in which the record affects nothing would show (the neutral null, leaf 4.1); and the estimator is calibrated where the answer is known.
 
@@ -146,10 +146,10 @@ The terms follow the literature on stochastic thermodynamics, information theory
 | Supports encoding | The system’s parts have physical states that can hold a record. The capacity is part of the specification. What the record comes to say about the environment is not. Copying, variation and selection are further capacities, each declared separately. | Memory; where declared, template copying and heredity |
 | Self-organisation | The behaviour arises from the dynamics. No rule or objective refers to prediction, and removing the observer changes nothing that happens. | Spontaneous order; dissipative adaptation |
 | Localized structure (subsystem) and environment | A persistent part identified by a rule fixed in advance, and everything it interacts with. The body of this document uses “subsystem” for the same thing. | System and environment partition; Markov blanket |
-| Predictive information | The mutual information between a structure’s present state and the future of its environment. | Predictive information (Still et al. 2012, whose definition this is; in Bialek et al. 2001 both sides are the past and future of one series) |
+| Predictive information | The reduction in uncertainty about a specified future from a declared present state. Report which physical record is scored (leaf 0.1). | Predictive information (Still et al. 2012) |
 | Consequential use | The part of that information which causally contributes to the structure’s continued existence. | Semantic information and viability (Kolchinsky and Wolpert 2018) |
-| Progressive accumulation | A rise over time in the predictive information held within persistent structures, measured for a unit and by a statistic declared in advance (the typical unit, or the sustained maximum), beyond what the controls and variation alone would produce. A rise in the typical unit with the maximum unchanged is accumulation. A rise in the sustained maximum is the stronger result, directionality (leaf 4.1). Both are reported. | Open-ended evolution; autocatalysis when the growth is self-reinforcing |
-| Environmental record | A lasting change that a structure’s activity makes to its environment, carrying information about past interactions and about the supply that remains. | Stigmergy; niche construction and ecological inheritance; self-generated gradients |
+| Progressive accumulation | A sustained rise in predictive information for a unit and statistic declared in advance, beyond ordinary relaxation and the controls. Name the boundary at which it occurs. A rise for a structure together with its traces leaves open whether the structure alone has gained information. | A rise in the sustained maximum is the further claim of directionality (leaf 4.1). |
+| Environmental record | A physical trace of earlier events that persists in the surroundings. Distinguish a trace made by the focal structure, one left by others and one produced by the external drive. | Stigmergy, niche construction and ecological inheritance |
 
 ### What is not claimed
 
@@ -174,7 +174,7 @@ Each section pursues one part of the fundamental question, and each leaf supplie
 | **2** | **How does accumulation begin, and where is the information held?** | Emergence and localization |
 | 2.1 | What can exist before a predictor? | Physical precursors of a useful trace |
 | 2.2 | How is a first useful dependence established and retained? | A route from an unpaid beginning to a persistent predictor |
-| 2.3 | Why would the information be held within particular structures? | Localization |
+| 2.3 | How do a structure and its surroundings come to hold a record together? | Localization and the relation between records |
 | **3** | **Why would it keep accumulating?** | Recurrence: the central theoretical challenge |
 | 3.1 | What could supply a sequence of opportunities? | The opportunity |
 | 3.2 | Can exploitation make prediction more valuable? | The process producing its own opportunity |
@@ -197,8 +197,9 @@ A result counts only if the system and the observation were specified separately
 
 - **The system.** Describe the sources of free energy, the local interactions, the rates and the physical constraints. State what is assumed about memory, reproduction and variation.
 - **The observation.** Fix a rule for identifying a subsystem and its environment, the future to be predicted and the time over which a gain must persist. Mutual information needs a distribution, so fix also the unit it is estimated over, such as a type of structure tested over repeated histories, and estimate on held-out histories. Choosing these after seeing which records look impressive could manufacture a trend.
+- **The record at the time of prediction.** Repeated histories supply samples for estimation. Only physical states present at the prediction time enter the score. If a past reading helps, identify what preserved it. An earlier reading kept only by an observer belongs in a separate diagnostic. Two states can lead to the same actions while holding different information.
 - **The partition.** When the states inside and outside a boundary are conditionally independent given the boundary states, the boundary forms a Markov blanket. That gives one way to define a subsystem. It does not by itself give inference, useful work or growth.
-- **Both sides of the partition.** Mutual information is a joint property of a subsystem and its environment. A subsystem also alters its environment, and those alterations are a record of past interactions and of the supply that remains. Measure what the subsystem holds, what its traces hold and the flow of information in each direction. A measure of internal state alone undercounts a subsystem that relies on external records. Report separately what a subsystem holds, what the subsystem together with its record holds, and capability scored on a common task. Extent per bit is given per bit held inside the subsystem and per bit held across subsystem and record, with shared storage counted once.
+- **The physical stores.** Identify the structure and any external record before examining the curves. Specify the region sampled, the resolution, which traces persist there and the rule pairing a structure with a trace. Score the structure, the trace and the pair on the same observations (leaf 2.3). Name the primary comparison and the tolerance for each change in advance. Where there is no external record, say so. For reach, count physical storage once within each boundary. A shared trace need not be copied for each reader.
 - **The check.** Would we have chosen the same rules if we had never been interested in the evolution of intelligence?
 
 ### 0.2 What standards must a result meet?
@@ -259,9 +260,9 @@ Let C(I) denote the least power needed to acquire, hold, renew and use I bits of
 
 The cost has four parts, and each has a different physical account.
 
-- **Acquiring.** The rate of mutual information between the trajectories of a signal and a sensor is not bounded by entropy production; a different rate, the learning rate, is. Sensory adaptation trades energy dissipation against the speed and accuracy of adaptation. For sensing precision itself, time, read-out molecules and fuel each set a limit and do not substitute for one another.
+- **Acquiring.** In bipartite sensor models the thermodynamic learning rate can be bounded by entropy production. Information shared by the two trajectories can be positive even at equilibrium. A comparison of two observations can also reveal something that neither observation retains alone ([finite example](../theory/retained-information.md)). Sensory adaptation trades energy dissipation against the speed and accuracy of adaptation. For sensing precision itself, time, read-out molecules and fuel each set a limit and do not substitute for one another.
 - **Holding.** A record must stay reliable against noise from observation until use. Landauer’s analysis concerns logically irreversible operations, and it sets no price on storage per unit time. Three results on the cost of holding a record over time exist, and none is universal. A record left in the environment moves the holding cost off the subsystem, at the price of being readable by others and exposed to disturbance.
-- **Carrying what is not predictive.** Still and colleagues show that the part of a record carrying no predictive information sets a lower bound on dissipation. A record that retains more than it uses about the future pays for the difference.
+- **Carrying what is not predictive.** For an externally driven system, Still and colleagues relate memory of the present that fails to predict the next signal to dissipation during the work step. A predictive distinction absent from today’s action may affect a later action. The work-step result sets no price on that distinction by itself.
 - **Using by a deadline.** Slower operation can cost less and miss the event that made the prediction valuable.
 
 A bit has no fixed price. The same information could be retained across generations, relearned frequently or shared among many users.
@@ -332,23 +333,29 @@ The general origin of heredity lies outside the programme. Work on autocatalytic
 
 Literature: Kauffman (1986); Eigen (1971); Vasas et al. (2010).
 
-### 2.3 Why would the information be held within particular structures?
+### 2.3 How do a structure and its surroundings come to hold a record together?
 
-Localization asks why information about an extended environment becomes concentrated within particular persistent structures, when it could as well be spread through a medium or a population.
+A structure can change what it remembers, what it leaves behind and how it interprets an earlier trace. Which of those changes allow more of the future to be predicted? Localization is one possible outcome. A record could also spread across a medium, pass between structures or depend increasingly on the relation between a structure and its surroundings.
 
-It cannot be taken for granted. In the reaction-diffusion model the information that mattered to persistence was held in how many pulses a region carried. Whether a pulse holds more about the feed than the medium around it is unresolved: the first comparison was made at the ceiling, where both hold everything there is, and with lag, noise or pulse age counted pulses can hold more (I001).
+**When does a history become a physical record?** A signal can alter how often a molecule switches states while leaving the equilibrium probabilities unchanged. An observer who saw it twice can then infer something that the molecule’s present state alone cannot reveal. If a trace of the first state still exists in the medium, the pair can carry that information now. A signal that shifts equilibrium probabilities can also be informative in a single reading. What a continuing supply of free energy contributes to retention is a separate question (leaves 1.3 and 2.2).
+
+**Can the relation itself become more informative?** Consider a forager and a trail. What does the forager’s state predict about where food will be available? What does the trail predict? How much does the trail add when the forager’s state is already known, and vice versa? If either record survives the other, a later reader might build on it. An open hypothesis is that a longer-lived trace makes a more discriminating reader valuable, and that reader in turn leaves a more informative trace (leaf 3.2).
+
+Compare the three curves on the same forecast (section 4). Where the physics permits, give early and late readers access to traces made by early and late populations under the same external conditions. Can an earlier reader exploit the later trace? Does the later reader still gain on the earlier trace? A gain confined to the later pairing would give a reason to investigate how the two developed together. Keep intact pairs and sham exchanges as controls. An exchange that also moves the food confounds the record with the opportunity. If they cannot be separated, report the association and leave causal use open.
+
+**When would a record concentrate inside one structure?** In the reaction-diffusion model the information that mattered to persistence was held in how many pulses a region carried. Whether a pulse holds more about the feed than the medium around it is unresolved: the first comparison was made at the ceiling, where both hold everything there is, and with lag, noise or pulse age counted pulses can hold more (I001).
 
 Three candidate reasons, none yet tested here.
 
-- **The return has to stay with whoever paid.** Information that every user of a supply shares loses its value as it is used. Information held inside a bounded structure is private to it. Localization may be the condition for a forecast to pay for itself (leaf 1.4).
-- **A structure that acts as a unit has to hold what it acts on.** A record spread across a medium cannot be combined in time for one decision (section 5, time).
-- **Holding has a cost that a boundary lowers.** A record kept in the environment is exposed to disturbance and readable by others (leaf 1.3).
+- **Who earns the return?** Where rivals can exploit a public record first, retaining it privately may help the producer recoup its cost (leaf 1.4).
+- **How soon is a decision needed?** Reading a dispersed record may take longer than the time available to act (section 5, time).
+- **Which record lasts?** A boundary may protect a fragile record. A stable medium may outlast the producer at lower cost (leaf 1.3).
 
 A test varies three things independently: who can read a record, the delay between a record’s delivery and the commitment it informs, and decay together with the cost of upkeep. Each comparison is set up so that a cheap shared record can win.
 
-The opposite case is also real: a record left in the environment can do work no single structure does (leaf 3.2). The question is what decides between them, and what should be measured is both: what a structure holds, and what the structure together with its record holds (leaf 0.1).
+The converse question is when a shared record can do work no single structure can do. Measure which way information flows separately from how much each store predicts. The three scores alone give no direction of transfer.
 
-Literature: Krakauer et al. (2020), to be verified; Kolchinsky and Wolpert (2018).
+Krakauer et al. (2020, to be verified) and Kolchinsky and Wolpert (2018) bear on localization. [Barato et al. (2013), §V](https://arxiv.org/pdf/1212.3186#page=5) study information in trajectories. [Czaczkes et al. (2011)](../literature/notes/czaczkes2011-memory-pheromone.md) (not read in full) report a foraging benefit from combining route memory with pheromone. Whether the joint predictive information increases over time remains open.
 
 ## 3 Why would it keep accumulating?
 
@@ -399,9 +406,19 @@ Literature: Komarova and Levin (2010); Seoane and Solé (2023).
 
 ## 4 What accumulates?
 
-Accumulation needs a quantity, and a place: where the information is held is reported with the quantities below, per structure, per structure with its record, and across the medium (leaf 2.3). Two questions are distinct. Has the greatest amount of predictive information sustained by any system increased? Has the extent predictable from each bit increased as well? The second could have a different answer from the first.
+For the same future event $Y$ at the same lead, measure the present state $S$ of the structure and the present state $R$ of a specified environmental record. Follow three quantities through time.
 
-Three quantities can move independently.
+| Present state available for prediction | Score in bits | Question |
+| --- | --- | --- |
+| Structure alone | $I(S;Y)$ | Is more retained internally? |
+| Environmental record alone | $I(R;Y)$ | Is a more informative trace accumulating outside? |
+| Both together | $I(S,R;Y)$ | Is more predictable from their combined state? |
+
+The joint score counts a shared clue once. Subtract either individual score from it to measure what the other record adds given the first. Follow both differences over time. A trace can come to matter more because the reader has changed. Compare matched units before summarising a population, since the strongest individual scores may belong to different pairs. [Exact examples](../theory/retained-information.md#one-forecast-three-physical-readings) show why adding the individual scores can either overcount or miss the entire gain.
+
+If the internal score rises while the joint score stays level, the structure has gained a record without a detectable gain for the pair. If the joint score rises while both individual scores stay level, the gain lies in how the records fit together. If both individual scores rise, the combined information might still stay level. A pair of copies is one way this can happen. A flat curve requires resolution sufficient to rule out a change of the declared size. Otherwise the comparison remains open.
+
+For each boundary, ask separately about the amount stored and the extent of the world it predicts. Three properties can move independently.
 
 | Quantity | Definition |
 | --- | --- |
@@ -456,7 +473,7 @@ A plateau in predictive capability can have three explanations. A system may hav
 - **Power.** A finite supply bounds a capability if the least ongoing cost of sustaining it eventually exceeds that supply. Whether it does depends on the cost curve of leaf 1.3.
 - **Transport and heat.** A system can lower its power needs by operating more slowly and then miss the events that make prediction valuable. At larger scales, transport and the rejection of waste heat also constrain the use of energy.
 
-- **The boundary of memory.** Accumulation needs parts that can hold a record. Accumulation beyond one structure’s lifetime needs, in addition, that a record be passed on. Where can each first appear, and where can it not? Candidate conditions are a supply that persists longer than the record takes to form, states stable against noise for the lead a forecast needs, and, where records are copied, copying faster than loss. The programme asks for the location of this boundary in terms of the environment. It does not require a derivation of the origin of heredity.
+- **The boundary of memory.** Accumulation needs parts that can hold a record. Accumulation beyond one structure’s lifetime needs, in addition, that a record be passed on. Where can each first appear, and where can it not? Candidate conditions are a supply that persists longer than the record takes to form, states stable against noise for the lead a forecast needs, and, where records are copied, copying faster than loss. The programme asks for the location of this boundary in terms of the environment. It does not require a derivation of the origin of heredity. A trace surviving its maker is one possible route across lifetimes (leaf 2.3).
 
 Passing many local ceilings is compatible with an eventual limit. As usable gradients decline, the capacities to maintain a record, revise it, transmit it and act on it could disappear at different times.
 
@@ -517,7 +534,7 @@ Before and alongside these steps, published models that bear on each part of the
 3. **Show the use is consequential.** Break the statistical relationship between structures and their environment while each keeps its own statistics, against a sham that makes the same kind of change without breaking it. The persistence of the structures that hold the information should depend on it.
 4. **Test the hypothesis as the cause of the rise.** Is there free energy in the system that is out of reach without the information? Does what the information secures exceed what it costs? Remove the advantage of forecasting while keeping the supply, the costs and the variation, and compare the gain over a fixed interval with and without it, with its uncertainty and against a tolerance set in advance. A smaller gain without the advantage supports a contribution from it, of the size of the difference, even if both curves rise. An equivalent gain within the tolerance weakens the account. A comparison too imprecise to tell leaves it open. A curve that still rises only shows the advantage is not strictly necessary for any rise.
 5. **Explain where the next opportunity comes from.** Let a capability exhaust its opportunity. What makes another forecast worth acquiring, and does the earlier success help produce it? Does enough of the return stay with a potential successor?
-6. **Determine what accumulates and where.** Does the frontier rise beyond what increasing diversity alone would produce, continuously or in steps? Is the information held within particular structures? Does the extent predicted per bit also rise?
+6. **Compare the paths of accumulation.** Does the frontier rise beyond what increasing diversity alone would produce, continuously or in steps? Over that interval, how do the internal, external and joint records change relative to one another (section 4)? Does the extent predicted per bit also rise?
 
 The limits, including the boundary of memory, can be studied from the outset.
 
