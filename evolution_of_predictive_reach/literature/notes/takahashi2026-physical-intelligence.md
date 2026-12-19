@@ -3,9 +3,9 @@ key: takahashi2026-physical-intelligence
 citation: Takahashi and Hayashi. "Thermodynamic Limits of Physical Intelligence." Preprint arXiv:2602.05463v1 [cs.LG], 5 February 2026.
 link: https://arxiv.org/abs/2602.05463
 type: preprint, version 1, not peer reviewed
-read: the whole text (13 pages), from the PDF the programme owner supplied on 19 December 2026, as extracted text; equations as extracted
+read: v1 in full (13 pages), with a separate check of v2 Lemma 1, footnote 4 and Corollary 1 and the primary derivations cited below
 checked: 2026-12-19
-bears_on: [Q1.4, Q5, N002, I010, D015, KL01, KL07]
+bears_on: [Q0.1, Q1.3, Q1.4, Q2.3, Q5, N002, I010, D015, KL01, KL07, C27]
 ---
 
 ## What it asks
@@ -13,41 +13,40 @@ bears_on: [Q1.4, Q5, N002, I010, D015, KL01, KL07]
 How to define and report the energy efficiency of an intelligent system in
 bits per joule, and which thermodynamic limits apply under which accounting
 conventions. It is a proposal for metrics and a reporting checklist for AI
-systems. It contains no model, no dynamics and no data.
+systems. It leaves the dynamics of accumulation open.
 
 ## What it shows and how
 
 Source reports:
 
-- **Two metrics.** Learning: "thermodynamic epiplexity per joule", the
-  information newly encoded in an agent's internal state W about a latent
-  environment variable Z, per joule measured inside a stated boundary. The
-  newly acquired information in an episode is defined as the conditional
-  mutual information I(W_post ; Z | W_pre), which cannot be negative.
-  Control: "empowerment per joule", the capacity of the channel from an
+- **Two metrics.** Learning is reported as "thermodynamic epiplexity per
+  joule". The authors define the numerator for one episode as the
+  nonnegative conditional mutual information $I(W_{\rm post};Z\mid W_{\rm pre})$ about
+  a specified latent environment variable Z. The denominator is energy
+  measured within a stated boundary.
+  The control metric measures the capacity of the channel from an
   agent's actions to its later observations over a fixed horizon, per
-  expected energetic cost (capacity per unit cost).
+  expected energetic cost (empowerment per joule).
 - **Energy accounting (their equation 1).** Measured energy consumed equals
   heat dissipated plus change in internal energy plus exported work plus
   energy stored. Substituting measured energy for dissipated heat is a
   reporting convention unless the other terms are shown to be negligible.
-- **A bound on learning (their Lemma 1 and Corollary 1).** Restating Goldt
-  and Seifert 2017: for a learner driven by a data stream, with learner and
-  data forming a bipartite Markov process and the learner obeying local
-  detailed balance, the information the learner acquires about the data in
-  an episode is at most (change in the learner's entropy + heat/T) /
-  (k_B ln 2). Because Z reaches the learner only through the data, the same
-  bound holds for information about Z. In a closed cycle, where the
-  learner's entropy change is zero, this is the Landauer scale: at most
-  1/(k_B T ln 2) bits per joule of dissipated heat.
-- **The bound fails with an open boundary (their Proposition 1).** If an
+- **Proposed bound on learning.** Lemma 1 in [v1, Eq. 10](https://arxiv.org/pdf/2602.05463v1#page=5)
+  and [v2, Eq. 12](https://arxiv.org/pdf/2602.05463v2#page=7) bounds
+  $I(W_{\rm post};X\mid W_{\rm pre})$ by $(\Delta S_{\rm sys}+Q_{\rm diss}/T)/(k_B\ln 2)$. The
+  assumptions are bipartite Markov dynamics and local detailed balance
+  for the learner. The footnotes use the marginal entropy of W. Given
+  this inequality and $Z\to X\to W_{\rm post}$ conditional on $W_{\rm pre}$,
+  Corollary 1 applies data processing. With zero entropy change it gives
+  a Landauer-scale benchmark for dissipated heat.
+  We dispute the first step below.
+- **An open boundary (Proposition 1).** If an
   n-bit blank register enters the boundary already initialised, and its
   preparation is not charged, a logically reversible copy writes all of Z
   into it with arbitrarily small dissipation inside the boundary.
-  Information gained and heat dissipated inside the boundary are then
-  unrelated. Their Remark 2: the missing cost is the blank memory; and the
-  reversible limit needs vanishing speed, so bits per joule should be
-  reported with time or power.
+  In-boundary heat alone then provides no such cap. Remark 2 identifies
+  the omitted preparation and the vanishing speed of the reversible limit.
+  The authors recommend reporting duration or power with bits per joule.
 - **A combined budget (their equation 19).** Information gained by the
   agent plus control information imposed on the environment is at most of
   the order of total entropy production / (k_B ln 2) in a closed cycle. They
@@ -70,43 +69,39 @@ Source reports:
 
 Our reading:
 
-1. **It does not touch the fundamental question and is no threat to
-   novelty.** It is about how to report efficiency, for AI systems. No
-   alert is raised.
-2. **The open-boundary result is a caution for I010.** In the proposed
-   reactor a structure gains internal states by variation, and an added
-   state is fresh memory. Its only charge is a higher price for a copy,
-   set by hand; there is no heat accounting and no charge for resetting or
-   maintaining a state. By their Proposition 1, in such a system
-   information held and dissipation inside the boundary need not be linked
-   at all. I010 therefore cannot say anything about information per unit
-   dissipation, and the proposal now says so.
-3. **It supports two corrections already made after review.** That the
-   direction of total dissipation depends on the boundary and on the fate
-   of captured work; and that a bound on returns at one temperature is a
-   statement about a whole engine at steady state. Their closed-cycle
-   condition (no net change in the system's entropy) is the same kind of
-   qualifier. Relevant to the ledger wording still owed for D015, KL01 and
-   KL07.
-4. **The conditional definition of newly acquired information** is a
-   candidate way to state progressive accumulation in increments. It is
-   the same move as "information beyond the last form" in I010. It differs
-   from the programme's quantity in its target: a latent variable of the
-   environment, not a declared future. In `hidden_regime` the two are
-   close, since the regime is what makes the future predictable. Recorded
-   as an alternative observable, not adopted.
-5. **Empowerment per unit cost** is a candidate observable for the
-   environment's side of the relationship (N002) and for the exercise of a
-   capability as distinct from its possession. Not for this iteration.
-6. **Goldt and Seifert's bound** complements Still's: Still says the
-   non-predictive part of a record is wasted; this caps the whole of what
-   is learned by what is dissipated. It is in our bibliography and has not
-   been read in full. It should be, before any model with heat accounting
-   is proposed.
+1. **Scope.** The paper proposes efficiency measures. It leaves the
+   mechanism of accumulation open. [C27](../alerts.md) concerns the
+   proposed bound and how to measure a retained record.
+2. **Open boundaries.** Proposition 1 concerns bringing in a prepared
+   blank register. In I010 the price of copying increases with the number
+   of possible states. This is a model charge. The reactor specifies no
+   physical memory implementation or heat ledger. Retain the warning
+   about uncounted preparation costs. I010 cannot test a bound in bits
+   per joule of heat.
+3. **Conditional acquisition can exceed the change in information held.**
+   Two readings can reveal a change of state that neither reading
+   reveals alone. In the [finite example](../../theory/retained-information.md)
+   the conditional quantity is positive while the right side of Lemma 1
+   vanishes. This challenges the lemma under its marginal entropy
+   convention. The conditional data processing step remains valid.
+4. **I010 asks a different question.** Its diagnostic conditions on the
+   last fuel form and targets the next one. It asks whether the state
+   adds predictive information given that form. The main score uses the
+   present state alone. Neither score is a sum of episode increments.
+5. **Empowerment** describes possible control under an action channel.
+   Consequential use of a specific record requires an intervention.
+6. **Primary source check.** [Goldt and Seifert, supplement S29–S30](https://arxiv.org/pdf/1611.09428#page=8)
+   use static labels to integrate a thermodynamic learning rate into
+   changes of mutual information for individual weights. That argument
+   does not identify those changes with the conditional quantity in
+   Lemma 1. [Barato, Hartich and Seifert, §V](https://arxiv.org/pdf/1212.3186#page=5)
+   give the equilibrium mechanism behind the example. Their quantity is
+   a trajectory information rate. We checked these sections on 19 December
+   2026. Neither calculation prices arbitrary predictive memory.
 
-## A citation to check before citing through this paper
+## Which Goldt and Seifert paper?
 
-Its reference [4] gives the title "Thermodynamic efficiency of learning a
+Reference [4] in v1 gives the title "Thermodynamic efficiency of learning a
 rule in neural networks" with the volume and page of Physical Review
 Letters 118, 010601. Those are two different papers by Goldt and Seifert in
 2017. Physical Review Letters 118, 010601 is "Stochastic Thermodynamics of
@@ -114,5 +109,5 @@ Learning" (arXiv:1611.09428; this is the entry `goldt2017` in our
 bibliography). "Thermodynamic efficiency of learning a rule in neural
 networks" is in New Journal of Physics (https://doi.org/10.1088/1367-2630/aa89ff,
 arXiv:1706.09713); its abstract states the bound for batch and online
-learning. Confirmed from the arXiv and publisher records on 19 December
-2026; neither full text has been read by us.
+learning. The supplement of the PRL and the abstract of the NJP paper
+were checked separately on 19 December 2026.
