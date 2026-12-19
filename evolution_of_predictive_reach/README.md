@@ -21,6 +21,7 @@ record of working on it.
 evolution_of_predictive_reach/
   WORKFLOW.md       the working agreement: two pull requests per iteration, roles, code standards
   REVIEWING.md      how to review
+  reproductions/    published models rebuilt, matched to their papers and probed (D022)
   programme/        where the research programme lives, and dated snapshots of it
   knowledge/        what is already known for each question, one file per leaf
   log/
