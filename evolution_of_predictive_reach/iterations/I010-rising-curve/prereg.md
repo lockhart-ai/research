@@ -556,6 +556,12 @@ Would these rules have been chosen without any interest in prediction?
   the order of events does not select against added states.
 - **Fuel in excess.** Removes competition for fuel and with it the erosion
   of shared information (P21 to P23). Declared as a restriction.
+- **Memory is charged only through the price of a copy.** `cost_per_state`
+  is set by hand. Writing, resetting and maintaining an internal state cost
+  nothing, and no heat is counted, so the boundary is open in the sense of
+  Takahashi and Hayashi 2026 (Proposition 1): information held and
+  dissipation inside the reactor need not be linked. No statement about
+  information per unit of dissipation is made or tested.
 - **The sources** were chosen by us to differ in how much there is to
   know. The levels are computed and not assigned, but the sources are
   ours, as in X11 at one remove.
@@ -602,3 +608,11 @@ before that is an addendum with its reason.
 | (Consequence of the above, my addition) | Scores are pooled by *behaviour* (the table restricted to the occupied class with indistinguishable states merged), and every behaviour at a final-window census that lacks support in the run is verified by held-out replay. Without this, shadow populations, which are spread over very many rare tables, would be almost wholly unverified and every bound would be vacuous. |
 | Limit what the reciprocal contests diagnose | Agreement and contradiction are symmetric (16 of 20 either way; otherwise inconclusive). The reading is confined to the tested pair, source and costs. Endpoints stand by themselves. An appearance-and-loss record per level distinguishes never appeared, appeared below 1%, and reached 1% and was lost; a stall is not ascribed to discovery unless the level never appeared. |
 | V1 to V4 cannot supply 20 blocks of 10,000 epochs | Separate validation windows are stated for F1 to F4 and V1 to V4. |
+
+## Addition of 19 December, before any third review
+
+Not in answer to a review. The programme owner supplied Takahashi and
+Hayashi 2026 (arXiv:2602.05463). Its open-boundary result is added to the
+declared limits: one bullet under "Check on built-in answers" here, and one
+under "What this iteration does not test" in `brief.md`. No rule, run,
+statistic, threshold or prediction is changed.

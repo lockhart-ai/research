@@ -265,6 +265,17 @@ starts after this.
   total dissipation rises depends on what happens to unused fuel downstream,
   outside the reactor. No claim is made, and Still's bound is not tested:
   the kinetics are coarse, with irreversible steps and no heat accounting.
+- **Information per unit of dissipation.** An added internal state is fresh
+  memory. Its only charge is a higher price for a copy, set by hand; nothing
+  is charged for writing, resetting or maintaining a state, and no heat is
+  counted. Where fresh memory enters a boundary uncharged, information
+  gained and dissipation inside the boundary need not be linked at all
+  (Takahashi and Hayashi 2026, Proposition 1; note in
+  `literature/notes/takahashi2026-physical-intelligence.md` on `main`). So
+  this iteration can relate held information to fuel captured, which it
+  counts, and can say nothing about bits per unit of heat or about any
+  Landauer-scale bound. A reactor with heat accounting would have to charge
+  for memory before such a statement could be made.
 - **Competition for fuel.** Excluded by offering fuel in excess.
 - **Other architectures for a record** than a finite table.
 
