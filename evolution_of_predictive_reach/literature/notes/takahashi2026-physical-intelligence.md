@@ -39,7 +39,7 @@ Source reports:
   this inequality and $Z\to X\to W_{\rm post}$ conditional on $W_{\rm pre}$,
   Corollary 1 applies data processing. With zero entropy change it gives
   a Landauer-scale benchmark for dissipated heat.
-  We dispute the first step below.
+  See item 3 under “Our reading” for the scope of the benchmark.
 - **An open boundary (Proposition 1).** If an
   n-bit blank register enters the boundary already initialised, and its
   preparation is not charged, a logically reversible copy writes all of Z
@@ -81,9 +81,14 @@ Our reading:
 3. **Conditional acquisition can exceed the change in information held.**
    Two readings can reveal a change of state that neither reading
    reveals alone. In the [finite example](../../theory/retained-information.md)
-   the conditional quantity is positive while the right side of Lemma 1
-   vanishes. This challenges the lemma under its marginal entropy
-   convention. The conditional data processing step remains valid.
+   $X=Z$. Both conditional quantities are 0.091305 bits, with zero
+   heat and zero change in the learner’s marginal entropy. This refutes
+   Lemma 1 as stated. The proposed heat benchmark for acquired information
+   also fails for this example. [Corollary 1 in v2](https://arxiv.org/html/2602.05463v2)
+   explicitly assumes the lemma’s inequality. The implication and its data
+   processing step survive, but the physical assumptions alone do not
+   establish the premise. For a static target, the change in information
+   held here is zero. The gap is exactly $I(W_{\rm pre};Z\mid W_{\rm post})$.
 4. **I010 asks a different question.** Its diagnostic conditions on the
    last fuel form and targets the next one. It asks whether the state
    adds predictive information given that form. The main score uses the
@@ -98,6 +103,10 @@ Our reading:
    give the equilibrium mechanism behind the example. Their quantity is
    a trajectory information rate. We checked these sections on 19 December
    2026. Neither calculation prices arbitrary predictive memory.
+7. **Accounting boundary.** D015, KL01 and KL07 distinguish a transfer
+   between reservoirs from free energy maintained in a structure. State
+   the boundary and where the captured work goes before comparing either
+   quantity with dissipated heat.
 
 ## Which Goldt and Seifert paper?
 

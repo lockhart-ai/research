@@ -249,9 +249,9 @@ architecture. An equilibrium trajectory can carry information about a signal
 even when any single observation is uninformative
 ([Barato et al. 2013, §V](notes/barato2013-information-vs-entropy.md)).
 Energy costs for particular biochemical sensing tasks are discussed by
-[Mehta and Schwab 2012](https://doi.org/10.1073/pnas.1207814109) and
+[Mehta and Schwab 2012](https://doi.org/10.1073/pnas.1207814109) (not read in full) and
 [Lang et al. 2014](https://doi.org/10.1103/PhysRevLett.113.148103)
-(neither read in full). The thermodynamic learning rate in a bipartite
+(not read in full). The thermodynamic learning rate in a bipartite
 sensor at steady state is bounded by entropy production
 ([Barato et al. 2014](https://doi.org/10.1088/1367-2630/16/10/103024) (not
 read in full)), though the physical meaning of that learning rate has been questioned

@@ -28,11 +28,13 @@ Changes to the programme or to the method, newest first, each with what prompted
 
 ## Pending synthesis
 
-- **2026-12-19 · Proposed for review.** Distinguish information held in the
-  present state from what an observer can infer from a history and what
-  actions reveal (Q0.1). Ask when a history becomes a local predictive
-  record (Q2.3). Match each thermodynamic bound to the information
-  variable and physical boundary it assumes (Q1.3). Prompted by the
-  [finite counterexample](../theory/retained-information.md) and
-  [alert C27](../literature/alerts.md). The I010 calibration is proposed
-  for later review. The fundamental question and order of inquiry stay fixed.
+- **2026-12-19 · Proposed for review.** Following the owner’s clarification
+  during review of [PR #4](https://github.com/lockhart-ai/research/pull/4), compare how
+  much the structure, its environmental traces and the two together predict
+  over time (Q0.1, Q2.3 and section 4). A gain may depend on their relation.
+  Separate records physically present from an observer’s history, and
+  distinguish information expressed in a preparation from the return it
+  earns. Match thermodynamic bounds to their stated variable and boundary
+  (Q1.3). See the [analytic checks](../theory/retained-information.md)
+  and [C27](../literature/alerts.md). The I010 patch awaits review when
+  that proposal resumes. The owner’s statement and order of inquiry stand.

@@ -1,7 +1,8 @@
 """Analytic checks for retained-information.md, with no population runs.
 
-The thermal example uses a signal and two readings. The fuel example
-uses successive forms and their encodings as internal states.
+The record checks score a structure and a trace against the same delivery.
+The thermal example uses a signal and two readings. The fuel checks use
+successive forms and compare preparations of the same counter.
 All entropies are in bits. Each calculation uses the finite joint law,
 independently of the planned estimator and the design scripts.
 """
@@ -44,7 +45,83 @@ def probability_of_triple(forms):
     return fsum(likelihood(regimes) for regimes in BIT_TRIPLES)
 
 
+def predictive_scores(law):
+    """Predict a target (column 2) from either column alone and from both."""
+    target_entropy = entropy(law, 2)
+
+    def information(*columns):
+        return entropy(law, *columns) + target_entropy - entropy(law, *columns, 2)
+
+    return information(0), information(1), information(0, 1)
+
+
+def orientation_law(error_probability):
+    """Return probabilities for (orientation, mark, next delivery site)."""
+    law = {}
+    for orientation, mark, site in BIT_TRIPLES:
+        reported_correctly = mark == int(orientation == site)
+        likelihood = 1 - error_probability if reported_correctly else error_probability
+        if likelihood:
+            law[orientation, mark, site] = FAIR_PROBABILITY**2 * likelihood
+    return law
+
+
+# Rows give regime 0 and regime 1 for each pre-arrival counter value.
+COUNTER_WEIGHTS = ((1039, 79), (373, 157), (157, 373), (79, 1039))
+
+
+def counter_step(prepared_forms):
+    """Compute the next joint law and the current action and success rates."""
+    stationary = {(state, regime): count for state, row in enumerate(COUNTER_WEIGHTS)
+                  for regime, count in enumerate(row)}
+    normalizer = sum(stationary.values())
+    stationary = {pair: count / normalizer for pair, count in stationary.items()}
+    ceiling = len(COUNTER_WEIGHTS) - 1
+    updated = Counter()
+    readings = Counter()
+    for (state, regime), mass in stationary.items():
+        for arriving in (0, 1):
+            emission = (1 - EMISSION_ERROR_PROBABILITY if regime == arriving
+                        else EMISSION_ERROR_PROBABILITY)
+            next_state = min(state + 1, ceiling) if arriving else max(state - 1, 0)
+            readings[state, prepared_forms[state], arriving] += mass * emission
+            updated[next_state, regime] += mass * emission * (1 - REGIME_SWITCH_PROBABILITY)
+            updated[next_state, 1 - regime] += mass * emission * REGIME_SWITCH_PROBABILITY
+    match = fsum(mass for (_, prepared, arriving), mass in readings.items() if arriving == prepared)
+    return stationary, updated, predictive_scores(readings), match
+
+
 class RetainedInformationTests(TestCase):
+    def test_copying_or_relocating_a_cue_never_doubles_it(self):
+        # One reliable cue predicts the delivery. Zero denotes a constant store.
+        for internal, external in ((False, True), (True, True), (True, False)):
+            law = {(site if internal else 0, site if external else 0, site): FAIR_PROBABILITY
+                   for site in (0, 1)}
+            self.assertEqual(predictive_scores(law), (int(internal), int(external), 1))
+
+    def test_joint_prediction_can_change_with_both_individual_scores_fixed(self):
+        for error, expected in ((0.5, 0), (0.25, 0.188721875541), (0, 1)):
+            law = orientation_law(error)
+            self.assertAlmostEqual(fsum(law.values()), 1)
+            self.assertAlmostEqual(entropy(law, 0, 1), 2)
+            internal, trace, joint = predictive_scores(law)
+            self.assertAlmostEqual(internal, 0)
+            self.assertAlmostEqual(trace, 0)
+            self.assertAlmostEqual(joint, expected, places=10)
+
+    def test_reversing_preparation_preserves_information_and_reverses_capture(self):
+        for prepared, expected in (((0, 0, 1, 1), 0.678398058252),
+                                   ((1, 1, 0, 0), 0.321601941748)):
+            stationary, updated, scores, match = counter_step(prepared)
+            self.assertEqual(set(updated), set(stationary))
+            for pair, mass in stationary.items():
+                self.assertAlmostEqual(updated[pair], mass, places=12)
+            held, action, joint = scores
+            self.assertAlmostEqual(held, 0.102903608739, places=10)
+            self.assertAlmostEqual(action, 0.093884989715, places=10)
+            self.assertAlmostEqual(joint, held, places=12)
+            self.assertAlmostEqual(match, expected, places=10)
+
     def test_two_readings_can_inform_when_neither_endpoint_does(self):
         readings = {}
         for signal, before, after in BIT_TRIPLES:
