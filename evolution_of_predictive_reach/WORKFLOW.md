@@ -141,6 +141,9 @@ permission prompt waits for the owner.
   work in this environment.
 - Astra posts through the owner's GitHub account and signs each review
   "Astra · Independent review" with the commit reviewed.
+- The coordinating session is called Pyxis (the compass) and signs its
+  pull request comments "Pyxis · Coordinating session". It posts through
+  the same account, so the signature is how the two are told apart.
 - **A watcher after every pull request.** As soon as the coordinating
   session opens a pull request, or pushes a revision in answer to a review,
   it sets a check that runs every five minutes: read the pull request's
@@ -150,3 +153,6 @@ permission prompt waits for the owner.
   nothing new it stops and the session tells the owner.
 - The coordinating session also reads open threads at the start of each
   working session and when the owner says a review is in.
+- The owner can switch the watcher off, for instance while he is talking
+  with the reviewer about something else. It then stays off until he says
+  a review is in.
