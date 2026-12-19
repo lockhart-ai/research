@@ -11,6 +11,24 @@ How to read it:
 - **Labels in section 4.** Every item is one of: **Definition**; **Known result** (with source and conditions); **Conjecture (ours)**; **Open choice** (a decision for the owner, listed in section 6).
 - **"Unsure"** marks a point where this draft does not know, or where the literature has no settled definition. These are collected in Appendix A.
 
+## How to read this
+
+It is long because every phrase gets five parts. The owner needs three
+places: section 0 (his words, unchanged), section 6 (thirteen choices only
+he can make, in plain language), and the boxed statements in sections 4.1
+and 4.2. Everything else is there so that each choice and each statement
+can be checked against a source.
+
+Reading level, stated once: no paper's full text was read directly for
+this draft. Unmarked citations rest on a note in `literature/notes/` that
+records a full read. Every other citation carries "(not read in full)",
+and equations taken through a fetch tool's summary were not checked
+against the source's own text.
+
+Added by the coordinating session on review, 19 December: the correction
+to one row of the table under H1 (a lemma since shown to fail as stated),
+and section 3.6a.
+
 ## 0. The owner's words
 
 The passages below are copied from `programme/FUNDAMENTAL-QUESTION.md` without change.
@@ -407,6 +425,31 @@ Three bounds, with their conditions.
 | D | Memory, $I[S_t; X_t]$: "encoded environmental information" without the restriction to the future | A weaker claim. The owner's first clarification uses these words; the fundamental question says "predictive" |
 
 Recommendation: A as the observable, with D reported beside it always (the difference is Still's non-predictive remainder), B as a secondary report where a latent variable is natural, and C kept as the separate test of use (section 3.10). **Unsure:** whether the owner's "encoded environmental information" (first clarification) and "predictive information" (fundamental question) are meant as the same quantity. Choice 3 in section 6. The lead $\tau$ and the target map $f$ have no canonical choice; the programme requires that they be justified by physical timescales independently of their consequences for prediction (leaf 0.2).
+
+### 3.6a Three quantities that are easily run together
+
+Added on review, from the independent reviewer's derivation
+(`theory/retained-information.md`, pull request 4; pending merge).
+
+Let $S_t$ be a structure's present state, $S_{t'}$ an earlier state of the
+same structure, $B_t = b(S_t)$ what the structure does (its action or
+preparation), and $Y$ the declared future.
+
+| Quantity | Formula | What it answers |
+| --- | --- | --- |
+| Held in the present state | $I[S_t; Y]$ | What can be predicted from the structure as it stands. This is the observable of section 3.6 and the only one that counts as held by the structure |
+| Available to an observer who also kept an earlier reading | $I[S_t, S_{t'}; Y]$ | What watching the structure over time reveals. It can be positive when $I[S_t;Y]$ and $I[S_{t'};Y]$ are both zero. The chain rule gives $I[S_t;Y]-I[S_{t'};Y] = I[S_t;Y\mid S_{t'}] - I[S_{t'};Y\mid S_t]$, so a conditional increment is not a gain in what is held |
+| Carried by the action | $I[B_t; Y]$ | What the structure's behaviour reveals. $I[S_t;Y] = I[B_t;Y] + I[S_t;Y\mid B_t]$: what is held splits into what is acted on and what is held but not acted on |
+
+Consequences for the statements below. The one thing to show (4.1) is a
+claim about the first quantity. A rise that appears only in the second is
+not accumulation within a structure. The third bears on choice 7: the
+part not acted on is held without being used, and can be reported
+directly instead of only by intervention.
+
+Status: the identities are exact. Whether the programme adopts this
+three-way report is for the owner (choice 7) and the review of pull
+request 4.
 
 ### 3.7 "progressive accumulation", the typical unit and the frontier
 
@@ -829,7 +872,7 @@ The hypothesis has five sentences. Each is taken in turn.
 | Acquiring | Forming a memory that holds $I_{\mathrm{mem}}$ about an observable releases heat of at least $k_B T\,I_{\mathrm{mem}}$ | Still 2020, eq. 5 | A cyclic engine under external protocols; memory formed at temperature $T$; cycles independent |
 | Acquiring | Measurement costs work of at least the free-energy change of the memory plus $k_B T$ times the information gained | Parrondo 2023 (not read in full), eq. 40 | One bath; an ideal classical measurement |
 | Acquiring | The learning rate is at most the entropy production due to the sensor's jumps | Barato, Hartich and Seifert 2014 (not read in full), eq. 7 | Bipartite steady state; the external process is unaffected by the sensor. Whether the learning rate measures the quality of sensing is disputed (Brittain, Jones and Ouldridge 2017 (not read in full)) |
-| Acquiring | The information a learner gains in an episode is at most its entropy change plus heat over $T$, divided by $k_B \ln 2$, in bits | Takahashi and Hayashi 2026, Lemma 1, restating a result they attribute to Goldt and Seifert 2017 (not read in full) | Learner and data bipartite; local detailed balance; a closed boundary. With an open boundary the bound fails (their Proposition 1) |
+| Acquiring | **Disputed; not a known result.** Takahashi and Hayashi 2026, Lemma 1, bound the information a learner's final state holds about its data *given its initial state* by the learner's entropy change plus heat over $T$. An equilibrium example in which that conditional quantity is 0.0913 bits while heat and entropy change are both zero shows the lemma fails as stated (pull request 4, `theory/retained-information.md`, alert C27; checked independently by the coordinating session). What the cited derivation supports is narrower: for a target that does not change, the *net change* in information held, $I[W';Z]-I[W;Z]$, is bounded in this way | Goldt and Seifert 2017 (not read in full), supplement, through a tool's account | Learner and data bipartite; local detailed balance; static target. With an open boundary even this gives no cap on heat inside the boundary (Takahashi and Hayashi, Proposition 1) |
 | Maintaining | No lower bound per unit time that holds in general is known to the programme (leaf 1.3). In one class of models, records that persist longer without energy barriers go with higher entropy production | Tzelios and Bishop 2021 (not read in full) | An observed trend under numerical optimisation, not a proved inequality |
 | Carrying what is not predictive | The work dissipated in one work step is $k_B T\,(I_{\mathrm{mem}} - I_{\mathrm{pred}})$; over a whole protocol that sum is a lower bound on dissipation | Still et al. 2012; K04 | Section 2.4, assumptions 3 to 6 |
 | Exercising | With memory at temperature $T$ and extraction at $T'$ (the source's symbol), the heat absorbed in extraction is at most $k_B T'\,I_{\mathrm{rel}}$, with $I_{\mathrm{rel}}$ the information about the variable the extraction acts on; one cycle dissipates at least $k_B\,(T\,I_{\mathrm{mem}} - T'\,I_{\mathrm{rel}})$ | Still 2020, eqs. 6 and 8 | As the first row. At $T' = T$ the best case is break-even (KL01) |
@@ -1080,6 +1123,8 @@ What follows: the typical structure is a claim about most of them; your remark t
 - (b) Only the part whose removal makes the structure capture less or last less long.
 
 What follows: (a) is simpler to measure and lets "holding" and "using" be tested separately, but passive matter also holds some. (b) is closer to "make consequential use of", and needs an intervention for every measurement. Suggestion: (a) for the curve, (b) as a required second test.
+
+A middle course now exists (section 3.6a): report beside the held amount how much of it shows in what the structure actually does. That needs no intervention. It shows that information is acted on; it does not show that acting on it helps the structure, which still needs (b).
 
 **8. Must every model keep full energy accounts?**
 
