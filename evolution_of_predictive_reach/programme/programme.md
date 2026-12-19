@@ -197,6 +197,7 @@ A result counts only if the system and the observation were specified separately
 
 - **The system.** Describe the sources of free energy, the local interactions, the rates and the physical constraints. State what is assumed about memory, reproduction and variation.
 - **The observation.** Fix a rule for identifying a subsystem and its environment, the future to be predicted and the time over which a gain must persist. Mutual information needs a distribution, so fix also the unit it is estimated over, such as a type of structure tested over repeated histories, and estimate on held-out histories. Choosing these after seeing which records look impressive could manufacture a trend.
+- **The record at the time of prediction.** What can be predicted from the structure as it stands, and what would require watching it over time? Use repeated histories to estimate the distribution. Score the declared present state alone. When a past observation is supplied as well, say who kept it. Report the joint score separately. Two states can lead to the same actions while holding different information.
 - **The partition.** When the states inside and outside a boundary are conditionally independent given the boundary states, the boundary forms a Markov blanket. That gives one way to define a subsystem. It does not by itself give inference, useful work or growth.
 - **Both sides of the partition.** Mutual information is a joint property of a subsystem and its environment. A subsystem also alters its environment, and those alterations are a record of past interactions and of the supply that remains. Measure what the subsystem holds, what its traces hold and the flow of information in each direction. A measure of internal state alone undercounts a subsystem that relies on external records. Report separately what a subsystem holds, what the subsystem together with its record holds, and capability scored on a common task. Extent per bit is given per bit held inside the subsystem and per bit held across subsystem and record, with shared storage counted once.
 - **The check.** Would we have chosen the same rules if we had never been interested in the evolution of intelligence?
@@ -259,7 +260,7 @@ Let C(I) denote the least power needed to acquire, hold, renew and use I bits of
 
 The cost has four parts, and each has a different physical account.
 
-- **Acquiring.** The rate of mutual information between the trajectories of a signal and a sensor is not bounded by entropy production; a different rate, the learning rate, is. Sensory adaptation trades energy dissipation against the speed and accuracy of adaptation. For sensing precision itself, time, read-out molecules and fuel each set a limit and do not substitute for one another.
+- **Acquiring.** In bipartite sensor models the thermodynamic learning rate can be bounded by entropy production. Information shared by the two trajectories can be positive even at equilibrium. A comparison of two observations can also reveal something that neither observation retains alone ([finite example](../theory/retained-information.md)). Sensory adaptation trades energy dissipation against the speed and accuracy of adaptation. For sensing precision itself, time, read-out molecules and fuel each set a limit and do not substitute for one another.
 - **Holding.** A record must stay reliable against noise from observation until use. Landauer’s analysis concerns logically irreversible operations, and it sets no price on storage per unit time. Three results on the cost of holding a record over time exist, and none is universal. A record left in the environment moves the holding cost off the subsystem, at the price of being readable by others and exposed to disturbance.
 - **Carrying what is not predictive.** Still and colleagues show that the part of a record carrying no predictive information sets a lower bound on dissipation. A record that retains more than it uses about the future pays for the difference.
 - **Using by a deadline.** Slower operation can cost less and miss the event that made the prediction valuable.
@@ -336,7 +337,11 @@ Literature: Kauffman (1986); Eigen (1971); Vasas et al. (2010).
 
 Localization asks why information about an extended environment becomes concentrated within particular persistent structures, when it could as well be spread through a medium or a population.
 
-It cannot be taken for granted. In the reaction-diffusion model the information that mattered to persistence was held in how many pulses a region carried. Whether a pulse holds more about the feed than the medium around it is unresolved: the first comparison was made at the ceiling, where both hold everything there is, and with lag, noise or pulse age counted pulses can hold more (I001).
+**When does information visible in the history of a physical system come to be retained in the present state of one of its parts?** A signal can change how often a molecule switches between two states while leaving the probability of finding it in either state unchanged. Watching the switches then tells us something that inspecting the molecule once cannot.
+
+One hypothesis is that a flow of free energy can maintain a local record of those changes long enough to predict what comes next. Compare structures on the same histories at the same lead. Measure what the present state predicts alone and what an observer gains by also seeing the earlier observations. If a rise requires access to the history and the present state alone shows no gain within a declared tolerance, the comparison gives no evidence of local accumulation. A rise in the local score still leaves open what paid for retention and whether the record affects persistence (leaf 6.3).
+
+Localization cannot be taken for granted. In the reaction-diffusion model the information that mattered to persistence was held in how many pulses a region carried. Whether a pulse holds more about the feed than the medium around it is unresolved: the first comparison was made at the ceiling, where both hold everything there is, and with lag, noise or pulse age counted pulses can hold more (I001).
 
 Three candidate reasons, none yet tested here.
 
@@ -348,7 +353,7 @@ A test varies three things independently: who can read a record, the delay betwe
 
 The opposite case is also real: a record left in the environment can do work no single structure does (leaf 3.2). The question is what decides between them, and what should be measured is both: what a structure holds, and what the structure together with its record holds (leaf 0.1).
 
-Literature: Krakauer et al. (2020), to be verified; Kolchinsky and Wolpert (2018).
+Krakauer et al. (2020, to be verified) and Kolchinsky and Wolpert (2018) bear on localization. [Barato et al. (2013), §V](https://arxiv.org/pdf/1212.3186#page=5) study information in trajectories.
 
 ## 3 Why would it keep accumulating?
 

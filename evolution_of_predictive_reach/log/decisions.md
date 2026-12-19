@@ -25,3 +25,14 @@ Changes to the programme or to the method, newest first, each with what prompted
 | D003 | 2026-12-17 | Terms follow the literature: self-organisation, subsystem and environment, semantic information, sustained accumulation. The four standards are existence, self-organisation, robustness and explanation. | Loose terms in earlier drafts were not meant as specifications |
 | D002 | 2026-12-17 | The root splits into acquisition, function, self-reinforcement and generalisation. Acquisition has precedents in driven matter, so the first new target is function. | Restating the root in the literature's terms |
 | D001 | 2026-12-17 | The programme hangs from one root question. Limits collapse to one question, a leaf on the cost of prediction is added, standards move to the front, and prevalence, intelligence and the holographic analogy become implications. | Audit of the 27-page question tree against the central hypotheses |
+
+## Pending synthesis
+
+- **2026-12-19 · Proposed for review.** Distinguish information held in the
+  present state from what an observer can infer from a history and what
+  actions reveal (Q0.1). Ask when a history becomes a local predictive
+  record (Q2.3). Match each thermodynamic bound to the information
+  variable and physical boundary it assumes (Q1.3). Prompted by the
+  [finite counterexample](../theory/retained-information.md) and
+  [alert C27](../literature/alerts.md). The I010 calibration is proposed
+  for later review. The fundamental question and order of inquiry stay fixed.
