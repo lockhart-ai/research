@@ -5,10 +5,24 @@ The linked derivation and literature note accompany this patch on the
 programme branch. Check against the current proposal before applying.
 
 diff --git a/evolution_of_predictive_reach/iterations/I010-rising-curve/brief.md b/evolution_of_predictive_reach/iterations/I010-rising-curve/brief.md
-index 79c7cfe3c7f25decdae875a11a5901170ccd5e6b..cc7cd47e9234414ee6f35e8c347581195edb9e7c 100644
+index 79c7cfe3c7f25decdae875a11a5901170ccd5e6b..c79a313de66b9fc0f68e2e1adae9eedf1557f25f 100644
 --- a/evolution_of_predictive_reach/iterations/I010-rising-curve/brief.md
 +++ b/evolution_of_predictive_reach/iterations/I010-rising-curve/brief.md
-@@ -146,6 +146,13 @@ in this quantity is not evidence of tracking, since by the chain rule any
+@@ -54,10 +54,9 @@ does pose it and measures the curve to the standard the programme set.
+ Whichever way it comes out:
+
+ - **The curve rises beyond both controls and stops where predicted.** The
+-  programme has its object: a system, a measurement and a quantitative
+-  condition for accumulation. Steps 3 to 5 of the order of inquiry (use,
+-  cause, where the next opportunity comes from) then have something to act
+-  on.
++  observed curve agrees with the benchmark’s predicted endpoint. Whether
++  the extra record actually pays remains a separate question for steps
++  3 to 5 on use, cause and the next opportunity.
+ - **It rises but stops short of, or beyond, the prediction.** The condition
+   is wrong or incomplete, and the manner of failure says which part: the
+   account of what pays, or the account of what variation can reach in the
+@@ -146,6 +145,16 @@ in this quantity is not evidence of tracking, since by the chain rule any
  structure that clears the one-form reader's level already holds something
  beyond the last form (`prereg.md`, Claim 1).
 
@@ -16,13 +30,16 @@ index 79c7cfe3c7f25decdae875a11a5901170ccd5e6b..cc7cd47e9234414ee6f35e8c34758119
 +A structure can store the last two forms and prepare only for the most
 +recent one. Its choices then match a one-form reader even while it holds
 +more information. The [calibration](prereg.md#observation) tests this
-+case before any run. A separate intervention would be needed to find
-+out whether the older form contributes to persistence.
++case before any run. Report what the preparation reveals and the
++fraction captured separately. A separate intervention would be needed to
++find out whether the older form contributes to persistence. The reactor
++leaves no environmental record. Its internal curve cannot settle whether
++a structure and its traces could accumulate a record together.
 +
  ## What the design calculation already shows
 
  Done for this proposal without running any population
-@@ -265,17 +272,14 @@ starts after this.
+@@ -265,17 +274,14 @@ starts after this.
    total dissipation rises depends on what happens to unused fuel downstream,
    outside the reactor. No claim is made, and Still's bound is not tested:
    the kinetics are coarse, with irreversible steps and no heat accounting.
@@ -48,18 +65,20 @@ index 79c7cfe3c7f25decdae875a11a5901170ccd5e6b..cc7cd47e9234414ee6f35e8c34758119
  - **Competition for fuel.** Excluded by offering fuel in excess.
  - **Other architectures for a record** than a finite table.
 
-@@ -298,7 +302,9 @@ starts after this.
+@@ -298,7 +304,11 @@ starts after this.
    applies them, parameter files, tests with known answers.
  - `lib/finite_table_information.py` (Python): exact predictive information
    and prepared fraction of a transition table under a source, with tests
 -  whose answers are known in closed form.
 +  whose answers are known in closed form. Include both readers in
 +  `prereg.md` under "Observation" and their relabelled copies to check
-+  that pooling preserves both information scores and capture.
++  that pooling preserves the information scores and capture. Check that
++  reversing the counter’s preparations preserves their information while
++  reversing success and failure.
  - Before any registered run: the exhaustive table extended to five states
    (and six if it can be done), committed as an addendum. The registered
    bands are recomputed from it by the formulas in `prereg.md` and by nothing
-@@ -314,8 +320,9 @@ starts after this.
+@@ -314,8 +324,12 @@ starts after this.
 
  ## Budget and stop rule
 
@@ -69,13 +88,16 @@ index 79c7cfe3c7f25decdae875a11a5901170ccd5e6b..cc7cd47e9234414ee6f35e8c34758119
 -stop and report. Do not change a parameter after a registered run has been
 -seen. Do not widen the question: the next steps are a separate proposal.
 +About 140 long runs and 100 short ones. Pooling only by relabelling may
-+increase the number of rare groups. Report how many need replay and the
-+time spent on them. Stop and report if a known-answer test fails or a
-+comparison with the exact value triggers the stop rule in `prereg.md`.
++increase the number of rare groups. Before registered runs, use a permitted
++small test to measure group counts and replay time separately for real
++structures and shadows. Put the estimate in the addendum without examining
++curves. Report actual counts and times alongside it after the runs.
++Stop and report if a known-answer test fails or a comparison with the
++exact value triggers the stop rule in `prereg.md`.
 +Keep all parameters fixed after seeing a registered run. The next steps
 +belong in a separate proposal.
 diff --git a/evolution_of_predictive_reach/iterations/I010-rising-curve/prereg.md b/evolution_of_predictive_reach/iterations/I010-rising-curve/prereg.md
-index 01721d320cc822e3a6b593f1ed9e147a8b27afb4..c649fb6e3c7dbcc67f1a3c4021798e63036aef66 100644
+index 01721d320cc822e3a6b593f1ed9e147a8b27afb4..08eb7e05e26f51bc8bdbffbe4c713eaa2e9868fb 100644
 --- a/evolution_of_predictive_reach/iterations/I010-rising-curve/prereg.md
 +++ b/evolution_of_predictive_reach/iterations/I010-rising-curve/prereg.md
 @@ -6,7 +6,7 @@ scope: possibility of holding a record, copying and variation supplied; selectio
@@ -87,7 +109,7 @@ index 01721d320cc822e3a6b593f1ed9e147a8b27afb4..c649fb6e3c7dbcc67f1a3c4021798e63
  verdict: pending
  ---
 
-@@ -147,12 +147,26 @@ the sensitivity bounds below; no allowance is made for them and no decision
+@@ -147,55 +147,91 @@ the sensitivity bounds below; no allowance is made for them and no decision
  about excluding them is left until after the runs. Their fraction is
  reported.
 
@@ -112,6 +134,12 @@ index 01721d320cc822e3a6b593f1ed9e147a8b27afb4..c649fb6e3c7dbcc67f1a3c4021798e63
 +- Both fuel-labelled transitions out of every internal state.
 +- The actual prepared form of each state.
 +
++Try each internal state as the root of a breadth-first traversal, following
++form 0 before form 1. Number states in discovery order. For each numbering
++write the rows in that order, each containing the two successor numbers,
++prepared form and membership flags in fixed source-state order. Choose
++the lexicographically smallest list of rows. Break ties by the original
++root index and keep the resulting mapping fixed for that table and class.
 +Map each observed internal state to that numbering before pooling counts.
 +If the mapping cannot be established, keep the table and class separate.
 +This preserves the joint law up to renaming. Equal preparations alone
@@ -120,7 +148,9 @@ index 01721d320cc822e3a6b593f1ed9e147a8b27afb4..c649fb6e3c7dbcc67f1a3c4021798e63
 
  **Future to be predicted and lead.** The fuel form that arrives in the next
  epoch. Lead: one epoch.
-@@ -161,19 +175,19 @@ epoch. Lead: one epoch.
+
+-**Three quantities, kept apart.**
++**Quantities, kept apart.**
 
  | Name | Definition | Role |
  | --- | --- | --- |
@@ -128,10 +158,19 @@ index 01721d320cc822e3a6b593f1ed9e147a8b27afb4..c649fb6e3c7dbcc67f1a3c4021798e63
 -| Information beyond the last form | The same, conditional on the previous fuel form: what the state says about the next form once the last form is known. Exactly zero for every table under `one_step`. | Primary diagnostic for accumulation beyond tracking. |
 +| Held predictive information | $I(S;Y)$ in bits. S is the full value of `internal_state` before arrival and Y is the arriving form. Compute the stationary joint law in the occupied closed class. A held-out history supplies repeated observations. Only S is used to predict Y. | Primary. All claims. |
 +| Information beyond the last form | $I(S;Y\mid L)$, where L is the previous fuel form. The observer is given L in this diagnostic. Exactly zero for every table under `one_step`. | Primary diagnostic for a record beyond tracking. Never add it to the held score. |
++| Information in preparation | $I(B;Y)$, where $B$ is the form actually prepared from $S$. | Report with each held score. |
++| Residual | $I(S;Y\mid B)=I(S;Y)-I(B;Y)$ within each score group. | Absent from the current preparation. It could affect a later one. |
++| Prepared fraction | $\Pr(B=Y)$ using the actual mapping, without optimising the labels. | Report the expected match separately from realised capture. |
  | Table capability | The value for the table started in internal state 0. | Reported. No claim rests on it. |
 
 -**Verifying the scores the claims rest on.** An exact score is confirmed
 -for a behaviour in one of two ways.
++Report all three preparation diagnostics for both populations using the
++same stationary law as the held score. Calculate the residual before any
++population summary. Shadows can match but never capture. Realised capture
++is recorded only for real structures and depends on matching only in the
++preparation arms. Charge, losses and births come from the run ledger.
++
 +**Verifying the scores the claims rest on.** Check each score group in
 +one of two ways.
 
@@ -148,10 +187,10 @@ index 01721d320cc822e3a6b593f1ed9e147a8b27afb4..c649fb6e3c7dbcc67f1a3c4021798e63
    from the pooled counts with `lib/mi.py`, with a standard error from a
    jackknife over blocks. It *agrees* if it lies within the larger of 0.003
    bits and three standard errors of the exact value. The same is done for
-@@ -181,21 +195,23 @@ for a behaviour in one of two ways.
-   preparation, for captured fraction against the exact prepared fraction
-   with the evolved prepared forms (within the larger of 0.005 and three
-   standard errors).
+-  information beyond the last form and, in arms with capture by
+-  preparation, for captured fraction against the exact prepared fraction
+-  with the evolved prepared forms (within the larger of 0.005 and three
+-  standard errors).
 -- *Held-out replay.* Every behaviour present at a census of the final
 -  window that is not supported in the run is replayed: driven from an
 -  observed pair by a held-out sequence of 1,000,000 forms (seeds 1019001
@@ -167,6 +206,9 @@ index 01721d320cc822e3a6b593f1ed9e147a8b27afb4..c649fb6e3c7dbcc67f1a3c4021798e63
 -carrying more than 5% of supported structure-epochs disagree, or any
 -replay disagrees, the iteration stops as a measurement failure before
 -claims are drawn.
++  information beyond the last form. For real structures in preparation
++  arms, check realised capture against the exact prepared fraction
++  (within the larger of 0.005 and three standard errors).
 +- *Held-out replay.* Every score group present at a final-window census
 +  without support in the run is replayed from an observed pair on a
 +  held-out sequence of 1,000,000 forms (seeds 1019001 onwards, used
@@ -174,6 +216,12 @@ index 01721d320cc822e3a6b593f1ed9e147a8b27afb4..c649fb6e3c7dbcc67f1a3c4021798e63
 +  margin, with the standard error taken from 20 blocks. Replay checks
 +  the group's stationary calculation. Report it separately from agreement
 +  with realised frequencies.
++
++For the extra diagnostics, use the same counts and margins to check
++preparation information, residual and match fraction for both populations.
++Estimate the residual’s error by taking the difference inside each
++jackknife block deletion. Report failures as unavailable diagnostics.
++They do not change validation of the primary outcomes below.
 +
 +An observation (one structure or shadow at a final-window census) is
 +**verified** if it is settled and its group's score agrees by one of the
@@ -187,7 +235,7 @@ index 01721d320cc822e3a6b593f1ed9e147a8b27afb4..c649fb6e3c7dbcc67f1a3c4021798e63
 
  **Sensitivity bounds on every statistic that makes a claim.** Agreement in
  bulk cannot vouch for the top 1%, which is where the frontier lives. So
-@@ -225,13 +241,36 @@ blocks of 5,000. For V1 to V4 it is the last 50,000 epochs in 10 blocks of
+@@ -225,13 +261,44 @@ blocks of 5,000. For V1 to V4 it is the last 50,000 epochs in 10 blocks of
  *Coverage.* The fractions of structure-epochs verified by each route, and
  unverified, are reported per run for the real population and the shadows.
 
@@ -218,18 +266,77 @@ index 01721d320cc822e3a6b593f1ed9e147a8b27afb4..c649fb6e3c7dbcc67f1a3c4021798e63
 +agreement with the table to within $10^{-8}$ for each exact value before
 +and after pooling. Apply finite-sample corrections and the existing
 +sampling margins only to empirical estimates. Failure stops the
-+measurement. This calibration adds no population arm.
++measurement. Both preparations carry 0.04195798 bits. The residuals
++are zero and 0.02408757 bits respectively.
++
++Also check the [four-state counter](../../theory/retained-information.md#does-the-preparation-pay)
++with prepared forms `[0,0,1,1]` and `[1,1,0,0]`. The scores for held
++information and preparation must stay at 0.10290361 and 0.09388499 bits,
++while the match probability changes from 0.67839806 to 0.32160194. Apply
++the same exact tolerance. These checks add no population arm.
 
  **Census.** Every 2,000 epochs: for every living structure and its shadow,
 -the type, class, behaviour, state count, held predictive information and
 -information beyond the last form.
-+the type, class, score group, state count, held predictive information and
-+information beyond the last form. Mark the group and scores of unsettled
++the type, class, score group, state count, held predictive information,
++information beyond the last form, information in preparation, residual
++and prepared fraction. Mark the group and scores of unsettled
 +structures as unavailable while retaining their census weight.
 
  **Appearance and loss.** For each level of the ladder of a source (nine
  tenths of the held predictive information of the best two-, three- and
-@@ -557,11 +596,11 @@ Would these rules have been chosen without any interest in prediction?
+@@ -272,8 +339,10 @@ charge destroyed at replacement and at decay. The identity opening +
+ captured = closing + spent + destroyed must hold exactly and is a test. Per
+ type: occupied structure-epochs, captures, copies made, charge destroyed.
+
+-**Environment's side.** None. Structures leave no record in the fuel.
+-Declared as a limit (N002 is not addressed).
++**Environment's side.** Structures leave no record in the incoming fuel.
++The previous form available to the observer and the shadow’s table are
++diagnostics. Neither supplies an environmental record to the reader.
++The joint question in programme section 4 stays open (N002).
+
+ ## Runs
+
+@@ -397,13 +466,16 @@ information beyond the last form. So any population in A1 that clears the
+ one-form reader's level by the tolerance of 0.0120 bits already holds at
+ least that much beyond the last form, which is more than that quantity's
+ own tolerance of 0.0078. The two comparisons on information beyond the
+-last form are therefore read as follows, and only as follows.
++last form are therefore read as follows, and only as follows. The direct
++test of the local record is the held score against the one-form reader.
++The conditional diagnostic gives the observer the last form.
+
+ | Real population's value beyond the last form | Its gain over the shadow | Reading |
+ | --- | --- | --- |
+ | Above the tolerance: supported | Supported | Structures hold a record of history beyond the last form, in excess of the matched neutral population. |
+-| Above the tolerance: supported | Not supported or inconclusive | Structures hold a record beyond the last form. An excess over the shadow in that quantity is not established. If the gain in held predictive information is supported, the result is "total gain supported, excess conditional information over shadow unestablished". It is not evidence of tracking only: a real two-form shift register can hold slightly less beyond the last form than a shadow that holds less in total (the reviewer's example: 0.0660 and 0.0241 bits against 0.0524 and 0.0263). |
+-| Not above the tolerance | Any | The real population does not go beyond the last form. Only this outcome is described as tracking. |
++| Above the tolerance: supported | Not supported, inconclusive or unresolved | Structures hold a record beyond the last form. An excess over the shadow in that quantity is not established. If the gain in held predictive information is supported, the result is "total gain supported, excess conditional information over shadow unestablished". It is not evidence of tracking only: a real two-form shift register can hold slightly less beyond the last form than a shadow that holds less in total (the reviewer's example: 0.0660 and 0.0241 bits against 0.0524 and 0.0263). |
++| “Not supported” even at the upper validation bound | Any | Consistent with tracking at this resolution. |
++| Any remaining case | Any | Leave tracking versus a longer record open. |
+
+ A rise in the typical value is accumulation. A rise in the sustained
+ frontier beyond the shadow frontier is the stronger claim, directionality
+@@ -428,6 +500,17 @@ charge captured, less charge destroyed, less the change in stored charge,
+ so equal capture can give unequal births. The benchmark is a prediction to
+ be tested, not a derived optimum.
+
++**What the endpoints test.** They describe the record retained and the
++number of states. Meeting them alone cannot validate a return. Report
++each arm’s held scores beside its preparation diagnostics, realised
++capture and births per occupied epoch. For A1 and A5 compare with the
++one-form reader’s match probability of 0.62. A held gain with unchanged
++capture gives no evidence of additional access. A capture gain with
++no increase in births can be lost to copying costs, displacement or
++decay. Use the charge ledger and the V1–V4 comparison below to assess
++the benchmark for the tested pair. Report these distinctions even when
++the endpoint is met.
++
+ **Endpoint predictions.** "Median state count" is the median over living
+ structures at the censuses of the final window.
+
+@@ -557,11 +640,11 @@ Would these rules have been chosen without any interest in prediction?
  - **Fuel in excess.** Removes competition for fuel and with it the erosion
    of shared information (P21 to P23). Declared as a restriction.
  - **Memory is charged only through the price of a copy.** `cost_per_state`
@@ -246,7 +353,7 @@ index 01721d320cc822e3a6b593f1ed9e147a8b27afb4..c649fb6e3c7dbcc67f1a3c4021798e63
  - **The sources** were chosen by us to differ in how much there is to
    know. The levels are computed and not assigned, but the sources are
    ours, as in X11 at one remove.
-@@ -578,7 +617,7 @@ Quantities set by hand, and why:
+@@ -578,7 +661,7 @@ Quantities set by hand, and why:
  | `largest_state_count` | 16 | Well above every predicted state count; checked not to bind. |
  | Source parameters | as listed | `hidden_regime` chosen from four candidates in the design calculation for the longest ladder with usable differences; `one_step` matched to it; `two_step_delay` at 0.8 for a ladder with large steps. |
  | Tolerance | one tenth of the ceiling | Set here, before any run. |
@@ -255,7 +362,7 @@ index 01721d320cc822e3a6b593f1ed9e147a8b27afb4..c649fb6e3c7dbcc67f1a3c4021798e63
  | Support for a realised estimate | 50,000 structure-epochs in at least 10 of 20 blocks | A floor only. Structures of one type share the fuel, so the uncertainty depends on how many distinct epochs are covered; the jackknife over blocks measures it. |
  | 16 of 20 | | If each replicate showed an outcome with probability one half, 16 or more of 20 would do so with probability 0.006. |
  | Invasion: 200 of 4,000 sites, 100,000 epochs | | About 2,500 turnovers, enough for a 4% difference in copy rate to carry an invader from 5% to a majority many times over. |
-@@ -616,3 +655,13 @@ Hayashi 2026 (arXiv:2602.05463). Its open-boundary result is added to the
+@@ -616,3 +699,15 @@ Hayashi 2026 (arXiv:2602.05463). Its open-boundary result is added to the
  declared limits: one bullet under "Check on built-in answers" here, and one
  under "What this iteration does not test" in `brief.md`. No rule, run,
  statistic, threshold or prediction is changed.
@@ -265,7 +372,9 @@ index 01721d320cc822e3a6b593f1ed9e147a8b27afb4..c649fb6e3c7dbcc67f1a3c4021798e63
 +This supersedes the pooling rule in revision 3. Preparing for the same
 +form on all continuations leaves room for different amounts of retained
 +information. The two readers above differ by more than either A1 tolerance.
-+Verify both populations with the unmerged internal states. More groups
-+may require replay. Keep the coverage report, validation bounds and
-+stop rules even if the frontier is unresolved. The sources, arms, seeds,
-+outcome thresholds and predictions are unchanged.
++Verify both populations with the unmerged internal states. Register
++information in preparation, its residual and the actual match fraction
++alongside held information. Keep the endpoint for retention distinct
++from the test of return. More groups may require replay. Keep the coverage
++report, validation bounds and stop rules even if the frontier is unresolved.
++The sources, arms, seeds, outcome thresholds and predictions are unchanged.
