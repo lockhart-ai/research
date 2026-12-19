@@ -202,3 +202,15 @@ citations. Nothing here should be cited as a source for a claim.
 | Chiuchiù et al. (2018), journal text | arXiv version read through a tool's account | Check the continuous-refresh limit computed in our note before use |
 | Chvykov et al. (2021), journal version in Science | Not opened | Compare with the preprint read in part |
 
+## From Takahashi and Hayashi 2026 (added 2026-12-19)
+
+Raised by `notes/takahashi2026-physical-intelligence.md`. None read in full.
+
+| Work | Status | Why it matters |
+| --- | --- | --- |
+| Goldt S., Seifert U. (2017) "Stochastic Thermodynamics of Learning", Physical Review Letters 118, 010601. https://doi.org/10.1103/PhysRevLett.118.010601 ; arXiv:1611.09428 | In the bibliography as `goldt2017`. arXiv record and abstract read on 2026-12-19 | Information acquired by a learner is bounded by the thermodynamic cost of learning. Needed before any model with heat accounting |
+| Goldt S., Seifert U. (2017) "Thermodynamic efficiency of learning a rule in neural networks", New Journal of Physics. https://doi.org/10.1088/1367-2630/aa89ff ; arXiv:1706.09713 | Abstract read on 2026-12-19 | The same bound for batch and online learning. A separate paper from the one above; the two are easily confused |
+| Finzi M. et al. (2026) "From entropy to epiplexity: Rethinking information for computationally bounded intelligence" | Cited by Takahashi and Hayashi; not looked up | A description-length measure of structural information under a compute budget; a possible operational companion to mutual information |
+| Sagawa T., Ueda M. (2013) "Role of mutual information in entropy production under information exchanges", New Journal of Physics 15, 125012 | Cited by Takahashi and Hayashi; not looked up | Second law with the information reservoir inside the boundary |
+| Klyubin A. S., Polani D., Nehaniv C. L. (2005) "Empowerment: a universal agent-centric measure of control", IEEE CEC | Cited by Takahashi and Hayashi; not looked up | A measure for the environment's side of the relationship (N002) |
+
