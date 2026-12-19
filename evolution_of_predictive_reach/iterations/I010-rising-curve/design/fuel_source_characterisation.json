@@ -1,0 +1,2004 @@
+{
+  "hidden_regime_candidates": [
+    {
+      "name": "hidden_regime",
+      "description": "regime switches with probability 0.02 per epoch; a delivery differs from the regime's usual form with probability 0.3",
+      "information_in_recent_forms_bits": {
+        "0": 0.0,
+        "1": 0.017086283179312878,
+        "2": 0.028683834964357526,
+        "3": 0.03732072974111224,
+        "4": 0.04378897545223367,
+        "5": 0.04872502996892432,
+        "6": 0.052489070746791246,
+        "7": 0.05537868816945871,
+        "8": 0.057592882199610895,
+        "9": 0.059294786969623495,
+        "10": 0.0606008016581501,
+        "11": 0.061604751997296384,
+        "12": 0.062375582644458485,
+        "13": 0.06296806262986965,
+        "14": 0.06342308096273597,
+        "15": 0.06377277667382875,
+        "16": 0.06404137686236386,
+        "17": 0.06424778496735699,
+        "18": 0.06440634024191338
+      },
+      "whole_past_information_bits": {
+        "lower_bound_from_last_18_forms": 0.06440634024191338,
+        "upper_bound_with_hidden_state_before_them_revealed": 0.06548628632085984,
+        "held_by_last_form_alone": 0.017086283179312878
+      },
+      "every_table_with_this_many_states": {
+        "1": {
+          "table_count": 1,
+          "largest_prepared_fraction": 0.5,
+          "predictive_information_of_that_table_bits": 0.0,
+          "information_beyond_last_form_of_that_table_bits": 0.0,
+          "that_table": [
+            [
+              0,
+              0
+            ]
+          ],
+          "largest_predictive_information_bits": 0.0,
+          "largest_information_beyond_last_form_bits": 0.0,
+          "prepared_fraction_of_that_table": 0.5
+        },
+        "2": {
+          "table_count": 16,
+          "largest_prepared_fraction": 0.5768000000000001,
+          "predictive_information_of_that_table_bits": 0.01708628317931289,
+          "information_beyond_last_form_of_that_table_bits": 0.0,
+          "that_table": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "largest_predictive_information_bits": 0.01708628317931289,
+          "largest_information_beyond_last_form_bits": 0.0013031393806842066,
+          "prepared_fraction_of_that_table": 0.5768000000000001
+        },
+        "3": {
+          "table_count": 729,
+          "largest_prepared_fraction": 0.5938416422287391,
+          "predictive_information_of_that_table_bits": 0.0352396196040362,
+          "information_beyond_last_form_of_that_table_bits": 0.02125629472207053,
+          "that_table": [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "largest_predictive_information_bits": 0.035239619604036626,
+          "largest_information_beyond_last_form_bits": 0.02125629472207058,
+          "prepared_fraction_of_that_table": 0.593841642228739
+        },
+        "4": {
+          "table_count": 65536,
+          "largest_prepared_fraction": 0.6221818181818184,
+          "predictive_information_of_that_table_bits": 0.04925360729968122,
+          "information_beyond_last_form_of_that_table_bits": 0.034427283072739755,
+          "that_table": [
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              3,
+              1
+            ]
+          ],
+          "largest_predictive_information_bits": 0.04925360729968162,
+          "largest_information_beyond_last_form_bits": 0.034427283072739935,
+          "prepared_fraction_of_that_table": 0.6221818181818182
+        }
+      },
+      "saturating_counter": {
+        "1": {
+          "prepared_fraction_with_best_prepared_forms": 0.5,
+          "predictive_information_bits": 0.0,
+          "information_beyond_last_form_bits": 0.0
+        },
+        "2": {
+          "prepared_fraction_with_best_prepared_forms": 0.5768000000000001,
+          "predictive_information_bits": 0.01708628317931289,
+          "information_beyond_last_form_bits": 0.0
+        },
+        "3": {
+          "prepared_fraction_with_best_prepared_forms": 0.593841642228739,
+          "predictive_information_bits": 0.03523961960403657,
+          "information_beyond_last_form_bits": 0.02125629472207042
+        },
+        "4": {
+          "prepared_fraction_with_best_prepared_forms": 0.6221818181818183,
+          "predictive_information_bits": 0.04925360729968137,
+          "information_beyond_last_form_bits": 0.034427283072739824
+        },
+        "5": {
+          "prepared_fraction_with_best_prepared_forms": 0.6292434647011538,
+          "predictive_information_bits": 0.05798834994930348,
+          "information_beyond_last_form_bits": 0.04190045118271318
+        },
+        "6": {
+          "prepared_fraction_with_best_prepared_forms": 0.6379686471408648,
+          "predictive_information_bits": 0.06236629648515485,
+          "information_beyond_last_form_bits": 0.04553016261915539
+        },
+        "7": {
+          "prepared_fraction_with_best_prepared_forms": 0.6379995728779724,
+          "predictive_information_bits": 0.0637941432611781,
+          "information_beyond_last_form_bits": 0.04673607623810309
+        },
+        "8": {
+          "prepared_fraction_with_best_prepared_forms": 0.6383787980543405,
+          "predictive_information_bits": 0.06347185380031774,
+          "information_beyond_last_form_bits": 0.046550595053881844
+        }
+      },
+      "tables_drawn_at_random": {
+        "1": {
+          "median_predictive_information_bits": 0.0,
+          "mean_predictive_information_bits": 0.0,
+          "ninety_fifth_percentile_bits": 0.0,
+          "ninety_ninth_percentile_bits": 0.0,
+          "largest_bits": 0.0,
+          "median_beyond_last_form_bits": 0.0,
+          "ninety_ninth_percentile_beyond_last_form_bits": 0.0,
+          "largest_beyond_last_form_bits": 0.0
+        },
+        "2": {
+          "median_predictive_information_bits": 0.0,
+          "mean_predictive_information_bits": 0.0031391618253180237,
+          "ninety_fifth_percentile_bits": 0.01708628317931289,
+          "ninety_ninth_percentile_bits": 0.01708628317931289,
+          "largest_bits": 0.01708628317931289,
+          "median_beyond_last_form_bits": 0.0,
+          "ninety_ninth_percentile_beyond_last_form_bits": 0.0013031393806842066,
+          "largest_beyond_last_form_bits": 0.0013031393806842066
+        },
+        "4": {
+          "median_predictive_information_bits": 0.004103639211836169,
+          "mean_predictive_information_bits": 0.007022866348709322,
+          "ninety_fifth_percentile_bits": 0.022246188884277616,
+          "ninety_ninth_percentile_bits": 0.03473283136345199,
+          "largest_bits": 0.04925360729968138,
+          "median_beyond_last_form_bits": 0.0013031393806839245,
+          "ninety_ninth_percentile_beyond_last_form_bits": 0.021256294722070294,
+          "largest_beyond_last_form_bits": 0.03442728307273968
+        },
+        "8": {
+          "median_predictive_information_bits": 0.009373335537680317,
+          "mean_predictive_information_bits": 0.010974883928539349,
+          "ninety_fifth_percentile_bits": 0.02646476610594932,
+          "ninety_ninth_percentile_bits": 0.03691305029427844,
+          "largest_bits": 0.05300570471723333,
+          "median_beyond_last_form_bits": 0.003326365141810745,
+          "ninety_ninth_percentile_beyond_last_form_bits": 0.021971209964939342,
+          "largest_beyond_last_form_bits": 0.036988011295928325
+        },
+        "16": {
+          "median_predictive_information_bits": 0.013724339288328342,
+          "mean_predictive_information_bits": 0.014577883843972066,
+          "ninety_fifth_percentile_bits": 0.02897760152391499,
+          "ninety_ninth_percentile_bits": 0.03788768601567582,
+          "largest_bits": 0.052367306865365754,
+          "median_beyond_last_form_bits": 0.005833968213228642,
+          "ninety_ninth_percentile_beyond_last_form_bits": 0.0232845527306621,
+          "largest_beyond_last_form_bits": 0.03663275226764958
+        }
+      },
+      "best_known_prepared_fraction_by_state_count": {
+        "1": 0.5,
+        "2": 0.5768000000000001,
+        "3": 0.5938416422287391,
+        "4": 0.6221818181818184,
+        "5": 0.6292434647011538,
+        "6": 0.6379686471408648,
+        "7": 0.6379995728779724,
+        "8": 0.6383787980543405
+      },
+      "predicted_state_count": [
+        {
+          "cost_per_state": 0.005,
+          "fastest_copying_state_count": 6,
+          "relative_copy_rate_by_state_count": {
+            "1": 1.0,
+            "2": 1.1478891089108911,
+            "3": 1.1759819713101138,
+            "4": 1.226064171122995,
+            "5": 1.2339310868773843,
+            "6": 1.2449679424787747,
+            "7": 1.239013663270265,
+            "8": 1.2337897923934849
+          },
+          "margin_over_runner_up": 0.004805660651710397
+        },
+        {
+          "cost_per_state": 0.01,
+          "fastest_copying_state_count": 6,
+          "relative_copy_rate_by_state_count": {
+            "1": 1.0,
+            "2": 1.1422901960784315,
+            "3": 1.1646214731087894,
+            "4": 1.2084685314685317,
+            "5": 1.2105445701869815,
+            "6": 1.215751572853346,
+            "7": 1.2044477917883216,
+            "8": 1.1940047889534888
+          },
+          "margin_over_runner_up": 0.004301372121771729
+        },
+        {
+          "cost_per_state": 0.02,
+          "fastest_copying_state_count": 4,
+          "relative_copy_rate_by_state_count": {
+            "1": 1.0,
+            "2": 1.131415384615385,
+            "3": 1.1428650473081396,
+            "4": 1.1752323232323236,
+            "5": 1.1669606072639578,
+            "6": 1.1620143215780037,
+            "7": 1.1416834462026875,
+            "8": 1.1226661620955645
+          },
+          "margin_over_runner_up": 0.007088256378901647
+        },
+        {
+          "cost_per_state": 0.03,
+          "fastest_copying_state_count": 4,
+          "relative_copy_rate_by_state_count": {
+            "1": 1.0,
+            "2": 1.1209509433962266,
+            "3": 1.1223062229277088,
+            "4": 1.14437012987013,
+            "5": 1.1271665541603277,
+            "6": 1.113741875517103,
+            "7": 1.086181091015391,
+            "8": 1.06053251934834
+          },
+          "margin_over_runner_up": 0.015262674044314695
+        },
+        {
+          "cost_per_state": 0.04,
+          "fastest_copying_state_count": 4,
+          "relative_copy_rate_by_state_count": {
+            "1": 1.0,
+            "2": 1.1108740740740743,
+            "3": 1.102848764139087,
+            "4": 1.1156363636363642,
+            "5": 1.0906886721486668,
+            "6": 1.0701409564943538,
+            "7": 1.0367493059267052,
+            "8": 1.0059302272371426
+          },
+          "margin_over_runner_up": 0.00428697516076193
+        },
+        {
+          "cost_per_state": 0.06,
+          "fastest_copying_state_count": 2,
+          "relative_copy_rate_by_state_count": {
+            "1": 1.0,
+            "2": 1.0918,
+            "3": 1.066901933495701,
+            "4": 1.0637302052785929,
+            "5": 1.0261508808972661,
+            "6": 0.9944805381901718,
+            "7": 0.9525064045783814,
+            "8": 0.9144344945102717
+          },
+          "margin_over_runner_up": 0.023336790123456463
+        },
+        {
+          "cost_per_state": 0.08,
+          "fastest_copying_state_count": 2,
+          "relative_copy_rate_by_state_count": {
+            "1": 1.0,
+            "2": 1.0740413793103452,
+            "3": 1.0344338283984489,
+            "4": 1.0181157024793392,
+            "5": 0.9708327741103517,
+            "6": 0.9310893769082892,
+            "7": 0.8833840239848849,
+            "8": 0.8407915876813266
+          },
+          "margin_over_runner_up": 0.038289110259684955
+        },
+        {
+          "cost_per_state": 0.12,
+          "fastest_copying_state_count": 2,
+          "relative_copy_rate_by_state_count": {
+            "1": 1.0,
+            "2": 1.041961290322581,
+            "3": 0.9780921166120411,
+            "4": 0.9416805896805901,
+            "5": 0.8809408505816153,
+            "6": 0.8308428892997309,
+            "7": 0.7766951321992709,
+            "8": 0.7295757692049607
+          },
+          "margin_over_runner_up": 0.041961290322581
+        }
+      ]
+    },
+    {
+      "name": "hidden_regime",
+      "description": "regime switches with probability 0.02 per epoch; a delivery differs from the regime's usual form with probability 0.25",
+      "information_in_recent_forms_bits": {
+        "0": 0.0,
+        "1": 0.04195797777370058,
+        "2": 0.06604554530872875,
+        "3": 0.08279488692891865,
+        "4": 0.09404560988314045,
+        "5": 0.1019794087996472,
+        "6": 0.10743005807084847,
+        "7": 0.11126708591044951,
+        "8": 0.11391882845888152,
+        "9": 0.11578057292759555,
+        "10": 0.11707075702942493,
+        "11": 0.11797476394986955,
+        "12": 0.11860232905366466,
+        "13": 0.11904142560383235,
+        "14": 0.11934661686924065,
+        "15": 0.11955993689407035,
+        "16": 0.11970833134426535,
+        "17": 0.11981197929578125,
+        "18": 0.11988412571391227
+      },
+      "whole_past_information_bits": {
+        "lower_bound_from_last_18_forms": 0.11988412571391227,
+        "upper_bound_with_hidden_state_before_them_revealed": 0.12017806172475698,
+        "held_by_last_form_alone": 0.04195797777370058
+      },
+      "every_table_with_this_many_states": {
+        "1": {
+          "table_count": 1,
+          "largest_prepared_fraction": 0.5,
+          "predictive_information_of_that_table_bits": 0.0,
+          "information_beyond_last_form_of_that_table_bits": 0.0,
+          "that_table": [
+            [
+              0,
+              0
+            ]
+          ],
+          "largest_predictive_information_bits": 0.0,
+          "largest_information_beyond_last_form_bits": 0.0,
+          "prepared_fraction_of_that_table": 0.5
+        },
+        "2": {
+          "table_count": 16,
+          "largest_prepared_fraction": 0.6199999999999999,
+          "predictive_information_of_that_table_bits": 0.041957977773700375,
+          "information_beyond_last_form_of_that_table_bits": 0.0,
+          "that_table": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "largest_predictive_information_bits": 0.041957977773700375,
+          "largest_information_beyond_last_form_bits": 0.0026510900642470778,
+          "prepared_fraction_of_that_table": 0.6199999999999999
+        },
+        "3": {
+          "table_count": 729,
+          "largest_prepared_fraction": 0.642857142857143,
+          "predictive_information_of_that_table_bits": 0.07920896568795605,
+          "information_beyond_last_form_of_that_table_bits": 0.043621843286895445,
+          "that_table": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "largest_predictive_information_bits": 0.07920896568795642,
+          "largest_information_beyond_last_form_bits": 0.04362184328689553,
+          "prepared_fraction_of_that_table": 0.6428571428571428
+        },
+        "4": {
+          "table_count": 65536,
+          "largest_prepared_fraction": 0.6783980582524274,
+          "predictive_information_of_that_table_bits": 0.10290360873857507,
+          "information_beyond_last_form_of_that_table_bits": 0.06444100170892267,
+          "that_table": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "largest_predictive_information_bits": 0.10290360873857547,
+          "largest_information_beyond_last_form_bits": 0.06444100170892267,
+          "prepared_fraction_of_that_table": 0.6783980582524272
+        }
+      },
+      "saturating_counter": {
+        "1": {
+          "prepared_fraction_with_best_prepared_forms": 0.5,
+          "predictive_information_bits": 0.0,
+          "information_beyond_last_form_bits": 0.0
+        },
+        "2": {
+          "prepared_fraction_with_best_prepared_forms": 0.6199999999999999,
+          "predictive_information_bits": 0.041957977773700375,
+          "information_beyond_last_form_bits": 0.0
+        },
+        "3": {
+          "prepared_fraction_with_best_prepared_forms": 0.6428571428571428,
+          "predictive_information_bits": 0.07920896568795616,
+          "information_beyond_last_form_bits": 0.04362184328689546
+        },
+        "4": {
+          "prepared_fraction_with_best_prepared_forms": 0.6783980582524273,
+          "predictive_information_bits": 0.10290360873857513,
+          "information_beyond_last_form_bits": 0.06444100170892225
+        },
+        "5": {
+          "prepared_fraction_with_best_prepared_forms": 0.6844734819369718,
+          "predictive_information_bits": 0.11460013862434663,
+          "information_beyond_last_form_bits": 0.07361576712824786
+        },
+        "6": {
+          "prepared_fraction_with_best_prepared_forms": 0.6917086029235562,
+          "predictive_information_bits": 0.11856444656470361,
+          "information_beyond_last_form_bits": 0.07666483732500734
+        },
+        "7": {
+          "prepared_fraction_with_best_prepared_forms": 0.6895686294493848,
+          "predictive_information_bits": 0.11834314649337399,
+          "information_beyond_last_form_bits": 0.07663830283593512
+        },
+        "8": {
+          "prepared_fraction_with_best_prepared_forms": 0.6877167618536345,
+          "predictive_information_bits": 0.11616658261503088,
+          "information_beyond_last_form_bits": 0.07524029289265619
+        }
+      },
+      "tables_drawn_at_random": {
+        "1": {
+          "median_predictive_information_bits": 0.0,
+          "mean_predictive_information_bits": 0.0,
+          "ninety_fifth_percentile_bits": 0.0,
+          "ninety_ninth_percentile_bits": 0.0,
+          "largest_bits": 0.0,
+          "median_beyond_last_form_bits": 0.0,
+          "ninety_ninth_percentile_beyond_last_form_bits": 0.0,
+          "largest_beyond_last_form_bits": 0.0
+        },
+        "2": {
+          "median_predictive_information_bits": 2.402569877861188e-16,
+          "mean_predictive_information_bits": 0.0077819300031601625,
+          "ninety_fifth_percentile_bits": 0.041957977773700375,
+          "ninety_ninth_percentile_bits": 0.041957977773700375,
+          "largest_bits": 0.041957977773700375,
+          "median_beyond_last_form_bits": 0.0,
+          "ninety_ninth_percentile_beyond_last_form_bits": 0.0026510900642470778,
+          "largest_beyond_last_form_bits": 0.0026510900642470778
+        },
+        "4": {
+          "median_predictive_information_bits": 0.010362088384314225,
+          "mean_predictive_information_bits": 0.017042684499988355,
+          "ninety_fifth_percentile_bits": 0.052822539171065434,
+          "ninety_ninth_percentile_bits": 0.07823168997134727,
+          "largest_bits": 0.10290360873857526,
+          "median_beyond_last_form_bits": 0.0026510900642469845,
+          "ninety_ninth_percentile_beyond_last_form_bits": 0.04362184328689535,
+          "largest_beyond_last_form_bits": 0.06444100170892239
+        },
+        "8": {
+          "median_predictive_information_bits": 0.02296819737088175,
+          "mean_predictive_information_bits": 0.026184479916086013,
+          "ninety_fifth_percentile_bits": 0.0606989620982195,
+          "ninety_ninth_percentile_bits": 0.08158489042789777,
+          "largest_bits": 0.10704526208642416,
+          "median_beyond_last_form_bits": 0.006913713999824947,
+          "ninety_ninth_percentile_beyond_last_form_bits": 0.04406077193045865,
+          "largest_beyond_last_form_bits": 0.06676019312912326
+        },
+        "16": {
+          "median_predictive_information_bits": 0.03292035683200053,
+          "mean_predictive_information_bits": 0.034357334137822056,
+          "ninety_fifth_percentile_bits": 0.06555404602042039,
+          "ninety_ninth_percentile_bits": 0.08260036444824931,
+          "largest_bits": 0.10491699723877691,
+          "median_beyond_last_form_bits": 0.012049797847992802,
+          "ninety_ninth_percentile_beyond_last_form_bits": 0.045490452552958034,
+          "largest_beyond_last_form_bits": 0.06543532525903184
+        }
+      },
+      "best_known_prepared_fraction_by_state_count": {
+        "1": 0.5,
+        "2": 0.6199999999999999,
+        "3": 0.642857142857143,
+        "4": 0.6783980582524274,
+        "5": 0.6844734819369718,
+        "6": 0.6917086029235562,
+        "7": 0.6895686294493848,
+        "8": 0.6877167618536345
+      },
+      "predicted_state_count": [
+        {
+          "cost_per_state": 0.005,
+          "fastest_copying_state_count": 6,
+          "relative_copy_rate_by_state_count": {
+            "1": 1.0,
+            "2": 1.2338613861386134,
+            "3": 1.2730471498944407,
+            "4": 1.3368432324386066,
+            "5": 1.3422358036032322,
+            "6": 1.3498391183265512,
+            "7": 1.3391622658872109,
+            "8": 1.329144895505582
+          },
+          "margin_over_runner_up": 0.0056646639159139145
+        },
+        {
+          "cost_per_state": 0.01,
+          "fastest_copying_state_count": 6,
+          "relative_copy_rate_by_state_count": {
+            "1": 1.0,
+            "2": 1.2278431372549017,
+            "3": 1.2607489597780863,
+            "4": 1.3176577669902916,
+            "5": 1.3167966033454124,
+            "6": 1.3181616772694185,
+            "7": 1.3018024593343525,
+            "8": 1.2862850545780942
+          },
+          "margin_over_runner_up": 0.0003824288003688725
+        },
+        {
+          "cost_per_state": 0.02,
+          "fastest_copying_state_count": 4,
+          "relative_copy_rate_by_state_count": {
+            "1": 1.0,
+            "2": 1.216153846153846,
+            "3": 1.2371967654986527,
+            "4": 1.2814185544768073,
+            "5": 1.269387184683111,
+            "6": 1.2598978124679059,
+            "7": 1.2339649158567938,
+            "8": 1.2094329260184606
+          },
+          "margin_over_runner_up": 0.009478093003357113
+        },
+        {
+          "cost_per_state": 0.03,
+          "fastest_copying_state_count": 4,
+          "relative_copy_rate_by_state_count": {
+            "1": 1.0,
+            "2": 1.2049056603773582,
+            "3": 1.214941022280472,
+            "4": 1.2477678571428574,
+            "5": 1.226100324165358,
+            "6": 1.2075590864597676,
+            "7": 1.1739763443518452,
+            "8": 1.1424972011439412
+          },
+          "margin_over_runner_up": 0.01767190869331925
+        },
+        {
+          "cost_per_state": 0.04,
+          "fastest_copying_state_count": 4,
+          "relative_copy_rate_by_state_count": {
+            "1": 1.0,
+            "2": 1.1940740740740738,
+            "3": 1.1938775510204085,
+            "4": 1.2164378975560768,
+            "5": 1.1864207020240845,
+            "6": 1.160285398452417,
+            "7": 1.1205490228552504,
+            "8": 1.083674897466333
+          },
+          "margin_over_runner_up": 0.01872900849919601
+        },
+        {
+          "cost_per_state": 0.06,
+          "fastest_copying_state_count": 2,
+          "relative_copy_rate_by_state_count": {
+            "1": 1.0,
+            "2": 1.1735714285714283,
+            "3": 1.1549636803874097,
+            "4": 1.1598418415283436,
+            "5": 1.1162182936202927,
+            "6": 1.078251645733779,
+            "7": 1.029496827065279,
+            "8": 0.9851077940065577
+          },
+          "margin_over_runner_up": 0.011837464860720015
+        },
+        {
+          "cost_per_state": 0.08,
+          "fastest_copying_state_count": 2,
+          "relative_copy_rate_by_state_count": {
+            "1": 1.0,
+            "2": 1.1544827586206896,
+            "3": 1.1198156682027653,
+            "4": 1.1101059135039721,
+            "5": 1.0560448007027567,
+            "6": 1.0095206637262715,
+            "7": 0.9547873330837636,
+            "8": 0.9057732960999089
+          },
+          "margin_over_runner_up": 0.03095785440612997
+        },
+        {
+          "cost_per_state": 0.12,
+          "fastest_copying_state_count": 2,
+          "relative_copy_rate_by_state_count": {
+            "1": 1.0,
+            "2": 1.1199999999999999,
+            "3": 1.0588235294117652,
+            "4": 1.0267646287063767,
+            "5": 0.9582628747117605,
+            "6": 0.900829808458585,
+            "7": 0.8394748532427294,
+            "8": 0.7859620135470109
+          },
+          "margin_over_runner_up": 0.05777777777777726
+        }
+      ]
+    },
+    {
+      "name": "hidden_regime",
+      "description": "regime switches with probability 0.05 per epoch; a delivery differs from the regime's usual form with probability 0.25",
+      "information_in_recent_forms_bits": {
+        "0": 3.2034265038149167e-16,
+        "1": 0.03683275490811701,
+        "2": 0.05519326865668435,
+        "3": 0.06603335144130199,
+        "4": 0.0721824976674626,
+        "5": 0.0757916598957657,
+        "6": 0.07786629100102385,
+        "7": 0.07907670053706134,
+        "8": 0.07977557233532696,
+        "9": 0.08018209147333497,
+        "10": 0.0804173120281469,
+        "11": 0.08055392748309426,
+        "12": 0.08063306144472333,
+        "13": 0.08067898690216957,
+        "14": 0.08070560361533202,
+        "15": 0.08072104461788487,
+        "16": 0.08072999614620824,
+        "17": 0.08073518811656148,
+        "18": 0.08073819845424524
+      },
+      "whole_past_information_bits": {
+        "lower_bound_from_last_18_forms": 0.08073819845424524,
+        "upper_bound_with_hidden_state_before_them_revealed": 0.08074944894299385,
+        "held_by_last_form_alone": 0.03683275490811701
+      },
+      "every_table_with_this_many_states": {
+        "1": {
+          "table_count": 1,
+          "largest_prepared_fraction": 0.5,
+          "predictive_information_of_that_table_bits": 0.0,
+          "information_beyond_last_form_of_that_table_bits": 0.0,
+          "that_table": [
+            [
+              0,
+              0
+            ]
+          ],
+          "largest_predictive_information_bits": 0.0,
+          "largest_information_beyond_last_form_bits": 0.0,
+          "prepared_fraction_of_that_table": 0.5
+        },
+        "2": {
+          "table_count": 16,
+          "largest_prepared_fraction": 0.6124999999999999,
+          "predictive_information_of_that_table_bits": 0.036832754908116716,
+          "information_beyond_last_form_of_that_table_bits": 0.0,
+          "that_table": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "largest_predictive_information_bits": 0.036832754908116716,
+          "largest_information_beyond_last_form_bits": 0.0021132718604985764,
+          "prepared_fraction_of_that_table": 0.6124999999999999
+        },
+        "3": {
+          "table_count": 729,
+          "largest_prepared_fraction": 0.6276595744680852,
+          "predictive_information_of_that_table_bits": 0.06381122620005049,
+          "information_beyond_last_form_of_that_table_bits": 0.029656496301212476,
+          "that_table": [
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "largest_predictive_information_bits": 0.06381122620005093,
+          "largest_information_beyond_last_form_bits": 0.029656496301212584,
+          "prepared_fraction_of_that_table": 0.6276595744680851
+        },
+        "4": {
+          "table_count": 65536,
+          "largest_prepared_fraction": 0.6510600706713783,
+          "predictive_information_of_that_table_bits": 0.07613615097903755,
+          "information_beyond_last_form_of_that_table_bits": 0.03980393676444543,
+          "that_table": [
+            [
+              0,
+              3
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "largest_predictive_information_bits": 0.0761361509790379,
+          "largest_information_beyond_last_form_bits": 0.03980393676444599,
+          "prepared_fraction_of_that_table": 0.651060070671378
+        }
+      },
+      "saturating_counter": {
+        "1": {
+          "prepared_fraction_with_best_prepared_forms": 0.5,
+          "predictive_information_bits": 0.0,
+          "information_beyond_last_form_bits": 0.0
+        },
+        "2": {
+          "prepared_fraction_with_best_prepared_forms": 0.6124999999999999,
+          "predictive_information_bits": 0.036832754908116716,
+          "information_beyond_last_form_bits": 0.0
+        },
+        "3": {
+          "prepared_fraction_with_best_prepared_forms": 0.6276595744680851,
+          "predictive_information_bits": 0.0638112262000506,
+          "information_beyond_last_form_bits": 0.029656496301212386
+        },
+        "4": {
+          "prepared_fraction_with_best_prepared_forms": 0.651060070671378,
+          "predictive_information_bits": 0.07613615097903775,
+          "information_beyond_last_form_bits": 0.03980393676444559
+        },
+        "5": {
+          "prepared_fraction_with_best_prepared_forms": 0.6491152495195175,
+          "predictive_information_bits": 0.07876371808004795,
+          "information_beyond_last_form_bits": 0.04203823137772443
+        },
+        "6": {
+          "prepared_fraction_with_best_prepared_forms": 0.648286050513742,
+          "predictive_information_bits": 0.07677698952786992,
+          "information_beyond_last_form_bits": 0.04116228115996019
+        },
+        "7": {
+          "prepared_fraction_with_best_prepared_forms": 0.6413217848973478,
+          "predictive_information_bits": 0.07312693465594619,
+          "information_beyond_last_form_bits": 0.039241371099212816
+        },
+        "8": {
+          "prepared_fraction_with_best_prepared_forms": 0.6352688534808986,
+          "predictive_information_bits": 0.0691466279631262,
+          "information_beyond_last_form_bits": 0.037110385521239575
+        }
+      },
+      "tables_drawn_at_random": {
+        "1": {
+          "median_predictive_information_bits": 0.0,
+          "mean_predictive_information_bits": 0.0,
+          "ninety_fifth_percentile_bits": 0.0,
+          "ninety_ninth_percentile_bits": 0.0,
+          "largest_bits": 0.0,
+          "median_beyond_last_form_bits": 0.0,
+          "ninety_ninth_percentile_beyond_last_form_bits": 0.0,
+          "largest_beyond_last_form_bits": 0.0
+        },
+        "2": {
+          "median_predictive_information_bits": 0.0,
+          "mean_predictive_information_bits": 0.006921905086740626,
+          "ninety_fifth_percentile_bits": 0.036832754908116716,
+          "ninety_ninth_percentile_bits": 0.036832754908116716,
+          "largest_bits": 0.036832754908116716,
+          "median_beyond_last_form_bits": 0.0,
+          "ninety_ninth_percentile_beyond_last_form_bits": 0.0021132718604985764,
+          "largest_beyond_last_form_bits": 0.0021132718604985764
+        },
+        "4": {
+          "median_predictive_information_bits": 0.009448673104865246,
+          "mean_predictive_information_bits": 0.014619160573095142,
+          "ninety_fifth_percentile_bits": 0.044364226409287326,
+          "ninety_ninth_percentile_bits": 0.06112512357430511,
+          "largest_bits": 0.07613615097903743,
+          "median_beyond_last_form_bits": 0.0021132718604984268,
+          "ninety_ninth_percentile_beyond_last_form_bits": 0.028581776904531758,
+          "largest_beyond_last_form_bits": 0.03980393676444557
+        },
+        "8": {
+          "median_predictive_information_bits": 0.019679399064624466,
+          "mean_predictive_information_bits": 0.021664524052720766,
+          "ninety_fifth_percentile_bits": 0.04829996221565339,
+          "ninety_ninth_percentile_bits": 0.06075266998143513,
+          "largest_bits": 0.0726573637851657,
+          "median_beyond_last_form_bits": 0.005157121530953226,
+          "ninety_ninth_percentile_beyond_last_form_bits": 0.028578657249083702,
+          "largest_beyond_last_form_bits": 0.03773694462909861
+        },
+        "16": {
+          "median_predictive_information_bits": 0.027033703391751256,
+          "mean_predictive_information_bits": 0.027606685438253644,
+          "ninety_fifth_percentile_bits": 0.04979493746281603,
+          "ninety_ninth_percentile_bits": 0.059410833290838815,
+          "largest_bits": 0.06752356010321306,
+          "median_beyond_last_form_bits": 0.008623918924594213,
+          "ninety_ninth_percentile_beyond_last_form_bits": 0.02748532021358521,
+          "largest_beyond_last_form_bits": 0.03506958188744533
+        }
+      },
+      "best_known_prepared_fraction_by_state_count": {
+        "1": 0.5,
+        "2": 0.6124999999999999,
+        "3": 0.6276595744680852,
+        "4": 0.6510600706713783,
+        "5": 0.6491152495195175,
+        "6": 0.648286050513742,
+        "7": 0.6413217848973478,
+        "8": 0.6352688534808986
+      },
+      "predicted_state_count": [
+        {
+          "cost_per_state": 0.005,
+          "fastest_copying_state_count": 4,
+          "relative_copy_rate_by_state_count": {
+            "1": 1.0,
+            "2": 1.2189356435643561,
+            "3": 1.2429514725919715,
+            "4": 1.2829713157347746,
+            "5": 1.272899172228517,
+            "6": 1.265101904400603,
+            "7": 1.2454654953078927,
+            "8": 1.2277792264390441
+          },
+          "margin_over_runner_up": 0.007912758312682344
+        },
+        {
+          "cost_per_state": 0.01,
+          "fastest_copying_state_count": 4,
+          "relative_copy_rate_by_state_count": {
+            "1": 1.0,
+            "2": 1.2129901960784313,
+            "3": 1.2309440198306134,
+            "4": 1.2645589834194078,
+            "5": 1.248774099075643,
+            "6": 1.235413039658263,
+            "7": 1.2107196313015351,
+            "8": 1.1881880407698289
+          },
+          "margin_over_runner_up": 0.012640304083379572
+        },
+        {
+          "cost_per_state": 0.02,
+          "fastest_copying_state_count": 4,
+          "relative_copy_rate_by_state_count": {
+            "1": 1.0,
+            "2": 1.2014423076923075,
+            "3": 1.2079486150140508,
+            "4": 1.2297801334903813,
+            "5": 1.2038137354725598,
+            "6": 1.1808067348643156,
+            "7": 1.1476284571847277,
+            "8": 1.1171969492250287
+          },
+          "margin_over_runner_up": 0.01807321785461591
+        },
+        {
+          "cost_per_state": 0.03,
+          "fastest_copying_state_count": 4,
+          "relative_copy_rate_by_state_count": {
+            "1": 1.0,
+            "2": 1.190330188679245,
+            "3": 1.1862190122974818,
+            "4": 1.1974854871277134,
+            "5": 1.1627629687045271,
+            "6": 1.131753613608736,
+            "7": 1.0918370883376334,
+            "8": 1.0553659985247188
+          },
+          "margin_over_runner_up": 0.006011187917873251
+        },
+        {
+          "cost_per_state": 0.04,
+          "fastest_copying_state_count": 2,
+          "relative_copy_rate_by_state_count": {
+            "1": 1.0,
+            "2": 1.1796296296296296,
+            "3": 1.1656534954407296,
+            "4": 1.167418057755575,
+            "5": 1.1251330991671638,
+            "6": 1.0874475686036962,
+            "7": 1.0421479004581904,
+            "8": 1.0010297085153554
+          },
+          "margin_over_runner_up": 0.010460324639428586
+        },
+        {
+          "cost_per_state": 0.06,
+          "fastest_copying_state_count": 2,
+          "relative_copy_rate_by_state_count": {
+            "1": 1.0,
+            "2": 1.1593749999999998,
+            "3": 1.1276595744680855,
+            "4": 1.1131027014704211,
+            "5": 1.058557176139521,
+            "6": 1.0105635493302452,
+            "7": 0.9574663267481532,
+            "8": 0.9099797090402062
+          },
+          "margin_over_runner_up": 0.02812499999999951
+        },
+        {
+          "cost_per_state": 0.08,
+          "fastest_copying_state_count": 2,
+          "relative_copy_rate_by_state_count": {
+            "1": 1.0,
+            "2": 1.1405172413793103,
+            "3": 1.0933424845573099,
+            "4": 1.0653710247349828,
+            "5": 1.0014920992586842,
+            "6": 0.9461472088578938,
+            "7": 0.8879840098578663,
+            "8": 0.8366955631211835
+          },
+          "margin_over_runner_up": 0.043147282291057465
+        },
+        {
+          "cost_per_state": 0.12,
+          "fastest_copying_state_count": 2,
+          "relative_copy_rate_by_state_count": {
+            "1": 1.0,
+            "2": 1.1064516129032258,
+            "3": 1.0337922403003756,
+            "4": 0.9853882150701943,
+            "5": 0.9087613493273244,
+            "6": 0.8442795076458036,
+            "7": 0.7807395642228583,
+            "8": 0.7260215468353127
+          },
+          "margin_over_runner_up": 0.07028430836522648
+        }
+      ]
+    },
+    {
+      "name": "hidden_regime",
+      "description": "regime switches with probability 0.05 per epoch; a delivery differs from the regime's usual form with probability 0.2",
+      "information_in_recent_forms_bits": {
+        "0": 0.0,
+        "1": 0.07710802810766926,
+        "2": 0.1078789103261921,
+        "3": 0.12442450093377247,
+        "4": 0.13220967343021925,
+        "5": 0.13623894436559456,
+        "6": 0.13818380704991198,
+        "7": 0.13917270540192184,
+        "8": 0.1396562512803421,
+        "9": 0.13989973735277916,
+        "10": 0.14001966496668214,
+        "11": 0.14007972334937496,
+        "12": 0.14010942669209275,
+        "13": 0.14012425576087328,
+        "14": 0.1401316069271219,
+        "15": 0.1401352704931118,
+        "16": 0.14013708901287994,
+        "17": 0.14013799440286917,
+        "18": 0.14013844415475804
+      },
+      "whole_past_information_bits": {
+        "lower_bound_from_last_18_forms": 0.14013844415475804,
+        "upper_bound_with_hidden_state_before_them_revealed": 0.14013948214590363,
+        "held_by_last_form_alone": 0.07710802810766926
+      },
+      "every_table_with_this_many_states": {
+        "1": {
+          "table_count": 1,
+          "largest_prepared_fraction": 0.5000000000000001,
+          "predictive_information_of_that_table_bits": 0.0,
+          "information_beyond_last_form_of_that_table_bits": 0.0,
+          "that_table": [
+            [
+              0,
+              0
+            ]
+          ],
+          "largest_predictive_information_bits": 0.0,
+          "largest_information_beyond_last_form_bits": 0.0,
+          "prepared_fraction_of_that_table": 0.5000000000000001
+        },
+        "2": {
+          "table_count": 16,
+          "largest_prepared_fraction": 0.6620000000000001,
+          "predictive_information_of_that_table_bits": 0.07710802810766927,
+          "information_beyond_last_form_of_that_table_bits": 0.0,
+          "that_table": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "largest_predictive_information_bits": 0.07710802810766929,
+          "largest_information_beyond_last_form_bits": 0.0034253765520611,
+          "prepared_fraction_of_that_table": 0.6620000000000001
+        },
+        "3": {
+          "table_count": 729,
+          "largest_prepared_fraction": 0.6788079470198678,
+          "predictive_information_of_that_table_bits": 0.12181852269079693,
+          "information_beyond_last_form_of_that_table_bits": 0.048533090206655055,
+          "that_table": [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "largest_predictive_information_bits": 0.12181852269079751,
+          "largest_information_beyond_last_form_bits": 0.0485330902066551,
+          "prepared_fraction_of_that_table": 0.6788079470198676
+        },
+        "4": {
+          "table_count": 65536,
+          "largest_prepared_fraction": 0.7033025099075298,
+          "predictive_information_of_that_table_bits": 0.13679929510684907,
+          "information_beyond_last_form_of_that_table_bits": 0.05986821584325357,
+          "that_table": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "largest_predictive_information_bits": 0.13679929510684935,
+          "largest_information_beyond_last_form_bits": 0.05986821584325368,
+          "prepared_fraction_of_that_table": 0.7033025099075295
+        }
+      },
+      "saturating_counter": {
+        "1": {
+          "prepared_fraction_with_best_prepared_forms": 0.5000000000000001,
+          "predictive_information_bits": 0.0,
+          "information_beyond_last_form_bits": 0.0
+        },
+        "2": {
+          "prepared_fraction_with_best_prepared_forms": 0.6620000000000001,
+          "predictive_information_bits": 0.07710802810766927,
+          "information_beyond_last_form_bits": 0.0
+        },
+        "3": {
+          "prepared_fraction_with_best_prepared_forms": 0.6788079470198677,
+          "predictive_information_bits": 0.12181852269079743,
+          "information_beyond_last_form_bits": 0.04853309020665491
+        },
+        "4": {
+          "prepared_fraction_with_best_prepared_forms": 0.7033025099075297,
+          "predictive_information_bits": 0.1367992951068491,
+          "information_beyond_last_form_bits": 0.059868215843253435
+        },
+        "5": {
+          "prepared_fraction_with_best_prepared_forms": 0.6979455335973171,
+          "predictive_information_bits": 0.1367424525075225,
+          "information_beyond_last_form_bits": 0.06061206855925967
+        },
+        "6": {
+          "prepared_fraction_with_best_prepared_forms": 0.693711313336573,
+          "predictive_information_bits": 0.1312795185249998,
+          "information_beyond_last_form_bits": 0.058297852556015314
+        },
+        "7": {
+          "prepared_fraction_with_best_prepared_forms": 0.6842351226389727,
+          "predictive_information_bits": 0.12456999590005145,
+          "information_beyond_last_form_bits": 0.05532672513774839
+        },
+        "8": {
+          "prepared_fraction_with_best_prepared_forms": 0.6758126939516029,
+          "predictive_information_bits": 0.118014426274971,
+          "information_beyond_last_form_bits": 0.05241328611637681
+        }
+      },
+      "tables_drawn_at_random": {
+        "1": {
+          "median_predictive_information_bits": 0.0,
+          "mean_predictive_information_bits": 0.0,
+          "ninety_fifth_percentile_bits": 0.0,
+          "ninety_ninth_percentile_bits": 0.0,
+          "largest_bits": 0.0,
+          "median_beyond_last_form_bits": 0.0,
+          "ninety_ninth_percentile_beyond_last_form_bits": 0.0,
+          "largest_beyond_last_form_bits": 0.0
+        },
+        "2": {
+          "median_predictive_information_bits": 0.0,
+          "mean_predictive_information_bits": 0.014659769780732848,
+          "ninety_fifth_percentile_bits": 0.07710802810766929,
+          "ninety_ninth_percentile_bits": 0.07710802810766929,
+          "largest_bits": 0.07710802810766929,
+          "median_beyond_last_form_bits": 0.0,
+          "ninety_ninth_percentile_beyond_last_form_bits": 0.0034253765520611,
+          "largest_beyond_last_form_bits": 0.0034253765520611
+        },
+        "4": {
+          "median_predictive_information_bits": 0.02043809475329652,
+          "mean_predictive_information_bits": 0.03029316344599691,
+          "ninety_fifth_percentile_bits": 0.08954886539985854,
+          "ninety_ninth_percentile_bits": 0.11758917285007493,
+          "largest_bits": 0.1367992951068487,
+          "median_beyond_last_form_bits": 0.003425376552060882,
+          "ninety_ninth_percentile_beyond_last_form_bits": 0.04607378093051842,
+          "largest_beyond_last_form_bits": 0.059868215843253414
+        },
+        "8": {
+          "median_predictive_information_bits": 0.040685484195242386,
+          "mean_predictive_information_bits": 0.04415900937524576,
+          "ninety_fifth_percentile_bits": 0.09514483310909985,
+          "ninety_ninth_percentile_bits": 0.11578225401018569,
+          "largest_bits": 0.13197672568699978,
+          "median_beyond_last_form_bits": 0.008557176722424663,
+          "ninety_ninth_percentile_beyond_last_form_bits": 0.046067567847249094,
+          "largest_beyond_last_form_bits": 0.05643647401490533
+        },
+        "16": {
+          "median_predictive_information_bits": 0.05505876285559135,
+          "mean_predictive_information_bits": 0.055689925837298516,
+          "ninety_fifth_percentile_bits": 0.09712700322601242,
+          "ninety_ninth_percentile_bits": 0.11181692048037975,
+          "largest_bits": 0.12446609730977835,
+          "median_beyond_last_form_bits": 0.014317624423558743,
+          "ninety_ninth_percentile_beyond_last_form_bits": 0.04351650117953768,
+          "largest_beyond_last_form_bits": 0.05147261368861521
+        }
+      },
+      "best_known_prepared_fraction_by_state_count": {
+        "1": 0.5000000000000001,
+        "2": 0.6620000000000001,
+        "3": 0.6788079470198678,
+        "4": 0.7033025099075298,
+        "5": 0.6979455335973171,
+        "6": 0.693711313336573,
+        "7": 0.6842351226389727,
+        "8": 0.6758126939516029
+      },
+      "predicted_state_count": [
+        {
+          "cost_per_state": 0.005,
+          "fastest_copying_state_count": 4,
+          "relative_copy_rate_by_state_count": {
+            "1": 1.0,
+            "2": 1.3174455445544553,
+            "3": 1.3442403679900827,
+            "4": 1.3859196518766024,
+            "5": 1.3686541683225435,
+            "6": 1.3537473202004964,
+            "7": 1.32880444106699,
+            "8": 1.3061379950410783
+          },
+          "margin_over_runner_up": 0.012614935133847371
+        },
+        {
+          "cost_per_state": 0.01,
+          "fastest_copying_state_count": 4,
+          "relative_copy_rate_by_state_count": {
+            "1": 1.0,
+            "2": 1.3110196078431373,
+            "3": 1.3312544203690608,
+            "4": 1.366029875012702,
+            "5": 1.3427142646348382,
+            "6": 1.3219781631508276,
+            "7": 1.291733596010023,
+            "8": 1.264020038687257
+          },
+          "margin_over_runner_up": 0.01736453614291844
+        },
+        {
+          "cost_per_state": 0.02,
+          "fastest_copying_state_count": 4,
+          "relative_copy_rate_by_state_count": {
+            "1": 1.0,
+            "2": 1.2985384615384614,
+            "3": 1.3063851055854057,
+            "4": 1.3284602964920005,
+            "5": 1.2943717168532058,
+            "6": 1.263545606434472,
+            "7": 1.2244207457750034,
+            "8": 1.1884981859148878
+          },
+          "margin_over_runner_up": 0.016897919925918492
+        },
+        {
+          "cost_per_state": 0.03,
+          "fastest_copying_state_count": 4,
+          "relative_copy_rate_by_state_count": {
+            "1": 1.0,
+            "2": 1.2865283018867923,
+            "3": 1.2828847439091076,
+            "4": 1.2935742592942063,
+            "5": 1.2502328688786724,
+            "6": 1.2110553436214746,
+            "7": 1.1648961592035398,
+            "8": 1.1227210883389531
+          },
+          "margin_over_runner_up": 0.005476721652435179
+        },
+        {
+          "cost_per_state": 0.04,
+          "fastest_copying_state_count": 2,
+          "relative_copy_rate_by_state_count": {
+            "1": 1.0,
+            "2": 1.2749629629629629,
+            "3": 1.2606433301797542,
+            "4": 1.2610941556962603,
+            "5": 1.2097722582353496,
+            "6": 1.163644783661348,
+            "7": 1.1118820742883304,
+            "8": 1.0649169722873741
+          },
+          "margin_over_runner_up": 0.010997439964381961
+        },
+        {
+          "cost_per_state": 0.06,
+          "fastest_copying_state_count": 2,
+          "relative_copy_rate_by_state_count": {
+            "1": 1.0,
+            "2": 1.2530714285714286,
+            "3": 1.219553260747559,
+            "4": 1.2024204201644864,
+            "5": 1.138188100943317,
+            "6": 1.0813735178481874,
+            "7": 1.0215341267567761,
+            "8": 0.9680560210658096
+          },
+          "margin_over_runner_up": 0.027483972125435407
+        },
+        {
+          "cost_per_state": 0.08,
+          "fastest_copying_state_count": 2,
+          "relative_copy_rate_by_state_count": {
+            "1": 1.0,
+            "2": 1.232689655172414,
+            "3": 1.1824396496475116,
+            "4": 1.1508586525759577,
+            "5": 1.0768302518358608,
+            "6": 1.0124435383831063,
+            "7": 0.947402477500116,
+            "8": 0.8900947676435744
+          },
+          "margin_over_runner_up": 0.042496888141295264
+        },
+        {
+          "cost_per_state": 0.12,
+          "fastest_copying_state_count": 2,
+          "relative_copy_rate_by_state_count": {
+            "1": 1.0,
+            "2": 1.1958709677419357,
+            "3": 1.1180366186209587,
+            "4": 1.064457852833018,
+            "5": 0.9771237470362437,
+            "6": 0.9034379894615833,
+            "7": 0.8329818884300536,
+            "8": 0.7723573645161175
+          },
+          "margin_over_runner_up": 0.06961699449252534
+        }
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "name": "no_structure",
+      "description": "independent fair fuel forms",
+      "information_in_recent_forms_bits": {
+        "0": 0.0,
+        "1": 0.0,
+        "2": 0.0,
+        "3": 0.0,
+        "4": 0.0,
+        "5": 0.0,
+        "6": 0.0,
+        "7": 0.0,
+        "8": 0.0,
+        "9": 0.0,
+        "10": 0.0,
+        "11": 0.0,
+        "12": 0.0,
+        "13": 0.0,
+        "14": 0.0,
+        "15": 0.0,
+        "16": 0.0,
+        "17": 0.0,
+        "18": 0.0
+      },
+      "whole_past_information_bits": {
+        "lower_bound_from_last_18_forms": 0.0,
+        "upper_bound_with_hidden_state_before_them_revealed": 0.0,
+        "held_by_last_form_alone": 0.0
+      },
+      "every_table_with_this_many_states": {
+        "1": {
+          "table_count": 1,
+          "largest_prepared_fraction": 0.5,
+          "predictive_information_of_that_table_bits": 0.0,
+          "information_beyond_last_form_of_that_table_bits": 0.0,
+          "that_table": [
+            [
+              0,
+              0
+            ]
+          ],
+          "largest_predictive_information_bits": 0.0,
+          "largest_information_beyond_last_form_bits": 0.0,
+          "prepared_fraction_of_that_table": 0.5
+        },
+        "2": {
+          "table_count": 16,
+          "largest_prepared_fraction": 0.5,
+          "predictive_information_of_that_table_bits": 0.0,
+          "information_beyond_last_form_of_that_table_bits": 0.0,
+          "that_table": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "largest_predictive_information_bits": 0.0,
+          "largest_information_beyond_last_form_bits": 0.0,
+          "prepared_fraction_of_that_table": 0.5
+        },
+        "3": {
+          "table_count": 729,
+          "largest_prepared_fraction": 0.5000000000000001,
+          "predictive_information_of_that_table_bits": -2.1356176692099453e-16,
+          "information_beyond_last_form_of_that_table_bits": 0.0,
+          "that_table": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "largest_predictive_information_bits": 3.2034265038149176e-16,
+          "largest_information_beyond_last_form_bits": 3.2034265038149176e-16,
+          "prepared_fraction_of_that_table": 0.49999999999999994
+        },
+        "4": {
+          "table_count": 65536,
+          "largest_prepared_fraction": 0.5000000000000001,
+          "predictive_information_of_that_table_bits": -3.203426503814918e-16,
+          "information_beyond_last_form_of_that_table_bits": 0.0,
+          "that_table": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "largest_predictive_information_bits": 6.406853007629833e-16,
+          "largest_information_beyond_last_form_bits": 3.2034265038149176e-16,
+          "prepared_fraction_of_that_table": 0.49999999999999983
+        }
+      },
+      "saturating_counter": {
+        "1": {
+          "prepared_fraction_with_best_prepared_forms": 0.5,
+          "predictive_information_bits": 0.0,
+          "information_beyond_last_form_bits": 0.0
+        },
+        "2": {
+          "prepared_fraction_with_best_prepared_forms": 0.5,
+          "predictive_information_bits": 0.0,
+          "information_beyond_last_form_bits": 0.0
+        },
+        "3": {
+          "prepared_fraction_with_best_prepared_forms": 0.5,
+          "predictive_information_bits": 0.0,
+          "information_beyond_last_form_bits": 0.0
+        },
+        "4": {
+          "prepared_fraction_with_best_prepared_forms": 0.5,
+          "predictive_information_bits": 0.0,
+          "information_beyond_last_form_bits": 0.0
+        },
+        "5": {
+          "prepared_fraction_with_best_prepared_forms": 0.5,
+          "predictive_information_bits": 0.0,
+          "information_beyond_last_form_bits": 0.0
+        },
+        "6": {
+          "prepared_fraction_with_best_prepared_forms": 0.5,
+          "predictive_information_bits": 0.0,
+          "information_beyond_last_form_bits": 0.0
+        },
+        "7": {
+          "prepared_fraction_with_best_prepared_forms": 0.5,
+          "predictive_information_bits": 0.0,
+          "information_beyond_last_form_bits": 1.6017132519074586e-16
+        },
+        "8": {
+          "prepared_fraction_with_best_prepared_forms": 0.5,
+          "predictive_information_bits": 0.0,
+          "information_beyond_last_form_bits": -1.6017132519074593e-16
+        }
+      },
+      "tables_drawn_at_random": {
+        "1": {
+          "median_predictive_information_bits": 0.0,
+          "mean_predictive_information_bits": 0.0,
+          "ninety_fifth_percentile_bits": 0.0,
+          "ninety_ninth_percentile_bits": 0.0,
+          "largest_bits": 0.0,
+          "median_beyond_last_form_bits": 0.0,
+          "ninety_ninth_percentile_beyond_last_form_bits": 0.0,
+          "largest_beyond_last_form_bits": 0.0
+        },
+        "2": {
+          "median_predictive_information_bits": 0.0,
+          "mean_predictive_information_bits": 0.0,
+          "ninety_fifth_percentile_bits": 0.0,
+          "ninety_ninth_percentile_bits": 0.0,
+          "largest_bits": 0.0,
+          "median_beyond_last_form_bits": 0.0,
+          "ninety_ninth_percentile_beyond_last_form_bits": 0.0,
+          "largest_beyond_last_form_bits": 0.0
+        },
+        "4": {
+          "median_predictive_information_bits": 0.0,
+          "mean_predictive_information_bits": 1.1495626426004329e-17,
+          "ninety_fifth_percentile_bits": 3.2034265038149167e-16,
+          "ninety_ninth_percentile_bits": 3.203426503814917e-16,
+          "largest_bits": 3.2034265038149176e-16,
+          "median_beyond_last_form_bits": 0.0,
+          "ninety_ninth_percentile_beyond_last_form_bits": 1.6017132519074588e-16,
+          "largest_beyond_last_form_bits": 3.2034265038149176e-16
+        },
+        "8": {
+          "median_predictive_information_bits": 0.0,
+          "mean_predictive_information_bits": 1.0979079404646588e-17,
+          "ninety_fifth_percentile_bits": 3.203426503814917e-16,
+          "ninety_ninth_percentile_bits": 3.2034265038149176e-16,
+          "largest_bits": 5.525910719080731e-16,
+          "median_beyond_last_form_bits": 0.0,
+          "ninety_ninth_percentile_beyond_last_form_bits": 3.2034265038149167e-16,
+          "largest_beyond_last_form_bits": 3.2034265038149176e-16
+        },
+        "16": {
+          "median_predictive_information_bits": 0.0,
+          "mean_predictive_information_bits": 2.5825230293169658e-18,
+          "ninety_fifth_percentile_bits": 3.203426503814917e-16,
+          "ninety_ninth_percentile_bits": 3.2034265038149176e-16,
+          "largest_bits": 6.406853007629832e-16,
+          "median_beyond_last_form_bits": 0.0,
+          "ninety_ninth_percentile_beyond_last_form_bits": 3.2034265038149176e-16,
+          "largest_beyond_last_form_bits": 4.76527122818837e-16
+        }
+      }
+    },
+    {
+      "name": "one_step",
+      "description": "form repeats the previous form with probability 0.6200",
+      "information_in_recent_forms_bits": {
+        "0": 0.0,
+        "1": 0.04195797777370036,
+        "2": 0.04195797777370036,
+        "3": 0.041957977773700375,
+        "4": 0.041957977773700354,
+        "5": 0.041957977773700375,
+        "6": 0.04195797777370054,
+        "7": 0.04195797777370096,
+        "8": 0.041957977773704205,
+        "9": 0.04195797777370385,
+        "10": 0.04195797777369162,
+        "11": 0.04195797777370247,
+        "12": 0.041957977773693395,
+        "13": 0.04195797777373304,
+        "14": 0.04195797777376422,
+        "15": 0.04195797777413511,
+        "16": 0.041957977774176106,
+        "17": 0.04195797777422918,
+        "18": 0.04195797777108351
+      },
+      "whole_past_information_bits": {
+        "lower_bound_from_last_18_forms": 0.04195797777108351,
+        "upper_bound_with_hidden_state_before_them_revealed": 0.04195797777108351,
+        "held_by_last_form_alone": 0.04195797777370036
+      },
+      "every_table_with_this_many_states": {
+        "1": {
+          "table_count": 1,
+          "largest_prepared_fraction": 0.5,
+          "predictive_information_of_that_table_bits": 0.0,
+          "information_beyond_last_form_of_that_table_bits": 0.0,
+          "that_table": [
+            [
+              0,
+              0
+            ]
+          ],
+          "largest_predictive_information_bits": 0.0,
+          "largest_information_beyond_last_form_bits": 0.0,
+          "prepared_fraction_of_that_table": 0.5
+        },
+        "2": {
+          "table_count": 16,
+          "largest_prepared_fraction": 0.62,
+          "predictive_information_of_that_table_bits": 0.04195797777370043,
+          "information_beyond_last_form_of_that_table_bits": 0.0,
+          "that_table": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "largest_predictive_information_bits": 0.04195797777370043,
+          "largest_information_beyond_last_form_bits": 7.031718918250522e-17,
+          "prepared_fraction_of_that_table": 0.62
+        },
+        "3": {
+          "table_count": 729,
+          "largest_prepared_fraction": 0.62,
+          "predictive_information_of_that_table_bits": 0.04195797777370039,
+          "information_beyond_last_form_of_that_table_bits": -4.9653110809131226e-17,
+          "that_table": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "largest_predictive_information_bits": 0.0419579777737006,
+          "largest_information_beyond_last_form_bits": 2.9135361794573454e-16,
+          "prepared_fraction_of_that_table": 0.6199999999999999
+        },
+        "4": {
+          "table_count": 65536,
+          "largest_prepared_fraction": 0.6200000000000004,
+          "predictive_information_of_that_table_bits": 0.041957977773700667,
+          "information_beyond_last_form_of_that_table_bits": -1.6054082838755395e-16,
+          "that_table": [
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          "largest_predictive_information_bits": 0.041957977773700805,
+          "largest_information_beyond_last_form_bits": 3.807186812053012e-16,
+          "prepared_fraction_of_that_table": 0.6199999999999999
+        }
+      },
+      "saturating_counter": {
+        "1": {
+          "prepared_fraction_with_best_prepared_forms": 0.5,
+          "predictive_information_bits": 0.0,
+          "information_beyond_last_form_bits": 0.0
+        },
+        "2": {
+          "prepared_fraction_with_best_prepared_forms": 0.62,
+          "predictive_information_bits": 0.04195797777370043,
+          "information_beyond_last_form_bits": 0.0
+        },
+        "3": {
+          "prepared_fraction_with_best_prepared_forms": 0.5869565217391304,
+          "predictive_information_bits": 0.03040433172007264,
+          "information_beyond_last_form_bits": -4.2410581322245313e-17
+        },
+        "4": {
+          "prepared_fraction_with_best_prepared_forms": 0.5681818181818181,
+          "predictive_information_bits": 0.02383976009869337,
+          "information_beyond_last_form_bits": -9.821414440105276e-17
+        },
+        "5": {
+          "prepared_fraction_with_best_prepared_forms": 0.5560747663551402,
+          "predictive_information_bits": 0.01960653166995332,
+          "information_beyond_last_form_bits": -7.078973802121843e-17
+        },
+        "6": {
+          "prepared_fraction_with_best_prepared_forms": 0.5476190476190476,
+          "predictive_information_bits": 0.016649991180039597,
+          "information_beyond_last_form_bits": 1.7796813910083785e-18
+        },
+        "7": {
+          "prepared_fraction_with_best_prepared_forms": 0.5413793103448274,
+          "predictive_information_bits": 0.01446826819782714,
+          "information_beyond_last_form_bits": -3.7214978935697113e-17
+        },
+        "8": {
+          "prepared_fraction_with_best_prepared_forms": 0.5365853658536583,
+          "predictive_information_bits": 0.012792066394421025,
+          "information_beyond_last_form_bits": 1.9787018587588643e-17
+        }
+      },
+      "tables_drawn_at_random": {
+        "1": {
+          "median_predictive_information_bits": 0.0,
+          "mean_predictive_information_bits": 0.0,
+          "ninety_fifth_percentile_bits": 0.0,
+          "ninety_ninth_percentile_bits": 0.0,
+          "largest_bits": 0.0,
+          "median_beyond_last_form_bits": 0.0,
+          "ninety_ninth_percentile_beyond_last_form_bits": 0.0,
+          "largest_beyond_last_form_bits": 0.0
+        },
+        "2": {
+          "median_predictive_information_bits": 0.0,
+          "mean_predictive_information_bits": 0.009921169499475739,
+          "ninety_fifth_percentile_bits": 0.04195797777370043,
+          "ninety_ninth_percentile_bits": 0.04195797777370043,
+          "largest_bits": 0.04195797777370043,
+          "median_beyond_last_form_bits": 0.0,
+          "ninety_ninth_percentile_beyond_last_form_bits": 7.031718918250522e-17,
+          "largest_beyond_last_form_bits": 7.031718918250522e-17
+        },
+        "4": {
+          "median_predictive_information_bits": 0.017629402425924545,
+          "mean_predictive_information_bits": 0.0160224010513406,
+          "ninety_fifth_percentile_bits": 0.04195797777370036,
+          "ninety_ninth_percentile_bits": 0.04195797777370053,
+          "largest_bits": 0.041957977773700805,
+          "median_beyond_last_form_bits": 0.0,
+          "ninety_ninth_percentile_beyond_last_form_bits": 2.048060605581022e-16,
+          "largest_beyond_last_form_bits": 3.4496977966744533e-16
+        },
+        "8": {
+          "median_predictive_information_bits": 0.020768831257620336,
+          "mean_predictive_information_bits": 0.019978709568916075,
+          "ninety_fifth_percentile_bits": 0.03635441499022221,
+          "ninety_ninth_percentile_bits": 0.041957977773700375,
+          "largest_bits": 0.0419579777737006,
+          "median_beyond_last_form_bits": 0.0,
+          "ninety_ninth_percentile_beyond_last_form_bits": 2.458324553780328e-16,
+          "largest_beyond_last_form_bits": 3.5640617046452134e-16
+        },
+        "16": {
+          "median_predictive_information_bits": 0.023122840549286594,
+          "mean_predictive_information_bits": 0.022461680130112505,
+          "ninety_fifth_percentile_bits": 0.03337055819851648,
+          "ninety_ninth_percentile_bits": 0.03847820819846477,
+          "largest_bits": 0.04195797777370053,
+          "median_beyond_last_form_bits": 0.0,
+          "ninety_ninth_percentile_beyond_last_form_bits": 2.6267660987742677e-16,
+          "largest_beyond_last_form_bits": 4.0091517815235355e-16
+        }
+      }
+    },
+    {
+      "name": "two_step_delay",
+      "description": "form repeats the form of two epochs earlier with probability 0.8",
+      "information_in_recent_forms_bits": {
+        "0": 0.0,
+        "1": 8.008566259537294e-17,
+        "2": 0.27807190511263774,
+        "3": 0.2780719051126377,
+        "4": 0.2780719051126377,
+        "5": 0.27807190511263735,
+        "6": 0.27807190511263724,
+        "7": 0.27807190511263713,
+        "8": 0.2780719051126357,
+        "9": 0.2780719051126393,
+        "10": 0.2780719051126304,
+        "11": 0.27807190511263197,
+        "12": 0.2780719051126503,
+        "13": 0.27807190511257646,
+        "14": 0.2780719051126126,
+        "15": 0.27807190511285007,
+        "16": 0.27807190511234553,
+        "17": 0.27807190511231583,
+        "18": 0.27807190511447133
+      },
+      "whole_past_information_bits": {
+        "lower_bound_from_last_18_forms": 0.27807190511447133,
+        "upper_bound_with_hidden_state_before_them_revealed": 0.2780719051143827,
+        "held_by_last_form_alone": 8.008566259537294e-17
+      },
+      "every_table_with_this_many_states": {
+        "1": {
+          "table_count": 1,
+          "largest_prepared_fraction": 0.5000000000000001,
+          "predictive_information_of_that_table_bits": 0.0,
+          "information_beyond_last_form_of_that_table_bits": 0.0,
+          "that_table": [
+            [
+              0,
+              0
+            ]
+          ],
+          "largest_predictive_information_bits": 0.0,
+          "largest_information_beyond_last_form_bits": 0.0,
+          "prepared_fraction_of_that_table": 0.5000000000000001
+        },
+        "2": {
+          "table_count": 16,
+          "largest_prepared_fraction": 0.5833333333333335,
+          "predictive_information_of_that_table_bits": 0.021861012055531544,
+          "information_beyond_last_form_of_that_table_bits": 0.05261899067127235,
+          "that_table": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "largest_predictive_information_bits": 0.021861012055531544,
+          "largest_information_beyond_last_form_bits": 0.05261899067127235,
+          "prepared_fraction_of_that_table": 0.5833333333333335
+        },
+        "3": {
+          "table_count": 729,
+          "largest_prepared_fraction": 0.716666666666667,
+          "predictive_information_of_that_table_bits": 0.1625387550039087,
+          "information_beyond_last_form_of_that_table_bits": 0.16253875500390896,
+          "that_table": [
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "largest_predictive_information_bits": 0.16253875500390896,
+          "largest_information_beyond_last_form_bits": 0.16253875500390938,
+          "prepared_fraction_of_that_table": 0.7166666666666669
+        },
+        "4": {
+          "table_count": 65536,
+          "largest_prepared_fraction": 0.8000000000000003,
+          "predictive_information_of_that_table_bits": 0.2780719051126376,
+          "information_beyond_last_form_of_that_table_bits": 0.2780719051126378,
+          "that_table": [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "largest_predictive_information_bits": 0.2780719051126376,
+          "largest_information_beyond_last_form_bits": 0.2780719051126378,
+          "prepared_fraction_of_that_table": 0.8000000000000003
+        }
+      },
+      "saturating_counter": {
+        "1": {
+          "prepared_fraction_with_best_prepared_forms": 0.5000000000000001,
+          "predictive_information_bits": 0.0,
+          "information_beyond_last_form_bits": 0.0
+        },
+        "2": {
+          "prepared_fraction_with_best_prepared_forms": 0.5000000000000002,
+          "predictive_information_bits": -5.605996381676109e-16,
+          "information_beyond_last_form_bits": 1.601713251907459e-16
+        },
+        "3": {
+          "prepared_fraction_with_best_prepared_forms": 0.5833333333333336,
+          "predictive_information_bits": 0.027995785477922787,
+          "information_beyond_last_form_bits": 0.10523798134254483
+        },
+        "4": {
+          "prepared_fraction_with_best_prepared_forms": 0.6500000000000001,
+          "predictive_information_bits": 0.07310400793180971,
+          "information_beyond_last_form_bits": 0.09471418320829025
+        },
+        "5": {
+          "prepared_fraction_with_best_prepared_forms": 0.6363636363636367,
+          "predictive_information_bits": 0.066458189028918,
+          "information_beyond_last_form_bits": 0.08610380291662756
+        },
+        "6": {
+          "prepared_fraction_with_best_prepared_forms": 0.6250000000000003,
+          "predictive_information_bits": 0.060920006609841364,
+          "information_beyond_last_form_bits": 0.07892848600690827
+        },
+        "7": {
+          "prepared_fraction_with_best_prepared_forms": 0.6153846153846155,
+          "predictive_information_bits": 0.05623385225523796,
+          "information_beyond_last_form_bits": 0.07285706400637684
+        },
+        "8": {
+          "prepared_fraction_with_best_prepared_forms": 0.6071428571428572,
+          "predictive_information_bits": 0.052217148522720844,
+          "information_beyond_last_form_bits": 0.0676529880059217
+        }
+      },
+      "tables_drawn_at_random": {
+        "1": {
+          "median_predictive_information_bits": 0.0,
+          "mean_predictive_information_bits": 0.0,
+          "ninety_fifth_percentile_bits": 0.0,
+          "ninety_ninth_percentile_bits": 0.0,
+          "largest_bits": 0.0,
+          "median_beyond_last_form_bits": 0.0,
+          "ninety_ninth_percentile_beyond_last_form_bits": 0.0,
+          "largest_beyond_last_form_bits": 0.0
+        },
+        "2": {
+          "median_predictive_information_bits": -5.605996381676109e-16,
+          "mean_predictive_information_bits": 0.00561828009827117,
+          "ninety_fifth_percentile_bits": 0.021861012055531544,
+          "ninety_ninth_percentile_bits": 0.021861012055531544,
+          "largest_bits": 0.021861012055531544,
+          "median_beyond_last_form_bits": 1.601713251907459e-16,
+          "ninety_ninth_percentile_beyond_last_form_bits": 0.05261899067127235,
+          "largest_beyond_last_form_bits": 0.05261899067127235
+        },
+        "4": {
+          "median_predictive_information_bits": 0.021861012055531474,
+          "mean_predictive_information_bits": 0.03445238264691842,
+          "ninety_fifth_percentile_bits": 0.12543040185475496,
+          "ninety_ninth_percentile_bits": 0.16253875500390888,
+          "largest_bits": 0.2780719051126376,
+          "median_beyond_last_form_bits": 0.05261899067127225,
+          "ninety_ninth_percentile_beyond_last_form_bits": 0.1676248735168277,
+          "largest_beyond_last_form_bits": 0.2780719051126378
+        },
+        "8": {
+          "median_predictive_information_bits": 0.059993304386052965,
+          "mean_predictive_information_bits": 0.06288691758252224,
+          "ninety_fifth_percentile_bits": 0.1441736153211753,
+          "ninety_ninth_percentile_bits": 0.18294350708056342,
+          "largest_bits": 0.2533341867741528,
+          "median_beyond_last_form_bits": 0.08449937753405758,
+          "ninety_ninth_percentile_beyond_last_form_bits": 0.20080987169586745,
+          "largest_beyond_last_form_bits": 0.25333418677415315
+        },
+        "16": {
+          "median_predictive_information_bits": 0.08812954006826537,
+          "mean_predictive_information_bits": 0.0870102504889484,
+          "ninety_fifth_percentile_bits": 0.15175721605612155,
+          "ninety_ninth_percentile_bits": 0.18298571785160844,
+          "largest_bits": 0.24405109794428367,
+          "median_beyond_last_form_bits": 0.11462259503310648,
+          "ninety_ninth_percentile_beyond_last_form_bits": 0.1974387878160457,
+          "largest_beyond_last_form_bits": 0.24422099872571917
+        }
+      }
+    }
+  ]
+}
