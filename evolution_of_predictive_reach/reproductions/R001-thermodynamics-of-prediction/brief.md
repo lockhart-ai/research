@@ -2,7 +2,7 @@
 id: R001
 date: 2026-12-19
 papers: [still2012-prediction, quenneville2018-nostalgia-dissipation]
-bears_on: why prediction is efficient; the cost of a record (leaf 1.3; K04, K05)
+bears_on: why prediction is efficient: a loss that prediction avoids (leaf 1.3; K04, K05)
 language: Python (exact calculation; no simulation core needed)
 status: proposed
 ---

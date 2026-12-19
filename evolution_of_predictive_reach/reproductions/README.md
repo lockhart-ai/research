@@ -76,7 +76,7 @@ reviewed as in `WORKFLOW.md`.
 
 | ID | Papers | What is rebuilt | Part of the question it bears on | Status |
 | --- | --- | --- | --- | --- |
-| R001 | Still et al. 2012; Quenneville and Sivak 2018 | A driven two-state system with heat accounting: the equality between wasted work and memory that does not predict | Why prediction is efficient (the owner's point 2); the cost of a record | Proposed |
+| R001 | Still et al. 2012; Quenneville and Sivak 2018 | A driven two-state system with heat accounting: the equality between wasted work and memory that does not predict | Why prediction is efficient (the owner's point 2): a loss that prediction avoids. It does not price a record. | Proposed |
 | R002 | Boyd, Mandal and Crutchfield 2017 (two papers) | An engine that extracts work from temporal correlations only if it has memory | Free energy that is out of reach without information: the first half of the central hypothesis, with thermodynamics | Proposed |
 | R003 | Marzen and Crutchfield 2018 | A growing population whose best growth rate rises by the predictive information its memory holds | The growth benefit of a memory before any cost of memory is charged: one side of the second half of the central hypothesis | Proposed |
 
