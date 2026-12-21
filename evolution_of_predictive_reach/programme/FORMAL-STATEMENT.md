@@ -1,8 +1,8 @@
 # Formal statement of the fundamental question
 
-**Status: Draft for agreement. Not adopted.**
+**Draft for review · Astra revision of the coordinating draft.** [Programme summary](TARGET.md) · [Governing question](FUNDAMENTAL-QUESTION.md)
 
-Drafted 19 December 2026 on branch `programme/formal-statement`. This file is subordinate to `programme/FUNDAMENTAL-QUESTION.md`. It proposes a formal reading of the owner's statement, in words and in mathematics, with each term tied to the literature. It changes nothing in the programme until the owner accepts it.
+The first conjecture asks whether a finite, thermodynamically consistent example exists. Section 4.1 defines that result, the set of admissible parameters and the subsequent dynamical questions. Sections 4.2 and 4.6 specify how to test the proposed mechanism. The stronger probability statements in §4.4 are extensions.
 
 How to read it:
 
@@ -13,11 +13,7 @@ How to read it:
 
 ## How to read this
 
-It is long because every phrase gets five parts. The owner needs three
-places: section 0 (his words, unchanged), section 6 (thirteen choices only
-he can make, in plain language), and the boxed statements in sections 4.1
-and 4.2. Everything else is there so that each choice and each statement
-can be checked against a source.
+Read §0 for the governing question and original wording. Sections 4.1–4.2 give the proposed criteria. Section 6 records methodological choices. The 18 December remarks on inevitability are retained as historical context. The current criterion is physical feasibility.
 
 Reading level, stated once: no paper's full text was read directly for
 this draft. Unmarked citations rest on a note in `literature/notes/` that
@@ -29,9 +25,7 @@ Added by the coordinating session on review, 19 December: the correction
 to one row of the table under the cost constraint (a lemma since shown to
 fail as stated), and section 3.6a. Changed after the independent review
 of 21 December: the frontier in section 3.7 is now the population measure
-used in `TARGET.md`; the five clauses of section 4.2 are named instead of
-numbered; and section 4.6 carries the reviewer's candidate explanation in
-three named claims. The target itself is `TARGET.md`, not this file.
+used in `TARGET.md`. The five clauses of section 4.2 are named. Section 4.6 distinguishes the observable, the environmental requirement and the causal mechanism. The programme summary and this reference use the same finite existence test.
 
 ## 0. The owner's words
 
@@ -89,7 +83,9 @@ One table for the whole document. No symbol stands for two things. Where a sourc
 | $\lambda_t$ | External protocol: any parameter of the energies or the reservoirs that is changed from outside the system | as declared |
 | $\mathfrak{S}$ | A system specification (section 2.1) | none |
 | $\theta$ | The parameters of a specification: supply, rates, energies, geometry | as declared |
-| $\Theta_{\mathrm{sup}}$ | The set of parameter values for which "the surrounding environment supports it" (section 3.19) | none |
+| $\Theta_{\mathrm{phys}}$ | Family of physically admissible parameters at a specified size and resource budget (§4.1) | none |
+| $\Theta_{\mathrm{rec}}(\rho_0)$ | Parameters admitting recurrent accumulation through the tested feedback from preparation $\rho_0$ (§4.1) | none |
+| $\Theta_{\mathrm{suff}},\Theta_{\mathrm{nec}}$ | Inner and outer bounds on the feasible set for that preparation | none |
 | $\omega$ | One history: one realisation of the whole system and its protocol over a run | none |
 | $\Pr$, $\mathbb{E}$ | Probability and average over histories of one specification | none |
 | **Thermodynamics** | | |
@@ -112,7 +108,7 @@ One table for the whole document. No symbol stands for two things. Where a sourc
 | **Partition and observable** | | |
 | $\mathcal{G}$ | The rule, fixed in advance, that identifies structures in a microstate | none |
 | $u$, $\mathcal{U}_t$ | A unit (a reproducible kind of structure, section 3.4); the set of qualifying units at time $t$ | none |
-| $S_t$ | State of one structure at time $t$. Written $S^u_t$ when the unit matters | none |
+| $S_t$, $S_t^u$ | State of a structure at time $t$. The summary writes $R_t^u$ for the present physical record, with the measured components of $S_t^u$ fixed in advance | none |
 | $X_t$ | State of that structure's environment at time $t$: everything in $Z_t$ and $\lambda_t$ that is not $S_t$ | none |
 | $M_t$ | State of the medium: the part of the system that belongs to no structure | none |
 | $f$, $Y_{t+\tau}$ | The target map, fixed in advance; the target $Y_{t+\tau} = f\big(X_{[t+\tau,\, t+\tau+\tau_{\mathrm{win}}]}\big)$, "the future to be predicted" | none |
@@ -126,7 +122,7 @@ One table for the whole document. No symbol stands for two things. Where a sourc
 | $I_{\mathrm{nonpred}}$ | Non-predictive remainder: $I_{\mathrm{mem}} - I_{\mathrm{pred}}$ | bits |
 | $\dot{I}^{S}$, $\dot{I}^{X}$ | Information flow: rate of change of $I[S_t; X_t]$ caused by jumps of the structure, and by jumps of the environment | nats/s |
 | $I_{\mathrm{typ}}(t)$ | Typical-unit statistic: median of $I_{\mathrm{pred}}$ over qualifying units | bits |
-| $I_{\mathrm{front}}$ | Frontier statistic: the level held by at least 1% of eligible structures at every census of a window (section 3.7) | bits |
+| $I_{\mathrm{front}}(W)$, $M_\omega(W)$ | Sustained population frontier in window $W$, with the history $\omega$ explicit in the second notation (§3.7) | bits |
 | $\mathcal{I}(t)$ | Whichever of the two statistics has been declared | bits |
 | $\delta$ | A margin fixed in advance, below which a difference is not counted | bits |
 | **Hypothesis** | | |
@@ -360,7 +356,7 @@ Recommendation: A as the starting point, with B pursued as a limit (section 3.18
 | --- | --- | --- |
 | A | A fixed partition: compartments or components named in the specification | The simplest measurement, and information flows are defined. Structures do not form or disappear, which the owner's statement describes them doing |
 | B | A rule on the pattern, fixed in advance (for example a threshold on a field, with tracking) | Matches "various structures form, persist and disappear". Information flow between structure and environment is not defined in general. The result can depend on the rule, so at least two rules should be compared |
-| C | The partition that maximises an information measure of individuality | The partition is found after the fact. Krakauer et al. 2020 (not read in full) identify individuals by maximising their measures. Leaf 0.1 requires rules fixed in advance and asks "would we have chosen the same rules if we had never been interested in the evolution of intelligence?" |
+| C | A partition chosen by maximising an information measure of individuality | Krakauer et al. 2020 (not read in full) discuss this approach. Choosing the boundary on the same histories used to measure a rise introduces selection bias. Fix the rule before evaluation (leaf 0.1). |
 
 Recommendation: B, with A as the first and simplest case, and the individuality measures of C reported as a check and not used to choose. **Unsure:** how to define a "unit" for self-organised structures so that it recurs often enough to estimate a distribution and is not chosen with the answer in view. The programme says "a type of structure tested over repeated histories". This draft has nothing sharper. Choice 5 in section 6.
 
@@ -445,12 +441,7 @@ preparation), and $Y$ the declared future.
 | Available to an observer who also kept an earlier reading | $I[S_t, S_{t'}; Y]$ | What watching the structure over time reveals. It can be positive when $I[S_t;Y]$ and $I[S_{t'};Y]$ are both zero. The chain rule gives $I[S_t;Y]-I[S_{t'};Y] = I[S_t;Y\mid S_{t'}] - I[S_{t'};Y\mid S_t]$, so a conditional increment is not a gain in what is held |
 | Carried by the action | $I[B_t; Y]$ | What the structure's behaviour reveals. $I[S_t;Y] = I[B_t;Y] + I[S_t;Y\mid B_t]$: what is held splits into what the current action carries and what is absent from the current action |
 
-Consequences for the statements below. The one thing to show (4.1) is a
-claim about the first quantity. A rise that appears only in the second is
-not accumulation within a structure. The third bears on choice 7: the
-part absent from the current action can be reported directly instead of
-only by intervention. It is not thereby unused: it could inform a later
-action.
+The accumulation event in §4.1 concerns the first quantity. A gain confined to the observer's extra reading cannot establish a gain within the structure. The third quantity measures what the current action carries. Information absent from that action could affect a later one. The feedback claim requires a separate causal test.
 
 Status: the identities are exact. Whether the programme adopts this
 three-way report is for the owner (choice 7) and the review of pull
@@ -465,16 +456,16 @@ request 4.
 - **Typical unit.** $I_{\mathrm{typ}}(t)$ is the median of $I^{u}_{\mathrm{pred}}(t)$ over $u \in \mathcal{U}_t$, each unit weighted by its number of structures.
 - **Frontier, the greatest sustained capability.**
 
-Reconciled with `TARGET.md` after the independent review of 21 December. The frontier is a property of the **population**. At each census let $q_\rho(t)$ be the highest level held by at least a fraction $\rho$ of eligible structures ($\rho = 0.01$). Over a window $W$,
+The frontier describes a population in a particular history $\omega$. At each census let $q_{0.01}(t,\omega)$ be the highest threshold met or exceeded by at least 1% of eligible structures. With $W$ a window of scheduled censuses,
 
-$$I_{\mathrm{front}}(W) = \min_{t \in W}\ q_\rho(t).$$
+$$M_\omega(W)=I_{\mathrm{front}}(W)=\min_{t\in W} q_{0.01}(t,\omega).$$
 
 It is the level the population has sustained throughout the window, whichever structures held it. It can rise, fall or vanish. It is not the record high over all history, which cannot fall (leaf 4.1).
 
 The first draft took instead the best single unit's own minimum, $\max_{u}\min_{t'} I^{u}_{\mathrm{pred}}(t')$. That is kept under the name **continuity of a unit**, for questions about one structure persisting, and is not the frontier. The reviewer's example shows the difference: if two structures among a hundred take turns holding one bit and the rest hold none, the population sustains one bit, while the best single unit's minimum is zero.
-- **Accumulation over a window.** With $\mathcal{I}$ one of the two statistics, declared in advance: $\mathcal{I}(t_2) - \mathcal{I}(t_1) \ge \delta$, where $t_1 \ge \tau_{\mathrm{relax}}$ so that the rise is not relaxation to an immediate ceiling, and where the rise also exceeds that of each null of section 4.1 by $\delta$.
 
-"Progressive" adds that the rise continues. Three readings are in (e).
+- **Advance.** Score $\Delta_j M=M_\omega(W_j)-M_\omega(W_{j-1})$ against a declared margin $\delta>0$ after fixed-reader relaxation. Report the raw gain and excess over controls separately (§4.1).
+- **Progression.** Require at least two successive advances in the same history. Evidence that one promoted another is a separate causal claim (§3.11).
 
 **(c) Literature term.** None is settled for predictive information held by physical structures. Neighbouring terms: open-ended evolution, defined formally by Corominas-Murtra, Seoane and Solé 2018 (not read in full) for the complexity of a system's own state; passive and driven evolutionary trends (McShea 1994 (not read in full)). The programme's terms table defines progressive accumulation as a rise in a statistic declared in advance, beyond the controls.
 
@@ -502,10 +493,10 @@ What "progressive" requires:
 | | Reading | Commits the programme to |
 | --- | --- | --- |
 | P1 | One rise beyond the controls, after relaxation | The weakest claim. A single step would satisfy it |
-| P2 | Repeated rises: $\mathcal{I}(t_{k+1}) - \mathcal{I}(t_k) \ge \delta$ for a declared number of successive windows, each at least $\tau_{\mathrm{sus}}$ long, with no step placed by hand | A demonstration in a finite model is possible. It needs an environment with several levels of structure to be known |
+| P2 | At least two successive advances of $\delta$ or more, each sustained over a declared window of at least $\tau_{\mathrm{sus}}$, with no steps assigned by hand | A finite demonstration. Several gains may occur below one ceiling. |
 | P3 | No ceiling: $\mathcal{I}$ grows without bound as the system and the time available grow | A theorem or a scaling law. No finite simulation shows it. By K01 it needs an environment whose own predictable structure is unbounded |
 
-Recommendation: statistic C; reading P2 for a demonstration, with P3 kept as a separate theoretical question. Choices 2 and 6 in section 6. **Unsure:** whether the frontier should be defined over the ensemble (a number for each time, as here) or within each history (a random quantity, as the neutral null of P24 treats it).
+Use C and P2 for the finite test. Estimate the score of each type over comparable histories, then identify the frontier and median in each actual population. P3 is a separate scaling question.
 
 ### 3.8 "access to previously inaccessible free energy"
 
@@ -590,15 +581,14 @@ Recommendation: B as the reading of the owner's condition, with C stated as a se
 
 ### 3.11 "autocatalytic", "self-reinforcing"
 
-**(a) Plain language.** The more predictive information the structures hold, the faster they gain more, because holding it brings in the free energy that gaining more requires. The product speeds its own production.
+**(a) Operational meaning.** In this programme, autocatalytic accumulation means that a predictive capability contributes through physical capture to the formation of further predictive capability. Count increases in the record sustained by the population separately from increases in the number of copies.
 
-**(b) Mathematics.** Let $\mathcal{I}(t)$ be the declared statistic and $J_{\mathrm{cap}}(t)$ the capture rate of the same units. The process is **self-reinforcing on a range** of levels $[I_a, I_b]$ if, within it,
+**(b) Test.** For a transition between two sustained levels, identify the resource, the physical record, the recipient of the return and the time of commitment. Establish both links by derivation or matched interventions.
 
-1. capture rises with information: $J_{\mathrm{cap}}$ is higher when $\mathcal{I}$ is set higher and all else is held;
-2. the rate of gain of information rises with capture: $\frac{d}{dt}\mathcal{I}$ is higher when $J_{\mathrm{cap}}$ is set higher and all else is held;
-3. and so $\frac{d}{dt}\mathcal{I}$ rises with $\mathcal{I}$, and the dependence disappears when capture is clamped.
+1. Disrupt the record's relation to its target against a sham with comparable physical costs. Identify how much useful capture depends on that relation. Check independently what a lower-information alternative can obtain (§3.8).
+2. From the same state after the gain, compare retention of the incremental return with diversion to an accounted sink. Hold the external supply law, opportunities for variation and observation time fixed. Measure the change in the probability or rate of the next sustained advance. An equal replacement transfer tests whether the effect is mediated by the available energy.
 
-Each "set higher and all else held" is an intervention. It is **autocatalytic** in the stricter sense if in addition a small amount grows: the state $\mathcal{I} = 0$ is unstable. Self-reinforcement on a range is compatible with a ceiling at $I_b$.
+A positive effect through both links establishes feedback over the tested range. A separate comparison holds resources fixed and varies the environmental consequences of exploitation (§3.16). Report which links are identified. Acceleration of the curve, instability near zero and growth without a ceiling are separate hypotheses.
 
 The chemical definitions the word comes from:
 
@@ -616,7 +606,7 @@ The correspondence the owner's sentence draws: the "autocatalyst" is predictive 
 - **A supply that grows for other reasons.** An interior optimum of reinvestment is evidence of a supply that grows with the predictor, and vanishes when the supply is held constant (K14).
 - **Selection among fixed variants.** Selection and within-lineage change separate exactly (K07). A rising mean under selection does not show that prediction builds more prediction.
 - **Replication of structures.** Structures that copy themselves grow autocatalytically in number. If each copy holds the same information, nothing in section 3.7 has accumulated.
-- **Recurrence** (section 3.16). A self-reinforcing loop on a fixed task saturates (section 4.2). Recurrence is about the ceiling moving.
+- **Recurrence** (section 3.16). Feedback can operate over a finite range below a ceiling. Record separately whether earlier exploitation creates a new opportunity.
 
 **(e) Alternatives.**
 
@@ -627,7 +617,7 @@ The correspondence the owner's sentence draws: the "autocatalyst" is predictive 
 | C | The stoichiometric definition applied to a network of capabilities | A network description of capabilities, which the programme does not have |
 | D | Growth without ceiling | The same burden as P3 in section 3.7 |
 
-Recommendation: B as the working definition, A as its theoretical counterpart; D only together with recurrence.
+Use B for the feedback test. A addresses entry near zero. D is a separate question about growth without a ceiling.
 
 ### 3.12 "the means" and "the opportunity"
 
@@ -670,7 +660,7 @@ The owner's words: "Emergence. Why predictive information begins accumulating in
 
 - **Non-zero predictive information.** When the drive is correlated in time, almost every response channel is predictive to some degree (K03), and a thermal switch holds predictive information with no design (K29). So "greater than zero" cannot be the criterion. The baseline is there for this reason.
 - **Self-organisation of a pattern.** A pattern can form and hold no information about anything outside itself.
-- **The origin of life.** The owner places the transition from no memory to memory at the boundary.
+- **Origin of record capacity.** A system may start with degrees of freedom capable of retaining records. Deriving how such degrees of freedom become available is a separate boundary question (§3.18).
 
 **(e) Alternatives.** Onset relative to zero (excluded by K03); onset relative to a passive baseline (recommended); the origin of record-holding itself (a limit, by the owner's second clarification).
 
@@ -708,7 +698,7 @@ The owner's words: "Directionality. Why the frontier of predictive capability mi
 - **Advance.** $I_{\mathrm{front}}(t_2) - I_{\mathrm{front}}(t_1)$ exceeds, by $\delta$, the same difference in a matched population in which the record affects nothing (the neutral null, P24).
 - **Coexistence.** The fraction of structures whose predictive information is within $\delta$ of the passive baseline stays above a level fixed in advance.
 
-**(c) Literature term.** Passive and driven trends: in a driven trend a bias acts across lineages; in a passive trend the mean rises only because a boundary blocks change in one direction (McShea 1994 (not read in full)). Knoll and Bambach 2000 (not read in full) conclude that the overall pattern of the history of life is directional, marked by increasing ecological complexity and wider use of ecospace; they do not measure prediction. Both were read as abstracts only.
+**(c) Literature term.** Passive and driven trends: in a driven trend a bias acts across lineages; in a passive trend the mean rises only because a boundary blocks change in one direction (McShea 1994 (not read in full)). Knoll and Bambach 2000 (not read in full) discuss ecological complexity and the use of ecospace. Neither measures predictive information. Both were read as abstracts only.
 
 **(d) Commonly confused with.**
 
@@ -723,12 +713,12 @@ The owner's words: "Directionality. Why the frontier of predictive capability mi
 
 The owner's words: "Recurrence. Why successive advances might generate the conditions for further advances."
 
-**(a) Plain language.** Each time structures gain a capability and exploit it, the means and the opportunity for a further gain are there again, and they are there at least partly because of that exploitation.
+**(a) Plain language.** A capability enables further capture. Some of its net return then contributes to a further gain in capability. This relation may recur over a finite range. A stronger hypothesis is that exploitation also improves the opportunity for the next gain.
 
-**(b) Mathematics.** Call an **advance** a rise of $I_{\mathrm{front}}$ by at least $\delta$ that is then sustained. Number the advances $k = 1, 2, \dots$ and write $I_k$ for the level after advance $k$.
+**(b) Mathematics.** For $m$ sustained advances in §4.1, test every link $j\to j+1$, with $1\le j<m$.
 
-- **Recurrence** holds over $n$ advances if after each advance $k < n$ both the means and the opportunity for the next step hold (section 3.12), without the levels or their rewards having been placed in the specification.
-- **The process contributes** if the probability that the opportunity holds after advance $k$ is higher than in a counterfactual run in which the environment is frozen as it was before advance $k$ was exploited (the frozen-history control of K22).
+- **Means.** Compare the next transition with the prior incremental surplus retained and diverted, using the same starting state at the intervention and matched external budgets. A positive effect on the probability or rate of the next advance supports financing through that return (§3.11).
+- **Opportunity.** With reserves matched, compare the incremental net value of the same next capability in the modified environment and in a counterfactual where that modification is prevented. The difference tests whether exploitation made the successor more valuable. Account for the work needed to implement the comparison. If separation is infeasible, report the stronger claim as unresolved.
 
 **(c) Literature term.** None settled. Neighbours: niche construction; cross-feeding, where consumers' by-products open niches for others without any information (KL08); open-ended evolution. In the programme: "where the ladder comes from" (leaf 3.1).
 
@@ -747,7 +737,7 @@ The owner's words: "Recurrence. Why successive advances might generate the condi
 | B | The counterfactual: exploitation raises the chance of the next opportunity | A frozen-environment control in each model |
 | C | Advances without end | The same burden as P3 in section 3.7 |
 
-Recommendation: A and B together. C belongs with choice 2 in section 6.
+Use A with the feedback test in §3.11 for the finite example. B tests the additional claim that exploitation generates opportunity. C concerns growth without bound.
 
 ### 3.17 "Compression and reach"
 
@@ -783,7 +773,7 @@ The owner's words: "Limits. How environmental structure, available free energy, 
 | --- | --- | --- |
 | Environmental structure | $I_{\mathrm{pred}}$ is at most what the environment's past holds about its future, and at most the memory (section 3.6) | Known without feedback (K01, K02). With feedback, altered (P20) |
 | Available free energy | $C(I) \le$ the power available to the structure | A definition of sustainability. $C(I)$ is known only in pieces (section 4.2) |
-| Physical costs | $\operatorname{Net}_t(I') > \operatorname{Net}_t(I)$ fails beyond some level on a fixed task | Known for one task under free mixing of strategies (K32) |
+| Physical costs | An upper bound on additional work falls to or below a lower bound on additional lifetime cost | Excludes strict self-financing through that route, if the bounds apply to the same devices and interval (§4.2) |
 | Accessibility of transitions | The step to $I'$ is reachable from the present state: the reserve covers $W_{\mathrm{build}}$ and intermediate states are viable | **Unsure.** No settled formalisation. Candidates: an affordability condition (K16, K17); a requirement that sensing and acting change together (K30, P14) |
 
 **(c) Literature term.** Bounds on prediction from the environment's own statistics; thermodynamic bounds on information engines (KL01, KL07).
@@ -792,34 +782,25 @@ The owner's words: "Limits. How environmental structure, available free energy, 
 
 **(e) Alternatives.** None proposed. The lower boundary, where record-holding can first arise, is recorded in the programme as open.
 
-### 3.19 "not just permitted by the second law, but inevitable in some way, when the surrounding environment supports it"
+### 3.19 Feasibility, accessibility and likelihood
 
-**(a) Plain language.** Permitted: thermodynamics does not forbid it; some allowed history shows it. Inevitable in some way: given an environment of the right kind, it is what the dynamics do, without a lucky history or a tuned setting. When the environment supports it: the claim is conditional on properties of the environment that are stated with no reference to prediction.
+A consistent energy and entropy balance is necessary. An existence result also needs a reachable sequence of physical transitions and an identified feedback mechanism. The primary conjecture in §4.1 concerns a nonempty set of systems. Its truth would leave prevalence open.
 
-**(b) Mathematics.**
+| Question | Evidence |
+| --- | --- |
+| Can a prepared system operate? | Account for the preparation and show that an established configuration can maintain the record and finance a successor over the stated interval. |
+| Can the system start? | From an independently specified initial ensemble, establish access to the operating regime within the available time and resources. Include the costs of assembly. |
+| How often and for how long? | Estimate entry times, persistence, transitions, reversals and failure probabilities, conditional on the preparation. |
 
-- **Permitted.** There is a specification in the class of section 2 and a set of histories of non-zero probability in which accumulation (section 3.7) occurs. This is the programme's existence standard (leaf 0.2).
-- **The environment supports it.** $\theta \in \Theta_{\mathrm{sup}}$, where $\Theta_{\mathrm{sup}}$ is defined by conditions on the supply, the rates, the costs and the environment's structure.
-- **Inevitable in some way.** A statement of the form "for every $\theta \in \Theta_{\mathrm{sup}}$, ..." whose conclusion is about probability or about the direction of the dynamics. The candidates are in section 4.4. None is adopted.
-
-**(c) Literature term.** For "permitted": consistency with the second law. Every thermodynamic result cited in this document is of that kind. They are inequalities: they bound what can happen and say nothing about what will. For "inevitable": no settled term. Two neighbouring claims in the literature are stated as tendencies or laws without a derivation of the kind asked for here: that driven many-particle systems tend to self-organise into states that reliably absorb and dissipate work (Perunov, Marsland and England 2016 (not read in full)), and that functional information "will increase" when many configurations are subject to selection (Wong et al. 2023 (not read in full)).
-
-**(d) Commonly confused with.**
-
-- **Inevitable everywhere.** The claim is conditional on $\Theta_{\mathrm{sup}}$.
-- **Maximum entropy production**, or any extremal principle. Not assumed (section 4.5).
-- **Likely in the time available.** What an environment could support, what can develop from a given beginning, and what is likely in the time available are three separate claims (leaf 0.2).
-- **Spontaneous in the thermodynamic sense** (free energy falls). "Naturally" in the owner's sentence is read as: arising from the dynamics, with no rule that refers to prediction.
-
-**(e) Alternatives.** Section 4.4. Choice 1 in section 6.
+A maintained seed may be inaccessible from a simpler start. A state that is easy to reach may be short-lived. A feasible process can be rare. Section 4.4 treats stronger statistical claims separately. No extremum principle for entropy production is assumed.
 
 ## 4. The goals as formal statements
 
 Every item carries one of four labels: **Definition**; **Known result**, with its source and conditions; **Conjecture (ours)**; **Open choice**, with the number of the choice in section 6. A known result is known only under its conditions. No conjecture below has been shown.
 
-### 4.1 The one thing to show
+### 4.1 Existence, characterisation and dynamics
 
-The owner's first clarification is the target. It is formalised as a statement about a stochastic process: the family of curves $t \mapsto I^{u}_{\mathrm{pred}}(t)$, one per unit, generated by one specification.
+The observable is the predictive information held in local physical records. A rise is a result in its own right. The central existence test adds a condition on how one gain helps produce another. Report the two findings separately.
 
 **Definition 4.1.1 (what is fixed before any run).**
 
@@ -827,8 +808,8 @@ The owner's first clarification is the target. It is formalised as a statement a
 2. The identification rule $\mathcal{G}$, the units, and the persistence window $\tau_{\mathrm{sus}}$ (section 3.4).
 3. The target map $f$, the lead $\tau$ and the window $\tau_{\mathrm{win}}$ (section 3.6), justified by physical timescales.
 4. The relaxation time $\tau_{\mathrm{relax}}$, and how it was obtained.
-5. The statistic $\mathcal{I}$: $I_{\mathrm{typ}}$, $I_{\mathrm{front}}$, or both (section 3.7).
-6. The comparison window $[t_1, t_2]$ with $t_1 \ge \tau_{\mathrm{relax}}$, or the sequence of windows under reading P2.
+5. The frontier of §3.7 and the median. State eligibility, the census schedule and the minimum population fraction.
+6. A finite horizon with windows $W_0,\ldots,W_m$ starting after fixed-reader relaxation. Report sensitivity to the window length and the frontier fraction.
 7. The margin $\delta$, the estimator of mutual information, and its calibration on a case with a known answer.
 8. The nulls of Definition 4.1.3.
 
@@ -840,27 +821,42 @@ The owner's first clarification is the target. It is formalised as a statement a
 - **N1, fixed reader.** The same specification, scored for a reader whose response to its environment is frozen as it was at $t_1$. It shows how much of a rise is the environment changing and how much is the structures changing.
 - **N2, neutral.** A matched specification in which the record a structure holds has no effect on what persists. It shows how much of a rise variation alone produces (P24).
 
-**Conjecture 4.1 (ours). The one thing to show, existence form.** There exists a driven specification $\mathfrak{S}$ whose parts can hold a record, with everything in Definition 4.1.1 fixed in advance, such that, on the native curve and on the common-task curve,
+**Definition 4.1.4 (progression).** Fix the finite observation protocol of §4.1.1, including $m+1$ successive windows $W_0,\ldots,W_m$ and margin $\delta>0$. Let $M_\omega(W)$ denote the population frontier of §3.7 in history $\omega$. Estimate the type scores across held-out occurrences, then evaluate the composition of each realised population. Put $\Delta_j M=M_\omega(W_j)-M_\omega(W_{j-1})$.
 
-$$\mathcal{I}(t_2) - \mathcal{I}(t_1) \ge \delta \qquad\text{and}\qquad \big[\mathcal{I}(t_2) - \mathcal{I}(t_1)\big] - \big[\mathcal{I}^{N}(t_2) - \mathcal{I}^{N}(t_1)\big] \ge \delta \quad\text{for } N \in \lbrace \mathrm{N1}, \mathrm{N2}\rbrace,$$
+$$A_{m,\delta}=\{\omega:\ \Delta_j M\geq\delta\ \text{for every }1\leq j\leq m\}.$$
 
-where $\mathcal{I}^{N}$ is the same statistic under null $N$.
+Use $m=1$ for one advance and $m\geq2$ for progression. A required census without eligible structures fails the event. Include flat runs, reversals and extinctions in the denominator. The probability law includes the specified initial distribution, thermal noise and any stochastic drive.
 
-The quantifiers, spelled out:
+**Definition 4.1.5 (evidence beyond the controls).** Report the raw event and the controlled comparison separately. For physically paired histories, test at every step on native and common tasks
 
-| Question | Answer in the statement |
-| --- | --- |
-| Which systems? | There exists at least one specification in the class of section 2. The class form, below, replaces "there exists" by "for every specification with $\theta \in \Theta_{\mathrm{sup}}$" |
-| Which units? | All qualifying units $\mathcal{U}_t$ under the rule $\mathcal{G}$. No unit is selected after the fact |
-| Which statistic? | The median over units (typical) or the max-min over units (frontier), declared in advance; the programme reports both |
-| Which quantity? | $I[S^{u}_t; Y^{u}_{t+\tau}]$ in bits, over the ensemble of occurrences of the unit, estimated on held-out histories |
-| Which time window? | $[t_1, t_2]$, after relaxation, each end fixed in advance; under P2, several successive windows |
-| Compared with which null? | N0, N1 and N2, each by the margin $\delta$ |
-| What is averaged? | The mutual information is a property of the ensemble of histories of $\mathfrak{S}$. A finite number of runs gives an estimate with an uncertainty, and "$\ge \delta$" is judged against that uncertainty |
+$$\Delta_j M-\max(0,\Delta_j M_{\mathrm{fixed}},\Delta_j M_{\mathrm{neutral}})\geq\delta.$$
 
-Status: not shown. The programme records that the models built so far do not meet its requirements on the system and the environment. A rise beyond both nulls is a result whatever its cause (programme, "The one thing to show").
+If no justified pairing exists, compare the event probabilities across arms and state the margin for that comparison separately. Quantify estimation uncertainty. A single favourable path cannot exclude passive variation.
 
-**Conjecture 4.1′ (ours). Class form.** For every specification with $\theta \in \Theta_{\mathrm{sup}}$, accumulation in the sense of Conjecture 4.1 occurs, in one of the senses of "inevitable" listed in section 4.4. This is not a definite statement until $\Theta_{\mathrm{sup}}$ and the sense are chosen.
+**1. Existence.** Fix the initial preparation $\rho_0$, observation protocol, size and budgets. Let $\Theta_{\mathrm{phys}}$ be the family of admissible physical parameters in §2. For $m\ge2$ define
+
+$$\Theta_{\mathrm{rec}}(\rho_0)=\left\{\theta\in\Theta_{\mathrm{phys}}:\Pr_{\theta,\rho_0}(A_{m,\delta})>0\ \land\ \mathcal{B}_{\theta,\rho_0}\right\}.$$
+
+Here $\mathcal{B}_{\theta,\rho_0}$ denotes the following conditions on that same sequence.
+
+- The physical specification conserves energy and accounts for material flows, the reservoirs and any external drive. Mean total entropy production over the interval is positive. Removing the observer leaves every transition rate unchanged. The sequence of rewards or opportunities cannot be imposed by hand.
+- The gains survive the controls. A comparison at fixed physical capabilities and deadline shows what a simpler alternative could capture (§3.8). Separate newly accessible supply from redistribution and avoided losses.
+- The reserve covers construction at commitment. At each step the additional capture exceeds the incremental lifetime cost, $\Delta W_{\mathrm{captured}}>\Delta C_{\mathrm{life}}$, in the same energy units and with each cost counted once.
+- For each pair of successive gains, retaining some of the earlier return causally promotes the next gain (§3.11). Derive that dependence from the transition rules or test it by a matched intervention. Two gains establish at most one such link. Report how many links are demonstrated.
+
+**Conjecture 4.1 (open).** For at least one declared preparation, $\Theta_{\mathrm{rec}}(\rho_0)\ne\varnothing$. The summary suppresses the fixed argument $\rho_0$. A finite example suffices. If a seed is supplied, identify it and account for its initial stores. That example establishes feasibility from the seeded start. Entry without that seed requires a separate demonstration.
+
+**2. Characterisation.** For the same preparation, observations and budgets, suppress the fixed argument and seek bounds
+
+$$\Theta_{\mathrm{suff}}\subseteq\Theta_{\mathrm{rec}}\subseteq\Theta_{\mathrm{nec}}.$$
+
+A construction establishes a sufficient case. An exclusion must apply to every admissible implementation in the excluded region. Failure to find an example in a finite search leaves the unexamined region open. Section 4.2 gives an energy bound. Derive distinct constraints on construction, ongoing operation and access to the next capability.
+
+**3. Dynamics.** Define the active regime $G$ in physical terms before observation, including the operational record, available reserves and relevant coupling. Specify dwell times to distinguish sustained transitions from brief crossings. Let $T_{\mathrm{entry}}$ and $T_{\mathrm{exit}}$ be the first qualifying entrance into and exit from $G$, respectively. Use $+\infty$ when the event never occurs. Starting outside $G$ and starting from a declared preparation inside it give different functions at fixed $\theta$.
+
+$$p_{\mathrm{entry}}(t)=\Pr_{\theta,\rho_0}(T_{\mathrm{entry}}\le t),\qquad p_{\mathrm{persist}}(t)=\Pr_{\theta,\rho_{\mathrm{active}}}(T_{\mathrm{exit}}>t).$$
+
+Measure waiting times to successive advances, changes in their rates, reversals, loss and the sustainable ceiling. Entry into $G$ is a diagnostic. Identifying feedback still requires the causal test. Separately test whether earlier exploitation increased the value of later prediction (Conjecture 4.2c). High-probability limits are optional extensions (§4.4).
 
 **Open choices** bearing on 4.1: what "progressive" requires (choice 2); memory or predictive information (choice 3); what the environment is (choice 4); the rule for structures (choice 5); the statistic (choice 6).
 
@@ -932,18 +928,20 @@ and then settles at $I_{\mathrm{ceil}}\,(1 - 1/\mathcal{R})$. Conditions, as the
 
 #### Self-reinforcement. "these reciprocal constraints may give rise to an autocatalytic process in which increasing access to free energy supports increasingly capable representations of the environment, which in turn enable access to further free energy."
 
-**Definition 4.2.5.** Self-reinforcing on a range, and autocatalytic, as in section 3.11. Growth of the quantity depends on the quantity itself, through capture.
+**Definition 4.2.5.** Self-reinforcement is the causal contribution of earlier capture to subsequent capability through the mechanism in §3.11.
 
-**Definition 4.2.6 (the two constraints together).** At time $t$ the sustainable levels are those with $C(I) \le P^{\ast}_t(I)$. The cost constraint and the access constraint together say that the level a structure holds lies in this set. The threshold says where a move upward is favoured: where $\operatorname{Net}_t$ increases. The process is self-reinforcing where a move upward raises capture and the added capture funds a further move.
+**Definition 4.2.6 (bounds on a transition).** With no other subsidy, a sustained level requires attainable capture sufficient to cover its running cost. The condition $C(I)\leq P_t^\ast(I)$ is a necessary screening bound under a common specification. The devices attaining the two optima may differ. Exhibit a single feasible implementation with sufficient reserves when costs fall due (§3.12).
 
-**Known result (saturation on a fixed task).** If the environment's task is fixed, so that $P^{\ast}_t = P^{\ast}$ does not change, and K32's conditions hold, the best return is concave in the information budget; with a convex cost, a net return that has stopped rising cannot recover. A self-reinforcing loop on a fixed task therefore stops at a finite level. K09's fixed point $I_{\mathrm{ceil}}(1 - 1/\mathcal{R})$ is one instance. So the loop of self-reinforcement cannot by itself give progressive accumulation in the sense P2 or P3. Something has to change $P^{\ast}_t$. That is why the owner calls recurrence "the central theoretical challenge".
+For a proposed advance and fixed lifetime, suppose $U_W$ bounds its additional capturable work from above and $L_C$ bounds the incremental costs from below, over the same admissible devices, supply, actions and time budget. If $U_W\leq L_C$, this class excludes a strictly self-financing advance by that route. The reverse inequality leaves feasibility open. Derive the bounds independently from the source, kinetics, retention, construction and loss mechanisms. Specify any measure of complexity used in a threshold.
+
+**Fixed task (K32).** Under the stated mixing assumptions, concave attainable return and convex cost give a concave net return. After the marginal net return becomes nonpositive it cannot become positive again along that same curve. Several profitable increments may precede that point. K09 supplies one example with a ceiling. Establish separately whether exploitation changes the opportunity for a successor (§4.2c).
 
 **Known results that bear on the loop.**
 
 - **K06.** When memory grows along with prediction, the Still term vanishes; prediction then pays only through additional harvesting, lower residual loss or lower operating cost. Efficiency can finance refinement within fixed capacity; it cannot finance open-ended growth. This is why the hypothesis rests on access.
 - **K07.** The change in mean predictive information is its covariance with persistence rate plus the mean within-lineage change. Selection cannot create values beyond those variation already supplies. In symbols (our transcription): $\frac{d}{dt}\overline{I} = \operatorname{Cov}(r_u, I^{u}) + \overline{dI^{u}/dt}$, the bar denoting the mean over the population of units.
 - **K08.** Under pure selection the mean can accelerate. Acceleration is not evidence of self-amplification.
-- **K01, K02.** Without feedback and with a first-order Markov environment, predictive information is capped by the memory and by the environment's one-step predictability, and a longer future adds nothing. An exogenous environment of that kind has one level of structure to learn. Room for more than one advance needs an environment with hidden state, spatial structure, or feedback from the structures.
+- **K01, K02.** For an exogenous first-order Markov environment without feedback, memory and one-step predictability bound what can be held about the future. A fixed bound allows multiple gains below it. Extending the prediction horizon alone cannot enlarge that bound.
 
 **Conjecture 4.2c (ours). The central hypothesis in its strongest form.** There are driven specifications in the class of section 2, with no rule referring to prediction, in which over a range of levels covering more than one advance: (i) the premise holds at each level; (ii) the threshold condition holds at each level for the structures that bear the cost; (iii) the process is self-reinforcing; and (iv) exploitation at one level raises $\operatorname{Net}_t$ at the next above what it would be had the environment been left as it was. Part (iv) is "the process itself contributes to producing both of these conditions".
 
@@ -955,7 +953,7 @@ and then settles at $I_{\mathrm{ceil}}\,(1 - 1/\mathcal{R})$. Conditions, as the
 | K04 | One cost term in $C(I)$: carrying what is not predictive |
 | K05 | The marginal saving from one predictive nat at fixed memory, and the warning that a saving is not usable work until something recovers it |
 | K06 | The reason the premise is needed: efficiency alone cannot finance growth of capacity |
-| K07 | The decomposition behind the selection candidate for "inevitable" (section 4.4, C4), and the caution that a rising mean does not show construction |
+| K07 | Selection can change a mean without producing a new capability (§4.4, C4) |
 | K08 | A caution on reading growth curves |
 | K09 | The threshold, for one designed machine in a seeded mean-field limit |
 | K10 | A condition on self-reinforcement: returns must stay with whoever paid, and supply must grow with the predictor |
@@ -990,9 +988,9 @@ Each is given as a formal question with the quantity that would answer it. The o
 
 #### Recurrence
 
-- **Definition.** Recurrence over $n$ advances, and the contribution of the process (section 3.16).
-- **Formal question.** After each advance, do the means and the opportunity for the next hold? Is the opportunity more likely than it would be had the environment been frozen before the advance was exploited?
-- **Quantity that answers it.** The number of successive advances not placed by hand; and, at each level, the difference in $\operatorname{Net}_t$ for the next step between the run and its frozen-environment counterfactual.
+- **Definition.** Successive gains with causal feedback (§3.11). The stronger opportunity claim is separate (§3.16).
+- **Formal question.** Which later advances depend on surplus from an earlier advance? With reserves matched, did the earlier activity also improve the opportunity?
+- **Quantities.** Count the links demonstrated. Measure the effect of retention on the next transition and the effect of environmental modification on the incremental net return, each against its own control.
 - **Known results.** Depleting a shared, well-mixed supply erases the pattern used and saturates (P21 to P23). A consumer that responds with a lag leaves structure one step beyond its own reach, which gives one further step when what it passes on is not mixed (P25, P30). Consumption can open further niches without any information (KL08). In two optical calculations, using a forecast raised the marginal value of further information for a later user while lowering both users' returns, and the sign depended on geometry (K21).
 - **Conjecture (ours).** Conjecture 4.2c, part (iv).
 
@@ -1012,25 +1010,21 @@ Each is given as a formal question with the quantity that would answer it. The o
 - **Known results.** K01, K02 (structure, without feedback); KL01, KL07 (one temperature); K32 (one task); K34(c) (in a nested sequence of sources, total upkeep equals replenished power, so a bounded supply caps the largest sustained type).
 - **Conjecture.** None is offered. The lower boundary is recorded in the programme as open.
 
-### 4.4 Candidate formal meanings of "inevitable in some way, when the surrounding environment supports it"
+### 4.4 Extensions after existence
 
-These are candidates. None is adopted, and they are not exclusive. In each, "the environment supports it" is $\theta \in \Theta_{\mathrm{sup}}$, with $\Theta_{\mathrm{sup}}$ defined by physical conditions that make no reference to prediction, and "it" is accumulation in the sense of section 3.7.
+**Open questions.** For a fixed physical specification, size $N$ and finite observation protocol, write $p_{m,\delta}(\theta,N)=\Pr_{\theta,N}(A_{m,\delta})$. Specify which effects survive the controls. The following claims have different evidentiary requirements.
 
-| | Candidate | Formal statement | What it needs | What is known |
-| --- | --- | --- | --- | --- |
-| C1 | **Sufficient conditions with probability tending to one** | For every $\theta \in \Theta_{\mathrm{sup}}$, the probability of accumulation over the window tends to 1 as the system's size or the time available grows | A limit in which to take size or time, and a proof | Nothing. This is the strongest candidate and corresponds to the programme's explanation standard |
-| C2 | **Instability of the uninformed state** | In the large-system limit, the state in which structures hold only the baseline is unstable for $\theta \in \Theta_{\mathrm{sup}}$: any small excess grows. $\Theta_{\mathrm{sup}}$ is then given by a threshold | A closed equation of motion for $\mathcal{I}$ | K09 gives such a threshold, $\mathcal{R} > 1$, for one designed machine in a seeded limit; K15 shows what it leaves out in a finite system. It makes the first step inevitable, and no later one |
-| C3 | **An attractor, or a Lyapunov function** | There is a function of the system's state that the dynamics move in one direction only, and its extreme states are states of higher $\mathcal{I}$; or the states of high $\mathcal{I}$ form an attractor | Such a function for a driven system | For non-driven, detailed-balanced reaction networks the nonequilibrium free energy is such a function, and it leads to equilibrium (Rao and Esposito 2016 (not read in full)). **Unsure:** this draft knows of no general function of this kind for driven systems |
-| C4 | **A selection inequality** | In a population of units with persistence rates $r_u$, $\frac{d}{dt}\overline{I} = \operatorname{Cov}(r_u, I^{u}) + \overline{dI^{u}/dt}$. Accumulation is forced if the physics makes the covariance positive, because access makes better predictors persist, and the second term is not more negative | Units that differ in persistence, and a source of variation. For a sustained effect, copying | K07 gives the decomposition (after Price 1970 (not read in full)) and its limit: selection cannot create values beyond those variation supplies |
-| C5 | **Positive drift at every level below a ceiling** | For every level below $I_{\max}(\theta)$ (used only here), the expected change of $\mathcal{I}$ over a fixed interval, given the history so far, is at least a fixed positive amount. Then the ceiling is reached with probability one | The threshold condition at every level, which is recurrence | A standard argument in probability; no source was consulted for it. Nothing is known for this programme's systems |
-| C6 | **Typicality** | Histories with accumulation carry almost all the probability, because of how a history's probability depends on the work it absorbs and dissipates | A relation between a history's probability and its energetics that favours accumulation | An argument of this form is made for "dissipative adaptation" (Perunov, Marsland and England 2016 (not read in full)). `literature/map.md` records that the literature disagrees on which way a record relates to energy uptake. **Unsure** whether it can be made to bear on information |
-| C7 | **Robustness** | Accumulation occurs for all $\theta$ in a set of non-zero volume chosen for physical reasons, without tuning, and under alternative implementations | A family of environments and a search for failures | This is the programme's robustness standard. It is the weakest candidate: it says "typical", not "inevitable" |
+| | Question | Test |
+| --- | --- | --- |
+| C1 | High probability | For an independently specified physical class $\mathcal{C}$, can one bound $\inf_{\theta\in\mathcal{C}}p_{m,\delta}(\theta,N)\geq1-\varepsilon_N$? A limit $\varepsilon_N\to0$ requires a justified scaling of size, power and horizon. |
+| C2 | Entry threshold | Does a baseline lose stability as supply, retention or losses change? State whether a finite seed is still required. Compare K09 and K15. |
+| C3 | Stability | What prevents loss of an acquired level, and over what time? Distinguish a stable plateau from an advancing frontier. |
+| C4 | Selection | Separate differential persistence from changes within a type (K07). An increase in the mean can occur with a fixed frontier. |
+| C5 | Drift | Bound conditional gains, reversals and waiting times below a proposed ceiling. Reaching a level eventually and sustaining successive gains during fixed windows are different events. |
+| C6 | Probability of histories | Derive the relative weights of progressing, stationary and declining histories from the transition rates and driving protocol. Positive entropy production alone leaves this ordering open. See Perunov, Marsland and England 2016 (not read in full). |
+| C7 | Robustness | Test a physically motivated range of parameters and alternative implementations. Report exclusions and sensitivity to the initial ensemble, frontier fraction, observation windows and capture benchmarks. |
 
-Two things are not candidates. A second-law inequality by itself: it permits and does not compel. And a principle of maximum entropy production, which the programme does not assume.
-
-How they relate: C5 implies the conclusion of C1 for a system of fixed size. C2 is C5 at the lowest level in the deterministic limit. C4 is one physical route by which the drift of C5 could arise in a population.
-
-**Open choice** (choice 1 in section 6): which of these, if any, is what the owner means.
+Use independently estimated physical parameters to predict successes and failures in cases withheld from the derivation. Boundaries for onset, maintenance and further growth can differ. A nonempty feasible set already answers the existence question in §4.1.
 
 ### 4.5 What is not claimed
 
@@ -1044,10 +1038,7 @@ Also outside the claim, by the owner's second clarification: a derivation of how
 
 ### 4.6 A candidate explanation in three named claims
 
-Proposed by the independent review on 21 December (pull request 5). It is
-one conditional hypothesis with three parts that can be tested apart. The
-parts are named, not numbered, so that they cannot be confused with the
-five clauses of section 4.2.
+The holding claim supplies the observable. The access and financing tests ask whether one gain helps produce the next. Depletion is one proposed way in which the value of a further prediction might change. Treat it separately from opportunities created through changes to the environment or to other structures.
 
 **Physical conjecture (the reviewer's).** Structures formed as free energy
 dissipates can change the kinetic constraints on further dissipation. They
@@ -1098,22 +1089,15 @@ the full change is measured directly.
 Status: definition and derivation. That the covariance is negative in any
 system of interest is a conjecture.
 
-**A refinement proposed by the coordinating session, not yet reviewed.**
-The mean can hide what matters to a population with a given capability.
-Sources whose requirement is at or below the frontier are the ones being
-depleted. The quantity closest to the owner's own account, free energy
-that is still there and cannot be reached without more information, is
-the stock beyond reach,
+**Definition (stock in sources whose benchmarks exceed present capability).** When task, lead and device class are comparable, report
 
-$$F_{\mathrm{out}}(t) = \sum_i F_i(t)\,\mathbf{1}\big[c_i > I_{\mathrm{front}}(t)\big],$$
+$$F_{\mathrm{out}}(t)=\sum_i F_i(t)\,\mathbf{1}[c_i>I_{\mathrm{front}}(t)] .$$
 
-reported beside $\mathcal{I}_{\mathrm{req}}$. It ties the requirement claim
-to the holding claim in one number: what a further advance of the
-frontier would open.
+This counts the full stocks of sources whose specified output benchmarks exceed current capability. Partial capture can already occur. The work unlocked by one advance depends on the actual change in capture over the accessible interval. Re-evaluate source states as exploitation proceeds. For maintained flows report unused power by source and interval separately. Newly produced structure must be charged to the same external supply.
 
 #### The holding claim: what physical structures hold
 
-This is `TARGET.md`. It is the only part that is the programme's target.
+The held quantity in `TARGET.md` supplies the observable. Its rise can be scored independently of the access and feedback tests in §4.1. For the requirement test, include the best admissible simpler alternative. Fix the material and time budgets first, and report how the conclusion changes when either constraint is relaxed.
 
 #### The driver claim: does the change in requirements drive the accumulation?
 
@@ -1134,19 +1118,15 @@ interaction
 
 $$D = (g_{11} - g_{10}) - (g_{01} - g_{00})$$
 
-above a margin fixed in advance. If the uncertainty interval rules out a
-meaningful interaction, this explanation is weakened even if the holding
-claim stands. For recurrence it must also be shown that an earlier
-advance helped create both the means and the opportunity for a later one,
-within the external energy budget. Repeated gains alone leave that open.
+above a margin fixed in advance. A precise estimate excluding a meaningful interaction weakens the requirement-based account even if the holding claim stands. Test the effect of retaining returns directly (§3.11). For the stronger claim in Conjecture 4.2c, also show that the earlier advance improved the next opportunity within the same external energy budget.
 
 #### How the three claims map onto the five clauses of section 4.2
 
 | Claim | Clauses of the owner's hypothesis it formalises |
 | --- | --- |
 | Requirement claim | The access constraint and the premise, as they change over time: the access curves $P_i^{\ast}$, and how depletion shifts what is left toward sources that need more |
-| Holding claim | None of the five. It is the one thing to show (section 4.1) |
-| Driver claim | The cost constraint, the threshold and self-reinforcement, tested together by the interaction $D$; recurrence in its last sentence |
+| Holding claim | The observable rise in §4.1, assessed separately from its mechanism |
+| Driver claim | The cost constraint, threshold and self-reinforcement. The interaction tests one proposed driver. The retention comparison tests the financing link. |
 
 #### How each claim is scored for a model
 
@@ -1168,47 +1148,38 @@ Status is one of: **settled** (the literature has an agreed definition, and the 
 | predictive information | $I[S_t; Y_{t+\tau}]$ | Predictive information (state to future) | Still et al. 2012 | Settled as a definition. Target and lead are declared per result |
 | encoded environmental information | $I_{\mathrm{mem}} = I[S_t; X_t]$ | Memory | Still et al. 2012 | Settled. Whether it or the previous row is the headline: choice 3 |
 | increasingly extensive and accurate representations | Extensive: extent $L$. Accurate: $I_{\mathrm{pred}}$ for a given target | None for "representation" in this sense | K26, K27 | None established |
-| progressive accumulation | A rise of $\mathcal{I}$ over one or more windows, beyond nulls N0 to N2 | Nearest: open-ended evolution; driven trend | Corominas-Murtra, Seoane and Solé 2018 (not read in full); McShea 1994 (not read in full) | None established. Choices 2 and 6 |
+| progressive accumulation | Sustained advances in at least two successive steps in one history, with a separate comparison against controls | Nearest concepts include open-ended evolution and driven trends | Corominas-Murtra, Seoane and Solé 2018 (not read in full), McShea 1994 (not read in full) | Operational criterion in §§3.7 and 4.1 |
 | the frontier; the maximum capacity | $I_{\mathrm{front}}(t)$, the greatest sustained level | None | Leaf 4.1 | None established |
 | access to previously inaccessible free energy | $P^{\ast}_t(I') > P^{\ast}_t(I)$ for some $I' > I$ | Value of information; accessible free energy | Donaldson-Matasci, Bergstrom and Lachmann 2010 (not read in full); Parrondo 2023 (not read in full); Kolchinsky and Wolpert 2021 (not read in full) | Choice needed: what capture means, choice 9 |
 | the return exceeds the physical costs of acquiring, maintaining and exercising that capability | $\operatorname{Net}_t(I') > \operatorname{Net}_t(I)$, repaid over the capability's lifetime | Thermodynamic cost of measurement and memory; self-financing | Still 2020; Parrondo 2023 (not read in full); K09 | Parts settled. The whole cost function $C(I)$: none established |
 | consequential use | Lower persistence or capture when the relationship is broken, against a sham | Semantic information | Kolchinsky and Wolpert 2018 (not read in full) | Settled as a definition. Choice 7 |
 | reciprocal relationship; reciprocal constraints | $C(I) \le J_{\mathrm{cap}} \le P^{\ast}_t(I)$ | None for the pair together | Section 4.2 | The parts are settled; the pairing is the hypothesis |
-| autocatalytic; self-reinforcing | The gain rate of $\mathcal{I}$ rises with $\mathcal{I}$, through capture; zero is unstable | Autocatalysis; positive feedback | Blokhuis, Lacoste and Nghe 2020 (not read in full); Hordijk and Steel 2004 (not read in full) | Settled in chemistry. Its use for information: none established |
+| autocatalytic feedback | Earlier predictive capability helps finance a further gain through extra capture | Positive feedback | §3.11 | Causal test proposed. Zero-state instability is a separate hypothesis. |
 | the means | Reserve covers the build cost; capture covers the running cost | None | K16, P10 | None established |
 | the opportunity | $\operatorname{Net}_t$ rises at the next level | Value of information | Section 3.8 | None established |
 | Emergence | Onset relative to a passive baseline | Memory formation; seeding | `literature/map.md`; K13 | None established |
 | Localization | Localisation share and concentration | Nearest: individuality | Krakauer et al. 2020 (not read in full) | None established |
 | Directionality | Advance of $I_{\mathrm{front}}$ beyond the neutral null, with coexistence | Driven and passive trends | McShea 1994 (not read in full); P24 | Partly settled. The null is a choice (leaf 6.3 fixes it) |
-| Recurrence | Successive advances not placed by hand; a counterfactual on the opportunity | None | Leaf 3.1 | None established |
+| Recurrence | Successive advances linked through capture. Creation of a new opportunity is the stronger test. | None | Leaf 3.1 | Open |
 | Compression | Information bottleneck; predictive fraction | Information bottleneck | Tishby, Pereira and Bialek 2000 (not read in full); Still 2020 | Settled |
 | reach | $L/B$ | None | K26, K27 | None established. Choice 12 |
 | Limits | $\sup_t I_{\mathrm{front}}$ as a function of $\theta$; the onset boundary | Bounds | K01, K02, KL01, KL07, K32 | Partly settled. "Accessibility of transitions": none established |
-| permitted by the second law | Existence, with non-negative entropy production | Consistency with the second law | Section 2.2 | Settled |
-| inevitable in some way | One of C1 to C7 (section 4.4) | None | Section 4.4 | None established. Choice 1 |
-| when the surrounding environment supports it | $\theta \in \Theta_{\mathrm{sup}}$ | Sufficient conditions | To be derived | Open |
+| permitted by the second law | Balanced energy and material flows with nonnegative mean total entropy production | Thermodynamic consistency | §2.2 | A necessary condition. The driven example in §4.1 requires positive mean production. |
+| inevitable in some way | Stronger statements about probability and dynamical stability | None | §4.4 | Optional extensions |
+| when the surrounding environment supports it | $\theta\in\Theta_{\mathrm{rec}}(\rho_0)$ for a declared preparation and horizon | Feasibility | §4.1 | Open |
 | naturally; spontaneously | No rule refers to prediction; removing the observer changes nothing | Self-organisation | Leaf 0.2 | Settled within the programme |
 
 ## 6. Choices for the owner
 
-Thirteen decisions. Until they are made the formal statement is not fixed. The most consequential come first. Each has options, what follows from each, and a suggestion where this draft has one. The suggestions are only that.
+These thirteen items distinguish the proposed criterion for the first result from choices of measurement and scope. Their adoption is subject to review.
 
-**1. What would count as "inevitable"?**
+**1. What is sufficient for the first result?**
 
-- (a) *Nearly certain.* In any environment that meets stated physical conditions, almost every run shows the rise. This would be a theorem and is the hardest to reach.
-- (b) *A tipping point.* Below a threshold nothing builds up; above it, any small start grows. This shows the first step is forced. It shows later steps are forced only if the threshold is met again at each level.
-- (c) *Better predictors last longer.* Where structures differ and the better predictors persist more, the average must rise. This needs many structures that vary. It is the closest to natural selection and has the least thermodynamics in it.
-- (d) *Common without tuning.* It happens across a wide range of environments, not at one special setting. This is the easiest to show by simulation. Strictly it shows "typical", not "inevitable".
+A thermodynamically consistent finite example establishing the progression and causal feedback of §4.1 is sufficient. Determine the conditions permitting entry, continued operation and further advances, and derive bounds excluding each where possible. Distinguish a system that can sustain a capability from one that can reach it from the declared start. Likelihood across initial conditions, robustness across implementations and high-probability limits are separate questions (§4.4).
 
-What follows: (a) and (b) point the work at derivations; (d) at broad simulation; (c) makes copying and variation part of the core claim. Suggestion: aim for (b) at every level, which together would give (a), and treat (d) as the first evidence.
+**2. How much growth counts?**
 
-**2. Does "progressive" need more than one step up?**
-
-- (a) One sustained rise beyond the controls is enough.
-- (b) Several rises in succession, none of them arranged by hand.
-- (c) No ceiling in principle.
-
-What follows: (a) could be met by a single step of learning. (b) needs an environment with several layers to learn, and can be shown in a model. (c) can only be argued mathematically, and needs an environment whose own regularities never run out. Suggestion: (b).
+One sustained gain is a milestone. Use at least two successive gains in the same history for progression. Test the causal link between them separately (§4.1). Establishing a finite sequence leaves open the question of growth without a ceiling.
 
 **3. Information about the environment's future, or any information about the environment?**
 
@@ -1236,7 +1207,7 @@ What follows: (a) is the easiest to measure, but the structures cannot form or d
 
 **6. Which number is the headline: the typical structure, the best sustained structure, or both? And does it count if the typical value rises only because poorer predictors die out?**
 
-What follows: the typical structure is a claim about most of them; your remark that simpler forms continue to thrive suggests it may not rise. The best sustained structure matches "maximum capacity", but a maximum drifts upward by chance alone and needs a chance-only comparison. If dying-out counts, selection alone can meet the target with no structure ever improving. Suggestion: both numbers; dying-out counted, but reported separately from improvement.
+Use the sustained frontier and report the median alongside it. Separate gains attributable to the disappearance of low-scoring structures from changes in the capabilities actually present. Use the neutral control to assess the effects of variation.
 
 **7. Does only information that is used count?**
 
@@ -1308,17 +1279,17 @@ Collected from the text.
 4. **Units.** How to define a recurring kind of self-organised structure without the answer in view (section 3.4).
 5. **Information flow for structures that exchange material.** The standard definition needs a bipartite partition (section 2.3).
 6. **"Encoded environmental information" and "predictive information"**: whether the owner means one quantity (section 3.6).
-7. **The frontier**: defined over the ensemble here, per history in P24 (section 3.7). The max-min form is this draft's proposal.
+7. **The frontier.** Sensitivity to the census window, the 1% cutoff and sparse occurrences of comparable types across histories (§§3.7 and 4.1).
 8. **"Inaccessible" free energy**: whether the owner's sense is an instance of the constraint-based definition of Kolchinsky and Wolpert 2021 (not read in full) (section 3.8).
 9. **Capture** as free energy held in a structure away from equilibrium has no general definition for spatial structures (`knowledge/Q0.1.md`, item 4).
 10. **The lifetime form** of the owner's condition (section 3.9) and the split of cost into three parts are this draft's reading.
 11. **The common-task curve** when the environment is partly made by the structures (section 4.1).
 12. **Survivorship.** Whether a rise from differential survival counts as accumulation (section 4.1).
-13. **Localisation share and concentration** (section 3.14) are this draft's proposals and have not been tried on any model.
+15. **Accessibility of transitions.** The entry and exit times in §4.1 require a physical definition of the active regime and an observation horizon in each system.
 14. **Reach.** No principled measure of an amount of environment (section 3.17).
 15. **Accessibility of transitions** has no settled formalisation (section 3.18).
 16. **A Lyapunov function for driven systems**: none known to this draft (section 4.4, C3).
-17. **Typicality**: whether the argument bears on information, and with which sign (section 4.4, C6).
+17. **Typicality.** Whether the weights of physical histories can yield a useful bound on the probability of progression (§4.4, C6).
 18. **K09's reinvestment law** is named in the ledger and not written out there; the manuscript was not opened (section 4.2).
 19. **K31**: the ledger says both parts are standard and still owe a check against the literature. Section 4.2 gives one supporting source for part (a) only.
 20. **The cost of maintaining a record** has no general lower bound known to the programme (section 4.2).
