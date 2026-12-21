@@ -1,6 +1,6 @@
 # The target
 
-**Draft for agreement. Not adopted.**
+**Draft for agreement. Not adopted.** Revision 2, after independent review.
 
 One page. It formalises only the root hypothesis: a rising informational
 measure. Existing models are scored against it, and then we iterate. The
@@ -12,54 +12,67 @@ owner's words govern (`FUNDAMENTAL-QUESTION.md`):
 
 ## The measure
 
-For a structure $u$ present at time $t$:
+In a driven system whose rules are independent of the score, for a
+structure $u$ at time $t$:
 
-$$I_u(t) \;=\; I\big[\,S_u(t)\,;\,E_u(t+\tau)\,\big] \quad\text{bits}$$
+$$I_u(t) \;=\; I\big(R^u_t\,;\,Y^u_{t+\tau}\big) \quad\text{bits}$$
 
-- $S_u(t)$ is the structure's state at time $t$, as it stands. Not its
+- $R^u_t$ is the physical record present in the structure now. Not its
   history, and not anything an observer remembers about it.
-- $E_u(t+\tau)$ is what its environment does a fixed lead $\tau$ later.
-- $I[\cdot\,;\cdot]$ is mutual information, taken over repeated runs of
-  the same system.
+- $Y^u_{t+\tau}$ is a specified outcome in its environment at a fixed lead
+  $\tau > 0$.
 
 In words: how many bits the structure's present state tells you about what
-its environment does next. This is the predictive information of Still et
-al. 2012.
+its environment does next (the predictive information of Still et al.
+2012).
 
-Declared before any run: what counts as a structure, what $E$ is, and the
-lead $\tau$.
+Declared before any run: what counts as a structure and its boundary; the
+outcome $Y$ and the lead; and which structures in different runs count as
+the same type. Each type is scored on histories held out from the run.
+Where structures leave traces in their surroundings, the structure, the
+trace and the pair are measured separately and never added.
 
 ## The summary over structures
 
-- **Frontier** $M_{\text{front}}(t)$: the largest value held by at least 1%
-  of the structures present, sustained throughout a window of fixed length
-  ending at $t$.
-- **Typical** $M_{\text{typ}}(t)$: the median over the structures present.
-
-The frontier is the headline. The typical value is always reported beside
-it.
+At each census, take the highest level held by at least 1% of eligible
+structures. Over a window $W$, $M(W)$ is the lowest such level at any
+census in the window: what the population sustained throughout, whichever
+structures held it. The median is reported beside it.
 
 ## The hypothesis
 
-Run a driven system forward from structures that hold no information.
-Then there are times $t_1 < t_2$, both after the system's initial
-settling, such that
+Before running, fix two successive windows $W_1, W_2$ after the system has
+settled, and a margin $\delta > 0$. The starting level need not be zero,
+so long as there is room to rise.
 
-$$M(t_2) - M(t_1) \;\ge\; \delta
-\qquad\text{and}\qquad
-\big[M(t_2) - M(t_1)\big] - \big[M^{0}(t_2) - M^{0}(t_1)\big] \;\ge\; \delta .$$
+$$\Delta M \;=\; M(W_2) - M(W_1) \;\ge\; \delta$$
 
-- $M$ is the summary above.
-- $M^{0}$ is the same summary in a matched control in which what a
-  structure holds has no effect on what happens to it.
-- $\delta > 0$ is a margin fixed in advance.
+That is **one advance**. It is the first milestone. **Progression** is at
+least two advances in succession, none arranged by hand.
 
-In words: the measure rises and stays risen, by more than it does when the
-information cannot matter.
+## Two verdicts for every model
 
-The control is the one guard kept. Without it the target is met too
-easily: a structure wired at random and pushed around by its environment
-already holds a good part of what there is to know.
+| Verdict | Test |
+| --- | --- |
+| **Did the information rise?** | $\Delta M \ge \delta$ |
+| **Did it rise beyond the controls?** | $\Delta M - \max(0,\ \Delta M_{\text{fixed}},\ \Delta M_{\text{neutral}}) \ge \delta$, judged with its uncertainty, on the model's own task and on a common reference task |
+
+The two controls:
+
+- **Fixed.** The same run scored for a structure whose response is held
+  as it was at the start. It shows how much of a rise is the environment
+  changing. An unchanged structure that copies the current bit of a
+  two-valued source goes from 0 to 0.531 bits about the next bit when the
+  chance of a repeat moves from 0.5 to 0.9.
+- **Neutral.** A matched run in which success at prediction has no effect
+  on what persists. It shows how much of a rise variation and exposure
+  alone give.
+
+Each verdict is recorded as **supported**, **contradicted**,
+**unresolved** or **outside the model's scope**. A control that applies
+and is missing, or precision too low to tell, leaves the second verdict
+unresolved. A flat curve does not by itself say whether structures
+changed.
 
 ## Three choices made here
 
@@ -68,33 +81,19 @@ Each could have gone another way. These are proposals for the owner.
 | Choice | Taken here | The alternative |
 | --- | --- | --- |
 | Information about what? | The environment's future | Anything about the environment, present and past included (memory). Memory is reported beside the measure, not in place of it. |
-| Summarised how? | The frontier as headline, the typical value beside it | The typical value alone. The owner's own account has the frontier rising while most structures stay simple. |
-| How much rising? | One sustained rise | Several successive rises, none arranged by hand. That is the stronger form and comes after the first. |
-
-## Scoring a model against it
-
-For any model, published or ours:
-
-1. Say what its structures are, what $E$ is, and the lead.
-2. Run it forward and compute $I_u(t)$ for the structures present.
-3. Plot $M_{\text{front}}(t)$ and $M_{\text{typ}}(t)$, with the control.
-4. Record one of four outcomes.
-
-| Outcome | Meaning |
-| --- | --- |
-| Rises beyond the control | Meets the target |
-| Rises, but no more than the control | The rise is what variation or exposure alone gives |
-| Flat | Structures hold a fixed amount; nothing in the model changes them |
-| Does not apply | The model has no structures that persist, or no environment to predict |
-
-Most published models are expected to score flat, because their
-structures are designed and do not change over a run. That is still a
-result: it says what a model lacks before the measure can rise.
+| Summarised how? | The sustained level of the leading 1% as headline, the median beside it | The median alone. The owner's own account has the frontier rising while most structures stay simple. |
+| How much rising? | One advance as the first milestone | Two or more in succession. That is progression and comes after the first. |
 
 ## Left out on purpose
 
 Why the measure rises, what pays for it, whether the process creates its
-own next opportunity, where information becomes concentrated, and where it
-stops. Those are the explanations, and they are tested once a rise is in
-hand. They stay in `FUNDAMENTAL-QUESTION.md`. `FORMAL-STATEMENT.md` is a
-long reference for the terms and is not the target.
+own next opportunity, where information becomes concentrated, and where
+it stops. Those are explanations, tested once a rise is in hand.
+
+The independent review has proposed putting a candidate explanation on
+this page as two further claims: that depletion raises the predictive
+information the remaining supply *requires*, and that this is what drives
+the rise in what structures *hold*. They are written out in
+`FORMAL-STATEMENT.md`, section 4.6. **Whether they belong on this page is
+for the owner.** He asked for the target to be the rising measure and
+nothing else, so they are not here unless he says so.

@@ -26,8 +26,12 @@ and equations taken through a fetch tool's summary were not checked
 against the source's own text.
 
 Added by the coordinating session on review, 19 December: the correction
-to one row of the table under H1 (a lemma since shown to fail as stated),
-and section 3.6a.
+to one row of the table under the cost constraint (a lemma since shown to
+fail as stated), and section 3.6a. Changed after the independent review
+of 21 December: the frontier in section 3.7 is now the population measure
+used in `TARGET.md`; the five clauses of section 4.2 are named instead of
+numbered; and section 4.6 carries the reviewer's candidate explanation in
+three named claims. The target itself is `TARGET.md`, not this file.
 
 ## 0. The owner's words
 
@@ -122,7 +126,7 @@ One table for the whole document. No symbol stands for two things. Where a sourc
 | $I_{\mathrm{nonpred}}$ | Non-predictive remainder: $I_{\mathrm{mem}} - I_{\mathrm{pred}}$ | bits |
 | $\dot{I}^{S}$, $\dot{I}^{X}$ | Information flow: rate of change of $I[S_t; X_t]$ caused by jumps of the structure, and by jumps of the environment | nats/s |
 | $I_{\mathrm{typ}}(t)$ | Typical-unit statistic: median of $I_{\mathrm{pred}}$ over qualifying units | bits |
-| $I_{\mathrm{front}}(t)$ | Frontier statistic: greatest sustained $I_{\mathrm{pred}}$ over qualifying units | bits |
+| $I_{\mathrm{front}}$ | Frontier statistic: the level held by at least 1% of eligible structures at every census of a window (section 3.7) | bits |
 | $\mathcal{I}(t)$ | Whichever of the two statistics has been declared | bits |
 | $\delta$ | A margin fixed in advance, below which a difference is not counted | bits |
 | **Hypothesis** | | |
@@ -439,13 +443,14 @@ preparation), and $Y$ the declared future.
 | --- | --- | --- |
 | Held in the present state | $I[S_t; Y]$ | What can be predicted from the structure as it stands. This is the observable of section 3.6 and the only one that counts as held by the structure |
 | Available to an observer who also kept an earlier reading | $I[S_t, S_{t'}; Y]$ | What watching the structure over time reveals. It can be positive when $I[S_t;Y]$ and $I[S_{t'};Y]$ are both zero. The chain rule gives $I[S_t;Y]-I[S_{t'};Y] = I[S_t;Y\mid S_{t'}] - I[S_{t'};Y\mid S_t]$, so a conditional increment is not a gain in what is held |
-| Carried by the action | $I[B_t; Y]$ | What the structure's behaviour reveals. $I[S_t;Y] = I[B_t;Y] + I[S_t;Y\mid B_t]$: what is held splits into what is acted on and what is held but not acted on |
+| Carried by the action | $I[B_t; Y]$ | What the structure's behaviour reveals. $I[S_t;Y] = I[B_t;Y] + I[S_t;Y\mid B_t]$: what is held splits into what the current action carries and what is absent from the current action |
 
 Consequences for the statements below. The one thing to show (4.1) is a
 claim about the first quantity. A rise that appears only in the second is
 not accumulation within a structure. The third bears on choice 7: the
-part not acted on is held without being used, and can be reported
-directly instead of only by intervention.
+part absent from the current action can be reported directly instead of
+only by intervention. It is not thereby unused: it could inform a later
+action.
 
 Status: the identities are exact. Whether the programme adopts this
 three-way report is for the owner (choice 7) and the review of pull
@@ -460,9 +465,13 @@ request 4.
 - **Typical unit.** $I_{\mathrm{typ}}(t)$ is the median of $I^{u}_{\mathrm{pred}}(t)$ over $u \in \mathcal{U}_t$, each unit weighted by its number of structures.
 - **Frontier, the greatest sustained capability.**
 
-$$I_{\mathrm{front}}(t) = \max_{u \in \mathcal{U}_t}\ \min_{t' \in [t-\tau_{\mathrm{sus}},\,t]} I^{u}_{\mathrm{pred}}(t').$$
+Reconciled with `TARGET.md` after the independent review of 21 December. The frontier is a property of the **population**. At each census let $q_\rho(t)$ be the highest level held by at least a fraction $\rho$ of eligible structures ($\rho = 0.01$). Over a window $W$,
 
-It is the highest level that some unit has held throughout the last $\tau_{\mathrm{sus}}$. It can rise, fall or vanish. It is not the record high over all history, which cannot fall (leaf 4.1). The max-min form is this draft's proposal for "sustained".
+$$I_{\mathrm{front}}(W) = \min_{t \in W}\ q_\rho(t).$$
+
+It is the level the population has sustained throughout the window, whichever structures held it. It can rise, fall or vanish. It is not the record high over all history, which cannot fall (leaf 4.1).
+
+The first draft took instead the best single unit's own minimum, $\max_{u}\min_{t'} I^{u}_{\mathrm{pred}}(t')$. That is kept under the name **continuity of a unit**, for questions about one structure persisting, and is not the frontier. The reviewer's example shows the difference: if two structures among a hundred take turns holding one bit and the rest hold none, the population sustains one bit, while the best single unit's minimum is zero.
 - **Accumulation over a window.** With $\mathcal{I}$ one of the two statistics, declared in advance: $\mathcal{I}(t_2) - \mathcal{I}(t_1) \ge \delta$, where $t_1 \ge \tau_{\mathrm{relax}}$ so that the rise is not relaxation to an immediate ceiling, and where the rise also exceeds that of each null of section 4.1 by $\delta$.
 
 "Progressive" adds that the rise continues. Three readings are in (e).
@@ -861,7 +870,7 @@ Status: not shown. The programme records that the models built so far do not mee
 
 The hypothesis has five sentences. Each is taken in turn.
 
-#### H1. "The capacity to acquire and maintain predictive information is constrained by access to free energy."
+#### Cost constraint. "The capacity to acquire and maintain predictive information is constrained by access to free energy."
 
 **Definition 4.2.1.** The cost function $C(I)$ of section 3.9. A structure that sustains predictive information $I$ must receive at least $C(I)$: $J_{\mathrm{cap}} \ge C(I)$, unless part of the cost is met outside the declared boundary.
 
@@ -879,7 +888,7 @@ The hypothesis has five sentences. Each is taken in turn.
 
 **Known result (K05).** At fixed memory and protocol, one more predictive nat lowers dissipated power by one $k_B T$ per update; only a fraction becomes usable power, and that fraction has to be realised separately. Conditions as stated in K05.
 
-#### H2. "The capacity to access free energy is reciprocally constrained by predictive information."
+#### Access constraint. "The capacity to access free energy is reciprocally constrained by predictive information."
 
 **Definition 4.2.2.** The access function $P^{\ast}_t(I)$ of section 3.8. The constraint is $J_{\mathrm{cap}} \le P^{\ast}_t(I_{\mathrm{pred}})$.
 
@@ -896,7 +905,7 @@ The hypothesis has five sentences. Each is taken in turn.
 | One temperature | Input power is at least transduced power plus $k_B T$ times the information flow, which is at least output power. The whole delivers no more than its fuel supplies | KL07, KL01 | Two coupled subsystems, each with its own chemical reservoir, at steady state |
 | Autonomous finite devices | Do not reach the information-theoretic bounds on work | Boyd, Mandal and Crutchfield 2017 (not read in full) | Finite-state ratchets reading a tape |
 
-#### H3. The premise: "Where additional predictive information enables access to previously inaccessible free energy"
+#### Premise. "Where additional predictive information enables access to previously inaccessible free energy"
 
 **Definition 4.2.3 (the premise).** The premise holds at time $t$ and level $I$ if $P^{\ast}_t(I') > P^{\ast}_t(I)$ for some $I' > I$.
 
@@ -904,7 +913,7 @@ The hypothesis has five sentences. Each is taken in turn.
 
 **Conjecture 4.2a (ours).** There are driven specifications in the class of section 2 in which the premise holds for physical reasons alone, such as travel time and the duration of an opportunity, with no reward attached to forecasting.
 
-#### H4. The threshold: "and the resulting return exceeds the physical costs of acquiring, maintaining and exercising that capability, conditions exist for its persistence and further development."
+#### Threshold. "and the resulting return exceeds the physical costs of acquiring, maintaining and exercising that capability, conditions exist for its persistence and further development."
 
 **Definition 4.2.4 (threshold condition for a step from $I$ to $I'$ at time $t$).** All three of: the premise (Definition 4.2.3); the lifetime balance (section 3.9, alternative B), evaluated for the structure that bears the cost; the means (section 3.12).
 
@@ -921,13 +930,13 @@ and then settles at $I_{\mathrm{ceil}}\,(1 - 1/\mathcal{R})$. Conditions, as the
 
 **Conjecture 4.2b (ours).** In a specification of the class of section 2, if the threshold condition holds for a step from $I$ to $I'$, then structures at level $I'$ become established with a probability bounded away from zero and persist for at least $\tau_{\mathrm{sus}}$. This formalises "conditions exist for its persistence". "Further development" requires the condition to hold again at $I'$, which is recurrence (section 3.16).
 
-#### H5. Autocatalysis: "these reciprocal constraints may give rise to an autocatalytic process in which increasing access to free energy supports increasingly capable representations of the environment, which in turn enable access to further free energy."
+#### Self-reinforcement. "these reciprocal constraints may give rise to an autocatalytic process in which increasing access to free energy supports increasingly capable representations of the environment, which in turn enable access to further free energy."
 
 **Definition 4.2.5.** Self-reinforcing on a range, and autocatalytic, as in section 3.11. Growth of the quantity depends on the quantity itself, through capture.
 
-**Definition 4.2.6 (the two constraints together).** At time $t$ the sustainable levels are those with $C(I) \le P^{\ast}_t(I)$. H1 and H2 together say that the level a structure holds lies in this set. The threshold says where a move upward is favoured: where $\operatorname{Net}_t$ increases. The process is self-reinforcing where a move upward raises capture and the added capture funds a further move.
+**Definition 4.2.6 (the two constraints together).** At time $t$ the sustainable levels are those with $C(I) \le P^{\ast}_t(I)$. The cost constraint and the access constraint together say that the level a structure holds lies in this set. The threshold says where a move upward is favoured: where $\operatorname{Net}_t$ increases. The process is self-reinforcing where a move upward raises capture and the added capture funds a further move.
 
-**Known result (saturation on a fixed task).** If the environment's task is fixed, so that $P^{\ast}_t = P^{\ast}$ does not change, and K32's conditions hold, the best return is concave in the information budget; with a convex cost, a net return that has stopped rising cannot recover. A self-reinforcing loop on a fixed task therefore stops at a finite level. K09's fixed point $I_{\mathrm{ceil}}(1 - 1/\mathcal{R})$ is one instance. So the loop of H5 cannot by itself give progressive accumulation in the sense P2 or P3. Something has to change $P^{\ast}_t$. That is why the owner calls recurrence "the central theoretical challenge".
+**Known result (saturation on a fixed task).** If the environment's task is fixed, so that $P^{\ast}_t = P^{\ast}$ does not change, and K32's conditions hold, the best return is concave in the information budget; with a convex cost, a net return that has stopped rising cannot recover. A self-reinforcing loop on a fixed task therefore stops at a finite level. K09's fixed point $I_{\mathrm{ceil}}(1 - 1/\mathcal{R})$ is one instance. So the loop of self-reinforcement cannot by itself give progressive accumulation in the sense P2 or P3. Something has to change $P^{\ast}_t$. That is why the owner calls recurrence "the central theoretical challenge".
 
 **Known results that bear on the loop.**
 
@@ -945,11 +954,11 @@ and then settles at $I_{\mathrm{ceil}}\,(1 - 1/\mathcal{R})$. Conditions, as the
 | K01, K02 | Bounds on the attainable levels of $I_{\mathrm{pred}}$, and so on the domain of $P^{\ast}_t$, when there is no feedback. A limit (section 3.18) |
 | K04 | One cost term in $C(I)$: carrying what is not predictive |
 | K05 | The marginal saving from one predictive nat at fixed memory, and the warning that a saving is not usable work until something recovers it |
-| K06 | The reason the premise (H3) is needed: efficiency alone cannot finance growth of capacity |
+| K06 | The reason the premise is needed: efficiency alone cannot finance growth of capacity |
 | K07 | The decomposition behind the selection candidate for "inevitable" (section 4.4, C4), and the caution that a rising mean does not show construction |
 | K08 | A caution on reading growth curves |
-| K09 | The threshold (H4), for one designed machine in a seeded mean-field limit |
-| K10 | A condition on the loop (H5): returns must stay with whoever paid, and supply must grow with the predictor |
+| K09 | The threshold, for one designed machine in a seeded mean-field limit |
+| K10 | A condition on self-reinforcement: returns must stay with whoever paid, and supply must grow with the predictor |
 
 ### 4.3 The six things to explain
 
@@ -1032,6 +1041,118 @@ From `programme/programme.md`, "What is not claimed", unchanged:
 > - Nothing is assumed without being declared: reproduction, heredity, variation, and whether a predictor was supplied or arose.
 
 Also outside the claim, by the owner's second clarification: a derivation of how the capacity to hold a record first arises. It is a boundary to be located (sections 3.13 and 3.18).
+
+### 4.6 A candidate explanation in three named claims
+
+Proposed by the independent review on 21 December (pull request 5). It is
+one conditional hypothesis with three parts that can be tested apart. The
+parts are named, not numbered, so that they cannot be confused with the
+five clauses of section 4.2.
+
+**Physical conjecture (the reviewer's).** Structures formed as free energy
+dissipates can change the kinetic constraints on further dissipation. They
+can open pathways that were inaccessible within a given time and material
+budget. Some of the resulting flow can sustain those structures and enable
+more complex ones. A simple catalyst could also open a pathway. The
+programme studies the particular case in which a physical record of the
+environment helps open it.
+
+Any advantage must be derived from the dynamics. Rewarding bits, or
+supplying a ladder of gates by hand, would assume the relationship to be
+explained.
+
+#### The requirement claim: what the environment requires
+
+For source $i$, fix a reference supply, a time horizon, a load, and a set
+of admissible devices $\mathcal{A}_i$ matched on every physical capability
+other than what they hold. Let $P_i(a)$ be the mean gross useful power
+device $a$ delivers and $I_a$ its predictive information before the event.
+The access curve of section 3.8 and its inverse are
+
+$$P_i^{\ast}(I) = \sup_{a \in \mathcal{A}_i,\ I_a \le I} P_i(a), \qquad I_i^{\ast}(P) = \inf\lbrace I \ge 0 : P_i^{\ast}(I) \ge P \rbrace .$$
+
+Declare in advance a comparable attainable benchmark $P_i^{\circ}$ for each
+source and set $c_i = I_i^{\ast}(P_i^{\circ})$, which is zero where
+prediction is unnecessary. With remaining free energy $F_i(t)$,
+
+$$w_i = \frac{F_i}{\sum_j F_j}, \qquad \mathcal{I}_{\mathrm{req}}(t) = \sum_i w_i\, c_i .$$
+
+This is the mean requirement of the sources, weighted by what is left of
+each. It is a property of the supply and needs no structure to exist.
+
+**Derivation (the reviewer's; checked).** For independent stocks that are
+not replenished, $F_i(t) = F_i(0)\,e^{-k_i t}$, and fixed $c_i$, write
+$\bar{k} = \sum_i w_i k_i$. Then
+
+$$\dot{w}_i = w_i(\bar{k} - k_i), \qquad \dot{\bar{k}} = -\mathrm{Var}_w(k) \le 0, \qquad \dot{\mathcal{I}}_{\mathrm{req}} = -\mathrm{Cov}_w(c, k).$$
+
+What is left shifts toward the sources that deplete more slowly. Whether
+those are the sources that require more prediction is an empirical
+question: the requirement rises exactly when requirement and depletion
+rate are negatively correlated across what remains. Example: stocks
+$e^{-2t}$ and $e^{-t}$ with requirements of 0 and 1 bit give
+$\mathcal{I}_{\mathrm{req}} = 1/(1+e^{-t})$, rising from half a bit toward
+one with no reader present. With replenishment or changing requirements
+the full change is measured directly.
+
+Status: definition and derivation. That the covariance is negative in any
+system of interest is a conjecture.
+
+**A refinement proposed by the coordinating session, not yet reviewed.**
+The mean can hide what matters to a population with a given capability.
+Sources whose requirement is at or below the frontier are the ones being
+depleted. The quantity closest to the owner's own account, free energy
+that is still there and cannot be reached without more information, is
+the stock beyond reach,
+
+$$F_{\mathrm{out}}(t) = \sum_i F_i(t)\,\mathbf{1}\big[c_i > I_{\mathrm{front}}(t)\big],$$
+
+reported beside $\mathcal{I}_{\mathrm{req}}$. It ties the requirement claim
+to the holding claim in one number: what a further advance of the
+frontier would open.
+
+#### The holding claim: what physical structures hold
+
+This is `TARGET.md`. It is the only part that is the programme's target.
+
+#### The driver claim: does the change in requirements drive the accumulation?
+
+Show that the extra capture reaches supply that was previously untapped,
+exceeds the incremental lifetime costs of construction, acquisition,
+maintenance, use and reset, and returns in time to sustain or reproduce
+the structures responsible: $\Delta W_{\mathrm{captured}} > \Delta C_{\mathrm{life}}$
+in common energy units, each cost counted once. Redistribution and
+reduced losses are tracked separately.
+
+**Decisive comparison (the reviewer's).** Let $g_{sa}$ be the gain of the
+frontier under rising ($s=1$) or flat ($s=0$) requirements, with the
+return to prediction intact ($a=1$) or shuffled ($a=0$). Total supply,
+exposure, variation and costs are matched, the shuffle preserves the
+distribution of returns, and scoring is on a common task. The claim needs
+an advance beyond the controls in the intact rising case and an
+interaction
+
+$$D = (g_{11} - g_{10}) - (g_{01} - g_{00})$$
+
+above a margin fixed in advance. If the uncertainty interval rules out a
+meaningful interaction, this explanation is weakened even if the holding
+claim stands. For recurrence it must also be shown that an earlier
+advance helped create both the means and the opportunity for a later one,
+within the external energy budget. Repeated gains alone leave that open.
+
+#### How the three claims map onto the five clauses of section 4.2
+
+| Claim | Clauses of the owner's hypothesis it formalises |
+| --- | --- |
+| Requirement claim | The access constraint and the premise, as they change over time: the access curves $P_i^{\ast}$, and how depletion shifts what is left toward sources that need more |
+| Holding claim | None of the five. It is the one thing to show (section 4.1) |
+| Driver claim | The cost constraint, the threshold and self-reinforcement, tested together by the interaction $D$; recurrence in its last sentence |
+
+#### How each claim is scored for a model
+
+Supported, contradicted, unresolved, or outside the model's scope.
+Missing controls leave the holding claim's second verdict unresolved. A
+missing energy ledger leaves the driver claim unresolved.
 
 ## 5. Correspondence table
 
